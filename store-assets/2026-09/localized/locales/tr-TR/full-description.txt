@@ -1,11 +1,11 @@
-Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük küçük seçimleri hızlı bir zar atışına dönüştürün.
+Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük kararsızlıkları sade bir 3D Evet/Hayır karar vericiyle aşın — yazı tura veya çark yerine temiz ve hızlı bir alternatif.
 
-Eğlenceli bir 3D animasyonla rastgele evet veya hayır yanıtı alın. Bir soru yazın ya da alanı boş bırakın, ardından Karar vermek! düğmesine dokunun. Başka bir rastgele sonuç istediğinizde yeniden zar atın.
+İsteğe bağlı bir soru yazın ya da boş bırakın ve akıcı 3D zar fiziğiyle adil, rastgele bir sonuç için Karar vermek! düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.
 
-Başka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim özelliğini destekleyen cihazlarda, zar attıktan sonra Yanıtı yüzen pencerede göster düğmesine dokunarak yanıtı başka bir uygulamanın üzerinde yüzen pencerede gösterin. Pencereye dokunup Yeni cevap seçeneğine erişerek tam ekrana dönmeden yeni bir yanıt alın.
+Başka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim destekleyen cihazlarda Yanıtı yüzen pencerede göster düğmesiyle sorunuzu ve yanıtınızı yüzen pencerede sabitleyin, tam ekrana dönmeden Yeni cevap ile yeni sonuç alın.
 
-Cihaz ayarlarınızı izleyen açık ve koyu temaları kullanın. Uygulama içinden 18 dil arasından seçim yapın. Cihazı döndürdüğünüzde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.
+Cihazınızın açık ve koyu temasını otomatik izler, uygulama içinde 18 dil sunar. Ekranı çevirdiğinizde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.
 
-Hesap, reklam ve internet bağlantısı gerekmez. Uygulamayı açın, isterseniz bir soru sorun ve seçimi şansa bırakın.
+Temel kararlar hesap olmadan, reklamsız ve tamamen çevrimdışı çalışır. Yazılı bir soru varken dili değiştirirseniz, Google Çeviri (https://translate.google.com/) destekli isteğe bağlı cihaz içi çeviri, Wi-Fi üzerinden dil paketlerini indirmeden önce onayınızı ister.
 
-Gündelik seçimler, arkadaşlarla küçük meydan okumalar ve kararsızlık anları için. Her sonuç rastgeledir: günlük küçük kararlar için eğlenceli bir yardımcı.
+Günlük küçük seçimler, arkadaşlarla eğlenceli meydan okumalar ve hızlı karar anları için birebir.

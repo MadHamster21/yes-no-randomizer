@@ -1,11 +1,11 @@
-Pizza tonight? One more episode? Take a walk? Turn small everyday choices into a quick dice roll.
+Pizza tonight? One more episode? Take a walk? Break everyday indecision with a crisp 3D yes or no decision maker—a clean, tactile alternative to a coin flip or spinner.
 
-Yes/No Randomizer gives you a random yes or no with a playful 3D animation. Type a question, or leave it blank, then tap Decide! Roll again whenever you want another random result.
+Type an optional question—or leave it blank—and tap Decide! for a fair, random Yes or No with smooth 3D dice physics. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.
 
-Keep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to show your answer in a floating window over another app. Tap the window to access New Answer and get another answer without returning to the full screen.
+Keep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to pin your question and answer in a floating window over other apps. Tap the window to use New Answer and roll again without returning to full screen.
 
-Enjoy light and dark themes that follow your device settings. Choose from 18 languages inside the app. Your question and answer are preserved when you rotate your device, change languages, or switch themes.
+Follows your device's light and dark theme automatically and supports 18 languages inside the app. Your question and answer stay preserved across screen rotation, theme changes, and language switches.
 
-No account, no ads, and no internet connection required. Open the app, ask a question if you like, and let chance choose.
+Core decisions work completely offline with zero ads and no account required. If you switch languages with a typed question, optional on-device question translation powered by Google Translate (https://translate.google.com/) can translate your question after asking permission to download language packs over Wi-Fi.
 
-Great for casual choices, friendly challenges, and those little should-I moments. Every result is random: a fun nudge for everyday decisions.
+Great for everyday choices, decision fatigue, friendly challenges, and quick yes-or-no tie-breakers.

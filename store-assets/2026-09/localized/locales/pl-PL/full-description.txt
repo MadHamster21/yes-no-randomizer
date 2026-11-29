@@ -1,11 +1,11 @@
-Pizza dziś wieczorem? Jeszcze jeden odcinek? Może spacer? Zamień drobne codzienne wybory w szybki rzut kostką.
+Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne wahania dzięki przejrzystej kostce 3D Tak lub Nie — wygodnej alternatywie dla rzutu monetą czy koła fortuny.
 
-Aplikacja losuje tak lub nie i pokazuje wynik z zabawną animacją 3D. Wpisz pytanie albo zostaw pole puste, a potem dotknij Decydować! Rzuć ponownie, kiedy chcesz uzyskać kolejny losowy wynik.
+Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wylosować wynik z płynną fizyką 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.
 
-Miej odpowiedź pod ręką, gdy zajmujesz się czymś innym. Na urządzeniach obsługujących obraz w obrazie dotknij Pływająca odpowiedź po rzucie, aby wyświetlić odpowiedź w pływającym oknie nad inną aplikacją. Dotknij okna i wybierz Nowa odpowiedź, aby uzyskać kolejną odpowiedź bez powrotu do pełnego ekranu.
+Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij Pływająca odpowiedź, aby przypiąć pytanie i wynik w pływającym oknie, i użyj Nowa odpowiedź bez powrotu do pełnego ekranu.
 
-Korzystaj z jasnego i ciemnego motywu zgodnie z ustawieniami urządzenia. Wybieraj spośród 18 języków w aplikacji. Pytanie i odpowiedź pozostają zachowane po obróceniu urządzenia oraz zmianie języka lub motywu.
+Aplikacja dopasowuje się do jasnego i ciemnego motywu systemu i obsługuje 18 języków. Pytanie i odpowiedź pozostają zachowane po obróceniu ekranu oraz zmianie języka lub motywu.
 
-Bez konta, reklam i połączenia z internetem. Otwórz aplikację, zadaj pytanie, jeśli chcesz, i pozwól zdecydować przypadkowi.
+Podstawowe losowania działają całkowicie offline, bez konta i bez reklam. Jeśli zmienisz język przy wpisanym pytaniu, opcjonalne tłumaczenie na urządzeniu obsługiwane przez Tłumacza Google (https://translate.google.com/) zapyta o zgodę przed pobraniem pakietów językowych przez Wi-Fi.
 
-Do luźnych wyborów, wyzwań ze znajomymi i codziennych chwil wahania. Każdy wynik jest losowy: to zabawny sposób na pomoc w drobnych decyzjach.
+Świetne do szybkich codziennych wyborów, wyzwań ze znajomymi i drobnych dylematów.

@@ -1,11 +1,11 @@
-Heute Abend Pizza? Noch eine Folge? Eine Runde spazieren? Mach aus kleinen Alltagsentscheidungen einen schnellen Würfelwurf.
+Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Beende kleine Alltagsentscheidungen mit einem klaren 3D-Ja-oder-Nein-Entscheider — eine aufgeräumte Alternative zu Münzwurf oder Glücksrad.
 
-Der Ja/Nein-Zufallsgenerator liefert dir mit einer verspielten 3D-Animation ein zufälliges Ja oder Nein. Gib eine Frage ein oder lass das Feld leer und tippe auf Entscheiden! Würfle jederzeit erneut, wenn du ein neues Zufallsergebnis möchtest.
+Gib optional eine Frage ein oder lass das Feld leer und tippe auf Entscheiden! für ein faires Zufallsergebnis in 3D. Oder drehe den Würfel direkt per Wischgeste, fange ihn im Flug und steuere ihn frei. In den Einstellungen wählst du zwischen Schnell, Klassisch und Sofort sowie dezenten Soundeffekten.
 
-Behalte deine Antwort im Blick, während du andere Dinge erledigst. Tippe nach einem Wurf auf Schwebende Antwort, um die Antwort auf Geräten mit Bild-in-Bild-Unterstützung in einem schwebenden Fenster über einer anderen App anzuzeigen. Tippe auf das Fenster und wähle Neue Antwort, um eine weitere Antwort zu erhalten, ohne zur Vollbildansicht zurückzukehren.
+Behalte deine Antwort beim Multitasking im Blick. Auf Geräten mit Bild-in-Bild tippst du auf Schwebende Antwort, um Frage und Antwort schwebend über anderen Apps anzuzeigen, und nutzt Neue Antwort ohne zurück zum Vollbild zu wechseln.
 
-Helles und dunkles Design richten sich nach deinen Geräteeinstellungen. Wähle in der App aus 18 Sprachen. Deine Frage und Antwort bleiben beim Drehen des Geräts sowie beim Wechsel von Sprache oder Design erhalten.
+Folgt automatisch dem hellen oder dunklen Systemdesign und bietet 18 Sprachen direkt in der App. Frage und Ergebnis bleiben beim Drehen sowie beim Sprach- oder Designwechsel erhalten.
 
-Kein Konto, keine Werbung und keine Internetverbindung nötig. Öffne die App, stelle bei Bedarf eine Frage und lass den Zufall wählen.
+Alle Grundfunktionen laufen komplett offline, ohne Konto und ohne Werbung. Wenn du mit eingegebener Frage die Sprache wechselst, kann die optionale lokale Übersetzung mit Google Übersetzer (https://translate.google.com/) nach deiner Zustimmung Sprachpakete über WLAN laden.
 
-Für lockere Entscheidungen, kleine Herausforderungen unter Freunden und alltägliche Soll-ich-Momente. Jedes Ergebnis ist zufällig: eine spielerische Entscheidungshilfe für den Alltag.
+Perfekt für schnelle Alltagsentscheidungen, kleine Challenges unter Freunden und Momente der Unentschlossenheit.

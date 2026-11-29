@@ -2,112 +2,22 @@
   {
     "locale": "en-US",
     "title": {
-      "characters": 17,
+      "characters": 25,
       "limit": 30
     },
     "short-description": {
-      "characters": 67,
+      "characters": 79,
       "limit": 80
     },
     "full-description": {
-      "characters": 1028,
+      "characters": 1394,
       "limit": 4000
     }
   },
   {
     "locale": "es-ES",
     "title": {
-      "characters": 19,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 70,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1188,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "fr-FR",
-    "title": {
-      "characters": 20,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 80,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1272,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "ar",
-    "title": {
-      "characters": 24,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 76,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 902,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "es-419",
-    "title": {
-      "characters": 19,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 75,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1189,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "de-DE",
-    "title": {
-      "characters": 24,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 72,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1264,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "hi-IN",
-    "title": {
-      "characters": 26,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 69,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 969,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "id",
-    "title": {
-      "characters": 17,
+      "characters": 25,
       "limit": 30
     },
     "short-description": {
@@ -115,89 +25,104 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 1176,
+      "characters": 1304,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "fr-FR",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 78,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1395,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ar",
+    "title": {
+      "characters": 22,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 77,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1057,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "es-419",
+    "title": {
+      "characters": 25,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 78,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1312,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "de-DE",
+    "title": {
+      "characters": 25,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 79,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1310,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "hi-IN",
+    "title": {
+      "characters": 22,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 71,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1116,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "id",
+    "title": {
+      "characters": 24,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1307,
       "limit": 4000
     }
   },
   {
     "locale": "it-IT",
     "title": {
-      "characters": 15,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 80,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1134,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "ja-JP",
-    "title": {
-      "characters": 13,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 44,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 489,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "ko-KR",
-    "title": {
-      "characters": 11,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 46,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 568,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "pl-PL",
-    "title": {
-      "characters": 17,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 80,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1090,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "pt-PT",
-    "title": {
-      "characters": 20,
-      "limit": 30
-    },
-    "short-description": {
-      "characters": 70,
-      "limit": 80
-    },
-    "full-description": {
-      "characters": 1148,
-      "limit": 4000
-    }
-  },
-  {
-    "locale": "ru-RU",
-    "title": {
-      "characters": 22,
+      "characters": 27,
       "limit": 30
     },
     "short-description": {
@@ -205,67 +130,142 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 1111,
+      "characters": 1286,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ja-JP",
+    "title": {
+      "characters": 14,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 45,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 530,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ko-KR",
+    "title": {
+      "characters": 13,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 47,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 662,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "pl-PL",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 72,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1267,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "pt-PT",
+    "title": {
+      "characters": 29,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 74,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1250,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ru-RU",
+    "title": {
+      "characters": 25,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1326,
       "limit": 4000
     }
   },
   {
     "locale": "th",
     "title": {
-      "characters": 14,
+      "characters": 24,
       "limit": 30
     },
     "short-description": {
-      "characters": 62,
+      "characters": 79,
       "limit": 80
     },
     "full-description": {
-      "characters": 886,
+      "characters": 1005,
       "limit": 4000
     }
   },
   {
     "locale": "tr-TR",
     "title": {
-      "characters": 19,
+      "characters": 24,
       "limit": 30
     },
     "short-description": {
-      "characters": 70,
+      "characters": 74,
       "limit": 80
     },
     "full-description": {
-      "characters": 1125,
+      "characters": 1257,
       "limit": 4000
     }
   },
   {
     "locale": "vi",
     "title": {
-      "characters": 19,
+      "characters": 27,
       "limit": 30
     },
     "short-description": {
-      "characters": 67,
+      "characters": 75,
       "limit": 80
     },
     "full-description": {
-      "characters": 1105,
+      "characters": 1241,
       "limit": 4000
     }
   },
   {
     "locale": "zh-CN",
     "title": {
-      "characters": 8,
+      "characters": 10,
       "limit": 30
     },
     "short-description": {
-      "characters": 36,
+      "characters": 32,
       "limit": 80
     },
     "full-description": {
-      "characters": 353,
+      "characters": 454,
       "limit": 4000
     }
   }

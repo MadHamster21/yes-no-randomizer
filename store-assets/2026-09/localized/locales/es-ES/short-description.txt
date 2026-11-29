@@ -1,1 +1,1 @@
-Obtén un sí o no al azar y guarda la respuesta en una ventana flotante
+Dado 3D de sí o no: toca, desliza o flota la respuesta. Sin anuncios y offline

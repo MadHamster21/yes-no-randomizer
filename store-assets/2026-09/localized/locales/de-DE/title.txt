@@ -1,1 +1,1 @@
-Ja/Nein-Zufallsgenerator
+Ja oder Nein: Entscheider

@@ -14,7 +14,7 @@ const selected = process.argv.slice(2).filter(arg => !['--tablet', '--check', '-
 const catalog = JSON.parse(await readFile(path.join(root, 'i18n.json'), 'utf8'));
 const locales = catalog.filter(item => !selected.length || selected.includes(item.locale));
 const profile = await mkdtemp(path.join(repo, 'build/localized-chrome-'));
-const browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars',
+const browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--in-process-gpu', '--hide-scrollbars',
   '--no-first-run', '--no-default-browser-check', '--allow-file-access-from-files',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], {windowsHide: true, stdio: 'ignore'});
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));

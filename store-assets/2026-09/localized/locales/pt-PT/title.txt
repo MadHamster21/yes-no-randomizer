@@ -1,1 +1,1 @@
-Sim ou Não Aleatório
+Sim ou Não: Decisor Aleatório

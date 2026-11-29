@@ -1,1 +1,1 @@
-Rastgele Evet/Hayır
+Evet Hayır: Karar Verici
