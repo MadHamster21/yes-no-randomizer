@@ -8,7 +8,7 @@ Phase 1 from [competitive-analysis-and-growth-plan.md](competitive-analysis-and-
 
 Summary of what is ready for manual Play Console submission:
 
-- In-app **Settings** dialog (roll speed ordered Instant / Quick / Classic, stable `SoundPool` landing click toggle, question translation toggle moved out of the language picker, feedback mailto shortcut, visible **Privacy policy** link, app version) localized across all 18 languages, with silent `Decide!` button tap and crisp settle-only landing sound & haptic.
+- In-app **Settings** dialog (roll speed ordered Instant / Quick / Classic, stable `SoundPool` landing click toggle that also silences in-app UI clicks when off, persistent Haptic feedback toggle, question translation toggle moved out of the language picker, feedback mailto shortcut, visible **Privacy policy** link, app version) localized across all 18 languages, with silent `Decide!` button tap and crisp settle-only landing sound & haptic.
 - Delight-triggered **Google Play In-App Review API** (`3+` active days, `10+` completed rolls, max once per `versionCode`, minimum `30`-day cooldown across upgrades; Play itself never prompts users who already reviewed).
 - Updated [app/privacy_policy.txt](../app/privacy_policy.txt) for the **13+** target audience shift, local preferences, and Play In-App Review.
 - Refreshed 18-locale ASO copy, titles (e.g., `Yes or No: Decision Maker`), and re-rendered/validated 162 store graphics in [store-assets/2026-09/localized/index.html](../store-assets/2026-09/localized/index.html).
