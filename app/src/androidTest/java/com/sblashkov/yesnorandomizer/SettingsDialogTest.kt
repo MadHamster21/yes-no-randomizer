@@ -53,6 +53,13 @@ class SettingsDialogTest {
     compose.onNodeWithTag("settings-button").assertIsDisplayed().performClick()
     compose.onNodeWithTag("settings-dialog").assertIsDisplayed()
     compose.onNodeWithTag("roll-speed-classic").assertIsSelected()
+    val instantBounds = compose.onNodeWithTag("roll-speed-instant").getUnclippedBoundsInRoot()
+    val quickBounds = compose.onNodeWithTag("roll-speed-quick").getUnclippedBoundsInRoot()
+    val classicBounds = compose.onNodeWithTag("roll-speed-classic").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Roll speeds must appear in monotonic order (Instant -> Quick -> Classic)",
+      instantBounds.top < quickBounds.top && quickBounds.top < classicBounds.top
+    )
     compose.onNodeWithTag("sound-effects-toggle").assertIsOn()
 
     for (tag in listOf("send-feedback", "privacy-policy")) {

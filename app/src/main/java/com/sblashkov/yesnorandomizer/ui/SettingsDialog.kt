@@ -84,9 +84,9 @@ internal fun SettingsDialog(
   onDismiss: () -> Unit
 ) {
   val speedOptions = listOf(
+    RollSpeed.INSTANT to R.string.roll_speed_instant,
     RollSpeed.QUICK to R.string.roll_speed_quick,
-    RollSpeed.CLASSIC to R.string.roll_speed_classic,
-    RollSpeed.INSTANT to R.string.roll_speed_instant
+    RollSpeed.CLASSIC to R.string.roll_speed_classic
   )
   AlertDialog(
     onDismissRequest = onDismiss,

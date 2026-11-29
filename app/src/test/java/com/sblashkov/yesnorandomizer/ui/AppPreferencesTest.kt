@@ -17,6 +17,7 @@ class AppPreferencesTest {
 
   @Test
   fun rollSpeedDurationsFollowExpectedOrdering() {
+    assertEquals(listOf(RollSpeed.INSTANT, RollSpeed.QUICK, RollSpeed.CLASSIC), RollSpeed.entries)
     assertEquals(0, RollSpeed.INSTANT.durationMillis)
     assertTrue(RollSpeed.QUICK.durationMillis in 500..1500)
     assertTrue(RollSpeed.CLASSIC.durationMillis > RollSpeed.QUICK.durationMillis)

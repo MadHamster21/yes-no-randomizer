@@ -4,9 +4,9 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 internal enum class RollSpeed(val id: String, val durationMillis: Int) {
+  INSTANT("instant", 0),
   QUICK("quick", 1000),
-  CLASSIC("classic", 2500),
-  INSTANT("instant", 0);
+  CLASSIC("classic", 2500);
 
   companion object {
     fun fromId(id: String?): RollSpeed = entries.firstOrNull { it.id == id } ?: CLASSIC
