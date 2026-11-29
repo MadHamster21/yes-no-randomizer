@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Not now</string>
     <string name="translation_credit">Translated with Google Translate</string>
     <string name="translation_translate">Translate</string>
+    <string name="settings_label">Settings</string>
+    <string name="roll_speed_label">Roll speed</string>
+    <string name="roll_speed_quick">Quick</string>
+    <string name="roll_speed_classic">Classic</string>
+    <string name="roll_speed_instant">Instant</string>
+    <string name="sound_effects_label">Sound effects</string>
+    <string name="sound_effects_summary">Subtle click when the die lands</string>
+    <string name="send_feedback_label">Send feedback</string>
+    <string name="feedback_unavailable">No email app available. Write to sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Privacy policy</string>
+    <string name="privacy_policy_unavailable">Could not open the privacy policy link.</string>
+    <string name="app_version_format">Version %1$s</string>
+    <string name="close_label">Close</string>
 </resources>

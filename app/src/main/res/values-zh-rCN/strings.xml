@@ -25,4 +25,17 @@
     <string name="translation_download_decline">暂不</string>
     <string name="translation_credit">由 Google 翻译提供翻译</string>
     <string name="translation_translate">翻译</string>
+    <string name="settings_label">设置</string>
+    <string name="roll_speed_label">掷骰速度</string>
+    <string name="roll_speed_quick">快速</string>
+    <string name="roll_speed_classic">经典</string>
+    <string name="roll_speed_instant">即时</string>
+    <string name="sound_effects_label">音效</string>
+    <string name="sound_effects_summary">骰子停稳时发出轻柔点击声</string>
+    <string name="send_feedback_label">发送反馈</string>
+    <string name="feedback_unavailable">未找到可用的邮件应用。请发送邮件至 sblashkov@gmail.com。</string>
+    <string name="privacy_policy_label">隐私政策</string>
+    <string name="privacy_policy_unavailable">无法打开隐私政策链接。</string>
+    <string name="app_version_format">版本 %1$s</string>
+    <string name="close_label">关闭</string>
 </resources>

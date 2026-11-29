@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Şimdi değil</string>
     <string name="translation_credit">Google Çeviri ile çevrildi</string>
     <string name="translation_translate">Çevir</string>
+    <string name="settings_label">Ayarlar</string>
+    <string name="roll_speed_label">Atış hızı</string>
+    <string name="roll_speed_quick">Hızlı</string>
+    <string name="roll_speed_classic">Klasik</string>
+    <string name="roll_speed_instant">Anında</string>
+    <string name="sound_effects_label">Ses efektleri</string>
+    <string name="sound_effects_summary">Zar durduğunda hafif tıklama sesi</string>
+    <string name="send_feedback_label">Geri bildirim gönder</string>
+    <string name="feedback_unavailable">E-posta uygulaması bulunamadı. sblashkov@gmail.com adresine yazın.</string>
+    <string name="privacy_policy_label">Gizlilik politikası</string>
+    <string name="privacy_policy_unavailable">Gizlilik politikası bağlantısı açılamadı.</string>
+    <string name="app_version_format">Sürüm %1$s</string>
+    <string name="close_label">Kapat</string>
 </resources>

@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Nie teraz</string>
     <string name="translation_credit">Przetłumaczono za pomocą Tłumacza Google</string>
     <string name="translation_translate">Przetłumacz</string>
+    <string name="settings_label">Ustawienia</string>
+    <string name="roll_speed_label">Szybkość rzutu</string>
+    <string name="roll_speed_quick">Szybka</string>
+    <string name="roll_speed_classic">Klasyczna</string>
+    <string name="roll_speed_instant">Natychmiastowa</string>
+    <string name="sound_effects_label">Efekty dźwiękowe</string>
+    <string name="sound_effects_summary">Subtelne kliknięcie po zatrzymaniu kostki</string>
+    <string name="send_feedback_label">Prześlij opinię</string>
+    <string name="feedback_unavailable">Brak dostępnej aplikacji pocztowej. Napisz na sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Polityka prywatności</string>
+    <string name="privacy_policy_unavailable">Nie można otworzyć linku do polityki prywatności.</string>
+    <string name="app_version_format">Wersja %1$s</string>
+    <string name="close_label">Zamknij</string>
 </resources>

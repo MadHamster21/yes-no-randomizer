@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Non ora</string>
     <string name="translation_credit">Tradotto con Google Traduttore</string>
     <string name="translation_translate">Traduci</string>
+    <string name="settings_label">Impostazioni</string>
+    <string name="roll_speed_label">Velocità di lancio</string>
+    <string name="roll_speed_quick">Rapida</string>
+    <string name="roll_speed_classic">Classica</string>
+    <string name="roll_speed_instant">Istantanea</string>
+    <string name="sound_effects_label">Effetti sonori</string>
+    <string name="sound_effects_summary">Leggero clic quando il dado si ferma</string>
+    <string name="send_feedback_label">Invia feedback</string>
+    <string name="feedback_unavailable">Nessuna app email disponibile. Scrivi a sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Informativa sulla privacy</string>
+    <string name="privacy_policy_unavailable">Impossibile aprire il link dell’informativa sulla privacy.</string>
+    <string name="app_version_format">Versione %1$s</string>
+    <string name="close_label">Chiudi</string>
 </resources>

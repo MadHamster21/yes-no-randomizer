@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Nanti saja</string>
     <string name="translation_credit">Diterjemahkan dengan Google Terjemahan</string>
     <string name="translation_translate">Terjemahkan</string>
+    <string name="settings_label">Setelan</string>
+    <string name="roll_speed_label">Kecepatan lemparan</string>
+    <string name="roll_speed_quick">Cepat</string>
+    <string name="roll_speed_classic">Klasik</string>
+    <string name="roll_speed_instant">Instan</string>
+    <string name="sound_effects_label">Efek suara</string>
+    <string name="sound_effects_summary">Klik halus saat dadu berhenti</string>
+    <string name="send_feedback_label">Kirim masukan</string>
+    <string name="feedback_unavailable">Tidak ada aplikasi email tersedia. Hubungi sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Kebijakan privasi</string>
+    <string name="privacy_policy_unavailable">Tidak dapat membuka tautan kebijakan privasi.</string>
+    <string name="app_version_format">Versi %1$s</string>
+    <string name="close_label">Tutup</string>
 </resources>

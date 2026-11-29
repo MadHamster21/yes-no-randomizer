@@ -41,6 +41,7 @@ internal fun DecisionLayout(
   scrollState: ScrollState,
   modifier: Modifier = Modifier,
   diceModifier: Modifier = Modifier,
+  soundEnabled: Boolean = true,
   questionSupport: (@Composable () -> Unit)? = null,
   floatingAction: @Composable () -> Unit
 ) {
@@ -114,7 +115,7 @@ internal fun DecisionLayout(
     }
     val result: @Composable () -> Unit = {
       Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        AnswerDice(diceState, diceModifier.size(diceSize))
+        AnswerDice(diceState, diceModifier.size(diceSize), soundEnabled = soundEnabled)
         floatingAction()
       }
     }

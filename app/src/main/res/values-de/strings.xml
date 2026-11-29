@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Nicht jetzt</string>
     <string name="translation_credit">Mit Google Übersetzer übersetzt</string>
     <string name="translation_translate">Übersetzen</string>
+    <string name="settings_label">Einstellungen</string>
+    <string name="roll_speed_label">Wurfgeschwindigkeit</string>
+    <string name="roll_speed_quick">Schnell</string>
+    <string name="roll_speed_classic">Klassisch</string>
+    <string name="roll_speed_instant">Sofort</string>
+    <string name="sound_effects_label">Soundeffekte</string>
+    <string name="sound_effects_summary">Dezentes Klicken beim Landen des Würfels</string>
+    <string name="send_feedback_label">Feedback senden</string>
+    <string name="feedback_unavailable">Keine E-Mail-App verfügbar. Schreibe an sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Datenschutzerklärung</string>
+    <string name="privacy_policy_unavailable">Der Link zur Datenschutzerklärung konnte nicht geöffnet werden.</string>
+    <string name="app_version_format">Version %1$s</string>
+    <string name="close_label">Schließen</string>
 </resources>

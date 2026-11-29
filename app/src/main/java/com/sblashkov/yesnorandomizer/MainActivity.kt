@@ -15,11 +15,13 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.LocaleList
 import android.util.Rational
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.StringRes
@@ -88,9 +90,16 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDialog
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationStatus
+import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
+import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
+import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
+import com.sblashkov.yesnorandomizer.ui.SettingsButton
+import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.rememberAnswerDiceState
+import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
+import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import java.util.Locale
 import kotlin.random.Random
@@ -238,6 +247,15 @@ class MainActivity : ComponentActivity() {
         if (isInPreview) "en" else getSavedLocale()
       )
     }
+    var appSettings by remember {
+      mutableStateOf(
+        if (isInPreview) AppSettings()
+        else getSharedPreferences(PREFS_NAME, MODE_PRIVATE).readAppSettings()
+      )
+    }
+    val appVersion = remember(isInPreview) {
+      if (isInPreview) "" else resolveVersionName()
+    }
 
     LaunchedEffect(questionModel, currentLanguage) {
       questionModel?.updateSelectedLanguage(currentLanguage)
@@ -304,13 +322,32 @@ class MainActivity : ComponentActivity() {
           .fillMaxWidth()
           .padding(horizontal = 16.dp, vertical = 4.dp)
       ) {
+        SettingsButton(
+          settings = appSettings,
+          appVersion = appVersion,
+          onRollSpeedChange = { speed ->
+            appSettings = appSettings.copy(rollSpeed = speed)
+            if (!isInPreview) {
+              getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeRollSpeed(speed)
+            }
+          },
+          onSoundEnabledChange = { enabled ->
+            appSettings = appSettings.copy(soundEnabled = enabled)
+            if (!isInPreview) {
+              getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeSoundEnabled(enabled)
+            }
+          },
+          onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
+          onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
+          modifier = Modifier.align(Alignment.CenterStart)
+        )
         LanguagePicker(
           languages = languageNames,
           selected = currentLanguage,
           translateQuestion = question.isNotBlank(),
           translationEnabled = questionState?.translationEnabled ?: true,
           onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
-          modifier = Modifier.align(Alignment.TopEnd),
+          modifier = Modifier.align(Alignment.CenterEnd),
           onSelect = { languageCode ->
             questionModel?.changeLanguage(languageCode)
             currentLanguage = languageCode
@@ -335,6 +372,7 @@ class MainActivity : ComponentActivity() {
         onQuestionChange = {
           if (questionModel == null) previewQuestion = it else questionModel.edit(it)
         },
+        soundEnabled = appSettings.soundEnabled,
         questionSupport = if (questionState != null) {
           {
             QuestionTranslationSupport(
@@ -348,7 +386,10 @@ class MainActivity : ComponentActivity() {
         diceState = diceState,
         onDecide = {
           focusManager.clearFocus()
-          diceState.rollTo(if (Random.nextBoolean()) R.string.yes_value else R.string.no_value)
+          diceState.rollTo(
+            selectedAnswer = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value,
+            durationMillis = appSettings.rollSpeed.durationMillis
+          )
         },
         scrollState = scrollState,
         modifier = Modifier.weight(1f),
@@ -414,6 +455,35 @@ class MainActivity : ComponentActivity() {
       LocaleManagerCompat.getSystemLocales(this),
       languageNames.keys
     )
+  }
+
+  private fun resolveVersionName(): String = runCatching {
+    val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+    } else {
+      @Suppress("DEPRECATION")
+      packageManager.getPackageInfo(packageName, 0)
+    }
+    info.versionName.orEmpty()
+  }.getOrDefault("")
+
+  private fun openPrivacyPolicy() {
+    runCatching {
+      startActivity(Intent(Intent.ACTION_VIEW, PRIVACY_POLICY_URL.toUri()))
+    }.onFailure {
+      Toast.makeText(this, R.string.privacy_policy_unavailable, Toast.LENGTH_LONG).show()
+    }
+  }
+
+  private fun openFeedbackEmail(versionName: String) {
+    val label = getString(R.string.app_name)
+    val subject = if (versionName.isBlank()) label else "$label ($versionName)"
+    val mailto = "mailto:$FEEDBACK_EMAIL?subject=${Uri.encode(subject)}".toUri()
+    runCatching {
+      startActivity(Intent(Intent.ACTION_SENDTO, mailto))
+    }.onFailure {
+      Toast.makeText(this, R.string.feedback_unavailable, Toast.LENGTH_LONG).show()
+    }
   }
 
   @Preview(showBackground = true)

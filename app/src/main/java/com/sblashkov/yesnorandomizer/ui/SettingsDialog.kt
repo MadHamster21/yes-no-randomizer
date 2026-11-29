@@ -1,0 +1,205 @@
+package com.sblashkov.yesnorandomizer.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.sblashkov.yesnorandomizer.R
+
+internal const val PRIVACY_POLICY_URL =
+  "https://raw.githubusercontent.com/MadHamster21/yes-no-randomizer/refs/heads/main/app/privacy_policy.txt"
+internal const val FEEDBACK_EMAIL = "sblashkov@gmail.com"
+
+@Composable
+internal fun SettingsButton(
+  settings: AppSettings,
+  appVersion: String,
+  onRollSpeedChange: (RollSpeed) -> Unit,
+  onSoundEnabledChange: (Boolean) -> Unit,
+  onSendFeedback: () -> Unit,
+  onOpenPrivacyPolicy: () -> Unit,
+  modifier: Modifier = Modifier
+) {
+  var open by rememberSaveable { mutableStateOf(false) }
+  IconButton(
+    onClick = { open = true },
+    modifier = modifier.testTag("settings-button")
+  ) {
+    Icon(
+      Icons.Default.Settings,
+      contentDescription = stringResource(R.string.settings_label)
+    )
+  }
+  if (open) {
+    SettingsDialog(
+      settings = settings,
+      appVersion = appVersion,
+      onRollSpeedChange = onRollSpeedChange,
+      onSoundEnabledChange = onSoundEnabledChange,
+      onSendFeedback = onSendFeedback,
+      onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+      onDismiss = { open = false }
+    )
+  }
+}
+
+@Composable
+internal fun SettingsDialog(
+  settings: AppSettings,
+  appVersion: String,
+  onRollSpeedChange: (RollSpeed) -> Unit,
+  onSoundEnabledChange: (Boolean) -> Unit,
+  onSendFeedback: () -> Unit,
+  onOpenPrivacyPolicy: () -> Unit,
+  onDismiss: () -> Unit
+) {
+  val speedOptions = listOf(
+    RollSpeed.QUICK to R.string.roll_speed_quick,
+    RollSpeed.CLASSIC to R.string.roll_speed_classic,
+    RollSpeed.INSTANT to R.string.roll_speed_instant
+  )
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    modifier = Modifier.testTag("settings-dialog"),
+    title = { Text(stringResource(R.string.settings_label)) },
+    text = {
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        Text(
+          text = stringResource(R.string.roll_speed_label),
+          style = MaterialTheme.typography.titleSmall,
+          color = MaterialTheme.colorScheme.primary
+        )
+        Column(modifier = Modifier.selectableGroup()) {
+          for ((speed, labelRes) in speedOptions) {
+            val selected = settings.rollSpeed == speed
+            Row(
+              modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .selectable(
+                  selected = selected,
+                  role = Role.RadioButton,
+                  onClick = { onRollSpeedChange(speed) }
+                )
+                .padding(vertical = 4.dp)
+                .testTag("roll-speed-${speed.id}"),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+              RadioButton(selected = selected, onClick = null)
+              Text(stringResource(labelRes), style = MaterialTheme.typography.bodyLarge)
+            }
+          }
+        }
+        HorizontalDivider()
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+              value = settings.soundEnabled,
+              role = Role.Switch,
+              onValueChange = onSoundEnabledChange
+            )
+            .padding(vertical = 4.dp)
+            .testTag("sound-effects-toggle"),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text = stringResource(R.string.sound_effects_label),
+              style = MaterialTheme.typography.bodyLarge
+            )
+            Text(
+              text = stringResource(R.string.sound_effects_summary),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+          }
+          Switch(checked = settings.soundEnabled, onCheckedChange = null)
+        }
+        HorizontalDivider()
+        TextButton(
+          onClick = onSendFeedback,
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("send-feedback")
+        ) {
+          Text(
+            text = stringResource(R.string.send_feedback_label),
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Start
+          )
+        }
+        TextButton(
+          onClick = onOpenPrivacyPolicy,
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("privacy-policy")
+        ) {
+          Text(
+            text = stringResource(R.string.privacy_policy_label),
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Start
+          )
+        }
+        if (appVersion.isNotBlank()) {
+          Text(
+            text = stringResource(R.string.app_version_format, appVersion),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+              .padding(top = 4.dp)
+              .testTag("settings-version")
+          )
+        }
+      }
+    },
+    confirmButton = {
+      TextButton(
+        onClick = onDismiss,
+        modifier = Modifier.testTag("settings-close")
+      ) {
+        Text(stringResource(R.string.close_label))
+      }
+    }
+  )
+}

@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Pas maintenant</string>
     <string name="translation_credit">Traduit avec Google Traduction</string>
     <string name="translation_translate">Traduire</string>
+    <string name="settings_label">Paramètres</string>
+    <string name="roll_speed_label">Vitesse du lancer</string>
+    <string name="roll_speed_quick">Rapide</string>
+    <string name="roll_speed_classic">Classique</string>
+    <string name="roll_speed_instant">Instantané</string>
+    <string name="sound_effects_label">Effets sonores</string>
+    <string name="sound_effects_summary">Léger clic lorsque le dé s’arrête</string>
+    <string name="send_feedback_label">Envoyer un avis</string>
+    <string name="feedback_unavailable">Aucune application de messagerie disponible. Écrivez à sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Politique de confidentialité</string>
+    <string name="privacy_policy_unavailable">Impossible d’ouvrir le lien de la politique de confidentialité.</string>
+    <string name="app_version_format">Version %1$s</string>
+    <string name="close_label">Fermer</string>
 </resources>

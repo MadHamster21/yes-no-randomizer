@@ -25,4 +25,17 @@
     <string name="translation_download_decline">ไม่ใช่ตอนนี้</string>
     <string name="translation_credit">แปลด้วย Google แปลภาษา</string>
     <string name="translation_translate">แปล</string>
+    <string name="settings_label">การตั้งค่า</string>
+    <string name="roll_speed_label">ความเร็วในการทอย</string>
+    <string name="roll_speed_quick">เร็ว</string>
+    <string name="roll_speed_classic">ปกติ</string>
+    <string name="roll_speed_instant">ทันที</string>
+    <string name="sound_effects_label">เอฟเฟกต์เสียง</string>
+    <string name="sound_effects_summary">เสียงคลิกเบา ๆ เมื่อลูกเต๋าหยุด</string>
+    <string name="send_feedback_label">ส่งความคิดเห็น</string>
+    <string name="feedback_unavailable">ไม่พบแอปอีเมล กรุณาติดต่อ sblashkov@gmail.com</string>
+    <string name="privacy_policy_label">นโยบายความเป็นส่วนตัว</string>
+    <string name="privacy_policy_unavailable">ไม่สามารถเปิดลิงก์นโยบายความเป็นส่วนตัวได้</string>
+    <string name="app_version_format">เวอร์ชัน %1$s</string>
+    <string name="close_label">ปิด</string>
 </resources>

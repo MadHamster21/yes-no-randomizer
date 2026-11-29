@@ -25,4 +25,17 @@
     <string name="translation_download_decline">Ahora no</string>
     <string name="translation_credit">Traducido con el Traductor de Google</string>
     <string name="translation_translate">Traducir</string>
+    <string name="settings_label">Ajustes</string>
+    <string name="roll_speed_label">Velocidad de tirada</string>
+    <string name="roll_speed_quick">Rápida</string>
+    <string name="roll_speed_classic">Clásica</string>
+    <string name="roll_speed_instant">Instantánea</string>
+    <string name="sound_effects_label">Efectos de sonido</string>
+    <string name="sound_effects_summary">Clic sutil al detenerse el dado</string>
+    <string name="send_feedback_label">Enviar comentarios</string>
+    <string name="feedback_unavailable">No hay ninguna aplicación de correo disponible. Escribe a sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">Política de privacidad</string>
+    <string name="privacy_policy_unavailable">No se pudo abrir el enlace de la política de privacidad.</string>
+    <string name="app_version_format">Versión %1$s</string>
+    <string name="close_label">Cerrar</string>
 </resources>

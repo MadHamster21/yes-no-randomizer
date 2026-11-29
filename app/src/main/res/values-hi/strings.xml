@@ -25,4 +25,17 @@
     <string name="translation_download_decline">अभी नहीं</string>
     <string name="translation_credit">Google अनुवाद से अनुवादित</string>
     <string name="translation_translate">अनुवाद करें</string>
+    <string name="settings_label">सेटिंग्स</string>
+    <string name="roll_speed_label">पासा गति</string>
+    <string name="roll_speed_quick">तेज़</string>
+    <string name="roll_speed_classic">क्लासिक</string>
+    <string name="roll_speed_instant">तुरंत</string>
+    <string name="sound_effects_label">ध्वनि प्रभाव</string>
+    <string name="sound_effects_summary">पासा रुकने पर हल्की क्लिक ध्वनि</string>
+    <string name="send_feedback_label">फ़ीडबैक भेजें</string>
+    <string name="feedback_unavailable">कोई ईमेल ऐप उपलब्ध नहीं है। sblashkov@gmail.com पर लिखें।</string>
+    <string name="privacy_policy_label">गोपनीयता नीति</string>
+    <string name="privacy_policy_unavailable">गोपनीयता नीति का लिंक नहीं खुल सका।</string>
+    <string name="app_version_format">संस्करण %1$s</string>
+    <string name="close_label">बंद करें</string>
 </resources>

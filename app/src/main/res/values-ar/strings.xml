@@ -25,4 +25,17 @@
     <string name="translation_download_decline">ليس الآن</string>
     <string name="translation_credit">تمت الترجمة باستخدام ترجمة Google</string>
     <string name="translation_translate">ترجمة</string>
+    <string name="settings_label">الإعدادات</string>
+    <string name="roll_speed_label">سرعة الرمي</string>
+    <string name="roll_speed_quick">سريع</string>
+    <string name="roll_speed_classic">كلاسيكي</string>
+    <string name="roll_speed_instant">فوري</string>
+    <string name="sound_effects_label">المؤثرات الصوتية</string>
+    <string name="sound_effects_summary">صوت نقرة خفيف عند استقرار النرد</string>
+    <string name="send_feedback_label">إرسال ملاحظات</string>
+    <string name="feedback_unavailable">لا يوجد تطبيق بريد إلكتروني متاح. راسل sblashkov@gmail.com.</string>
+    <string name="privacy_policy_label">سياسة الخصوصية</string>
+    <string name="privacy_policy_unavailable">تعذر فتح رابط سياسة الخصوصية.</string>
+    <string name="app_version_format">الإصدار %1$s</string>
+    <string name="close_label">إغلاق</string>
 </resources>
