@@ -77,7 +77,11 @@ class AnswerDiceState internal constructor(
   internal val answerForRestore: Int
     get() = pendingFace?.answer ?: if (dragging) orientation.nearestFace().answer else answer
 
-  fun rollTo(@StringRes selectedAnswer: Int, animate: Boolean = true) {
+  fun rollTo(
+    @StringRes selectedAnswer: Int,
+    animate: Boolean = true,
+    durationMillis: Int = RollSpeed.CLASSIC.durationMillis
+  ) {
     if (isRolling) return
     val target = DiceFace.entries.filter { it.answer == selectedAnswer }.random()
     val generation = cancelMotion()
@@ -86,8 +90,8 @@ class AnswerDiceState internal constructor(
     // Button outcomes are selected in advance, preserving the existing saved-
     // state contract. Gesture outcomes are committed only after they land.
     answer = selectedAnswer
-    if (!animate) {
-      finish(target, feedback = false)
+    if (!animate || durationMillis <= 0) {
+      finish(target, feedback = animate)
       return
     }
     val startX = rotationXDegrees
@@ -95,7 +99,7 @@ class AnswerDiceState internal constructor(
     val deltaX = 360f + normalizeDegrees(target.rotationX - startX)
     val deltaY = 360f + normalizeDegrees(target.rotationY - startY)
     motion = scope.launch {
-      animateProgress(3000, generation, smooth = true) { progress ->
+      animateProgress(durationMillis, generation, smooth = true) { progress ->
         rotationXDegrees = startX + deltaX * progress
         rotationYDegrees = startY + deltaY * progress
         orientation = DiceOrientation.fromEuler(rotationXDegrees, rotationYDegrees)

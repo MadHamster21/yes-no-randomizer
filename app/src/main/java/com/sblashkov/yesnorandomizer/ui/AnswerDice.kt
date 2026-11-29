@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -50,11 +52,20 @@ import kotlin.math.sqrt
 @Composable
 fun AnswerDice(
   state: AnswerDiceState,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  soundEnabled: Boolean = true
 ) {
   val context = LocalContext.current
+  val isInPreview = LocalInspectionMode.current
   val configuration = LocalConfiguration.current
   val labels = remember(context, configuration.locales) { DiceLabels.from(context) }
+  val soundPlayer = remember(context, isInPreview) {
+    if (isInPreview) null else DiceSoundPlayer(context)
+  }
+  DisposableEffect(soundPlayer) {
+    onDispose { soundPlayer?.close() }
+  }
+  val currentSoundEnabled by rememberUpdatedState(soundEnabled)
   val colorScheme = MaterialTheme.colorScheme
   val diceColors = remember(colorScheme) {
     DiceColors(
@@ -124,6 +135,9 @@ fun AnswerDice(
       if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
         // Uses the device's own subtle tick and honors its touch-feedback setting.
         diceView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        if (currentSoundEnabled) {
+          soundPlayer?.playLanding()
+        }
       }
     }
   }

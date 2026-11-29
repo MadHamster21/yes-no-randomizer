@@ -1,0 +1,35 @@
+package com.sblashkov.yesnorandomizer.ui
+
+import android.content.SharedPreferences
+import androidx.core.content.edit
+
+internal enum class RollSpeed(val id: String, val durationMillis: Int) {
+  QUICK("quick", 1000),
+  CLASSIC("classic", 2500),
+  INSTANT("instant", 0);
+
+  companion object {
+    fun fromId(id: String?): RollSpeed = entries.firstOrNull { it.id == id } ?: CLASSIC
+  }
+}
+
+internal data class AppSettings(
+  val rollSpeed: RollSpeed = RollSpeed.CLASSIC,
+  val soundEnabled: Boolean = true
+)
+
+internal fun SharedPreferences.readAppSettings(): AppSettings = AppSettings(
+  rollSpeed = RollSpeed.fromId(getString(ROLL_SPEED_PREF_KEY, null)),
+  soundEnabled = getBoolean(SOUND_ENABLED_PREF_KEY, true)
+)
+
+internal fun SharedPreferences.writeRollSpeed(speed: RollSpeed) = edit {
+  putString(ROLL_SPEED_PREF_KEY, speed.id)
+}
+
+internal fun SharedPreferences.writeSoundEnabled(enabled: Boolean) = edit {
+  putBoolean(SOUND_ENABLED_PREF_KEY, enabled)
+}
+
+internal const val ROLL_SPEED_PREF_KEY = "roll_speed_pref"
+internal const val SOUND_ENABLED_PREF_KEY = "sound_enabled_pref"
