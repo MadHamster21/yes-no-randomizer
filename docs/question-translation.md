@@ -47,9 +47,9 @@ Back, or outside the dialog disables question translation and restores the origi
 The choice persists across launches; no error, attribution badge, or Retry action
 appears while translation is disabled. After the user's follow-up request, a manual
 underlined Translate link remains available when a different source language is
-known. It enables the language-picker checkbox and retries, requesting download
-consent again if necessary. The reserved toolbar stays the same height. The checkbox
-can also enable translation again.
+known. It enables the Settings question-translation toggle and retries, requesting
+download consent again if necessary. The reserved toolbar stays the same height. The
+Settings toggle can also enable translation again.
 Cached models can translate offline, without another download prompt.
 Missing Wi-Fi, failed downloads, uncertain/unsupported languages, and translation errors
 retain the visible question and offer Retry. Requests time out after two minutes.

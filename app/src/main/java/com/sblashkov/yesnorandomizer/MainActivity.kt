@@ -359,14 +359,13 @@ class MainActivity : ComponentActivity() {
           },
           onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
           onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
+          translationEnabled = questionState?.translationEnabled ?: true,
+          onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
           modifier = Modifier.align(Alignment.CenterStart)
         )
         LanguagePicker(
           languages = languageNames,
           selected = currentLanguage,
-          translateQuestion = question.isNotBlank(),
-          translationEnabled = questionState?.translationEnabled ?: true,
-          onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
           modifier = Modifier.align(Alignment.CenterEnd),
           onSelect = { languageCode ->
             questionModel?.changeLanguage(languageCode)

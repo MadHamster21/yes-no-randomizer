@@ -48,7 +48,9 @@ internal fun SettingsButton(
   onSoundEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  translationEnabled: Boolean = true,
+  onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
   var open by rememberSaveable { mutableStateOf(false) }
   IconButton(
@@ -68,7 +70,9 @@ internal fun SettingsButton(
       onSoundEnabledChange = onSoundEnabledChange,
       onSendFeedback = onSendFeedback,
       onOpenPrivacyPolicy = onOpenPrivacyPolicy,
-      onDismiss = { open = false }
+      onDismiss = { open = false },
+      translationEnabled = translationEnabled,
+      onTranslationEnabledChange = onTranslationEnabledChange
     )
   }
 }
@@ -81,7 +85,9 @@ internal fun SettingsDialog(
   onSoundEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
-  onDismiss: () -> Unit
+  onDismiss: () -> Unit,
+  translationEnabled: Boolean = true,
+  onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
   val speedOptions = listOf(
     RollSpeed.INSTANT to R.string.roll_speed_instant,
@@ -153,6 +159,29 @@ internal fun SettingsDialog(
             )
           }
           Switch(checked = settings.soundEnabled, onCheckedChange = null)
+        }
+        if (onTranslationEnabledChange != null) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 48.dp)
+              .toggleable(
+                value = translationEnabled,
+                role = Role.Switch,
+                onValueChange = onTranslationEnabledChange
+              )
+              .padding(vertical = 4.dp)
+              .testTag("enable-question-translation"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+          ) {
+            Text(
+              text = stringResource(R.string.translation_language_picker_hint),
+              style = MaterialTheme.typography.bodyLarge,
+              modifier = Modifier.weight(1f)
+            )
+            Switch(checked = translationEnabled, onCheckedChange = null)
+          }
         }
         HorizontalDivider()
         TextButton(

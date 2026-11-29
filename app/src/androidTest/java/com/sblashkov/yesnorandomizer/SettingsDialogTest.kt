@@ -30,12 +30,17 @@ class SettingsDialogTest {
     "yesnorandomizer_prefs", Context.MODE_PRIVATE
   )
 
+  private fun translationPrefs() = compose.activity.getSharedPreferences(
+    "question_translation", Context.MODE_PRIVATE
+  )
+
   @Before
   fun resetPreferences() {
     prefs().edit()
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
       .commit()
+    translationPrefs().edit().clear().commit()
     compose.activityRule.scenario.recreate()
     compose.waitForIdle()
   }
@@ -46,10 +51,18 @@ class SettingsDialogTest {
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
       .commit()
+    translationPrefs().edit().clear().commit()
   }
 
   @Test
   fun settingsDialogExposesControlsPrivacyPolicyAndPersistsChoicesAcrossRecreation() {
+    // Question translation toggle now lives in Settings, not in the language picker.
+    compose.onNodeWithTag("language-picker").performClick()
+    compose.onNodeWithTag("language-list").assertIsDisplayed()
+    compose.onNodeWithTag("enable-question-translation").assertDoesNotExist()
+    compose.activityRule.scenario.recreate()
+    compose.waitForIdle()
+
     compose.onNodeWithTag("settings-button").assertIsDisplayed().performClick()
     compose.onNodeWithTag("settings-dialog").assertIsDisplayed()
     compose.onNodeWithTag("roll-speed-classic").assertIsSelected()
@@ -61,6 +74,7 @@ class SettingsDialogTest {
       instantBounds.top < quickBounds.top && quickBounds.top < classicBounds.top
     )
     compose.onNodeWithTag("sound-effects-toggle").assertIsOn()
+    compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOn()
 
     for (tag in listOf("send-feedback", "privacy-policy")) {
       val node = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
@@ -70,6 +84,7 @@ class SettingsDialogTest {
 
     compose.onNodeWithTag("roll-speed-instant").performScrollTo().performClick()
     compose.onNodeWithTag("sound-effects-toggle").performScrollTo().performClick()
+    compose.onNodeWithTag("enable-question-translation").performScrollTo().performClick()
     compose.onNodeWithTag("settings-close").performClick()
 
     compose.activityRule.scenario.recreate()
@@ -86,6 +101,7 @@ class SettingsDialogTest {
     compose.onNodeWithTag("settings-button").performClick()
     compose.onNodeWithTag("roll-speed-instant").assertIsSelected()
     compose.onNodeWithTag("sound-effects-toggle").assertIsOff()
+    compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOff()
     compose.onNodeWithTag("settings-close").performClick()
   }
 }
