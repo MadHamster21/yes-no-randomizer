@@ -228,8 +228,10 @@ private fun TranslationAction(
     tooltip = { PlainTooltip { Text(label) } },
     state = rememberTooltipState()
   ) {
-    IconButton(onClick = onClick, modifier = Modifier
-      .size(48.dp)
-      .testTag(tag), content = icon)
+    IconButton(
+      onClick = onClick, modifier = Modifier
+        .size(48.dp)
+        .testTag(tag), content = icon
+    )
   }
 }

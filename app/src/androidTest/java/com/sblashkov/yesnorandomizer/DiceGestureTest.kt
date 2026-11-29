@@ -67,9 +67,11 @@ class DiceGestureTest {
             horizontalAlignment = Alignment.CenterHorizontally
           ) {
             Spacer(Modifier.height(80.dp))
-            AnswerDice(dice, Modifier
-              .size(300.dp)
-              .testTag("gesture-dice"))
+            AnswerDice(
+              dice, Modifier
+                .size(300.dp)
+                .testTag("gesture-dice")
+            )
             PinnedAnswer("Question?", dice.answer, animationKey = dice.answerGeneration)
             Spacer(Modifier.height(800.dp))
           }
