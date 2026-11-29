@@ -74,6 +74,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -236,12 +237,6 @@ class MainActivity : ComponentActivity() {
     val questionModel = if (isInPreview) null else viewModel<QuestionViewModel>()
     val questionState = questionModel?.state
     val question = questionState?.question?.text ?: previewQuestion
-    if (questionModel != null && questionState?.status == QuestionTranslationStatus.DownloadRequired) {
-      QuestionTranslationDownloadDialog(
-        questionModel::approveDownload,
-        questionModel::declineDownload
-      )
-    }
     val diceState = rememberAnswerDiceState()
     val scrollState = rememberScrollState()
     val focusManager = LocalFocusManager.current
@@ -255,6 +250,14 @@ class MainActivity : ComponentActivity() {
         if (isInPreview) AppSettings()
         else getSharedPreferences(PREFS_NAME, MODE_PRIVATE).readAppSettings()
       )
+    }
+    if (questionModel != null && questionState?.status == QuestionTranslationStatus.DownloadRequired) {
+      SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
+        QuestionTranslationDownloadDialog(
+          questionModel::approveDownload,
+          questionModel::declineDownload
+        )
+      }
     }
     val appVersion = remember(isInPreview) {
       if (isInPreview) "" else resolveVersionName()
@@ -331,107 +334,112 @@ class MainActivity : ComponentActivity() {
       return
     }
 
-    Column(
-      modifier = Modifier
-        .fillMaxSize()
-        .safeDrawingPadding()
-        .testTag("safe-content")
-    ) {
-      Box(
-        Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 16.dp, vertical = 4.dp)
+    // When Sound effects is off, suppress Compose interaction clicks across the app
+    // and its dialogs too; when on, normal controls follow Android Touch sounds while
+    // Decide! stays silent on tap and plays only the die landing click on settle.
+    SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
+      Column(
+        modifier = Modifier
+          .fillMaxSize()
+          .safeDrawingPadding()
+          .testTag("safe-content")
       ) {
-        SettingsButton(
-          settings = appSettings,
-          appVersion = appVersion,
-          onRollSpeedChange = { speed ->
-            appSettings = appSettings.copy(rollSpeed = speed)
-            if (!isInPreview) {
-              getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeRollSpeed(speed)
-            }
-          },
-          onSoundEnabledChange = { enabled ->
-            appSettings = appSettings.copy(soundEnabled = enabled)
-            if (!isInPreview) {
-              getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeSoundEnabled(enabled)
-            }
-          },
-          onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
-          onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
-          translationEnabled = questionState?.translationEnabled ?: true,
-          onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
-          modifier = Modifier.align(Alignment.CenterStart)
-        )
-        LanguagePicker(
-          languages = languageNames,
-          selected = currentLanguage,
-          modifier = Modifier.align(Alignment.CenterEnd),
-          onSelect = { languageCode ->
-            questionModel?.changeLanguage(languageCode)
-            currentLanguage = languageCode
-            if (!isInPreview) {
-              getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit {
-                putString(LANGUAGE_PREF_KEY, languageCode)
+        Box(
+          Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+        ) {
+          SettingsButton(
+            settings = appSettings,
+            appVersion = appVersion,
+            onRollSpeedChange = { speed ->
+              appSettings = appSettings.copy(rollSpeed = speed)
+              if (!isInPreview) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeRollSpeed(speed)
               }
-              setLocale(resources)
-              if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                // The legacy Resources update has no framework configuration
-                // dispatch. Notify Compose and the existing embedded GL view.
-                window.decorView.layoutDirection = resources.configuration.layoutDirection
-                window.decorView.dispatchConfigurationChanged(Configuration(resources.configuration))
-              }
-            }
-          }
-        )
-      }
-
-      DecisionLayout(
-        question = question,
-        onQuestionChange = {
-          if (questionModel == null) previewQuestion = it else questionModel.edit(it)
-        },
-        soundEnabled = appSettings.soundEnabled,
-        questionSupport = if (questionState != null) {
-          {
-            QuestionTranslationSupport(
-              questionState,
-              onShowOriginal = { questionModel.showOriginal() },
-              onRetry = { questionModel.changeLanguage(currentLanguage) },
-              onTranslate = questionModel::translateQuestion
-            )
-          }
-        } else null,
-        diceState = diceState,
-        onDecide = {
-          focusManager.clearFocus()
-          diceState.rollTo(
-            selectedAnswer = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value,
-            durationMillis = appSettings.rollSpeed.durationMillis
-          )
-        },
-        scrollState = scrollState,
-        modifier = Modifier.weight(1f),
-        diceModifier = Modifier
-          .testTag("answer-dice")
-          .onGloballyPositioned { coordinates ->
-            val bounds = coordinates.boundsInWindow()
-            answerBounds = Rect(
-              bounds.left.toInt(), bounds.top.toInt(), bounds.right.toInt(), bounds.bottom.toInt()
-            )
-          }
-      ) {
-        // Keep this control in the layout during every roll to avoid recentering.
-        if (!isInPreview && supportsPictureInPicture()) {
-          TextButton(
-            enabled = !diceState.isRolling,
-            onClick = {
-              focusManager.clearFocus()
-              pinAnswer()
             },
-            modifier = Modifier.testTag("pin-answer")
-          ) {
-            Text(stringResource(R.string.pip_button_text))
+            onSoundEnabledChange = { enabled ->
+              appSettings = appSettings.copy(soundEnabled = enabled)
+              if (!isInPreview) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeSoundEnabled(enabled)
+              }
+            },
+            onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
+            onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
+            translationEnabled = questionState?.translationEnabled ?: true,
+            onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
+            modifier = Modifier.align(Alignment.CenterStart)
+          )
+          LanguagePicker(
+            languages = languageNames,
+            selected = currentLanguage,
+            modifier = Modifier.align(Alignment.CenterEnd),
+            onSelect = { languageCode ->
+              questionModel?.changeLanguage(languageCode)
+              currentLanguage = languageCode
+              if (!isInPreview) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit {
+                  putString(LANGUAGE_PREF_KEY, languageCode)
+                }
+                setLocale(resources)
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                  // The legacy Resources update has no framework configuration
+                  // dispatch. Notify Compose and the existing embedded GL view.
+                  window.decorView.layoutDirection = resources.configuration.layoutDirection
+                  window.decorView.dispatchConfigurationChanged(Configuration(resources.configuration))
+                }
+              }
+            }
+          )
+        }
+
+        DecisionLayout(
+          question = question,
+          onQuestionChange = {
+            if (questionModel == null) previewQuestion = it else questionModel.edit(it)
+          },
+          soundEnabled = appSettings.soundEnabled,
+          questionSupport = if (questionState != null) {
+            {
+              QuestionTranslationSupport(
+                questionState,
+                onShowOriginal = { questionModel.showOriginal() },
+                onRetry = { questionModel.changeLanguage(currentLanguage) },
+                onTranslate = questionModel::translateQuestion
+              )
+            }
+          } else null,
+          diceState = diceState,
+          onDecide = {
+            focusManager.clearFocus()
+            diceState.rollTo(
+              selectedAnswer = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value,
+              durationMillis = appSettings.rollSpeed.durationMillis
+            )
+          },
+          scrollState = scrollState,
+          modifier = Modifier.weight(1f),
+          diceModifier = Modifier
+            .testTag("answer-dice")
+            .onGloballyPositioned { coordinates ->
+              val bounds = coordinates.boundsInWindow()
+              answerBounds = Rect(
+                bounds.left.toInt(), bounds.top.toInt(), bounds.right.toInt(), bounds.bottom.toInt()
+              )
+            }
+        ) {
+          // Keep this control in the layout during every roll to avoid recentering.
+          if (!isInPreview && supportsPictureInPicture()) {
+            TextButton(
+              enabled = !diceState.isRolling,
+              onClick = {
+                focusManager.clearFocus()
+                pinAnswer()
+              },
+              modifier = Modifier.testTag("pin-answer")
+            ) {
+              Text(stringResource(R.string.pip_button_text))
+            }
           }
         }
       }
