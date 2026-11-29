@@ -2,16 +2,16 @@ package com.sblashkov.yesnorandomizer.translation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,8 +21,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
@@ -80,7 +80,10 @@ internal fun QuestionTranslationSupport(
   // Keep one touch-target-height slot even when idle. Neither translated labels
   // nor long localized status messages can add rows and move the decision/die.
   Row(
-    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("question-translation-support"),
+    modifier = Modifier
+      .fillMaxWidth()
+      .height(48.dp)
+      .testTag("question-translation-support"),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(4.dp)
   ) {
@@ -89,7 +92,9 @@ internal fun QuestionTranslationSupport(
         TextButton(
           onClick = { showDetails = true },
           contentPadding = PaddingValues(horizontal = 4.dp),
-          modifier = Modifier.height(48.dp).testTag("translation-attribution")
+          modifier = Modifier
+            .height(48.dp)
+            .testTag("translation-attribution")
         ) {
           GoogleTranslationAttribution(Modifier.height(12.dp))
         }
@@ -97,7 +102,9 @@ internal fun QuestionTranslationSupport(
         TextButton(
           onClick = { showDetails = true },
           contentPadding = PaddingValues(horizontal = 4.dp),
-          modifier = Modifier.fillMaxWidth().height(48.dp)
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
             .testTag("question-translation-status")
             .semantics { liveRegion = LiveRegionMode.Polite }
         ) {
@@ -116,10 +123,12 @@ internal fun QuestionTranslationSupport(
     }
     if (busy) {
       Box(
-        Modifier.size(48.dp).semantics {
-          contentDescription = messageText.orEmpty()
-          liveRegion = LiveRegionMode.Polite
-        },
+        Modifier
+          .size(48.dp)
+          .semantics {
+            contentDescription = messageText.orEmpty()
+            liveRegion = LiveRegionMode.Polite
+          },
         contentAlignment = Alignment.Center
       ) {
         CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
@@ -139,9 +148,11 @@ internal fun QuestionTranslationSupport(
       TextButton(
         onClick = if (state.question.translated) onShowOriginal else onTranslate,
         contentPadding = PaddingValues(horizontal = 4.dp),
-        modifier = Modifier.height(48.dp).testTag(
-          if (state.question.translated) "show-original-question" else "translate-question"
-        )
+        modifier = Modifier
+          .height(48.dp)
+          .testTag(
+            if (state.question.translated) "show-original-question" else "translate-question"
+          )
       ) {
         Text(
           stringResource(if (state.question.translated) R.string.translation_show_original else R.string.translation_translate),
@@ -217,6 +228,8 @@ private fun TranslationAction(
     tooltip = { PlainTooltip { Text(label) } },
     state = rememberTooltipState()
   ) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp).testTag(tag), content = icon)
+    IconButton(onClick = onClick, modifier = Modifier
+      .size(48.dp)
+      .testTag(tag), content = icon)
   }
 }

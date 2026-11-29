@@ -61,11 +61,15 @@ class DiceGestureTest {
       YesnorandomizerTheme(darkTheme = false) {
         Surface(Modifier.fillMaxSize()) {
           Column(
-            Modifier.fillMaxSize().verticalScroll(scroll),
+            Modifier
+              .fillMaxSize()
+              .verticalScroll(scroll),
             horizontalAlignment = Alignment.CenterHorizontally
           ) {
             Spacer(Modifier.height(80.dp))
-            AnswerDice(dice, Modifier.size(300.dp).testTag("gesture-dice"))
+            AnswerDice(dice, Modifier
+              .size(300.dp)
+              .testTag("gesture-dice"))
             PinnedAnswer("Question?", dice.answer, animationKey = dice.answerGeneration)
             Spacer(Modifier.height(800.dp))
           }

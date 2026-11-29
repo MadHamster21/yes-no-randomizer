@@ -1,7 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -85,13 +85,17 @@ internal fun DecisionLayout(
           value = question,
           onValueChange = onQuestionChange,
           label = { Text(stringResource(R.string.question_text_hint)) },
-          modifier = Modifier.fillMaxWidth().testTag("question-field"),
+          modifier = Modifier
+            .fillMaxWidth()
+            .testTag("question-field"),
           textStyle = MaterialTheme.typography.bodyLarge,
           singleLine = true
         )
         // Reserve the same compact toolbar for idle, progress, and translated
         // questions. Keep it outside TextField's variable-height supporting text.
-        Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier
+          .fillMaxWidth()
+          .height(48.dp), contentAlignment = Alignment.CenterStart) {
           questionSupport?.invoke()
         }
         Button(

@@ -21,7 +21,6 @@ import android.os.Bundle
 import android.os.LocaleList
 import android.util.Rational
 import android.widget.Toast
-import androidx.core.net.toUri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.StringRes
@@ -85,14 +84,15 @@ import androidx.core.app.LocaleManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
+import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
-import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
-import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDialog
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationStatus
+import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
+import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
@@ -101,9 +101,9 @@ import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.rememberAnswerDiceState
+import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
-import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import java.util.Locale
 import kotlin.random.Random
 

@@ -15,10 +15,10 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -60,7 +60,9 @@ internal fun LanguagePicker(
           Text(stringResource(R.string.language_label))
           if (onTranslationEnabledChange != null) {
             Row(
-              Modifier.fillMaxWidth().heightIn(min = 48.dp)
+              Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .toggleable(
                   translationEnabled,
                   role = Role.Checkbox,

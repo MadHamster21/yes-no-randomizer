@@ -15,15 +15,24 @@ class ReviewPromptTrackerTest {
     }
     assertEquals(1, state.activeDays)
     assertEquals(15, state.completedRolls)
-    assertFalse("Single day must not trigger review", ReviewPromptPolicy.shouldRequestReview(state, 28L))
+    assertFalse(
+      "Single day must not trigger review",
+      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+    )
 
     state = ReviewPromptPolicy.recordActiveDay(state, epochDay = 20_001L)
     assertEquals(2, state.activeDays)
-    assertFalse("Two days must not trigger review", ReviewPromptPolicy.shouldRequestReview(state, 28L))
+    assertFalse(
+      "Two days must not trigger review",
+      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+    )
 
     state = ReviewPromptPolicy.recordActiveDay(state, epochDay = 20_002L)
     assertEquals(3, state.activeDays)
-    assertTrue("Three days and >= 10 rolls must qualify", ReviewPromptPolicy.shouldRequestReview(state, 28L))
+    assertTrue(
+      "Three days and >= 10 rolls must qualify",
+      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+    )
   }
 
   @Test

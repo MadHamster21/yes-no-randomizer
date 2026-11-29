@@ -27,17 +27,17 @@ fun rememberAnswerDiceState(
   val scope = rememberCoroutineScope()
   return rememberSaveable(
     saver = Saver(
-    save = { if (it.answerForRestore == R.string.yes_value) 1 else 0 },
-    restore = {
-      AnswerDiceState(
-        when (it) {
-          1 -> R.string.yes_value
-          0 -> R.string.no_value
-          else -> initialAnswer // Compatibility with the old undecided sentinel.
-        }, scope
-      )
-    }
-  )) { AnswerDiceState(initialAnswer, scope) }
+      save = { if (it.answerForRestore == R.string.yes_value) 1 else 0 },
+      restore = {
+        AnswerDiceState(
+          when (it) {
+            1 -> R.string.yes_value
+            0 -> R.string.no_value
+            else -> initialAnswer // Compatibility with the old undecided sentinel.
+          }, scope
+        )
+      }
+    )) { AnswerDiceState(initialAnswer, scope) }
 }
 
 class AnswerDiceState internal constructor(

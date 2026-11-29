@@ -8,6 +8,7 @@ import android.os.LocaleList
 import android.os.ParcelFileDescriptor
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
@@ -24,7 +25,6 @@ import com.sblashkov.yesnorandomizer.ui.DiceColors
 import com.sblashkov.yesnorandomizer.ui.DiceLabels
 import com.sblashkov.yesnorandomizer.ui.DiceTextureView
 import com.sblashkov.yesnorandomizer.ui.theme.md_theme_dark_background
-import androidx.compose.ui.graphics.toArgb
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame

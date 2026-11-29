@@ -51,7 +51,8 @@ internal class ReviewPromptController(
   private val epochDayProvider: () -> Long = { localEpochDay() },
   private val launchReview: (Activity) -> Unit = ::launchGooglePlayReview
 ) {
-  private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+  private val prefs =
+    context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
   fun onAppOpened() {
     val updated = ReviewPromptPolicy.recordActiveDay(prefs.readState(), epochDayProvider())
