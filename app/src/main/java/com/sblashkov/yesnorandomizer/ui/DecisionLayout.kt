@@ -24,6 +24,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -98,22 +99,26 @@ internal fun DecisionLayout(
           .height(48.dp), contentAlignment = Alignment.CenterStart) {
           questionSupport?.invoke()
         }
-        Button(
-          enabled = !diceState.isRolling,
-          onClick = onDecide,
-          // Material medium sizing pairs a 56 dp container with titleMedium
-          // (16 sp / 24 sp). Let enlarged accessibility text grow the button.
-          contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
-          modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .testTag("decide-button")
-        ) {
-          Text(
-            stringResource(R.string.decide_button_text),
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center
-          )
+        // Suppress the platform tap click on Decide!; the die provides its own
+        // sound and haptic feedback strictly when it settles.
+        SoundEffectOnInteraction(enabled = false) {
+          Button(
+            enabled = !diceState.isRolling,
+            onClick = onDecide,
+            // Material medium sizing pairs a 56 dp container with titleMedium
+            // (16 sp / 24 sp). Let enlarged accessibility text grow the button.
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 56.dp)
+              .testTag("decide-button")
+          ) {
+            Text(
+              stringResource(R.string.decide_button_text),
+              style = MaterialTheme.typography.titleMedium,
+              textAlign = TextAlign.Center
+            )
+          }
         }
       }
     }

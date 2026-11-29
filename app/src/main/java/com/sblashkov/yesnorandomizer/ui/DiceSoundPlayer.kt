@@ -2,91 +2,81 @@ package com.sblashkov.yesnorandomizer.ui
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioFormat
 import android.media.AudioManager
-import android.media.AudioTrack
-import kotlin.math.PI
-import kotlin.math.exp
-import kotlin.math.roundToInt
-import kotlin.math.sin
+import android.media.SoundPool
+import com.sblashkov.yesnorandomizer.R
 
-/** Synthesizes a subtle, zero-asset landing click that honors system ringer mode. */
+/** Plays a single preloaded die-landing click via SoundPool, honoring ringer mode. */
 internal class DiceSoundPlayer(context: Context) {
-  private val audioManager = context.applicationContext.getSystemService(AudioManager::class.java)
+  private val appContext = context.applicationContext
+  private val audioManager = appContext.getSystemService(AudioManager::class.java)
   private val lock = Any()
-  private var track: AudioTrack? = null
+  private var soundPool: SoundPool? = null
+  private var soundId = 0
+  private var loaded = false
+  private var pendingPlay = false
   private var closed = false
+
+  init {
+    runCatching {
+      val pool = SoundPool.Builder()
+        .setMaxStreams(2)
+        .setAudioAttributes(
+          AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_GAME)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        )
+        .build()
+      pool.setOnLoadCompleteListener { loadedPool, sampleId, status ->
+        var playNow = false
+        synchronized(lock) {
+          if (!closed && status == 0 && sampleId == soundId) {
+            loaded = true
+            playNow = pendingPlay
+            pendingPlay = false
+          }
+        }
+        if (playNow) {
+          runCatching { loadedPool.play(sampleId, VOLUME, VOLUME, 1, 0, 1.0f) }
+        }
+      }
+      soundPool = pool
+      soundId = pool.load(appContext, R.raw.dice_land, 1)
+    }
+  }
 
   fun playLanding() {
     if (audioManager?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
+    val pool: SoundPool
+    val id: Int
     synchronized(lock) {
       if (closed) return
-      runCatching {
-        val player = track ?: createTrack().also { track = it } ?: return
-        if (player.playState == AudioTrack.PLAYSTATE_PLAYING) {
-          player.stop()
-        }
-        player.reloadStaticData()
-        player.play()
+      pool = soundPool ?: return
+      id = soundId
+      if (id == 0) return
+      if (!loaded) {
+        pendingPlay = true
+        return
       }
     }
+    runCatching { pool.play(id, VOLUME, VOLUME, 1, 0, 1.0f) }
   }
 
   fun close() {
+    val poolToRelease: SoundPool?
     synchronized(lock) {
       closed = true
-      runCatching { track?.release() }
-      track = null
+      loaded = false
+      pendingPlay = false
+      poolToRelease = soundPool
+      soundPool = null
+      soundId = 0
     }
-  }
-
-  private fun createTrack(): AudioTrack? {
-    val pcm = generateDieClickPcm(SAMPLE_RATE)
-    val bufferBytes = pcm.size * Short.SIZE_BYTES
-    val audioTrack = AudioTrack.Builder()
-      .setAudioAttributes(
-        AudioAttributes.Builder()
-          .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-          .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-          .build()
-      )
-      .setAudioFormat(
-        AudioFormat.Builder()
-          .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-          .setSampleRate(SAMPLE_RATE)
-          .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-          .build()
-      )
-      .setBufferSizeInBytes(bufferBytes)
-      .setTransferMode(AudioTrack.MODE_STATIC)
-      .build()
-    if (audioTrack.state != AudioTrack.STATE_INITIALIZED) {
-      audioTrack.release()
-      return null
-    }
-    audioTrack.write(pcm, 0, pcm.size)
-    return audioTrack
+    runCatching { poolToRelease?.release() }
   }
 
   private companion object {
-    const val SAMPLE_RATE = 44_100
+    const val VOLUME = 0.85f
   }
-}
-
-internal fun generateDieClickPcm(sampleRate: Int = 44_100): ShortArray {
-  val durationSeconds = 0.042
-  val sampleCount = (sampleRate * durationSeconds).roundToInt().coerceAtLeast(1)
-  val output = ShortArray(sampleCount)
-  val attackSamples = (sampleRate * 0.0012).coerceAtLeast(1.0)
-  for (i in 0 until sampleCount) {
-    val t = i.toDouble() / sampleRate
-    val attack = (i / attackSamples).coerceAtMost(1.0)
-    // Short damped woody/ceramic knock: warm fundamental + crisp high transient.
-    val body = sin(2.0 * PI * 320.0 * t) * exp(-t * 95.0)
-    val click = sin(2.0 * PI * 1120.0 * t) * exp(-t * 260.0) * 0.55
-    val tailFade = if (i > sampleCount - 64) (sampleCount - 1 - i) / 64.0 else 1.0
-    val sample = (body + click) * attack * tailFade * 0.36
-    output[i] = (sample.coerceIn(-1.0, 1.0) * Short.MAX_VALUE).roundToInt().toShort()
-  }
-  return output
 }

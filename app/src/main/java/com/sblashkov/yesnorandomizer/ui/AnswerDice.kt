@@ -10,6 +10,7 @@ import android.opengl.GLES20
 import android.opengl.GLSurfaceView
 import android.opengl.GLUtils
 import android.opengl.Matrix
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -133,8 +134,13 @@ fun AnswerDice(
     if (deliveredFeedback != state.landingFeedback) {
       deliveredFeedback = state.landingFeedback
       if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-        // Uses the device's own subtle tick and honors its touch-feedback setting.
-        diceView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        // Deliver crisp haptic + single landing sound only when the cube settles.
+        val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+          HapticFeedbackConstants.CONFIRM
+        } else {
+          HapticFeedbackConstants.CONTEXT_CLICK
+        }
+        diceView.performHapticFeedback(haptic)
         if (currentSoundEnabled) {
           soundPlayer?.playLanding()
         }
