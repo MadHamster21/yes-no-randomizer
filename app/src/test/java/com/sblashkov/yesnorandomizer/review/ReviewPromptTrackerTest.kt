@@ -17,21 +17,21 @@ class ReviewPromptTrackerTest {
     assertEquals(15, state.completedRolls)
     assertFalse(
       "Single day must not trigger review",
-      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+      ReviewPromptPolicy.shouldRequestReview(state, 28L, 20_000L)
     )
 
     state = ReviewPromptPolicy.recordActiveDay(state, epochDay = 20_001L)
     assertEquals(2, state.activeDays)
     assertFalse(
       "Two days must not trigger review",
-      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+      ReviewPromptPolicy.shouldRequestReview(state, 28L, 20_001L)
     )
 
     state = ReviewPromptPolicy.recordActiveDay(state, epochDay = 20_002L)
     assertEquals(3, state.activeDays)
     assertTrue(
       "Three days and >= 10 rolls must qualify",
-      ReviewPromptPolicy.shouldRequestReview(state, 28L)
+      ReviewPromptPolicy.shouldRequestReview(state, 28L, 20_002L)
     )
   }
 
@@ -43,11 +43,11 @@ class ReviewPromptTrackerTest {
     }
     assertEquals(9, state.activeDays)
     assertEquals(9, state.completedRolls)
-    assertFalse(ReviewPromptPolicy.shouldRequestReview(state, 28L))
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(state, 28L, 108L))
 
     state = ReviewPromptPolicy.recordCompletedRoll(state, epochDay = 108L)
     assertEquals(10, state.completedRolls)
-    assertTrue(ReviewPromptPolicy.shouldRequestReview(state, 28L))
+    assertTrue(ReviewPromptPolicy.shouldRequestReview(state, 28L, 108L))
   }
 
   @Test
@@ -60,19 +60,28 @@ class ReviewPromptTrackerTest {
   }
 
   @Test
-  fun promptsAtMostOncePerVersionCodeAndReenablesOnUpgrade() {
-    val eligible = ReviewPromptState(activeDays = 3, lastActiveEpochDay = 10L, completedRolls = 10)
-    assertTrue(ReviewPromptPolicy.shouldRequestReview(eligible, 28L))
-    val prompted = ReviewPromptPolicy.markPrompted(eligible, 28L)
-    assertFalse(ReviewPromptPolicy.shouldRequestReview(prompted, 28L))
-    assertTrue(ReviewPromptPolicy.shouldRequestReview(prompted, 29L))
+  fun promptsAtMostOncePerVersionCodeAndEnforcesThirtyDayCooldownAcrossVersions() {
+    val eligible = ReviewPromptState(activeDays = 3, lastActiveEpochDay = 100L, completedRolls = 10)
+    assertTrue(ReviewPromptPolicy.shouldRequestReview(eligible, 28L, 100L))
+    val prompted = ReviewPromptPolicy.markPrompted(eligible, 28L, 100L)
+
+    // Same version never prompts again, even well after 30 days.
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(prompted, 28L, 100L))
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(prompted, 28L, 200L))
+
+    // Upgrading within the 30-day cooldown or under a clock rollback stays blocked.
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(prompted, 29L, 90L))
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(prompted, 29L, 129L))
+
+    // Upgrading at or after the 30-day cooldown becomes eligible again.
+    assertTrue(ReviewPromptPolicy.shouldRequestReview(prompted, 29L, 130L))
   }
 
   @Test
   fun invalidVersionCodeNeverTriggersPrompt() {
     val eligible = ReviewPromptState(activeDays = 5, lastActiveEpochDay = 10L, completedRolls = 20)
-    assertFalse(ReviewPromptPolicy.shouldRequestReview(eligible, 0L))
-    assertFalse(ReviewPromptPolicy.shouldRequestReview(eligible, -1L))
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(eligible, 0L, 10L))
+    assertFalse(ReviewPromptPolicy.shouldRequestReview(eligible, -1L, 10L))
   }
 
   @Test
