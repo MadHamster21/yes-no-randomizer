@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">即时</string>
     <string name="sound_effects_label">音效</string>
     <string name="sound_effects_summary">骰子停稳时发出轻柔点击声</string>
+    <string name="haptics_label">触感反馈</string>
+    <string name="haptics_summary">骰子停稳时轻微震动</string>
     <string name="send_feedback_label">发送反馈</string>
     <string name="feedback_unavailable">未找到可用的邮件应用。请发送邮件至 sblashkov@gmail.com。</string>
     <string name="privacy_policy_label">隐私政策</string>

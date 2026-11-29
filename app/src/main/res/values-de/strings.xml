@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Sofort</string>
     <string name="sound_effects_label">Soundeffekte</string>
     <string name="sound_effects_summary">Dezentes Klicken beim Landen des Würfels</string>
+    <string name="haptics_label">Haptisches Feedback</string>
+    <string name="haptics_summary">Dezente Vibration beim Landen des Würfels</string>
     <string name="send_feedback_label">Feedback senden</string>
     <string name="feedback_unavailable">Keine E-Mail-App verfügbar. Schreibe an sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Datenschutzerklärung</string>

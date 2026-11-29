@@ -43,6 +43,7 @@ internal fun DecisionLayout(
   modifier: Modifier = Modifier,
   diceModifier: Modifier = Modifier,
   soundEnabled: Boolean = true,
+  hapticsEnabled: Boolean = true,
   questionSupport: (@Composable () -> Unit)? = null,
   floatingAction: @Composable () -> Unit
 ) {
@@ -94,9 +95,11 @@ internal fun DecisionLayout(
         )
         // Reserve the same compact toolbar for idle, progress, and translated
         // questions. Keep it outside TextField's variable-height supporting text.
-        Box(Modifier
-          .fillMaxWidth()
-          .height(48.dp), contentAlignment = Alignment.CenterStart) {
+        Box(
+          Modifier
+            .fillMaxWidth()
+            .height(48.dp), contentAlignment = Alignment.CenterStart
+        ) {
           questionSupport?.invoke()
         }
         // Suppress the platform tap click on Decide!; the die provides its own
@@ -124,7 +127,12 @@ internal fun DecisionLayout(
     }
     val result: @Composable () -> Unit = {
       Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        AnswerDice(diceState, diceModifier.size(diceSize), soundEnabled = soundEnabled)
+        AnswerDice(
+          diceState,
+          diceModifier.size(diceSize),
+          soundEnabled = soundEnabled,
+          hapticsEnabled = hapticsEnabled
+        )
         floatingAction()
       }
     }

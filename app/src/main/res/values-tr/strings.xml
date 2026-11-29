@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Anında</string>
     <string name="sound_effects_label">Ses efektleri</string>
     <string name="sound_effects_summary">Zar durduğunda hafif tıklama sesi</string>
+    <string name="haptics_label">Dokunsal geri bildirim</string>
+    <string name="haptics_summary">Zar durduğunda hafif titreşim</string>
     <string name="send_feedback_label">Geri bildirim gönder</string>
     <string name="feedback_unavailable">E-posta uygulaması bulunamadı. sblashkov@gmail.com adresine yazın.</string>
     <string name="privacy_policy_label">Gizlilik politikası</string>

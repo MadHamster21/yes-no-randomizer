@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">तुरंत</string>
     <string name="sound_effects_label">ध्वनि प्रभाव</string>
     <string name="sound_effects_summary">पासा रुकने पर हल्की क्लिक ध्वनि</string>
+    <string name="haptics_label">हैप्टिक फ़ीडबैक</string>
+    <string name="haptics_summary">पासा रुकने पर हल्का कंपन</string>
     <string name="send_feedback_label">फ़ीडबैक भेजें</string>
     <string name="feedback_unavailable">कोई ईमेल ऐप उपलब्ध नहीं है। sblashkov@gmail.com पर लिखें।</string>
     <string name="privacy_policy_label">गोपनीयता नीति</string>

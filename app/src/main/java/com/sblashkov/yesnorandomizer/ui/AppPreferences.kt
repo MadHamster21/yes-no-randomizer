@@ -15,12 +15,14 @@ internal enum class RollSpeed(val id: String, val durationMillis: Int) {
 
 internal data class AppSettings(
   val rollSpeed: RollSpeed = RollSpeed.CLASSIC,
-  val soundEnabled: Boolean = true
+  val soundEnabled: Boolean = true,
+  val hapticsEnabled: Boolean = true
 )
 
 internal fun SharedPreferences.readAppSettings(): AppSettings = AppSettings(
   rollSpeed = RollSpeed.fromId(getString(ROLL_SPEED_PREF_KEY, null)),
-  soundEnabled = getBoolean(SOUND_ENABLED_PREF_KEY, true)
+  soundEnabled = getBoolean(SOUND_ENABLED_PREF_KEY, true),
+  hapticsEnabled = getBoolean(HAPTICS_ENABLED_PREF_KEY, true)
 )
 
 internal fun SharedPreferences.writeRollSpeed(speed: RollSpeed) = edit {
@@ -31,5 +33,10 @@ internal fun SharedPreferences.writeSoundEnabled(enabled: Boolean) = edit {
   putBoolean(SOUND_ENABLED_PREF_KEY, enabled)
 }
 
+internal fun SharedPreferences.writeHapticsEnabled(enabled: Boolean) = edit {
+  putBoolean(HAPTICS_ENABLED_PREF_KEY, enabled)
+}
+
 internal const val ROLL_SPEED_PREF_KEY = "roll_speed_pref"
 internal const val SOUND_ENABLED_PREF_KEY = "sound_enabled_pref"
+internal const val HAPTICS_ENABLED_PREF_KEY = "haptics_enabled_pref"

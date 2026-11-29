@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">فوري</string>
     <string name="sound_effects_label">المؤثرات الصوتية</string>
     <string name="sound_effects_summary">صوت نقرة خفيف عند استقرار النرد</string>
+    <string name="haptics_label">الاهتزاز اللمسي</string>
+    <string name="haptics_summary">اهتزاز خفيف عند استقرار النرد</string>
     <string name="send_feedback_label">إرسال ملاحظات</string>
     <string name="feedback_unavailable">لا يوجد تطبيق بريد إلكتروني متاح. راسل sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">سياسة الخصوصية</string>

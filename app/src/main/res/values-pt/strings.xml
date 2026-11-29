@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Instantânea</string>
     <string name="sound_effects_label">Efeitos sonoros</string>
     <string name="sound_effects_summary">Clique subtil quando o dado para</string>
+    <string name="haptics_label">Resposta háptica</string>
+    <string name="haptics_summary">Vibração subtil quando o dado para</string>
     <string name="send_feedback_label">Enviar feedback</string>
     <string name="feedback_unavailable">Nenhuma aplicação de e-mail disponível. Escreva para sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Política de privacidade</string>

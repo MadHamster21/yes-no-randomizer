@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Istantanea</string>
     <string name="sound_effects_label">Effetti sonori</string>
     <string name="sound_effects_summary">Leggero clic quando il dado si ferma</string>
+    <string name="haptics_label">Feedback aptico</string>
+    <string name="haptics_summary">Leggera vibrazione quando il dado si ferma</string>
     <string name="send_feedback_label">Invia feedback</string>
     <string name="feedback_unavailable">Nessuna app email disponibile. Scrivi a sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Informativa sulla privacy</string>

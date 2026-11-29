@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Мгновенно</string>
     <string name="sound_effects_label">Звуковые эффекты</string>
     <string name="sound_effects_summary">Тихий щелчок при остановке кубика</string>
+    <string name="haptics_label">Тактильный отклик</string>
+    <string name="haptics_summary">Лёгкая вибрация при остановке кубика</string>
     <string name="send_feedback_label">Отправить отзыв</string>
     <string name="feedback_unavailable">Почтовое приложение не найдено. Напишите на sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Политика конфиденциальности</string>

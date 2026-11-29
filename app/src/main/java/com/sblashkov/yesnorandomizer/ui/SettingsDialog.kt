@@ -46,6 +46,7 @@ internal fun SettingsButton(
   appVersion: String,
   onRollSpeedChange: (RollSpeed) -> Unit,
   onSoundEnabledChange: (Boolean) -> Unit,
+  onHapticsEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
   modifier: Modifier = Modifier,
@@ -68,6 +69,7 @@ internal fun SettingsButton(
       appVersion = appVersion,
       onRollSpeedChange = onRollSpeedChange,
       onSoundEnabledChange = onSoundEnabledChange,
+      onHapticsEnabledChange = onHapticsEnabledChange,
       onSendFeedback = onSendFeedback,
       onOpenPrivacyPolicy = onOpenPrivacyPolicy,
       onDismiss = { open = false },
@@ -83,6 +85,7 @@ internal fun SettingsDialog(
   appVersion: String,
   onRollSpeedChange: (RollSpeed) -> Unit,
   onSoundEnabledChange: (Boolean) -> Unit,
+  onHapticsEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
   onDismiss: () -> Unit,
@@ -159,6 +162,33 @@ internal fun SettingsDialog(
             )
           }
           Switch(checked = settings.soundEnabled, onCheckedChange = null)
+        }
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+              value = settings.hapticsEnabled,
+              role = Role.Switch,
+              onValueChange = onHapticsEnabledChange
+            )
+            .padding(vertical = 4.dp)
+            .testTag("haptics-toggle"),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text = stringResource(R.string.haptics_label),
+              style = MaterialTheme.typography.bodyLarge
+            )
+            Text(
+              text = stringResource(R.string.haptics_summary),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+          }
+          Switch(checked = settings.hapticsEnabled, onCheckedChange = null)
         }
         if (onTranslationEnabledChange != null) {
           Row(

@@ -10,6 +10,14 @@ import kotlin.math.abs
 
 class AppPreferencesTest {
   @Test
+  fun defaultAppSettingsEnableClassicSpeedSoundAndHaptics() {
+    val defaults = AppSettings()
+    assertEquals(RollSpeed.CLASSIC, defaults.rollSpeed)
+    assertTrue(defaults.soundEnabled)
+    assertTrue(defaults.hapticsEnabled)
+  }
+
+  @Test
   fun rollSpeedLookupResolvesKnownIdsAndFallsBackToClassic() {
     assertEquals(RollSpeed.QUICK, RollSpeed.fromId("quick"))
     assertEquals(RollSpeed.CLASSIC, RollSpeed.fromId("classic"))

@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Instan</string>
     <string name="sound_effects_label">Efek suara</string>
     <string name="sound_effects_summary">Klik halus saat dadu berhenti</string>
+    <string name="haptics_label">Umpan balik haptik</string>
+    <string name="haptics_summary">Getaran halus saat dadu berhenti</string>
     <string name="send_feedback_label">Kirim masukan</string>
     <string name="feedback_unavailable">Tidak ada aplikasi email tersedia. Hubungi sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Kebijakan privasi</string>

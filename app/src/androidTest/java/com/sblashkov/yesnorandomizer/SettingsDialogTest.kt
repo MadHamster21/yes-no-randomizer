@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.sblashkov.yesnorandomizer.ui.HAPTICS_ENABLED_PREF_KEY
 import com.sblashkov.yesnorandomizer.ui.ROLL_SPEED_PREF_KEY
 import com.sblashkov.yesnorandomizer.ui.SOUND_ENABLED_PREF_KEY
 import org.junit.After
@@ -39,6 +40,7 @@ class SettingsDialogTest {
     prefs().edit()
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
+      .remove(HAPTICS_ENABLED_PREF_KEY)
       .commit()
     translationPrefs().edit().clear().commit()
     compose.activityRule.scenario.recreate()
@@ -50,6 +52,7 @@ class SettingsDialogTest {
     prefs().edit()
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
+      .remove(HAPTICS_ENABLED_PREF_KEY)
       .commit()
     translationPrefs().edit().clear().commit()
   }
@@ -74,6 +77,7 @@ class SettingsDialogTest {
       instantBounds.top < quickBounds.top && quickBounds.top < classicBounds.top
     )
     compose.onNodeWithTag("sound-effects-toggle").assertIsOn()
+    compose.onNodeWithTag("haptics-toggle").performScrollTo().assertIsOn()
     compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOn()
 
     for (tag in listOf("send-feedback", "privacy-policy")) {
@@ -84,6 +88,7 @@ class SettingsDialogTest {
 
     compose.onNodeWithTag("roll-speed-instant").performScrollTo().performClick()
     compose.onNodeWithTag("sound-effects-toggle").performScrollTo().performClick()
+    compose.onNodeWithTag("haptics-toggle").performScrollTo().performClick()
     compose.onNodeWithTag("enable-question-translation").performScrollTo().performClick()
     compose.onNodeWithTag("settings-close").performClick()
 
@@ -101,6 +106,7 @@ class SettingsDialogTest {
     compose.onNodeWithTag("settings-button").performClick()
     compose.onNodeWithTag("roll-speed-instant").assertIsSelected()
     compose.onNodeWithTag("sound-effects-toggle").assertIsOff()
+    compose.onNodeWithTag("haptics-toggle").performScrollTo().assertIsOff()
     compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOff()
     compose.onNodeWithTag("settings-close").performClick()
   }

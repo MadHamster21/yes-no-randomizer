@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">即時</string>
     <string name="sound_effects_label">効果音</string>
     <string name="sound_effects_summary">サイコロが止まるときに控えめな音を鳴らす</string>
+    <string name="haptics_label">触覚フィードバック</string>
+    <string name="haptics_summary">サイコロが止まるときに控えめに振動</string>
     <string name="send_feedback_label">フィードバックを送信</string>
     <string name="feedback_unavailable">メールアプリが見つかりません。sblashkov@gmail.com までご連絡ください。</string>
     <string name="privacy_policy_label">プライバシーポリシー</string>

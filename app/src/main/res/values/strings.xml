@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Instant</string>
     <string name="sound_effects_label">Sound effects</string>
     <string name="sound_effects_summary">Subtle click when the die lands</string>
+    <string name="haptics_label">Haptic feedback</string>
+    <string name="haptics_summary">Subtle vibration when the die lands</string>
     <string name="send_feedback_label">Send feedback</string>
     <string name="feedback_unavailable">No email app available. Write to sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Privacy policy</string>

@@ -54,7 +54,8 @@ import kotlin.math.sqrt
 fun AnswerDice(
   state: AnswerDiceState,
   modifier: Modifier = Modifier,
-  soundEnabled: Boolean = true
+  soundEnabled: Boolean = true,
+  hapticsEnabled: Boolean = true
 ) {
   val context = LocalContext.current
   val isInPreview = LocalInspectionMode.current
@@ -67,6 +68,7 @@ fun AnswerDice(
     onDispose { soundPlayer?.close() }
   }
   val currentSoundEnabled by rememberUpdatedState(soundEnabled)
+  val currentHapticsEnabled by rememberUpdatedState(hapticsEnabled)
   val colorScheme = MaterialTheme.colorScheme
   val diceColors = remember(colorScheme) {
     DiceColors(
@@ -135,12 +137,14 @@ fun AnswerDice(
       deliveredFeedback = state.landingFeedback
       if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
         // Deliver crisp haptic + single landing sound only when the cube settles.
-        val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-          HapticFeedbackConstants.CONFIRM
-        } else {
-          HapticFeedbackConstants.CONTEXT_CLICK
+        if (currentHapticsEnabled) {
+          val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            HapticFeedbackConstants.CONFIRM
+          } else {
+            HapticFeedbackConstants.CONTEXT_CLICK
+          }
+          diceView.performHapticFeedback(haptic)
         }
-        diceView.performHapticFeedback(haptic)
         if (currentSoundEnabled) {
           soundPlayer?.playLanding()
         }

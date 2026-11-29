@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Natychmiastowa</string>
     <string name="sound_effects_label">Efekty dźwiękowe</string>
     <string name="sound_effects_summary">Subtelne kliknięcie po zatrzymaniu kostki</string>
+    <string name="haptics_label">Wibracje dotykowe</string>
+    <string name="haptics_summary">Subtelna wibracja po zatrzymaniu kostki</string>
     <string name="send_feedback_label">Prześlij opinię</string>
     <string name="feedback_unavailable">Brak dostępnej aplikacji pocztowej. Napisz na sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Polityka prywatności</string>

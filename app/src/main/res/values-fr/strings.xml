@@ -32,6 +32,8 @@
     <string name="roll_speed_instant">Instantané</string>
     <string name="sound_effects_label">Effets sonores</string>
     <string name="sound_effects_summary">Léger clic lorsque le dé s’arrête</string>
+    <string name="haptics_label">Retour haptique</string>
+    <string name="haptics_summary">Légère vibration lorsque le dé s’arrête</string>
     <string name="send_feedback_label">Envoyer un avis</string>
     <string name="feedback_unavailable">Aucune application de messagerie disponible. Écrivez à sblashkov@gmail.com.</string>
     <string name="privacy_policy_label">Politique de confidentialité</string>
