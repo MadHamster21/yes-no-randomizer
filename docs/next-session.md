@@ -1,8 +1,22 @@
 # Next session
 
-Originally saved October 23, 2026; updated November 22 for release preparation.
+Originally saved October 23, 2026; updated November 28 for Phase 1 / release 3.7 (28).
 
-## Current release preparation
+## Current release preparation — 3.7 (28)
+
+Phase 1 from [competitive-analysis-and-growth-plan.md](competitive-analysis-and-growth-plan.md) is implemented on `main` and bumped to **3.7 (28)** (superseding the rejected 3.6 / 27 bundle). See [release-3.7.md](release-3.7.md) for the complete changelog, verification summary, and Play Console checklist.
+
+Summary of what is ready for manual Play Console submission:
+
+- In-app **Settings** dialog (roll speed: Quick/Classic/Instant, subtle landing click sound toggle, feedback mailto shortcut, visible **Privacy policy** link, app version) localized across all 18 languages.
+- Delight-triggered **Google Play In-App Review API** (`3+` active days and `10+` completed rolls, max once per `versionCode`).
+- Updated [app/privacy_policy.txt](../app/privacy_policy.txt) for the **13+** target audience shift, local preferences, and Play In-App Review.
+- Refreshed 18-locale ASO copy, titles (e.g., `Yes or No: Decision Maker`), and re-rendered/validated 162 store graphics in [store-assets/2026-09/localized/index.html](../store-assets/2026-09/localized/index.html).
+- 18-locale release notes in [release-notes-3.7.xml](../store-assets/2026-11/release-notes-3.7.xml).
+
+After 3.7 (28) is live, proceed to **Phase 2** in [competitive-analysis-and-growth-plan.md](competitive-analysis-and-growth-plan.md) (Glance Home Screen Widget, Quick Settings Tile, Custom 6-Face Die, local Decision History + Fairness Stats, Shareable Result Card, Shake-to-Roll).
+
+## Earlier 3.6 (27) Data safety notes
 
 The previous release bundle is 3.5 (26). The user authorized the next version on
 November 22; the current version is **3.6 (27)**. The release includes automatic
