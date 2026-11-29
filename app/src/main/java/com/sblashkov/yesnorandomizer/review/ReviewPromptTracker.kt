@@ -1,0 +1,105 @@
+package com.sblashkov.yesnorandomizer.review
+
+import android.app.Activity
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.core.content.edit
+import com.google.android.play.core.review.ReviewManagerFactory
+import java.util.TimeZone
+
+internal data class ReviewPromptState(
+  val activeDays: Int = 0,
+  val lastActiveEpochDay: Long = Long.MIN_VALUE,
+  val completedRolls: Int = 0,
+  val lastPromptedVersionCode: Long = 0L
+)
+
+internal object ReviewPromptPolicy {
+  const val MIN_ACTIVE_DAYS = 3
+  const val MIN_COMPLETED_ROLLS = 10
+
+  fun recordActiveDay(state: ReviewPromptState, epochDay: Long): ReviewPromptState {
+    if (epochDay <= state.lastActiveEpochDay) return state
+    return state.copy(
+      activeDays = state.activeDays + 1,
+      lastActiveEpochDay = epochDay
+    )
+  }
+
+  fun recordCompletedRoll(state: ReviewPromptState, epochDay: Long): ReviewPromptState {
+    val withDay = recordActiveDay(state, epochDay)
+    return withDay.copy(completedRolls = withDay.completedRolls + 1)
+  }
+
+  fun shouldRequestReview(state: ReviewPromptState, currentVersionCode: Long): Boolean =
+    currentVersionCode > 0L &&
+        state.activeDays >= MIN_ACTIVE_DAYS &&
+        state.completedRolls >= MIN_COMPLETED_ROLLS &&
+        state.lastPromptedVersionCode < currentVersionCode
+
+  fun markPrompted(state: ReviewPromptState, currentVersionCode: Long): ReviewPromptState =
+    state.copy(lastPromptedVersionCode = currentVersionCode)
+}
+
+internal fun localEpochDay(
+  nowMillis: Long = System.currentTimeMillis(),
+  timeZone: TimeZone = TimeZone.getDefault()
+): Long = (nowMillis + timeZone.getOffset(nowMillis)) / MILLIS_PER_DAY
+
+internal class ReviewPromptController(
+  context: Context,
+  private val epochDayProvider: () -> Long = { localEpochDay() },
+  private val launchReview: (Activity) -> Unit = ::launchGooglePlayReview
+) {
+  private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+  fun onAppOpened() {
+    val updated = ReviewPromptPolicy.recordActiveDay(prefs.readState(), epochDayProvider())
+    prefs.writeState(updated)
+  }
+
+  fun onRollLanded(activity: Activity, currentVersionCode: Long) {
+    val updated = ReviewPromptPolicy.recordCompletedRoll(prefs.readState(), epochDayProvider())
+    if (ReviewPromptPolicy.shouldRequestReview(updated, currentVersionCode)) {
+      prefs.writeState(ReviewPromptPolicy.markPrompted(updated, currentVersionCode))
+      launchReview(activity)
+    } else {
+      prefs.writeState(updated)
+    }
+  }
+
+  private fun SharedPreferences.readState(): ReviewPromptState = ReviewPromptState(
+    activeDays = getInt(KEY_ACTIVE_DAYS, 0),
+    lastActiveEpochDay = getLong(KEY_LAST_ACTIVE_DAY, Long.MIN_VALUE),
+    completedRolls = getInt(KEY_COMPLETED_ROLLS, 0),
+    lastPromptedVersionCode = getLong(KEY_LAST_PROMPTED_VERSION, 0L)
+  )
+
+  private fun SharedPreferences.writeState(state: ReviewPromptState) = edit {
+    putInt(KEY_ACTIVE_DAYS, state.activeDays)
+    putLong(KEY_LAST_ACTIVE_DAY, state.lastActiveEpochDay)
+    putInt(KEY_COMPLETED_ROLLS, state.completedRolls)
+    putLong(KEY_LAST_PROMPTED_VERSION, state.lastPromptedVersionCode)
+  }
+
+  private companion object {
+    const val PREFS_NAME = "review_prompt"
+    const val KEY_ACTIVE_DAYS = "active_days"
+    const val KEY_LAST_ACTIVE_DAY = "last_active_day"
+    const val KEY_COMPLETED_ROLLS = "completed_rolls"
+    const val KEY_LAST_PROMPTED_VERSION = "last_prompted_version"
+  }
+}
+
+private fun launchGooglePlayReview(activity: Activity) {
+  runCatching {
+    val manager = ReviewManagerFactory.create(activity)
+    manager.requestReviewFlow().addOnCompleteListener { task ->
+      if (task.isSuccessful && !activity.isFinishing && !activity.isDestroyed) {
+        runCatching { manager.launchReviewFlow(activity, task.result) }
+      }
+    }
+  }
+}
+
+private const val MILLIS_PER_DAY = 86_400_000L

@@ -55,6 +55,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -83,8 +84,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
@@ -255,6 +258,23 @@ class MainActivity : ComponentActivity() {
     }
     val appVersion = remember(isInPreview) {
       if (isInPreview) "" else resolveVersionName()
+    }
+    val reviewController = remember(isInPreview) {
+      if (isInPreview) null else ReviewPromptController(this)
+    }
+
+    LaunchedEffect(reviewController) {
+      reviewController?.onAppOpened()
+    }
+
+    var observedLanding by remember(diceState) { mutableIntStateOf(diceState.landingFeedback) }
+    LaunchedEffect(diceState.landingFeedback, reviewController) {
+      if (observedLanding != diceState.landingFeedback) {
+        observedLanding = diceState.landingFeedback
+        if (!isInPreview && !showPictureInPicture && !isEnteringPictureInPicture) {
+          reviewController?.onRollLanded(this@MainActivity, resolveVersionCode())
+        }
+      }
     }
 
     LaunchedEffect(questionModel, currentLanguage) {
@@ -466,6 +486,16 @@ class MainActivity : ComponentActivity() {
     }
     info.versionName.orEmpty()
   }.getOrDefault("")
+
+  private fun resolveVersionCode(): Long = runCatching {
+    val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+    } else {
+      @Suppress("DEPRECATION")
+      packageManager.getPackageInfo(packageName, 0)
+    }
+    PackageInfoCompat.getLongVersionCode(info)
+  }.getOrDefault(0L)
 
   private fun openPrivacyPolicy() {
     runCatching {

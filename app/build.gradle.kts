@@ -71,6 +71,8 @@ dependencies {
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.mlkit.translate)
   implementation(libs.mlkit.language.id)
+  implementation(libs.play.review)
+  implementation(libs.play.review.ktx)
   implementation(libs.androidx.activity.compose)
   // App and instrumented tests intentionally use the BOM in separate configurations.
   implementation(platform(libs.androidx.compose.bom))
