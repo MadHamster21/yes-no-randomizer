@@ -14,10 +14,13 @@ and Android's saved state so the current interaction can survive supported
 screen, language and lifecycle changes. The app does not maintain a permanent
 question history or send questions or answers to a developer-operated server.
 
-Language preferences, translation preferences and model-download choices are
-stored locally. Downloaded translation models are also stored on the device.
-The app has no account-registration or sign-in feature and no email-address
-entry field. It does not display advertisements.
+Language preferences, roll speed, sound-effects preferences, translation
+preferences, model-download choices, and local usage counts (distinct active
+days, completed rolls, and last prompted app version used to decide whether to
+offer Google Play's rating prompt) are stored locally. Downloaded translation
+models are also stored on the device. The app has no account-registration or
+sign-in feature and no email-address entry field. It does not display
+advertisements.
 
 On-device language identification and translation
 
@@ -46,6 +49,16 @@ When network requests occur, the receiving service can also see the connection's
 IP address. Google's processing is subject to its applicable terms and privacy
 policy. The app does not implement a separate developer-operated telemetry
 endpoint.
+
+In-app rating prompt (Google Play)
+
+After repeated use across multiple days, the app may ask Google Play's In-App
+Review API to present Google Play's native rating dialog. Any rating or review
+you choose to submit is collected and processed directly by Google Play under
+Google's Privacy Policy and Google Play terms (and published publicly on Google
+Play for production releases). The app does not receive your Google account or
+private rating details through this API. You can manage or delete reviews you
+have submitted directly through your Google Play account.
 
 Controls and Android services
 
@@ -86,15 +99,14 @@ correspondence by emailing sblashkov@gmail.com. Deletion from the developer's
 inbox does not promise immediate erasure from the email provider's backups or
 deletion of Google-held SDK metrics.
 
-Children and families
+Audience and children
 
-The app's declared audience includes ages 6-8, 9-12, 13-15 and 16-17. It has no
-advertising, accounts or public social features. The SDK data processing
-described above can still apply when a child or teenager uses the app; the app
-does not implement a separate age-based SDK configuration or telemetry opt-out.
-Parents and guardians can contact the developer about privacy questions or
-information they have provided in support correspondence. They can also manage
-the app's local data and Android backup settings through the child's device.
+This app is intended for a general audience aged 13 and older and is not
+directed to children under 13. It has no advertising, accounts, or public
+social features. Parents and guardians can contact the developer at
+sblashkov@gmail.com about privacy questions or to request deletion of support
+correspondence, and can manage local app data and Android backup settings
+through the device's settings.
 
 Changes
 
@@ -115,3 +127,6 @@ https://policies.google.com/privacy
 
 Android Auto Backup:
 https://developer.android.com/identity/data/autobackup
+
+Google Play In-App Reviews:
+https://developer.android.com/guide/playcore/in-app-review
