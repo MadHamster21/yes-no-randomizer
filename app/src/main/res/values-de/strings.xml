@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">Keine E-Mail-App verfügbar. Schreibe an support@marserlabs.com.</string>
     <string name="privacy_policy_label">Datenschutzerklärung</string>
     <string name="privacy_policy_unavailable">Der Link zur Datenschutzerklärung konnte nicht geöffnet werden.</string>
+    <string name="more_apps_label">Mehr Apps von Marser Labs</string>
+    <string name="more_apps_unavailable">Der Marser Labs-Link konnte nicht geöffnet werden.</string>
     <string name="app_version_format">Version %1$s</string>
     <string name="close_label">Schließen</string>
 </resources>

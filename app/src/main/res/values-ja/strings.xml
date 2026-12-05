@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">メールアプリが見つかりません。support@marserlabs.com までご連絡ください。</string>
     <string name="privacy_policy_label">プライバシーポリシー</string>
     <string name="privacy_policy_unavailable">プライバシーポリシーのリンクを開けませんでした。</string>
+    <string name="more_apps_label">Marser Labs の他のアプリ</string>
+    <string name="more_apps_unavailable">Marser Labs のリンクを開けませんでした。</string>
     <string name="app_version_format">バージョン %1$s</string>
     <string name="close_label">閉じる</string>
 </resources>

@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">Brak dostępnej aplikacji pocztowej. Napisz na support@marserlabs.com.</string>
     <string name="privacy_policy_label">Polityka prywatności</string>
     <string name="privacy_policy_unavailable">Nie można otworzyć linku do polityki prywatności.</string>
+    <string name="more_apps_label">Więcej aplikacji od Marser Labs</string>
+    <string name="more_apps_unavailable">Nie udało się otworzyć linku Marser Labs.</string>
     <string name="app_version_format">Wersja %1$s</string>
     <string name="close_label">Zamknij</string>
 </resources>

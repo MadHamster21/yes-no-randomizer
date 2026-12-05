@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">Không có ứng dụng email khả dụng. Hãy gửi thư tới support@marserlabs.com.</string>
     <string name="privacy_policy_label">Chính sách quyền riêng tư</string>
     <string name="privacy_policy_unavailable">Không thể mở liên kết chính sách quyền riêng tư.</string>
+    <string name="more_apps_label">Thêm ứng dụng của Marser Labs</string>
+    <string name="more_apps_unavailable">Không thể mở liên kết Marser Labs.</string>
     <string name="app_version_format">Phiên bản %1$s</string>
     <string name="close_label">Đóng</string>
 </resources>

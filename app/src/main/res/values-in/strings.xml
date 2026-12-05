@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">Tidak ada aplikasi email tersedia. Hubungi support@marserlabs.com.</string>
     <string name="privacy_policy_label">Kebijakan privasi</string>
     <string name="privacy_policy_unavailable">Tidak dapat membuka tautan kebijakan privasi.</string>
+    <string name="more_apps_label">Aplikasi lain dari Marser Labs</string>
+    <string name="more_apps_unavailable">Tidak dapat membuka tautan Marser Labs.</string>
     <string name="app_version_format">Versi %1$s</string>
     <string name="close_label">Tutup</string>
 </resources>

@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">E-posta uygulaması bulunamadı. support@marserlabs.com adresine yazın.</string>
     <string name="privacy_policy_label">Gizlilik politikası</string>
     <string name="privacy_policy_unavailable">Gizlilik politikası bağlantısı açılamadı.</string>
+    <string name="more_apps_label">Marser Labs’ın diğer uygulamaları</string>
+    <string name="more_apps_unavailable">Marser Labs bağlantısı açılamadı.</string>
     <string name="app_version_format">Sürüm %1$s</string>
     <string name="close_label">Kapat</string>
 </resources>

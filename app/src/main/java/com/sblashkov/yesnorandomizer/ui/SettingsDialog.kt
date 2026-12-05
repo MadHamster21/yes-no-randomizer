@@ -37,7 +37,9 @@ import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 
 internal const val PRIVACY_POLICY_URL = "https://yesno.apps.marserlabs.com/privacy"
+internal const val MORE_APPS_URL = "https://apps.marserlabs.com/"
 internal const val FEEDBACK_EMAIL = "support@marserlabs.com"
+internal const val STUDIO_NAME = "Marser Labs"
 
 @Composable
 internal fun SettingsButton(
@@ -48,6 +50,7 @@ internal fun SettingsButton(
   onHapticsEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
+  onOpenMoreApps: () -> Unit,
   modifier: Modifier = Modifier,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
@@ -71,6 +74,7 @@ internal fun SettingsButton(
       onHapticsEnabledChange = onHapticsEnabledChange,
       onSendFeedback = onSendFeedback,
       onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+      onOpenMoreApps = onOpenMoreApps,
       onDismiss = { open = false },
       translationEnabled = translationEnabled,
       onTranslationEnabledChange = onTranslationEnabledChange
@@ -87,6 +91,7 @@ internal fun SettingsDialog(
   onHapticsEnabledChange: (Boolean) -> Unit,
   onSendFeedback: () -> Unit,
   onOpenPrivacyPolicy: () -> Unit,
+  onOpenMoreApps: () -> Unit,
   onDismiss: () -> Unit,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
@@ -239,16 +244,32 @@ internal fun SettingsDialog(
             textAlign = TextAlign.Start
           )
         }
-        if (appVersion.isNotBlank()) {
+        TextButton(
+          onClick = onOpenMoreApps,
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("more-apps")
+        ) {
           Text(
-            text = stringResource(R.string.app_version_format, appVersion),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-              .padding(top = 4.dp)
-              .testTag("settings-version")
+            text = stringResource(R.string.more_apps_label),
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Start
           )
         }
+        val footerText = if (appVersion.isNotBlank()) {
+          "${stringResource(R.string.app_version_format, appVersion)} · $STUDIO_NAME"
+        } else {
+          STUDIO_NAME
+        }
+        Text(
+          text = footerText,
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier
+            .padding(top = 4.dp)
+            .testTag("settings-version")
+        )
       }
     },
     confirmButton = {

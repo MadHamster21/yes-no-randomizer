@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">कोई ईमेल ऐप उपलब्ध नहीं है। support@marserlabs.com पर लिखें।</string>
     <string name="privacy_policy_label">गोपनीयता नीति</string>
     <string name="privacy_policy_unavailable">गोपनीयता नीति का लिंक नहीं खुल सका।</string>
+    <string name="more_apps_label">Marser Labs के और ऐप</string>
+    <string name="more_apps_unavailable">Marser Labs लिंक नहीं खोला जा सका।</string>
     <string name="app_version_format">संस्करण %1$s</string>
     <string name="close_label">बंद करें</string>
 </resources>

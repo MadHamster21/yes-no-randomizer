@@ -102,6 +102,7 @@ import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
+import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
@@ -382,6 +383,7 @@ class MainActivity : ComponentActivity() {
               },
               onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
               onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
+              onOpenMoreApps = { if (!isInPreview) openMoreApps() },
               translationEnabled = questionState?.translationEnabled ?: true,
               onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
               modifier = Modifier.align(Alignment.CenterStart)
@@ -530,6 +532,14 @@ class MainActivity : ComponentActivity() {
       startActivity(Intent(Intent.ACTION_VIEW, PRIVACY_POLICY_URL.toUri()))
     }.onFailure {
       Toast.makeText(this, R.string.privacy_policy_unavailable, Toast.LENGTH_LONG).show()
+    }
+  }
+
+  private fun openMoreApps() {
+    runCatching {
+      startActivity(Intent(Intent.ACTION_VIEW, MORE_APPS_URL.toUri()))
+    }.onFailure {
+      Toast.makeText(this, R.string.more_apps_unavailable, Toast.LENGTH_LONG).show()
     }
   }
 

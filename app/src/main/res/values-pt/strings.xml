@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">Nenhuma aplicação de e-mail disponível. Escreva para support@marserlabs.com.</string>
     <string name="privacy_policy_label">Política de privacidade</string>
     <string name="privacy_policy_unavailable">Não foi possível abrir a ligação da política de privacidade.</string>
+    <string name="more_apps_label">Mais apps de Marser Labs</string>
+    <string name="more_apps_unavailable">Não foi possível abrir a ligação de Marser Labs.</string>
     <string name="app_version_format">Versão %1$s</string>
     <string name="close_label">Fechar</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -80,11 +81,15 @@ class SettingsDialogTest {
     compose.onNodeWithTag("haptics-toggle").performScrollTo().assertIsOn()
     compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOn()
 
-    for (tag in listOf("send-feedback", "privacy-policy")) {
+    for (tag in listOf("send-feedback", "privacy-policy", "more-apps")) {
       val node = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
       val bounds = node.getUnclippedBoundsInRoot()
       assertTrue("$tag height must be at least 48 dp", (bounds.bottom - bounds.top).value >= 47.9f)
     }
+    compose.onNodeWithTag("settings-version")
+      .performScrollTo()
+      .assertIsDisplayed()
+      .assertTextContains("Marser Labs", substring = true)
 
     compose.onNodeWithTag("roll-speed-instant").performScrollTo().performClick()
     compose.onNodeWithTag("sound-effects-toggle").performScrollTo().performClick()

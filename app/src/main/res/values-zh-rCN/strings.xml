@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">未找到可用的邮件应用。请发送邮件至 support@marserlabs.com。</string>
     <string name="privacy_policy_label">隐私政策</string>
     <string name="privacy_policy_unavailable">无法打开隐私政策链接。</string>
+    <string name="more_apps_label">Marser Labs 的更多应用</string>
+    <string name="more_apps_unavailable">无法打开 Marser Labs 链接。</string>
     <string name="app_version_format">版本 %1$s</string>
     <string name="close_label">关闭</string>
 </resources>

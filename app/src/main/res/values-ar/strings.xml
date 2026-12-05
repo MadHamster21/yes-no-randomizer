@@ -38,6 +38,8 @@
     <string name="feedback_unavailable">لا يوجد تطبيق بريد إلكتروني متاح. راسل support@marserlabs.com.</string>
     <string name="privacy_policy_label">سياسة الخصوصية</string>
     <string name="privacy_policy_unavailable">تعذر فتح رابط سياسة الخصوصية.</string>
+    <string name="more_apps_label">المزيد من تطبيقات Marser Labs</string>
+    <string name="more_apps_unavailable">تعذر فتح رابط Marser Labs.</string>
     <string name="app_version_format">الإصدار %1$s</string>
     <string name="close_label">إغلاق</string>
 </resources>
