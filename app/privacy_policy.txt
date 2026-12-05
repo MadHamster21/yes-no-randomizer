@@ -1,4 +1,5 @@
 PRIVACY POLICY — YES/NO RANDOMIZER
+Last updated: December 4, 2026
 
 Developer and contact
 
@@ -63,7 +64,7 @@ have submitted directly through your Google Play account.
 
 Controls and Android services
 
-The translation setting controls the app's translation behaviour. Language
+The translation setting controls the app's translation behavior. Language
 identification may still run to determine whether to offer the Translate action.
 The app does not provide a separate SDK-telemetry opt-out. Agreeing to or
 declining a language-model download is not a general SDK-telemetry control.
@@ -82,7 +83,7 @@ controls, app removal or system management. Android backup may restore eligible
 data during a later installation.
 
 Clearing the app's storage or uninstalling it removes its local data, subject to
-Android's backup/restore behaviour. Uninstalling stops future transmissions by
+Android's backup/restore behavior. Uninstalling stops future transmissions by
 the app but does not itself delete data already received by Google. Google-held
 SDK data is retained under Google's applicable policies; the developer cannot
 directly view or erase that data through the app.
@@ -91,7 +92,9 @@ Contacting support
 
 If you email the developer, your email address, message and any information you
 choose to include are used to respond to your request. This is separate from the
-app's question field. Support correspondence is not used for marketing.
+app's question field. Support correspondence is not used for marketing. Support
+emails are handled over standard encrypted email transport (TLS) when supported
+by the sending mail provider.
 
 The developer handles support requests and then deletes the correspondence,
 except where retention is required by law. The developer does not maintain a
