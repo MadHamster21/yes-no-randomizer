@@ -35,7 +35,7 @@
     <string name="haptics_label">Dokunsal geri bildirim</string>
     <string name="haptics_summary">Zar durduğunda hafif titreşim</string>
     <string name="send_feedback_label">Geri bildirim gönder</string>
-    <string name="feedback_unavailable">E-posta uygulaması bulunamadı. sblashkov@gmail.com adresine yazın.</string>
+    <string name="feedback_unavailable">E-posta uygulaması bulunamadı. support@marserlabs.com adresine yazın.</string>
     <string name="privacy_policy_label">Gizlilik politikası</string>
     <string name="privacy_policy_unavailable">Gizlilik politikası bağlantısı açılamadı.</string>
     <string name="app_version_format">Sürüm %1$s</string>

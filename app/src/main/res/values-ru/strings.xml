@@ -35,7 +35,7 @@
     <string name="haptics_label">Тактильный отклик</string>
     <string name="haptics_summary">Лёгкая вибрация при остановке кубика</string>
     <string name="send_feedback_label">Отправить отзыв</string>
-    <string name="feedback_unavailable">Почтовое приложение не найдено. Напишите на sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Почтовое приложение не найдено. Напишите на support@marserlabs.com.</string>
     <string name="privacy_policy_label">Политика конфиденциальности</string>
     <string name="privacy_policy_unavailable">Не удалось открыть ссылку на политику конфиденциальности.</string>
     <string name="app_version_format">Версия %1$s</string>

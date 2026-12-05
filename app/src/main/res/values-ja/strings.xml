@@ -35,7 +35,7 @@
     <string name="haptics_label">触覚フィードバック</string>
     <string name="haptics_summary">サイコロが止まるときに控えめに振動</string>
     <string name="send_feedback_label">フィードバックを送信</string>
-    <string name="feedback_unavailable">メールアプリが見つかりません。sblashkov@gmail.com までご連絡ください。</string>
+    <string name="feedback_unavailable">メールアプリが見つかりません。support@marserlabs.com までご連絡ください。</string>
     <string name="privacy_policy_label">プライバシーポリシー</string>
     <string name="privacy_policy_unavailable">プライバシーポリシーのリンクを開けませんでした。</string>
     <string name="app_version_format">バージョン %1$s</string>

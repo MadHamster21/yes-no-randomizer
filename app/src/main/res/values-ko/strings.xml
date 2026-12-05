@@ -35,7 +35,7 @@
     <string name="haptics_label">햅틱 피드백</string>
     <string name="haptics_summary">주사위가 멈출 때 부드러운 진동</string>
     <string name="send_feedback_label">의견 보내기</string>
-    <string name="feedback_unavailable">사용할 수 있는 이메일 앱이 없습니다. sblashkov@gmail.com으로 문의해 주세요.</string>
+    <string name="feedback_unavailable">사용할 수 있는 이메일 앱이 없습니다. support@marserlabs.com으로 문의해 주세요.</string>
     <string name="privacy_policy_label">개인정보처리방침</string>
     <string name="privacy_policy_unavailable">개인정보처리방침 링크를 열 수 없습니다.</string>
     <string name="app_version_format">버전 %1$s</string>

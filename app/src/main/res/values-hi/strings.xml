@@ -35,7 +35,7 @@
     <string name="haptics_label">हैप्टिक फ़ीडबैक</string>
     <string name="haptics_summary">पासा रुकने पर हल्का कंपन</string>
     <string name="send_feedback_label">फ़ीडबैक भेजें</string>
-    <string name="feedback_unavailable">कोई ईमेल ऐप उपलब्ध नहीं है। sblashkov@gmail.com पर लिखें।</string>
+    <string name="feedback_unavailable">कोई ईमेल ऐप उपलब्ध नहीं है। support@marserlabs.com पर लिखें।</string>
     <string name="privacy_policy_label">गोपनीयता नीति</string>
     <string name="privacy_policy_unavailable">गोपनीयता नीति का लिंक नहीं खुल सका।</string>
     <string name="app_version_format">संस्करण %1$s</string>

@@ -35,7 +35,7 @@
     <string name="haptics_label">Phản hồi xúc giác</string>
     <string name="haptics_summary">Rung nhẹ khi xúc xắc dừng</string>
     <string name="send_feedback_label">Gửi phản hồi</string>
-    <string name="feedback_unavailable">Không có ứng dụng email khả dụng. Hãy gửi thư tới sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Không có ứng dụng email khả dụng. Hãy gửi thư tới support@marserlabs.com.</string>
     <string name="privacy_policy_label">Chính sách quyền riêng tư</string>
     <string name="privacy_policy_unavailable">Không thể mở liên kết chính sách quyền riêng tư.</string>
     <string name="app_version_format">Phiên bản %1$s</string>

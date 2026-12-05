@@ -35,7 +35,7 @@
     <string name="haptics_label">Feedback aptico</string>
     <string name="haptics_summary">Leggera vibrazione quando il dado si ferma</string>
     <string name="send_feedback_label">Invia feedback</string>
-    <string name="feedback_unavailable">Nessuna app email disponibile. Scrivi a sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Nessuna app email disponibile. Scrivi a support@marserlabs.com.</string>
     <string name="privacy_policy_label">Informativa sulla privacy</string>
     <string name="privacy_policy_unavailable">Impossibile aprire il link dell’informativa sulla privacy.</string>
     <string name="app_version_format">Versione %1$s</string>

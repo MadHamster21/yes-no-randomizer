@@ -35,7 +35,7 @@
     <string name="haptics_label">Resposta háptica</string>
     <string name="haptics_summary">Vibração subtil quando o dado para</string>
     <string name="send_feedback_label">Enviar feedback</string>
-    <string name="feedback_unavailable">Nenhuma aplicação de e-mail disponível. Escreva para sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Nenhuma aplicação de e-mail disponível. Escreva para support@marserlabs.com.</string>
     <string name="privacy_policy_label">Política de privacidade</string>
     <string name="privacy_policy_unavailable">Não foi possível abrir a ligação da política de privacidade.</string>
     <string name="app_version_format">Versão %1$s</string>

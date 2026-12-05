@@ -35,7 +35,7 @@
     <string name="haptics_label">การสั่นตอบสนอง</string>
     <string name="haptics_summary">สั่นเบา ๆ เมื่อลูกเต๋าหยุด</string>
     <string name="send_feedback_label">ส่งความคิดเห็น</string>
-    <string name="feedback_unavailable">ไม่พบแอปอีเมล กรุณาติดต่อ sblashkov@gmail.com</string>
+    <string name="feedback_unavailable">ไม่พบแอปอีเมล กรุณาติดต่อ support@marserlabs.com</string>
     <string name="privacy_policy_label">นโยบายความเป็นส่วนตัว</string>
     <string name="privacy_policy_unavailable">ไม่สามารถเปิดลิงก์นโยบายความเป็นส่วนตัวได้</string>
     <string name="app_version_format">เวอร์ชัน %1$s</string>

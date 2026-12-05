@@ -2,9 +2,10 @@ PRIVACY POLICY — YES/NO RANDOMIZER
 
 Developer and contact
 
-Yes/No Randomizer is provided by Sergey Blashkov. For privacy questions or
-requests about information you have sent to the developer, contact
-sblashkov@gmail.com.
+Yes/No Randomizer is provided by Marser Labs (Sergey Blashkov). For privacy
+questions or requests about information you have sent to the developer, contact
+privacy@marserlabs.com (for general app feedback, you may also write to
+support@marserlabs.com).
 
 Questions, answers and local settings
 
@@ -14,13 +15,13 @@ and Android's saved state so the current interaction can survive supported
 screen, language and lifecycle changes. The app does not maintain a permanent
 question history or send questions or answers to a developer-operated server.
 
-Language preferences, roll speed, sound-effects preferences, translation
-preferences, model-download choices, and local usage counts (distinct active
-days, completed rolls, and last prompted app version used to decide whether to
-offer Google Play's rating prompt) are stored locally. Downloaded translation
-models are also stored on the device. The app has no account-registration or
-sign-in feature and no email-address entry field. It does not display
-advertisements.
+Language preferences, roll speed, sound-effects and haptic-feedback preferences,
+translation preferences, model-download choices, and local usage counts
+(distinct active days, completed rolls, last prompted app version, and last
+prompted date used to decide whether to offer Google Play's rating prompt) are
+stored locally. Downloaded translation models are also stored on the device. The
+app has no account-registration or sign-in feature and no email-address entry
+field. It does not display advertisements.
 
 On-device language identification and translation
 
@@ -95,7 +96,7 @@ app's question field. Support correspondence is not used for marketing.
 The developer handles support requests and then deletes the correspondence,
 except where retention is required by law. The developer does not maintain a
 customer email-address database for the app. You can request deletion of support
-correspondence by emailing sblashkov@gmail.com. Deletion from the developer's
+correspondence by emailing privacy@marserlabs.com. Deletion from the developer's
 inbox does not promise immediate erasure from the email provider's backups or
 deletion of Google-held SDK metrics.
 
@@ -104,7 +105,7 @@ Audience and children
 This app is intended for a general audience aged 13 and older and is not
 directed to children under 13. It has no advertising, accounts, or public
 social features. Parents and guardians can contact the developer at
-sblashkov@gmail.com about privacy questions or to request deletion of support
+privacy@marserlabs.com about privacy questions or to request deletion of support
 correspondence, and can manage local app data and Android backup settings
 through the device's settings.
 

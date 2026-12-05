@@ -35,7 +35,7 @@
     <string name="haptics_label">Haptic feedback</string>
     <string name="haptics_summary">Subtle vibration when the die lands</string>
     <string name="send_feedback_label">Send feedback</string>
-    <string name="feedback_unavailable">No email app available. Write to sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">No email app available. Write to support@marserlabs.com.</string>
     <string name="privacy_policy_label">Privacy policy</string>
     <string name="privacy_policy_unavailable">Could not open the privacy policy link.</string>
     <string name="app_version_format">Version %1$s</string>

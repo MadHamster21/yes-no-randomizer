@@ -10,7 +10,7 @@ Summary of what is ready for manual Play Console submission:
 
 - In-app **Settings** dialog (roll speed ordered Instant / Quick / Classic, stable `SoundPool` landing click toggle that also silences in-app UI clicks when off, persistent Haptic feedback toggle, question translation toggle moved out of the language picker, feedback mailto shortcut, visible **Privacy policy** link, app version) localized across all 18 languages, with silent `Decide!` button tap and crisp settle-only landing sound & haptic.
 - Delight-triggered **Google Play In-App Review API** (`3+` active days, `10+` completed rolls, max once per `versionCode`, minimum `30`-day cooldown across upgrades; Play itself never prompts users who already reviewed).
-- Updated [app/privacy_policy.txt](../app/privacy_policy.txt) for the **13+** target audience shift, local preferences, and Play In-App Review.
+- Published the 13+ Privacy Policy at `https://yesno.apps.marserlabs.com/privacy` (mirrored in [app/privacy_policy.txt](../app/privacy_policy.txt)) and switched in-app feedback/privacy links to **Marser Labs** (`support@marserlabs.com`, `privacy@marserlabs.com`).
 - Refreshed 18-locale ASO copy, titles (e.g., `Yes or No: Decision Maker`), and re-rendered/validated 162 store graphics in [store-assets/2026-09/localized/index.html](../store-assets/2026-09/localized/index.html).
 - 18-locale release notes in [release-notes-3.7.xml](../store-assets/2026-11/release-notes-3.7.xml).
 

@@ -35,7 +35,7 @@
     <string name="haptics_label">Retour haptique</string>
     <string name="haptics_summary">Légère vibration lorsque le dé s’arrête</string>
     <string name="send_feedback_label">Envoyer un avis</string>
-    <string name="feedback_unavailable">Aucune application de messagerie disponible. Écrivez à sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Aucune application de messagerie disponible. Écrivez à support@marserlabs.com.</string>
     <string name="privacy_policy_label">Politique de confidentialité</string>
     <string name="privacy_policy_unavailable">Impossible d’ouvrir le lien de la politique de confidentialité.</string>
     <string name="app_version_format">Version %1$s</string>

@@ -35,7 +35,7 @@
     <string name="haptics_label">Wibracje dotykowe</string>
     <string name="haptics_summary">Subtelna wibracja po zatrzymaniu kostki</string>
     <string name="send_feedback_label">Prześlij opinię</string>
-    <string name="feedback_unavailable">Brak dostępnej aplikacji pocztowej. Napisz na sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Brak dostępnej aplikacji pocztowej. Napisz na support@marserlabs.com.</string>
     <string name="privacy_policy_label">Polityka prywatności</string>
     <string name="privacy_policy_unavailable">Nie można otworzyć linku do polityki prywatności.</string>
     <string name="app_version_format">Wersja %1$s</string>

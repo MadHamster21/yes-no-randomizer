@@ -35,7 +35,7 @@
     <string name="haptics_label">Haptisches Feedback</string>
     <string name="haptics_summary">Dezente Vibration beim Landen des Würfels</string>
     <string name="send_feedback_label">Feedback senden</string>
-    <string name="feedback_unavailable">Keine E-Mail-App verfügbar. Schreibe an sblashkov@gmail.com.</string>
+    <string name="feedback_unavailable">Keine E-Mail-App verfügbar. Schreibe an support@marserlabs.com.</string>
     <string name="privacy_policy_label">Datenschutzerklärung</string>
     <string name="privacy_policy_unavailable">Der Link zur Datenschutzerklärung konnte nicht geöffnet werden.</string>
     <string name="app_version_format">Version %1$s</string>

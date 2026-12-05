@@ -36,9 +36,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 
-internal const val PRIVACY_POLICY_URL =
-  "https://raw.githubusercontent.com/MadHamster21/yes-no-randomizer/refs/heads/main/app/privacy_policy.txt"
-internal const val FEEDBACK_EMAIL = "sblashkov@gmail.com"
+internal const val PRIVACY_POLICY_URL = "https://yesno.apps.marserlabs.com/privacy"
+internal const val FEEDBACK_EMAIL = "support@marserlabs.com"
 
 @Composable
 internal fun SettingsButton(
