@@ -441,7 +441,10 @@ class MainActivity : ComponentActivity() {
               .onGloballyPositioned { coordinates ->
                 val bounds = coordinates.boundsInWindow()
                 answerBounds = Rect(
-                  bounds.left.toInt(), bounds.top.toInt(), bounds.right.toInt(), bounds.bottom.toInt()
+                  bounds.left.toInt(),
+                  bounds.top.toInt(),
+                  bounds.right.toInt(),
+                  bounds.bottom.toInt()
                 )
               }
           ) {
