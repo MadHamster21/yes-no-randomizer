@@ -4,9 +4,9 @@
     android:height="24dp"
     android:viewportHeight="24"
     android:viewportWidth="24">
-    <!-- Clean monochrome isometric 3D die icon for Android Quick Settings -->
+    <!-- Clean monochrome isometric 3D die icon (1, 2, and 3 pips) for Android Quick Settings -->
     <path
         android:fillColor="#FFFFFFFF"
         android:fillType="evenOdd"
-        android:pathData="M12,2 L21,7 L21,17 L12,22 L3,17 L3,7 Z M12,4.29 L6.12,7.55 L12,10.82 L17.88,7.55 Z M5,9.22 L5,15.83 L11,19.16 L11,12.55 Z M13,19.16 L19,15.83 L19,9.22 L13,12.55 Z M12,6.4 A1.1,1.1 0 1,0 12,8.6 A1.1,1.1 0 1,0 12,6.4 Z M8,13.1 A1.15,1.15 0 1,0 8,15.4 A1.15,1.15 0 1,0 8,13.1 Z M14.8,11.4 A1.0,1.0 0 1,0 14.8,13.4 A1.0,1.0 0 1,0 14.8,11.4 Z M17.3,14.3 A1.0,1.0 0 1,0 17.3,16.3 A1.0,1.0 0 1,0 17.3,14.3 Z" />
+        android:pathData="M12,2L21,7V17L12,22L3,17V7ZM12,3.9L5.7,7.4L12,10.9L18.3,7.4ZM4.7,9V15.9L11.1,19.45V12.55ZM12.9,19.45L19.3,15.9V9L12.9,12.55ZM12,6.25a1.15,1.15 0 1,0 0,2.3a1.15,1.15 0 1,0 0,-2.3ZM6.7,11.25a0.95,0.95 0 1,0 0,1.9a0.95,0.95 0 1,0 0,-1.9ZM9.1,15.25a0.95,0.95 0 1,0 0,1.9a0.95,0.95 0 1,0 0,-1.9ZM14.4,16.1a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8ZM16.1,13.3a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8ZM17.8,10.5a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8Z" />
 </vector>
