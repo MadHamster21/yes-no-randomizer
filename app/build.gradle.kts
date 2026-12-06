@@ -17,8 +17,8 @@ android {
     applicationId = "com.sblashkov.yesnorandomizer"
     minSdk = 24
     targetSdk = 37
-    versionCode = 28
-    versionName = "3.7"
+    versionCode = 29
+    versionName = "3.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables {
