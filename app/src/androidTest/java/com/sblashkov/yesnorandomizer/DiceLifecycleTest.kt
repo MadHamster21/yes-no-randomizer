@@ -52,7 +52,7 @@ class DiceLifecycleTest {
           md_theme_dark_tertiary.toArgb(), md_theme_dark_onTertiary.toArgb()
         )
       )
-      for ((theme, colors) in palettes.withIndex()) {
+      for ([theme, colors] in palettes.withIndex()) {
         diceView.updateColors(colors)
         for (face in DiceFace.entries) {
           diceView.updateRotation(face.rotationX, face.rotationY)

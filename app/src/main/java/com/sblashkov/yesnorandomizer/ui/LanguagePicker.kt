@@ -57,7 +57,7 @@ internal fun LanguagePicker(
             .selectableGroup()
             .testTag("language-list")
         ) {
-          items(entries, key = { it.key }) { (code, name) ->
+          items(entries, key = { it.key }) { [code, name] ->
             Row(
               Modifier
                 .fillMaxWidth()

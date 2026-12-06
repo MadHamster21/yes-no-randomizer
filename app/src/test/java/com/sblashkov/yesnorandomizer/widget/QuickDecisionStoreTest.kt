@@ -78,9 +78,9 @@ class QuickDecisionStoreTest {
     assertEquals(2L, state.revision)
 
     // Resetting an already-empty state does not flip the slot or revision again.
-    val idempotent = QuickDecisionEngine.reset(state)
-    assertEquals(0, idempotent.displayedSlot)
-    assertEquals(2L, idempotent.revision)
+    (val displayedSlot, val revision) = QuickDecisionEngine.reset(state)
+    assertEquals(0, displayedSlot)
+    assertEquals(2L, revision)
   }
 
   @Test
@@ -88,11 +88,14 @@ class QuickDecisionStoreTest {
     val yesNoRolled = QuickDecisionEngine.rollNext(QuickDecisionState(), MODE_YES_NO) { true }
     assertEquals(1, yesNoRolled.rollCount)
 
-    val customModeFirstRoll = QuickDecisionEngine.rollNext(yesNoRolled, "custom_die") { false }
-    assertEquals("custom_die", customModeFirstRoll.modeId)
-    assertEquals(1, customModeFirstRoll.rollCount)
-    assertEquals(0, customModeFirstRoll.yesCount)
-    assertEquals(1, customModeFirstRoll.noCount)
+    (val modeId, val rollCount, val yesCount, val noCount) = QuickDecisionEngine.rollNext(
+      yesNoRolled,
+      "custom_die"
+    ) { false }
+    assertEquals("custom_die", modeId)
+    assertEquals(1, rollCount)
+    assertEquals(0, yesCount)
+    assertEquals(1, noCount)
   }
 
   @Test

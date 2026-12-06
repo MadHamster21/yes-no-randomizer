@@ -179,7 +179,7 @@ class DecisionContinuityTest {
     fun setNightMode(mode: String) {
       val descriptor = InstrumentationRegistry.getInstrumentation().uiAutomation
         .executeShellCommand("cmd uimode night $mode")
-      ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() }
+      val _ = ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() }
     }
     try {
       for (night in listOf("yes", "no")) {

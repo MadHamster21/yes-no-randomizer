@@ -46,17 +46,17 @@ class AdaptiveLayoutTest {
         bounds.top.value >= safe.top.value - 1 && bounds.bottom.value <= safe.bottom.value + 1
       )
     }
-    val form = compose.onNodeWithTag("decision-form").getUnclippedBoundsInRoot()
+    (val left, val right) = compose.onNodeWithTag("decision-form").getUnclippedBoundsInRoot()
     assertTrue(
       "The tablet form must not stretch wider than 480 dp",
-      (form.right - form.left).value <= 481
+      (right - left).value <= 481
     )
     val width = safe.right - safe.left
     val height = safe.bottom - safe.top
     if (width.value >= 600 && width > height) {
       compose.onNodeWithTag("wide-decision-layout").assertExists()
       val dice = compose.onNodeWithTag("answer-dice").getUnclippedBoundsInRoot()
-      assertTrue("Landscape form and answer must sit side by side", form.right <= dice.left)
+      assertTrue("Landscape form and answer must sit side by side", right <= dice.left)
     }
   }
 }

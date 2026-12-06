@@ -169,7 +169,7 @@ class DiceGestureTest {
       1f to 0f, -1f to 0f, 0f to 1f, 0f to -1f,
       1f to 1f, -1f to 1f, 1f to -1f, -1f to -1f
     )
-    for ((x, y) in directions) {
+    for ([x, y] in directions) {
       compose.runOnIdle { dice.rollTo(R.string.no_value, animate = false) }
       compose.onNodeWithTag("gesture-dice").performTouchInput {
         down(center)

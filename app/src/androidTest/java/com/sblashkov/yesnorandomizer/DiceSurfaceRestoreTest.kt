@@ -61,7 +61,7 @@ class DiceSurfaceRestoreTest {
     }
 
     fun shell(command: String) {
-      ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
+      val _ = ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
         .use { it.readBytes() }
     }
 
@@ -146,9 +146,9 @@ class DiceSurfaceRestoreTest {
                   bounds.left + 8 to bounds.top + 8, bounds.right - 8 to bounds.top + 8,
                   bounds.left + 8 to bounds.bottom - 8, bounds.right - 8 to bounds.bottom - 8
                 )
-                if (outside.all { (x, y) -> matches(bitmap.getPixel(x, y), expected) }) {
+                if (outside.all { [x, y] -> matches(bitmap.getPixel(x, y), expected) }) {
                   visibleFrames++
-                  if (inside.any { (x, y) -> !matches(bitmap.getPixel(x, y), expected) }) {
+                  if (inside.any { [x, y] -> !matches(bitmap.getPixel(x, y), expected) }) {
                     mismatchedFrames++
                     val file = File(context.getExternalFilesDir(null), "$theme-restore-$cycle.png")
                     file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -223,7 +223,7 @@ class DiceSurfaceRestoreTest {
               }
               assertTrue(
                 "$theme dice perimeter is visible at scale $scale",
-                edge.all { (x, y) -> matches(bitmap.getPixel(x, y), expected) })
+                edge.all { [x, y] -> matches(bitmap.getPixel(x, y), expected) })
             } finally {
               bitmap.recycle()
             }

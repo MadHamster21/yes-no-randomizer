@@ -8,7 +8,14 @@
     android:baselineAligned="false"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="8dp">
+    android:paddingStart="8dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="2dp"
+    android:paddingBottom="6dp"
+    tools:layout_height="108dp"
+    tools:layout_marginStart="16dp"
+    tools:layout_marginTop="64dp"
+    tools:layout_width="240dp">
 
     <!-- Animated Hero Answer Card: takes full row height so YES/NO is never squashed -->
     <ViewFlipper
@@ -85,14 +92,14 @@
         android:textStyle="bold"
         tools:targetApi="26" />
 
-    <!-- Open App Button -->
+    <!-- Open App Button (48dp touch target, 18dp visual icon) -->
     <ImageButton
         android:id="@+id/widget_open_app"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/widget_open_app_label"
-        android:padding="4dp"
+        android:padding="15dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_open_in_new" />
 </LinearLayout>

@@ -15,7 +15,7 @@
     <color name="widget_yes_text">#FF93C5FD</color>
     <color name="widget_no_text">#FFFDA4AF</color>
     <color name="widget_neutral_text">#FF94A3B8</color>
-    <color name="widget_button_bg">#FF6366F1</color>
+    <color name="widget_button_bg">#FF4F46E5</color>
     <color name="widget_button_text">#FFFFFFFF</color>
     <color name="widget_prompt_bg">#FF1E293B</color>
 </resources>

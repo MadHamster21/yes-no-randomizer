@@ -351,35 +351,38 @@ class Cube(
   )
 
   init {
-    val mesh = createRoundedCubeMesh(vertices, texCoords)
-    vertexBuffer = ByteBuffer.allocateDirect(mesh.vertices.size * 4).run {
+    (val vertices, val normals, val texCoords, val indices) = createRoundedCubeMesh(
+      vertices,
+      texCoords
+    )
+    vertexBuffer = ByteBuffer.allocateDirect(vertices.size * 4).run {
       order(ByteOrder.nativeOrder())
       asFloatBuffer().apply {
-        put(mesh.vertices)
+        put(vertices)
         position(0)
       }
     }
 
-    normalBuffer = ByteBuffer.allocateDirect(mesh.normals.size * 4).run {
+    normalBuffer = ByteBuffer.allocateDirect(normals.size * 4).run {
       order(ByteOrder.nativeOrder())
       asFloatBuffer().apply {
-        put(mesh.normals)
+        put(normals)
         position(0)
       }
     }
 
-    texCoordBuffer = ByteBuffer.allocateDirect(mesh.texCoords.size * 4).run {
+    texCoordBuffer = ByteBuffer.allocateDirect(texCoords.size * 4).run {
       order(ByteOrder.nativeOrder())
       asFloatBuffer().apply {
-        put(mesh.texCoords)
+        put(texCoords)
         position(0)
       }
     }
 
-    indexBuffer = ByteBuffer.allocateDirect(mesh.indices.size * 2).run {
+    indexBuffer = ByteBuffer.allocateDirect(indices.size * 2).run {
       order(ByteOrder.nativeOrder())
       asShortBuffer().apply {
-        put(mesh.indices)
+        put(indices)
         position(0)
       }
     }

@@ -32,12 +32,12 @@ internal class DiceSoundPlayer(context: Context) {
         )
         .build()
       pool.setOnLoadCompleteListener { loadedPool, sampleId, status ->
-        var playNow = false
-        synchronized(lock) {
+        val playNow = synchronized(lock) {
           if (!closed && status == 0 && sampleId == soundId) {
             loaded = true
-            playNow = pendingPlay
-            pendingPlay = false
+            pendingPlay.also { pendingPlay = false }
+          } else {
+            false
           }
         }
         if (playNow) {

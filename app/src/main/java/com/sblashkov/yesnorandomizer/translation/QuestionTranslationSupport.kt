@@ -135,7 +135,7 @@ internal fun QuestionTranslationSupport(
       }
     } else if (messageText != null) {
       TranslationAction(
-        stringResource(R.string.translation_retry), "retry-translation", onRetry
+        stringResource(R.string.translation_retry), onRetry
       ) {
         Icon(
           painterResource(R.drawable.ic_retry_translation),
@@ -219,7 +219,6 @@ internal fun QuestionTranslationDownloadDialog(onDownload: () -> Unit, onDecline
 @Composable
 private fun TranslationAction(
   label: String,
-  tag: String,
   onClick: () -> Unit,
   icon: @Composable () -> Unit
 ) {
@@ -231,7 +230,7 @@ private fun TranslationAction(
     IconButton(
       onClick = onClick, modifier = Modifier
         .size(48.dp)
-        .testTag(tag), content = icon
+        .testTag("retry-translation"), content = icon
     )
   }
 }

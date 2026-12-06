@@ -130,7 +130,7 @@ class DecisionWidgetTest {
         Triple(180, 190, SizeTier.MEDIUM)   // 2x2 standard card
       )
 
-      for ((widthDp, heightDp, expectedTier) in cases) {
+      for ([widthDp, heightDp, expectedTier] in cases) {
         val resolved = DecisionAppWidgetProvider.resolveSizeTier(widthDp, heightDp)
         assertEquals(expectedTier, resolved)
 
@@ -316,45 +316,49 @@ class DecisionWidgetTest {
     val localized = appContext.localizedAppContext()
 
     // Idle without question
-    val idleEmpty = DecisionTileService.resolveTilePresentation(
+    (val isActive, val iconAnswerText, val label, val subtitle) = DecisionTileService.resolveTilePresentation(
       localized,
       QuickDecisionState(),
       ""
     )
-    assertFalse(idleEmpty.isActive)
-    assertNull(idleEmpty.iconAnswerText)
-    assertEquals("Yes / No", idleEmpty.label)
-    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), idleEmpty.subtitle)
+    assertFalse(isActive)
+    assertNull(iconAnswerText)
+    assertEquals("Yes / No", label)
+    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), subtitle)
 
     // Idle with question (normalizes newlines to single line)
-    val idleQuestion = DecisionTileService.resolveTilePresentation(
+    (val label1 = label, val subtitle1 = subtitle) = DecisionTileService.resolveTilePresentation(
       localized,
       QuickDecisionState(),
       "  Order\nsushi tonight?  "
     )
-    assertEquals("Order sushi tonight?", idleQuestion.label)
-    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), idleQuestion.subtitle)
+    assertEquals("Order sushi tonight?", label1)
+    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), subtitle1)
 
     // Rolled (2 Yes, 1 No) without question -> left icon has NO, right side shows app name + tally
     var rolled = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
     rolled = QuickDecisionEngine.rollNext(rolled) { true }
     rolled = QuickDecisionEngine.rollNext(rolled) { false }
 
-    val rolledEmpty = DecisionTileService.resolveTilePresentation(localized, rolled, "")
-    assertTrue(rolledEmpty.isActive)
-    assertEquals("NO", rolledEmpty.iconAnswerText)
-    assertEquals(localized.getString(R.string.app_name), rolledEmpty.label)
-    assertEquals("2 Yes · 1 No", rolledEmpty.subtitle)
+    (val isActive1 = isActive, val iconAnswerText1 = iconAnswerText, val label2 = label, val subtitle2 = subtitle) = DecisionTileService.resolveTilePresentation(
+      localized,
+      rolled,
+      ""
+    )
+    assertTrue(isActive1)
+    assertEquals("NO", iconAnswerText1)
+    assertEquals(localized.getString(R.string.app_name), label2)
+    assertEquals("2 Yes · 1 No", subtitle2)
 
     // Rolled with question -> left icon has NO, right side shows question + tally
-    val rolledWithQuestion = DecisionTileService.resolveTilePresentation(
+    (val isActive2 = isActive, val iconAnswerText2 = iconAnswerText, val label3 = label, val subtitle3 = subtitle) = DecisionTileService.resolveTilePresentation(
       localized,
       rolled,
       "Order sushi tonight?"
     )
-    assertTrue(rolledWithQuestion.isActive)
-    assertEquals("NO", rolledWithQuestion.iconAnswerText)
-    assertEquals("Order sushi tonight?", rolledWithQuestion.label)
-    assertEquals("2 Yes · 1 No", rolledWithQuestion.subtitle)
+    assertTrue(isActive2)
+    assertEquals("NO", iconAnswerText2)
+    assertEquals("Order sushi tonight?", label3)
+    assertEquals("2 Yes · 1 No", subtitle3)
   }
 }

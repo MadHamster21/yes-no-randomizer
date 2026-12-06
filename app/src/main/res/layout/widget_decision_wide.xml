@@ -7,7 +7,13 @@
     android:background="@drawable/widget_surface_bg"
     android:baselineAligned="false"
     android:orientation="horizontal"
-    android:padding="12dp">
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="12dp"
+    tools:layout_height="200dp"
+    tools:layout_marginHorizontal="16dp"
+    tools:layout_marginTop="64dp">
 
     <!-- Left Column: Title, Ask-a-Question launcher, and Session Tally + Reset -->
     <RelativeLayout
@@ -24,13 +30,13 @@
 
             <ImageButton
                 android:id="@+id/widget_open_app"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/widget_open_app_label"
-                android:padding="4dp"
+                android:padding="15dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_open_in_new" />
 
@@ -70,7 +76,7 @@
                 android:paddingEnd="4dp"
                 android:paddingBottom="2dp"
                 android:text="@string/widget_reset_label"
-                android:textColor="@color/widget_button_bg"
+                android:textColor="@color/widget_yes_text"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -89,14 +95,14 @@
                 android:textSize="11sp" />
         </RelativeLayout>
 
-        <!-- Tappable Question Prompt Bar (opens app focused on the question field) -->
+        <!-- Tappable Question Prompt Bar (opens floating question dialog over home screen) -->
         <TextView
             android:id="@+id/widget_question_hint"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_above="@id/widget_tally_row"
             android:layout_below="@id/widget_header_row"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="2dp"
             android:layout_marginBottom="6dp"
             android:background="@drawable/widget_prompt_field_bg"
             android:ellipsize="end"

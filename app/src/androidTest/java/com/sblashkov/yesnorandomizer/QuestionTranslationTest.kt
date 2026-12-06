@@ -21,6 +21,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.milliseconds
 
 @RunWith(AndroidJUnit4::class)
 class QuestionTranslationTest {
@@ -59,13 +60,13 @@ class QuestionTranslationTest {
   @Test
   fun sameLanguageSkipsTranslationAndModelDownloads() = runBlocking {
     val context = InstrumentationRegistry.getInstrumentation().targetContext
-    val result = withTimeout(30_000) {
+    (val text, val translated) = withTimeout(30_000.milliseconds) {
       MlKitQuestionTranslator(context).translate(mixedQuestion, "ru") {
         fail("A matching detected language must not download translation models")
       }
     }
-    assertEquals(mixedQuestion, result.text)
-    assertFalse(result.translated)
+    assertEquals(mixedQuestion, text)
+    assertFalse(translated)
   }
 
   @Test
@@ -94,15 +95,15 @@ class QuestionTranslationTest {
         .getString("translationModels") == "true"
     )
     val context = InstrumentationRegistry.getInstrumentation().targetContext
-    val result = withTimeout(180_000) {
+    (val text, val sourceLanguage, val translated) = withTimeout(180_000.milliseconds) {
       MlKitQuestionTranslator(context).translate(mixedQuestion, "en", allowModelDownload = true) {}
     }
-    assertTrue(result.translated)
-    assertEquals("ru", result.sourceLanguage)
+    assertTrue(translated)
+    assertEquals("ru", sourceLanguage)
     // Google's model can normalize capitalization; do not rewrite its result.
-    assertTrue(result.text, result.text.contains("USB", ignoreCase = true))
-    assertTrue(result.text, result.text.contains("API", ignoreCase = true))
-    assertNotEquals(mixedQuestion, result.text)
+    assertTrue(text, text.contains("USB", ignoreCase = true))
+    assertTrue(text, text.contains("API", ignoreCase = true))
+    assertNotEquals(mixedQuestion, text)
   }
 
   @Test
@@ -124,11 +125,16 @@ class QuestionTranslationTest {
         "API"
       )
     )
-    for ((question, terms) in samples) {
-      val result =
-        withTimeout(180_000) { translator.translate(question, "en", allowModelDownload = true) {} }
-      assertTrue(result.translated)
-      for (term in terms) assertTrue(result.text, result.text.contains(term))
+    for ([question, terms] in samples) {
+      (val text, val translated) = withTimeout(180_000.milliseconds) {
+        translator.translate(
+          question,
+          "en",
+          allowModelDownload = true
+        ) {}
+      }
+      assertTrue(translated)
+      for (term in terms) assertTrue(text, text.contains(term))
     }
   }
 }

@@ -121,7 +121,7 @@ internal fun SettingsDialog(
           color = MaterialTheme.colorScheme.primary
         )
         Column(modifier = Modifier.selectableGroup()) {
-          for ((speed, labelRes) in speedOptions) {
+          for ([speed, labelRes] in speedOptions) {
             val selected = settings.rollSpeed == speed
             Row(
               modifier = Modifier

@@ -39,10 +39,8 @@ internal class MlKitQuestionTranslator(context: Context) : QuestionTranslator {
 
   override suspend fun identifyLanguage(text: String): String? {
     val identifier = LanguageIdentification.getClient()
-    val identified = try {
+    val identified = identifier.use { identifier ->
       identifier.identifyLanguage(text).awaitResult()
-    } finally {
-      identifier.close()
     }
     // Do not guess the source from the UI language, especially for mixed text.
     return TranslateLanguage.fromLanguageTag(identified)
@@ -81,7 +79,7 @@ internal class MlKitQuestionTranslator(context: Context) : QuestionTranslator {
         .setTargetLanguage(target)
         .build()
     )
-    try {
+    translator.use { translator ->
       if (needsDownload) downloading()
       translator.downloadModelIfNeeded(DownloadConditions.Builder().requireWifi().build())
         .awaitResult()
@@ -91,8 +89,6 @@ internal class MlKitQuestionTranslator(context: Context) : QuestionTranslator {
         throw QuestionTranslationException(QuestionTranslationStatus.Unavailable)
       }
       return QuestionTranslationResult(translated, source, translated != text)
-    } finally {
-      translator.close()
     }
   }
 

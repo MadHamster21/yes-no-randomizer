@@ -83,8 +83,8 @@ class SettingsDialogTest {
 
     for (tag in listOf("add-widget", "send-feedback", "privacy-policy", "more-apps")) {
       val node = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
-      val bounds = node.getUnclippedBoundsInRoot()
-      assertTrue("$tag height must be at least 48 dp", (bounds.bottom - bounds.top).value >= 47.9f)
+      (val top, val bottom) = node.getUnclippedBoundsInRoot()
+      assertTrue("$tag height must be at least 48 dp", (bottom - top).value >= 47.9f)
     }
     compose.onNodeWithTag("settings-version")
       .performScrollTo()

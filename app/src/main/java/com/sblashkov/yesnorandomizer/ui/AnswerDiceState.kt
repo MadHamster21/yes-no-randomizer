@@ -87,8 +87,8 @@ class AnswerDiceState internal constructor(
     val generation = cancelMotion()
     pendingFace = target
     isRolling = true
-    // Button outcomes are selected in advance, preserving the existing saved-
-    // state contract. Gesture outcomes are committed only after they land.
+    // Button outcomes are selected in advance, preserving the existing saved-state contract.
+    // Gesture outcomes are committed only after they land.
     answer = selectedAnswer
     if (!animate || durationMillis <= 0) {
       finish(target, feedback = animate)

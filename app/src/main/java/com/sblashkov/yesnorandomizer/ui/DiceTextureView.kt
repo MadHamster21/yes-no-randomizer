@@ -1,11 +1,13 @@
 package com.sblashkov.yesnorandomizer.ui
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.SurfaceTexture
 import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.os.Handler
 import android.os.HandlerThread
+import android.util.AttributeSet
 import android.view.TextureView
 
 /** Compose the GL result inside the app window, avoiding SurfaceView resize seams. */
@@ -15,8 +17,28 @@ class DiceTextureView(
   initialRotationX: Float = 0f,
   initialRotationY: Float = 0f,
   initialOrientation: FloatArray? = null,
-  initialLabels: DiceLabels = DiceLabels.from(context)
-) : TextureView(context), TextureView.SurfaceTextureListener {
+  initialLabels: DiceLabels = DiceLabels.from(context),
+  attrs: AttributeSet? = null,
+  defStyleAttr: Int = 0
+) : TextureView(context, attrs, defStyleAttr), TextureView.SurfaceTextureListener {
+
+  @JvmOverloads
+  constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+  ) : this(
+    context = context,
+    initialColors = DiceColors(
+      background = Color.WHITE,
+      yesColor = Color.BLUE,
+      onYesColor = Color.WHITE,
+      noColor = Color.RED,
+      onNoColor = Color.WHITE
+    ),
+    attrs = attrs,
+    defStyleAttr = defStyleAttr
+  )
   private val thread = HandlerThread("AnswerDiceGL").apply { start() }
   private val handler = Handler(thread.looper)
   private val renderer = DiceRenderer(
@@ -86,7 +108,7 @@ class DiceTextureView(
       releaseEgl()
     }
     // If still attached, onSurfaceTextureDestroyed finishes texture ownership
-    // before quitting. Otherwise all pending cleanup can drain immediately.
+    // before quitting. Otherwise, all pending cleanup can drain immediately.
     if (attachedTexture == null) thread.quitSafely()
   }
 

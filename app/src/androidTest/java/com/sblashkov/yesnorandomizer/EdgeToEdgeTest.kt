@@ -51,13 +51,14 @@ class EdgeToEdgeTest {
   @Test
   fun backgroundFillsWindowAndContentAvoidsSystemUi() {
     compose.waitForIdle()
-    val background = compose.onRoot().fetchSemanticsNode().boundsInWindow
+    (val left, val top, val right, val bottom) = compose.onRoot()
+      .fetchSemanticsNode().boundsInWindow
     compose.runOnIdle {
       val decor = compose.activity.window.decorView
-      assertEquals(0f, background.left, 1f)
-      assertEquals(0f, background.top, 1f)
-      assertEquals(decor.width.toFloat(), background.right, 1f)
-      assertEquals(decor.height.toFloat(), background.bottom, 1f)
+      assertEquals(0f, left, 1f)
+      assertEquals(0f, top, 1f)
+      assertEquals(decor.width.toFloat(), right, 1f)
+      assertEquals(decor.height.toFloat(), bottom, 1f)
     }
     assertContentAvoidsSystemUi()
   }
@@ -114,11 +115,11 @@ class EdgeToEdgeTest {
     // to catch up, then check actual window coordinates rather than fixed dp values.
     compose.waitUntil(timeoutMillis = 5_000) {
       val content = compose.onNodeWithTag("safe-content").fetchSemanticsNode().boundsInWindow
-      val safeBounds = safeWindowBounds()
-      content.left >= safeBounds.left - 1f &&
-          content.top >= safeBounds.top - 1f &&
-          content.right <= safeBounds.right + 1f &&
-          content.bottom <= safeBounds.bottom + 1f &&
+      (val left, val top, val right, val bottom) = safeWindowBounds()
+      content.left >= left - 1f &&
+          content.top >= top - 1f &&
+          content.right <= right + 1f &&
+          content.bottom <= bottom + 1f &&
           content.width > 0f && content.height > 0f
     }
     assertTrue("System bar insets must be available", safeWindowBounds().height > 0f)

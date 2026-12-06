@@ -64,7 +64,7 @@ class PinnedAnswerTest {
       Triple(true, R.string.yes_value, md_theme_dark_primary),
       Triple(true, R.string.no_value, md_theme_dark_tertiary)
     )
-    for ((darkTheme, result, color) in cases) {
+    for ([darkTheme, result, color] in cases) {
       compose.runOnIdle {
         dark.value = darkTheme
         answer.value = result

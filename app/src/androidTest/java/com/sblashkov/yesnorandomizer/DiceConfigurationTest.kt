@@ -62,7 +62,37 @@ class DiceConfigurationTest {
     val labels: DiceLabels,
     val colors: DiceColors,
     val orientation: FloatArray
-  )
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (javaClass != other?.javaClass) return false
+
+      other as RenderState
+
+      if (program != other.program) return false
+      if (texture != other.texture) return false
+      if (context != other.context) return false
+      if (cube != other.cube) return false
+      if (vertices != other.vertices) return false
+      if (labels != other.labels) return false
+      if (colors != other.colors) return false
+      if (!orientation.contentEquals(other.orientation)) return false
+
+      return true
+    }
+
+    override fun hashCode(): Int {
+      var result = program
+      result = 31 * result + texture
+      result = 31 * result + context.hashCode()
+      result = 31 * result + cube.hashCode()
+      result = 31 * result + vertices.hashCode()
+      result = 31 * result + labels.hashCode()
+      result = 31 * result + colors.hashCode()
+      result = 31 * result + orientation.contentHashCode()
+      return result
+    }
+  }
 
   private fun Any.field(name: String): Any =
     javaClass.getDeclaredField(name).apply { isAccessible = true }.get(this)!!

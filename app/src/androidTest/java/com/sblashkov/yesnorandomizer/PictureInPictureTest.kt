@@ -53,7 +53,7 @@ class PictureInPictureTest {
     val question = "Should I take a walk?"
     compose.onNode(hasSetTextAction()).performTextInput(question)
     // Commit TextField's edit before freezing frames and clearing its focus.
-    // Otherwise this test can discard the pending edit before PiP entry.
+    // Otherwise, this test can discard the pending edit before PiP entry.
     compose.waitForIdle()
     compose.onNode(hasSetTextAction()).assertTextEquals(
       compose.activity.getString(R.string.question_text_hint), question
@@ -170,7 +170,7 @@ class PictureInPictureTest {
       automation.serviceInfo = originalServiceInfo
       // Return from outside the paused app, as a launcher does. Starting an
       // activity from the PiP app itself is subject to background launch limits.
-      ParcelFileDescriptor.AutoCloseInputStream(
+      val _ = ParcelFileDescriptor.AutoCloseInputStream(
         automation.executeShellCommand(
           "am start -W --activity-reorder-to-front -n " +
               "${compose.activity.packageName}/${MainActivity::class.java.name}"
@@ -266,7 +266,7 @@ class PictureInPictureTest {
       automation.waitForIdle(750, 5000)
     } finally {
       automation.serviceInfo = original
-      ParcelFileDescriptor.AutoCloseInputStream(
+      val _ = ParcelFileDescriptor.AutoCloseInputStream(
         automation.executeShellCommand(
           "am start -W --activity-reorder-to-front -n $packageName/${MainActivity::class.java.name}"
         )

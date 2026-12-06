@@ -5,14 +5,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_compact_yes_bg"
-    android:padding="4dp">
+    android:padding="4dp"
+    tools:layout_height="96dp"
+    tools:layout_marginStart="16dp"
+    tools:layout_marginTop="64dp"
+    tools:layout_width="96dp">
 
     <ViewFlipper
         android:id="@+id/widget_answer_flipper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/widget_roll_badge"
         android:layout_alignWithParentIfMissing="true"
+        android:layout_above="@+id/widget_roll_badge"
         android:clipChildren="true"
         android:clipToPadding="true"
         android:inAnimation="@anim/widget_answer_in"

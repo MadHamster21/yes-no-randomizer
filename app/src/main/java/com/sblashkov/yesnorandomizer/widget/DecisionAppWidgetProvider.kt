@@ -373,8 +373,10 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       when (accent) {
         DecisionAccent.PRIMARY ->
           if (compact) R.drawable.widget_compact_yes_bg else R.drawable.widget_hero_yes_bg
+
         DecisionAccent.TERTIARY ->
           if (compact) R.drawable.widget_compact_no_bg else R.drawable.widget_hero_no_bg
+
         DecisionAccent.NEUTRAL ->
           if (compact) R.drawable.widget_compact_neutral_bg else R.drawable.widget_hero_neutral_bg
       }

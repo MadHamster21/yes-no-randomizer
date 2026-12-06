@@ -8,49 +8,59 @@
 
     <!-- Marser Labs emblem (matches marserlabs.com favicon.svg) -->
     <group
-        android:translateX="23.06"
-        android:translateY="27.00"
         android:scaleX="0.406250"
-        android:scaleY="0.406250">
+        android:scaleY="0.406250"
+        android:translateX="23.06"
+        android:translateY="27.00">
         <path
             android:pathData="M15,3 L49,3 L61,15 L61,49 L49,61 L15,61 L3,49 L3,15 Z"
-            android:strokeColor="#FF9333EA"
-            android:strokeWidth="2.5">
+            android:strokeWidth="2.5"
+            android:strokeColor="#FF9333EA">
             <aapt:attr name="android:fillColor">
                 <gradient
-                    android:startX="6"
-                    android:startY="6"
                     android:endX="58"
                     android:endY="58"
+                    android:startX="6"
+                    android:startY="6"
                     android:type="linear">
-                    <item android:offset="0" android:color="#FF241145" />
-                    <item android:offset="1" android:color="#FF0D0818" />
+                    <item
+                        android:color="#FF241145"
+                        android:offset="0" />
+                    <item
+                        android:color="#FF0D0818"
+                        android:offset="1" />
                 </gradient>
             </aapt:attr>
         </path>
         <path
             android:pathData="M23,20 L11,32 L23,44"
-            android:strokeColor="#FFD8B4FE"
             android:strokeWidth="5"
+            android:strokeColor="#FFD8B4FE"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
         <path
             android:pathData="M41,20 L53,32 L41,44"
-            android:strokeColor="#FF9333EA"
             android:strokeWidth="5"
+            android:strokeColor="#FF9333EA"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
         <path android:pathData="M32,19 L40,32 L32,45 L24,32 Z">
             <aapt:attr name="android:fillColor">
                 <gradient
-                    android:startX="24"
-                    android:startY="18"
                     android:endX="40"
                     android:endY="46"
+                    android:startX="24"
+                    android:startY="18"
                     android:type="linear">
-                    <item android:offset="0" android:color="#FFE9D5FF" />
-                    <item android:offset="0.6" android:color="#FFA855F7" />
-                    <item android:offset="1" android:color="#FF6D28D9" />
+                    <item
+                        android:color="#FFE9D5FF"
+                        android:offset="0" />
+                    <item
+                        android:color="#FFA855F7"
+                        android:offset="0.6" />
+                    <item
+                        android:color="#FF6D28D9"
+                        android:offset="1" />
                 </gradient>
             </aapt:attr>
         </path>

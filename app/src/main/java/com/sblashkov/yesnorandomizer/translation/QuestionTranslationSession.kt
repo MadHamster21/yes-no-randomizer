@@ -57,8 +57,8 @@ internal class QuestionTranslationSession(
     generation++
     if (snapshot.original.isBlank()) return null
     val language = translationLanguage(target)
-    cache[language]?.let {
-      snapshot = snapshot.copy(text = it.text, translated = it.translated)
+    cache[language]?.let { (val text, val translated) ->
+      snapshot = snapshot.copy(text = text, translated = translated)
       return null
     }
     return QuestionTranslationRequest(generation, snapshot.original, language)

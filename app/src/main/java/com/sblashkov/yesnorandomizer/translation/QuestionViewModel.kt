@@ -18,6 +18,7 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlin.time.Duration.Companion.milliseconds
 
 internal data class QuestionUiState(
   val question: QuestionSnapshot,
@@ -35,7 +36,8 @@ internal class QuestionViewModel @JvmOverloads constructor(
     application.getSharedPreferences("question_translation", Context.MODE_PRIVATE)
   private val quickStore = QuickDecisionStore(application)
   private var lastSyncedQuestionRevision = quickStore.readQuestionRevision()
-  private val initialPersistedQuestion = savedState.get<String>(TEXT) ?: quickStore.readSharedQuestion()
+  private val initialPersistedQuestion =
+    savedState.get<String>(TEXT) ?: quickStore.readSharedQuestion()
   private val session = QuestionTranslationSession(
     QuestionSnapshot(
       text = initialPersistedQuestion,
@@ -112,7 +114,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     publish(QuestionTranslationStatus.Translating, syncToWidgets = false)
     job = viewModelScope.launch {
       try {
-        val result = withTimeout(120_000) {
+        val result = withTimeout(120_000.milliseconds) {
           translator.translate(
             request.original, request.targetLanguage,
             allowModelDownload = preferences.getBoolean(DOWNLOAD_ALLOWED, false),
@@ -181,8 +183,9 @@ internal class QuestionViewModel @JvmOverloads constructor(
     val serial = requestSerial
     detectionJob = viewModelScope.launch {
       try {
-        delay(500)
-        val source = withTimeout(30_000) { translator.identifyLanguage(request.original) }
+        delay(500.milliseconds)
+        val source =
+          withTimeout(30_000.milliseconds) { translator.identifyLanguage(request.original) }
         if (source != null && serial == requestSerial && session.identifySource(request, source)) {
           publish(state.status, syncToWidgets = false)
         }

@@ -50,22 +50,26 @@ class DecisionTileService : TileService() {
   private fun renderTile(state: QuickDecisionState, sharedQuestion: String) {
     val tile = qsTile ?: return
     val localized = localizedAppContext()
-    val presentation = resolveTilePresentation(localized, state, sharedQuestion)
+    (val isActive, val iconAnswerText, val label, val subtitle, val legacySingleLineLabel, val contentDescription) = resolveTilePresentation(
+      localized,
+      state,
+      sharedQuestion
+    )
 
-    tile.state = if (presentation.isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-    tile.icon = if (presentation.iconAnswerText != null) {
-      Icon.createWithBitmap(createAnswerTileBitmap(presentation.iconAnswerText, state.rollCount))
+    tile.state = if (isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+    tile.icon = if (iconAnswerText != null) {
+      Icon.createWithBitmap(createAnswerTileBitmap(iconAnswerText, state.rollCount))
     } else {
       Icon.createWithResource(this, R.drawable.ic_qs_dice)
     }
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      tile.label = presentation.label
-      tile.subtitle = presentation.subtitle
+      tile.label = label
+      tile.subtitle = subtitle
     } else {
-      tile.label = presentation.legacySingleLineLabel
+      tile.label = legacySingleLineLabel
     }
-    tile.contentDescription = presentation.contentDescription
+    tile.contentDescription = contentDescription
 
     tile.updateTile()
   }

@@ -577,12 +577,12 @@ class MainActivity : ComponentActivity() {
             diceModifier = Modifier
               .testTag("answer-dice")
               .onGloballyPositioned { coordinates ->
-                val bounds = coordinates.boundsInWindow()
+                (val left, val top, val right, val bottom) = coordinates.boundsInWindow()
                 answerBounds = Rect(
-                  bounds.left.toInt(),
-                  bounds.top.toInt(),
-                  bounds.right.toInt(),
-                  bounds.bottom.toInt()
+                  left.toInt(),
+                  top.toInt(),
+                  right.toInt(),
+                  bottom.toInt()
                 )
               }
           ) {
@@ -749,7 +749,7 @@ internal fun PinnedAnswer(
                 slideOutVertically(animationSpec = tween(180)) { height -> -height / 3 })
       },
       label = "pinned-answer-change"
-    ) { (answerResource, _) ->
+    ) { [answerResource, _] ->
       Text(
         text = stringResource(answerResource),
         style = MaterialTheme.typography.headlineLarge,

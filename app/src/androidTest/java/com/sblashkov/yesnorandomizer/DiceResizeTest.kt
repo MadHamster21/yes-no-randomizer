@@ -55,7 +55,7 @@ class DiceResizeTest {
     }
     // No roll/color update can repair a stale frame: exercise the same idle
     // rendering path used when the IME changes the available window height.
-    for ((step, nextSize) in listOf(
+    for ([step, nextSize] in listOf(
       160,
       300,
       160,

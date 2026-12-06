@@ -58,7 +58,7 @@ internal data class DiceOrientation(
   fun dragged(horizontalDegrees: Float, verticalDegrees: Float): DiceOrientation {
     val angle = hypot(horizontalDegrees, verticalDegrees)
     if (angle == 0f) return this
-    val screenTurn = axisAngle(-verticalDegrees / angle, horizontalDegrees / angle, 0f, angle)
+    val screenTurn = axisAngle(-verticalDegrees / angle, horizontalDegrees / angle, angle)
     // The renderer applies the resting tilt afterward; undo it around each turn
     // so dragging still follows screen axes after arbitrary circular gestures.
     return RESTING_TILT.inverse() * screenTurn * RESTING_TILT * this
@@ -107,12 +107,12 @@ internal data class DiceOrientation(
 
   companion object {
     fun fromEuler(x: Float, y: Float): DiceOrientation =
-      axisAngle(1f, 0f, 0f, x) * axisAngle(0f, 1f, 0f, y)
+      axisAngle(1f, 0f, x) * axisAngle(0f, 1f, y)
 
-    private fun axisAngle(x: Float, y: Float, z: Float, degrees: Float): DiceOrientation {
+    private fun axisAngle(x: Float, y: Float, degrees: Float): DiceOrientation {
       val halfAngle = Math.toRadians(degrees.toDouble()).toFloat() / 2f
       val sine = sin(halfAngle)
-      return DiceOrientation(x * sine, y * sine, z * sine, cos(halfAngle))
+      return DiceOrientation(x * sine, y * sine, 0f, cos(halfAngle))
     }
 
     val RESTING_TILT = fromEuler(15f, -15f)

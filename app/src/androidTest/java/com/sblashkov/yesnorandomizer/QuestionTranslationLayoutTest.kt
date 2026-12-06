@@ -115,7 +115,7 @@ class QuestionTranslationLayoutTest {
     assertEquals(18, languages.size)
     val configurations = languages.map { it to 1f } +
         listOf("ar" to 1.5f, "de" to 1.5f, "ru" to 1.5f)
-    for ((locale, scale) in configurations) {
+    for ([locale, scale] in configurations) {
       compose.runOnIdle {
         language.value = locale
         fontScale.value = scale
@@ -130,11 +130,11 @@ class QuestionTranslationLayoutTest {
             baseline.getValue(tag), compose.onNodeWithTag(tag).getUnclippedBoundsInRoot()
           )
         }
-        val toolbar =
-          compose.onNodeWithTag("question-translation-support").getUnclippedBoundsInRoot()
+        (val top, val bottom) = compose.onNodeWithTag("question-translation-support")
+          .getUnclippedBoundsInRoot()
         assertEquals(
           48f,
-          (toolbar.bottom - toolbar.top).value,
+          (bottom - top).value,
           0.1f
         )
       }
@@ -175,8 +175,9 @@ class QuestionTranslationLayoutTest {
     compose.onNodeWithText(closeLabel).performClick()
     compose.onNodeWithTag("show-original-question").performClick()
     compose.runOnIdle { assertEquals(1, restores) }
-    val target = compose.onNodeWithTag("show-original-question").getUnclippedBoundsInRoot()
-    assertTrue((target.right - target.left).value >= 48f)
-    assertEquals(48f, (target.bottom - target.top).value, 0.1f)
+    (val left, val top, val right, val bottom) = compose.onNodeWithTag("show-original-question")
+      .getUnclippedBoundsInRoot()
+    assertTrue((right - left).value >= 48f)
+    assertEquals(48f, (bottom - top).value, 0.1f)
   }
 }

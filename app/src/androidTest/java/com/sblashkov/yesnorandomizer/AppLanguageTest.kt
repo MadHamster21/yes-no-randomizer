@@ -34,7 +34,7 @@ class AppLanguageTest {
       "en-GB", "es-ES", "fr-CA", "ar-EG", "es-419", "de-AT", "hi-IN", "id-ID", "it-CH",
       "ja-JP", "ko-KR", "pl-PL", "pt-BR", "ru-RU", "th-TH", "tr-TR", "vi-VN", "zh-Hans-SG"
     )
-    supportedLanguages.zip(regionalPreferences).forEach { (expected, preference) ->
+    supportedLanguages.zip(regionalPreferences).forEach { [expected, preference] ->
       assertEquals(preference, expected, language(preference))
     }
   }

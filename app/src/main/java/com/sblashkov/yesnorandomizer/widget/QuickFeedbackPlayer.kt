@@ -23,15 +23,15 @@ internal object QuickFeedbackPlayer {
    */
   fun playRollFeedback(context: Context): Boolean {
     val appContext = context.applicationContext
-    val settings = appContext
+    (val soundEnabled, val hapticsEnabled) = appContext
       .getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE)
       .readAppSettings()
 
-    if (settings.hapticsEnabled) {
+    if (hapticsEnabled) {
       triggerHaptic(appContext)
     }
 
-    if (!settings.soundEnabled) return false
+    if (!soundEnabled) return false
     val player = synchronized(lock) {
       soundPlayer ?: DiceSoundPlayer(appContext).also { soundPlayer = it }
     }
@@ -53,9 +53,11 @@ internal object QuickFeedbackPlayer {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
           vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
         }
+
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
           vibrator.vibrate(VibrationEffect.createOneShot(18L, VibrationEffect.DEFAULT_AMPLITUDE))
         }
+
         else -> {
           @Suppress("DEPRECATION")
           vibrator.vibrate(18L)
