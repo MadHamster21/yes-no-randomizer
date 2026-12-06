@@ -279,6 +279,28 @@ class DecisionWidgetTest {
           .startsWith("#3 · ")
       )
 
+      // Rolling via Quick Settings while MainActivity stays RESUMED updates MainActivity live to #4
+      InstrumentationRegistry.getInstrumentation().runOnMainSync {
+        store.rollActiveMode { true }
+      }
+      compose.waitForIdle()
+      lateinit var expectedYes: String
+      scenario.onActivity { expectedYes = it.getString(R.string.yes_value) }
+      assertEquals(
+        expectedYes,
+        compose.onNodeWithTag("answer-dice")
+          .fetchSemanticsNode()
+          .config[SemanticsProperties.StateDescription]
+      )
+      assertTrue(
+        compose.onNodeWithTag("decision-tally-text")
+          .fetchSemanticsNode()
+          .config[SemanticsProperties.Text]
+          .single()
+          .text
+          .startsWith("#4 · ")
+      )
+
       // Tapping Reset inside MainActivity clears the tally everywhere
       compose.onNodeWithTag("decision-tally-reset").performClick()
       compose.waitForIdle()

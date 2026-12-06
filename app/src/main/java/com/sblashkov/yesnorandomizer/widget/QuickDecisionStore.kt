@@ -187,6 +187,14 @@ internal class QuickDecisionStore(context: Context) {
     return nextRevision
   }
 
+  fun registerChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
+    widgetPrefs.registerOnSharedPreferenceChangeListener(listener)
+  }
+
+  fun unregisterChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
+    widgetPrefs.unregisterOnSharedPreferenceChangeListener(listener)
+  }
+
   private fun migrateLegacyPerSurfaceSlotsIfNeeded(modeId: String) {
     val targetSlot = modeSlot(modeId)
     if (widgetPrefs.contains("${targetSlot}_rolls")) return

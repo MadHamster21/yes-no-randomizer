@@ -11,6 +11,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.content.res.Resources
@@ -233,6 +234,13 @@ class MainActivity : ComponentActivity() {
     resumeSyncSequence++
   }
 
+  override fun onWindowFocusChanged(hasFocus: Boolean) {
+    super.onWindowFocusChanged(hasFocus)
+    if (hasFocus) {
+      resumeSyncSequence++
+    }
+  }
+
   private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
     if (launchIntent == null) return
     val explicitOutcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME)
@@ -311,6 +319,17 @@ class MainActivity : ComponentActivity() {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
+
+    if (!isInPreview) {
+      DisposableEffect(Unit) {
+        val store = QuickDecisionStore(this@MainActivity)
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+          resumeSyncSequence++
+        }
+        store.registerChangeListener(listener)
+        onDispose { store.unregisterChangeListener(listener) }
+      }
+    }
 
     LaunchedEffect(resumeSyncSequence) {
       val explicitOutcome = pendingExplicitOutcome
