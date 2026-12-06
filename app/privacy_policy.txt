@@ -1,5 +1,5 @@
 PRIVACY POLICY — YES/NO RANDOMIZER
-Last updated: December 4, 2026
+Last updated: December 6, 2026
 
 Developer and contact
 
@@ -10,20 +10,23 @@ support@marserlabs.com).
 
 Questions, answers and local settings
 
-The app lets you enter a question and obtain a yes/no answer. The current
-question, its original or translated text, and the answer are held in the app
-and Android's saved state so the current interaction can survive supported
-screen, language and lifecycle changes. The app does not maintain a permanent
-question history or send questions or answers to a developer-operated server.
+The app lets you enter an optional question and obtain a yes/no answer in the
+app, a floating Picture-in-Picture window, a home-screen widget, or a Quick
+Settings tile. The active question, the latest answer, and running yes/no roll
+counts are stored locally in app preferences and Android's saved state (along
+with any in-session original or translated question state) so all app, widget,
+and Quick Settings entry points stay synchronized across screen, language, and
+device restarts until you edit or clear the question or tap Reset on the roll
+tally. The app does not maintain a multi-question log or send questions or
+answers to a developer-operated server.
 
 Language preferences, roll speed, sound-effects and haptic-feedback preferences,
-translation preferences, model-download choices, optional home-screen widget and
-Quick Settings tile roll state, and local usage counts (distinct active days,
-completed rolls, last prompted app version, and last prompted date used to
-decide whether to offer Google Play's rating prompt) are stored locally.
-Downloaded translation models are also stored on the device. The app has no
-account-registration or sign-in feature and no email-address entry field. It
-does not display advertisements.
+translation preferences, model-download choices, active decision mode, and local
+usage counts (distinct active days, completed rolls, last prompted app version,
+and last prompted date used to decide whether to offer Google Play's rating
+prompt) are also stored locally on the device, as are downloaded translation
+models. The app has no account-registration or sign-in feature and no
+email-address entry field. It does not display advertisements.
 
 On-device language identification and translation
 
@@ -70,6 +73,12 @@ identification may still run to determine whether to offer the Translate action.
 The app does not provide a separate SDK-telemetry opt-out. Agreeing to or
 declining a language-model download is not a general SDK-telemetry control.
 
+Optional Android surfaces (home-screen widgets, the Quick Settings tile, and
+Picture-in-Picture floating answers) read and update the same local question,
+answer, and tally preferences on your device. When haptic feedback is enabled,
+the app uses Android's vibration permission (VIBRATE) solely to play short
+on-device haptic pulses when a decision lands.
+
 Android backup is enabled for eligible app data. Depending on your device and
 backup settings, Android may back up and restore eligible data. The developer
 does not receive those backups. Your keyboard, Android backup and external
@@ -77,11 +86,12 @@ browser are separate services governed by their own settings and policies.
 
 Retention and deletion
 
-Current question and answer state is retained for restoring the current
-interaction; its lifetime depends on Android's management of the app and task.
-Preferences and models remain locally until removed through app/device storage
-controls, app removal or system management. Android backup may restore eligible
-data during a later installation.
+The active question, latest answer, roll tally, preferences, and downloaded
+translation models remain stored locally on the device until you clear or reset
+them in the app or widget, clear the app's storage, or uninstall the app
+(subject to Android's backup/restore behavior). In-session translation state is
+also held in Android's saved state while the app task remains in memory. Android
+backup may restore eligible local preferences during a later installation.
 
 Clearing the app's storage or uninstalling it removes its local data, subject to
 Android's backup/restore behavior. Uninstalling stops future transmissions by

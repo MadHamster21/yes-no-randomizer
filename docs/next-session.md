@@ -1,16 +1,16 @@
 # Next session
 
-Originally saved October 23, 2026; updated December 5 for Phase 2 / release 3.8 (29).
+Originally saved October 23, 2026; updated December 6 for Phase 2 / release 3.8 (29).
 
 ## Active work — Phase 2 (`3.8` / versionCode `29`)
 
 `v3.7` (`aa461c5`) is tagged on `origin` and submitted to Google Play Publishing review. `main` is bumped to **3.8 (29)** for Phase 2:
 
-- **Completed — Phase 2.1 (Home Screen Widget & Quick Settings Tile):**
-  - Resizable 3-tier native animated **Home Screen Widget** (`1×1` Compact, `2×2` Standard default, `4×2` Wide with Ask-a-Question launcher + per-widget Yes/No tally & Reset) using `<ViewFlipper>` (`260 ms` in / `180 ms` out matching `PinnedAnswer` without ellipses, even across repeated identical outcomes), Light/Dark support, 18-locale sync, and background sound + `VIBRATE` haptics.
-  - **Quick Settings Tile** (`DecisionTileService`) with localized instant flip in the notification shade and long-press sync into `MainActivity`.
-  - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales.
-  - Mode-agnostic `QuickDecisionStore` / `QuickDecisionEngine` ready to reflect future modes (Custom 6-Face Die, Spin the Wheel, Coin Flip) and Phase 2.3 History/Fairness Stats.
+- **Completed — Phase 2.1 (Home Screen Widget, Quick Settings Tile & Global Sync):**
+  - Resizable 4-tier native animated **Home Screen Widget** (`1×1` Compact, `1×2` Single-Row, `2×2` Standard default, `4×2` Wide) using `<ViewFlipper>` (`260 ms` in / `180 ms` out matching `PinnedAnswer` without ellipses, even across repeated identical outcomes), WCAG AA Light/Dark contrast, `48dp` touch targets, 18-locale sync, floating home-screen question overlay (`WidgetQuestionActivity`), and background sound + `USAGE_NOTIFICATION` haptics (`VIBRATE`).
+  - Adaptive **Quick Settings Tile** (`DecisionTileService`) supporting both `1×1` compact/top-shelf mode (3D `1-2-3` die icon when idle, dynamic `YES/NO + #N` bitmap icon once rolled) and `1×2` wide mode (synced single-line question + `Yes · No` tally), with long-press opening `MainActivity`.
+  - **Real-time global per-mode sync + In-App Tally (`#Total · Yes · No` + `Reset`)** across Main App (including live `OnSharedPreferenceChangeListener` sync when pulling Quick Settings over the open app), Floating PiP, Home Screen Widgets, and Quick Settings Tile, surviving app kills and phone restarts until manually reset.
+  - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales, and updated [app/privacy_policy.txt](../app/privacy_policy.txt) to match `HEAD`.
 - **Remaining in Phase 2:**
   1. **Custom 6-Face 3D Die** (`Yes/No`, `Yes/No/Maybe`, custom 2–6 faces + weights).
   2. **Local Decision History + Fairness Stats + 1-Tap Shareable Result Card** (`yesno.apps.marserlabs.com` footer).
