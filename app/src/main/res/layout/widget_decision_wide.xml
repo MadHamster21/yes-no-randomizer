@@ -12,8 +12,9 @@
     android:paddingEnd="12dp"
     android:paddingBottom="12dp"
     tools:layout_height="200dp"
-    tools:layout_marginHorizontal="16dp"
-    tools:layout_marginTop="64dp">
+    tools:layout_marginStart="16dp"
+    tools:layout_marginTop="64dp"
+    tools:layout_width="340dp">
 
     <!-- Left Column: Title, Ask-a-Question launcher, and Session Tally + Reset -->
     <RelativeLayout
@@ -28,6 +29,20 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true">
 
+            <TextView
+                android:id="@+id/widget_mode_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@+id/widget_open_app"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textColor="@color/widget_on_surface"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
             <ImageButton
                 android:id="@+id/widget_open_app"
                 android:layout_width="48dp"
@@ -39,21 +54,26 @@
                 android:padding="15dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_open_in_new" />
-
-            <TextView
-                android:id="@+id/widget_mode_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@id/widget_open_app"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="@string/app_name"
-                android:textColor="@color/widget_on_surface"
-                android:textSize="12sp"
-                android:textStyle="bold" />
         </RelativeLayout>
+
+        <!-- Tappable Question Prompt Bar (opens floating question dialog over home screen) -->
+        <TextView
+            android:id="@+id/widget_question_hint"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/widget_tally_row"
+            android:layout_below="@id/widget_header_row"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/widget_prompt_field_bg"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/question_text_hint"
+            android:textColor="@color/widget_on_surface_variant"
+            android:textSize="12sp" />
 
         <!-- Tally + Reset Row -->
         <RelativeLayout
@@ -61,6 +81,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true">
+
+            <TextView
+                android:id="@+id/widget_tally_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@+id/widget_reset_tally"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_idle_hint"
+                android:textColor="@color/widget_on_surface_variant"
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/widget_reset_tally"
@@ -80,39 +113,7 @@
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/widget_tally_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@id/widget_reset_tally"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="@string/widget_idle_hint"
-                android:textColor="@color/widget_on_surface_variant"
-                android:textSize="11sp" />
         </RelativeLayout>
-
-        <!-- Tappable Question Prompt Bar (opens floating question dialog over home screen) -->
-        <TextView
-            android:id="@+id/widget_question_hint"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@id/widget_tally_row"
-            android:layout_below="@id/widget_header_row"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/widget_prompt_field_bg"
-            android:ellipsize="end"
-            android:gravity="center_vertical"
-            android:maxLines="2"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/question_text_hint"
-            android:textColor="@color/widget_on_surface_variant"
-            android:textSize="12sp" />
     </RelativeLayout>
 
     <!-- Right Column: Animated Hero Card + Decide! Button -->
@@ -121,27 +122,11 @@
         android:layout_height="match_parent"
         android:layout_weight="0.92">
 
-        <TextView
-            android:id="@+id/widget_decide_button"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:layout_alignParentBottom="true"
-            android:background="@drawable/widget_decide_button_bg"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="@string/decide_button_text"
-            android:textColor="@color/widget_button_text"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
         <ViewFlipper
             android:id="@+id/widget_answer_flipper"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@id/widget_decide_button"
+            android:layout_above="@+id/widget_decide_button"
             android:layout_alignParentTop="true"
             android:layout_marginBottom="8dp"
             android:background="@drawable/widget_hero_yes_bg"
@@ -187,5 +172,21 @@
                 android:textStyle="bold"
                 tools:targetApi="26" />
         </ViewFlipper>
+
+        <TextView
+            android:id="@+id/widget_decide_button"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/widget_decide_button_bg"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/decide_button_text"
+            android:textColor="@color/widget_button_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </RelativeLayout>
 </LinearLayout>
