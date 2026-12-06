@@ -59,6 +59,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -123,6 +124,7 @@ import com.sblashkov.yesnorandomizer.widget.EXTRA_FROM_WIDGET
 import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import java.util.Locale
 import kotlin.random.Random
@@ -132,9 +134,8 @@ class MainActivity : ComponentActivity() {
   private var isEnteringPictureInPicture by mutableStateOf(false)
   private var answerBounds: Rect? = null
   private var refreshActionBitmap: Bitmap? = null
-  private var launchCommandSequence by mutableIntStateOf(0)
-  private var pendingSyncOutcome: String? = null
-  private var pendingSyncQuestion: String? = null
+  private var resumeSyncSequence by mutableIntStateOf(0)
+  private var pendingExplicitOutcome: String? = null
   private var pendingFocusQuestion = false
 
   private fun supportsPictureInPicture(): Boolean =
@@ -223,55 +224,31 @@ class MainActivity : ComponentActivity() {
 
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
-    setIntent(intent)
     consumeExternalLaunchIntent(intent)
+    resumeSyncSequence++
   }
 
   override fun onResume() {
     super.onResume()
-    val pendingWidgetQuestion = QuickDecisionStore(this).consumePendingQuestionForApp()
-    if (pendingWidgetQuestion != null) {
-      pendingSyncQuestion = pendingWidgetQuestion
-      launchCommandSequence++
-    }
+    resumeSyncSequence++
   }
 
   private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
     if (launchIntent == null) return
-    val store = QuickDecisionStore(this)
-    val tileOutcome = if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
-      store.readQuickSettingsTile().outcomeKey
-    } else {
-      null
-    }
-    val fromQuickSurface = launchIntent.getBooleanExtra(EXTRA_FROM_WIDGET, false) ||
-        launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES
-    val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME) ?: tileOutcome
+    val explicitOutcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME)
     val focusQuestion = launchIntent.getBooleanExtra(EXTRA_FOCUS_QUESTION, false)
-    val pendingWidgetQuestion = store.consumePendingQuestionForApp()
-    val syncedQuestion = when {
-      fromQuickSurface -> {
-        store.acknowledgeAppQuestionSynced()
-        pendingWidgetQuestion ?: store.readSharedQuestion()
-      }
-      pendingWidgetQuestion != null -> pendingWidgetQuestion
-      else -> null
-    }
-    if (outcome == null && !focusQuestion && syncedQuestion == null) return
     launchIntent.removeExtra(EXTRA_FROM_WIDGET)
     launchIntent.removeExtra(EXTRA_SYNC_OUTCOME)
     launchIntent.removeExtra(EXTRA_FOCUS_QUESTION)
     if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
       launchIntent.action = null
     }
-    if (outcome != null) {
-      pendingSyncOutcome = outcome
+    if (explicitOutcome != null) {
+      pendingExplicitOutcome = explicitOutcome
     }
-    if (syncedQuestion != null) {
-      pendingSyncQuestion = syncedQuestion
+    if (focusQuestion) {
+      pendingFocusQuestion = true
     }
-    pendingFocusQuestion = focusQuestion
-    launchCommandSequence++
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
@@ -316,28 +293,45 @@ class MainActivity : ComponentActivity() {
     val questionModel = if (isInPreview) null else viewModel<QuestionViewModel>()
     val questionState = questionModel?.state
     val question = questionState?.question?.text ?: previewQuestion
-    val diceState = rememberAnswerDiceState()
+    val initialGlobal = remember {
+      if (isInPreview) QuickDecisionState()
+      else QuickDecisionStore(this@MainActivity).readActiveState()
+    }
+    val initialDiceAnswer = remember {
+      when (initialGlobal.outcomeKey) {
+        OUTCOME_YES -> R.string.yes_value
+        OUTCOME_NO -> R.string.no_value
+        else -> if (Random.nextBoolean()) R.string.yes_value else R.string.no_value
+      }
+    }
+    val diceState = rememberAnswerDiceState(initialAnswer = initialDiceAnswer)
+    var tallyState by remember { mutableStateOf(initialGlobal) }
+    var lastSyncedRevision by rememberSaveable { mutableLongStateOf(initialGlobal.revision) }
     val scrollState = rememberScrollState()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
 
-    LaunchedEffect(launchCommandSequence) {
-      val outcome = pendingSyncOutcome
-      val syncedQuestion = pendingSyncQuestion
+    LaunchedEffect(resumeSyncSequence) {
+      val explicitOutcome = pendingExplicitOutcome
       val focusQuestion = pendingFocusQuestion
-      pendingSyncOutcome = null
-      pendingSyncQuestion = null
+      pendingExplicitOutcome = null
       pendingFocusQuestion = false
-      when (outcome) {
-        OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
-        OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
-      }
-      if (syncedQuestion != null) {
-        if (questionModel == null) {
-          previewQuestion = syncedQuestion
+      if (!isInPreview) {
+        questionModel?.syncFromStoreIfChanged()
+        val latest = QuickDecisionStore(this@MainActivity).readActiveState()
+        tallyState = latest
+        if (latest.revision != lastSyncedRevision) {
+          lastSyncedRevision = latest.revision
+          when (latest.outcomeKey) {
+            OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
+            OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
+          }
         } else {
-          questionModel.syncExternalQuestion(syncedQuestion)
+          when (explicitOutcome) {
+            OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
+            OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
+          }
         }
       }
       if (focusQuestion) {
@@ -381,8 +375,17 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(diceState.landingFeedback, reviewController) {
       if (observedLanding != diceState.landingFeedback) {
         observedLanding = diceState.landingFeedback
-        if (!isInPreview && !showPictureInPicture && !isEnteringPictureInPicture) {
-          reviewController?.onRollLanded(this@MainActivity, resolveVersionCode())
+        if (!isInPreview) {
+          val outcomeKey =
+            if (diceState.answer == R.string.yes_value) OUTCOME_YES else OUTCOME_NO
+          val updated = QuickDecisionStore(this@MainActivity).recordAppOutcome(outcomeKey)
+          tallyState = updated
+          lastSyncedRevision = updated.revision
+          DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+          DecisionTileService.requestTileRefresh(this@MainActivity)
+          if (!showPictureInPicture && !isEnteringPictureInPicture) {
+            reviewController?.onRollLanded(this@MainActivity, resolveVersionCode())
+          }
         }
       }
     }
@@ -410,6 +413,13 @@ class MainActivity : ComponentActivity() {
                 if (Random.nextBoolean()) R.string.yes_value else R.string.no_value
               // Update the shared result and landing immediately; the cube is hidden.
               diceState.rollTo(selectedAnswer, animate = false)
+              val outcomeKey =
+                if (selectedAnswer == R.string.yes_value) OUTCOME_YES else OUTCOME_NO
+              val updated = QuickDecisionStore(this@MainActivity).recordAppOutcome(outcomeKey)
+              tallyState = updated
+              lastSyncedRevision = updated.revision
+              DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+              DecisionTileService.requestTileRefresh(this@MainActivity)
             }
           }
         }
@@ -515,6 +525,14 @@ class MainActivity : ComponentActivity() {
             )
           }
 
+          val yesWord = stringResource(R.string.yes_value)
+          val noWord = stringResource(R.string.no_value)
+          val tallySummary = if (tallyState.rollCount > 0) {
+            "#${tallyState.rollCount} · ${tallyState.yesCount} $yesWord · ${tallyState.noCount} $noWord"
+          } else {
+            null
+          }
+
           DecisionLayout(
             question = question,
             onQuestionChange = {
@@ -522,6 +540,19 @@ class MainActivity : ComponentActivity() {
             },
             soundEnabled = appSettings.soundEnabled,
             hapticsEnabled = appSettings.hapticsEnabled,
+            tallySummary = tallySummary,
+            onResetTally = if (isInPreview) {
+              { tallyState = QuickDecisionState() }
+            } else {
+              {
+                focusManager.clearFocus()
+                val updated = QuickDecisionStore(this@MainActivity).resetActiveMode()
+                tallyState = updated
+                lastSyncedRevision = updated.revision
+                DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                DecisionTileService.requestTileRefresh(this@MainActivity)
+              }
+            },
             questionSupport = if (questionState != null) {
               {
                 QuestionTranslationSupport(

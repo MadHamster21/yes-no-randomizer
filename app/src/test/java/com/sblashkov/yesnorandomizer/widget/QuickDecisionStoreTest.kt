@@ -15,6 +15,7 @@ class QuickDecisionStoreTest {
     assertEquals(DecisionAccent.NEUTRAL, initial.accent)
     assertEquals(0, initial.rollCount)
     assertEquals(0, initial.displayedSlot)
+    assertEquals(0L, initial.revision)
   }
 
   @Test
@@ -31,6 +32,7 @@ class QuickDecisionStoreTest {
     assertEquals(1, state.rollCount)
     assertEquals(1, state.yesCount)
     assertEquals(0, state.noCount)
+    assertEquals(1L, state.revision)
 
     // Rolling YES a second time in a row must flip displayedSlot (1 -> 0) and keep YES in the
     // outgoing slot so ViewFlipper runs the full exit/enter animation without ellipses.
@@ -42,9 +44,10 @@ class QuickDecisionStoreTest {
     assertEquals(2, state.rollCount)
     assertEquals(2, state.yesCount)
     assertEquals(0, state.noCount)
+    assertEquals(2L, state.revision)
 
-    // Rolling NO next transitions outgoing YES (PRIMARY) -> incoming NO (TERTIARY) on slot 1.
-    state = QuickDecisionEngine.rollNext(state) { false }
+    // Recording an app outcome (NO) transitions outgoing YES -> incoming NO on slot 1 + rev 3.
+    state = QuickDecisionEngine.recordOutcome(state, OUTCOME_NO)
     assertEquals(OUTCOME_NO, state.outcomeKey)
     assertEquals(DecisionAccent.TERTIARY, state.accent)
     assertEquals(OUTCOME_YES, state.previousOutcomeKey)
@@ -53,12 +56,14 @@ class QuickDecisionStoreTest {
     assertEquals(3, state.rollCount)
     assertEquals(2, state.yesCount)
     assertEquals(1, state.noCount)
+    assertEquals(3L, state.revision)
   }
 
   @Test
   fun resetClearsTallyAndAnimatesBackToNeutralOnce() {
     var state = QuickDecisionEngine.rollNext(QuickDecisionState()) { false }
     assertEquals(1, state.displayedSlot)
+    assertEquals(1L, state.revision)
 
     state = QuickDecisionEngine.reset(state)
     assertFalse(state.hasAnswer)
@@ -70,10 +75,12 @@ class QuickDecisionStoreTest {
     assertEquals(0, state.yesCount)
     assertEquals(0, state.noCount)
     assertEquals(0, state.displayedSlot)
+    assertEquals(2L, state.revision)
 
-    // Resetting an already-empty state does not flip the slot again.
+    // Resetting an already-empty state does not flip the slot or revision again.
     val idempotent = QuickDecisionEngine.reset(state)
     assertEquals(0, idempotent.displayedSlot)
+    assertEquals(2L, idempotent.revision)
   }
 
   @Test

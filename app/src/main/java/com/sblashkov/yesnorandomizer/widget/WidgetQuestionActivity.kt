@@ -93,7 +93,7 @@ class WidgetQuestionActivity : ComponentActivity() {
 
   private fun saveQuestionAndFinish(rawText: String) {
     val normalized = rawText.trim()
-    QuickDecisionStore(this).writeQuestionFromWidget(normalized)
+    QuickDecisionStore(this).writeSharedQuestion(normalized)
     DecisionAppWidgetProvider.updateAllWidgets(this)
     DecisionTileService.requestTileRefresh(this)
     finish()

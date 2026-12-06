@@ -33,10 +33,13 @@ internal class QuestionViewModel @JvmOverloads constructor(
 ) : AndroidViewModel(application) {
   private val preferences =
     application.getSharedPreferences("question_translation", Context.MODE_PRIVATE)
+  private val quickStore = QuickDecisionStore(application)
+  private var lastSyncedQuestionRevision = quickStore.readQuestionRevision()
+  private val initialPersistedQuestion = savedState.get<String>(TEXT) ?: quickStore.readSharedQuestion()
   private val session = QuestionTranslationSession(
     QuestionSnapshot(
-      text = savedState[TEXT] ?: "",
-      original = savedState[ORIGINAL] ?: savedState[TEXT] ?: "",
+      text = initialPersistedQuestion,
+      original = savedState[ORIGINAL] ?: initialPersistedQuestion,
       translated = savedState[TRANSLATED] ?: false
     ),
     initialSourceLanguage = savedState[SOURCE_LANGUAGE]
@@ -72,10 +75,14 @@ internal class QuestionViewModel @JvmOverloads constructor(
     identifySourceSilently()
   }
 
-  fun syncExternalQuestion(text: String) {
-    if (session.snapshot.text == text && !session.snapshot.translated) return
+  fun syncFromStoreIfChanged() {
+    val storeRevision = quickStore.readQuestionRevision()
+    if (storeRevision == lastSyncedQuestionRevision) return
+    lastSyncedQuestionRevision = storeRevision
+    val storeQuestion = quickStore.readSharedQuestion()
+    if (session.snapshot.text == storeQuestion && !session.snapshot.translated) return
     cancel()
-    session.edit(text)
+    session.edit(storeQuestion)
     publish(syncToWidgets = false)
     identifySourceSilently()
   }
@@ -217,7 +224,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     state = QuestionUiState(question, status, preferences.getBoolean(ENABLED, true), canTranslate)
     if (syncToWidgets) {
       val app = getApplication<Application>()
-      QuickDecisionStore(app).writeQuestionFromApp(question.text)
+      lastSyncedQuestionRevision = quickStore.writeSharedQuestion(question.text)
       DecisionAppWidgetProvider.updateAllWidgets(app)
       DecisionTileService.requestTileRefresh(app)
     }

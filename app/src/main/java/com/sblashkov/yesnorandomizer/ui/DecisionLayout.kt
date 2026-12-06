@@ -18,16 +18,20 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sblashkov.yesnorandomizer.R
@@ -45,6 +49,8 @@ internal fun DecisionLayout(
   questionModifier: Modifier = Modifier,
   soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true,
+  tallySummary: String? = null,
+  onResetTally: (() -> Unit)? = null,
   questionSupport: (@Composable () -> Unit)? = null,
   floatingAction: @Composable () -> Unit
 ) {
@@ -54,10 +60,10 @@ internal fun DecisionLayout(
     val titleStyle = if (compact) MaterialTheme.typography.headlineMedium
     else MaterialTheme.typography.displaySmall
     val diceSize = if (wide) {
-      minOf(maxHeight - 96.dp, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(128.dp)
+      minOf(maxHeight - 132.dp, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(128.dp)
     } else {
-      // Include the reserved translation toolbar when fitting a compact screen.
-      minOf(maxHeight - 332.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(160.dp)
+      // Include the reserved translation toolbar and tally row when fitting a compact screen.
+      minOf(maxHeight - 368.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(160.dp)
     }
     val form: @Composable () -> Unit = {
       Column(
@@ -134,6 +140,46 @@ internal fun DecisionLayout(
           soundEnabled = soundEnabled,
           hapticsEnabled = hapticsEnabled
         )
+        Box(
+          modifier = Modifier
+            .height(36.dp)
+            .testTag("decision-tally-row"),
+          contentAlignment = Alignment.Center
+        ) {
+          if (!tallySummary.isNullOrBlank()) {
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 36.dp) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+              ) {
+                Text(
+                  text = tallySummary,
+                  style = MaterialTheme.typography.labelLarge,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
+                  modifier = Modifier
+                    .weight(1f, fill = false)
+                    .testTag("decision-tally-text")
+                )
+                if (onResetTally != null) {
+                  TextButton(
+                    enabled = !diceState.isRolling,
+                    onClick = onResetTally,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.testTag("decision-tally-reset")
+                  ) {
+                    Text(
+                      text = stringResource(R.string.widget_reset_label),
+                      style = MaterialTheme.typography.labelLarge,
+                      maxLines = 1
+                    )
+                  }
+                }
+              }
+            }
+          }
+        }
         floatingAction()
       }
     }

@@ -34,16 +34,17 @@ class DecisionTileService : TileService() {
   override fun onStartListening() {
     super.onStartListening()
     val store = QuickDecisionStore(this)
-    renderTile(store.readQuickSettingsTile(), store.readSharedQuestion())
+    renderTile(store.readActiveState(), store.readSharedQuestion())
   }
 
   override fun onClick() {
     super.onClick()
     val store = QuickDecisionStore(this)
-    val updated = store.rollQuickSettingsTile()
+    val updated = store.rollActiveMode()
     ReviewPromptController(this).onBackgroundRollCompleted()
     val _ = QuickFeedbackPlayer.playRollFeedback(this)
     renderTile(updated, store.readSharedQuestion())
+    DecisionAppWidgetProvider.updateAllWidgets(this)
   }
 
   private fun renderTile(state: QuickDecisionState, sharedQuestion: String) {

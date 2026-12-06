@@ -9,10 +9,13 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.ViewFlipper
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -21,9 +24,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
-import com.sblashkov.yesnorandomizer.widget.EXTRA_FROM_WIDGET
-import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
-import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
@@ -101,7 +101,7 @@ class DecisionWidgetTest {
         if (tier == SizeTier.WIDE) {
           val tally = root.findViewById<TextView>(R.id.widget_tally_text)
           val reset = root.findViewById<TextView>(R.id.widget_reset_tally)
-          assertTrue(tally.text.toString().contains("2 Yes"))
+          assertEquals("#2 · 2 Yes · 0 No", tally.text.toString())
           assertEquals(View.VISIBLE, reset.visibility)
 
           state = QuickDecisionEngine.reset(state)
@@ -237,17 +237,18 @@ class DecisionWidgetTest {
   }
 
   @Test
-  fun openingAppFromWidgetSyncsCubeAndSharedQuestion() {
-    QuickDecisionStore(appContext).writeQuestionFromApp("Take the train?")
+  fun globalStateSyncsAnswerTallyQuestionAndResetAcrossWidgetTileAndMainApp() {
+    val store = QuickDecisionStore(appContext)
+    store.writeSharedQuestion("Take the train?")
+    store.rollActiveMode { true }   // #1: YES
+    store.rollActiveMode { false }  // #2: NO
 
-    val intent = Intent(appContext, MainActivity::class.java).apply {
-      putExtra(EXTRA_FROM_WIDGET, true)
-      putExtra(EXTRA_SYNC_OUTCOME, OUTCOME_NO)
-    }
-    ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+    // Plain launcher open (no special intent extras needed) restores global NO + #2 tally + question
+    ActivityScenario.launch(MainActivity::class.java).use { scenario ->
       compose.waitForIdle()
       lateinit var expectedNo: String
       scenario.onActivity { expectedNo = it.getString(R.string.no_value) }
+
       val description = compose.onNodeWithTag("answer-dice")
         .fetchSemanticsNode()
         .config[SemanticsProperties.StateDescription]
@@ -258,6 +259,31 @@ class DecisionWidgetTest {
         .config[SemanticsProperties.EditableText]
         .text
       assertEquals("Take the train?", questionInApp)
+
+      val tallyNode = compose.onNodeWithTag("decision-tally-text").assertIsDisplayed()
+      assertEquals(
+        "#2 · 1 Yes · 1 No",
+        tallyNode.fetchSemanticsNode().config[SemanticsProperties.Text].single().text
+      )
+
+      // Rolling inside MainActivity increments the global store to #3
+      compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+      compose.waitForIdle()
+      assertEquals(3, store.readActiveState().rollCount)
+      assertTrue(
+        compose.onNodeWithTag("decision-tally-text")
+          .fetchSemanticsNode()
+          .config[SemanticsProperties.Text]
+          .single()
+          .text
+          .startsWith("#3 · ")
+      )
+
+      // Tapping Reset inside MainActivity clears the tally everywhere
+      compose.onNodeWithTag("decision-tally-reset").performClick()
+      compose.waitForIdle()
+      assertEquals(0, store.readActiveState().rollCount)
+      assertEquals(0, compose.onAllNodesWithTag("decision-tally-text").fetchSemanticsNodes().size)
     }
   }
 

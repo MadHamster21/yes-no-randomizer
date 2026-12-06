@@ -11,7 +11,6 @@ internal const val MODE_YES_NO = "yes_no"
 internal const val OUTCOME_YES = "yes"
 internal const val OUTCOME_NO = "no"
 internal const val ACTIVE_MODE_PREF_KEY = "active_mode_pref"
-internal const val QS_TILE_SLOT_ID = "qs_tile"
 
 internal enum class DecisionAccent(val id: String) {
   NEUTRAL("neutral"),
@@ -24,11 +23,12 @@ internal enum class DecisionAccent(val id: String) {
 }
 
 /**
- * Per-surface decision state (independent per widget instance or Quick Settings tile).
+ * Shared decision state scoped by [modeId] across the Main App, Floating PiP, Home Screen Widgets,
+ * and Quick Settings Tile.
  *
  * Designed around modeId + outcomeKey + optional customLabel so future modes (Custom 6-Face Die,
- * Spin the Wheel, Coin Flip) and Phase 2.3 History/Stats plug in without changing widget layouts
- * or ViewFlipper animation plumbing.
+ * Spin the Wheel, Coin Flip) and dedicated preset widgets each get their own isolated state while
+ * keeping all surfaces of the active mode in lockstep.
  */
 internal data class QuickDecisionState(
   val modeId: String = MODE_YES_NO,
@@ -41,7 +41,8 @@ internal data class QuickDecisionState(
   val rollCount: Int = 0,
   val yesCount: Int = 0,
   val noCount: Int = 0,
-  val displayedSlot: Int = 0
+  val displayedSlot: Int = 0,
+  val revision: Long = 0L
 ) {
   val hasAnswer: Boolean
     get() = outcomeKey != null || !customLabel.isNullOrBlank()
@@ -54,8 +55,17 @@ internal object QuickDecisionEngine {
     chooseBoolean: () -> Boolean = Random::nextBoolean
   ): QuickDecisionState {
     // When more modes arrive in Phase 2/3, dispatch on activeModeId here.
-    val isYes = chooseBoolean()
-    val nextKey = if (isYes) OUTCOME_YES else OUTCOME_NO
+    val nextKey = if (chooseBoolean()) OUTCOME_YES else OUTCOME_NO
+    return recordOutcome(current, nextKey, activeModeId)
+  }
+
+  fun recordOutcome(
+    current: QuickDecisionState,
+    outcomeKey: String,
+    activeModeId: String = MODE_YES_NO,
+    customLabel: String? = null
+  ): QuickDecisionState {
+    val isYes = outcomeKey == OUTCOME_YES
     val nextAccent = if (isYes) DecisionAccent.PRIMARY else DecisionAccent.TERTIARY
     val sameMode = current.modeId == activeModeId
     val baseYes = if (sameMode) current.yesCount else 0
@@ -63,8 +73,8 @@ internal object QuickDecisionEngine {
     val baseRolls = if (sameMode) current.rollCount else 0
     return QuickDecisionState(
       modeId = activeModeId,
-      outcomeKey = nextKey,
-      customLabel = null,
+      outcomeKey = outcomeKey,
+      customLabel = customLabel,
       accent = nextAccent,
       previousOutcomeKey = current.outcomeKey,
       previousCustomLabel = current.customLabel,
@@ -72,7 +82,8 @@ internal object QuickDecisionEngine {
       rollCount = baseRolls + 1,
       yesCount = baseYes + if (isYes) 1 else 0,
       noCount = baseNo + if (isYes) 0 else 1,
-      displayedSlot = 1 - (current.displayedSlot and 1)
+      displayedSlot = 1 - (current.displayedSlot and 1),
+      revision = current.revision + 1L
     )
   }
 
@@ -92,7 +103,8 @@ internal object QuickDecisionEngine {
       rollCount = 0,
       yesCount = 0,
       noCount = 0,
-      displayedSlot = 1 - (current.displayedSlot and 1)
+      displayedSlot = 1 - (current.displayedSlot and 1),
+      revision = current.revision + 1L
     )
   }
 
@@ -120,97 +132,103 @@ internal class QuickDecisionStore(context: Context) {
   fun activeModeId(): String =
     appPrefs.getString(ACTIVE_MODE_PREF_KEY, null) ?: MODE_YES_NO
 
-  fun readWidget(appWidgetId: Int): QuickDecisionState = readSlot(widgetKey(appWidgetId))
+  fun readActiveState(modeId: String = activeModeId()): QuickDecisionState {
+    migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+    return readSlot(modeSlot(modeId), modeId)
+  }
 
-  fun rollWidget(
-    appWidgetId: Int,
+  fun rollActiveMode(
+    modeId: String = activeModeId(),
     chooseBoolean: () -> Boolean = Random::nextBoolean
   ): QuickDecisionState {
-    val slot = widgetKey(appWidgetId)
-    val next = QuickDecisionEngine.rollNext(readSlot(slot), activeModeId(), chooseBoolean)
+    migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+    val slot = modeSlot(modeId)
+    val next = QuickDecisionEngine.rollNext(readSlot(slot, modeId), modeId, chooseBoolean)
     writeSlot(slot, next)
     return next
   }
 
-  fun resetWidget(appWidgetId: Int): QuickDecisionState {
-    val slot = widgetKey(appWidgetId)
-    val next = QuickDecisionEngine.reset(readSlot(slot), activeModeId())
+  fun recordAppOutcome(
+    outcomeKey: String,
+    modeId: String = activeModeId()
+  ): QuickDecisionState {
+    migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+    val slot = modeSlot(modeId)
+    val next = QuickDecisionEngine.recordOutcome(readSlot(slot, modeId), outcomeKey, modeId)
     writeSlot(slot, next)
     return next
   }
 
-  fun deleteWidget(appWidgetId: Int) {
-    val prefix = "${widgetKey(appWidgetId)}_"
-    widgetPrefs.edit {
-      for (key in widgetPrefs.all.keys.filter { it.startsWith(prefix) }) {
-        remove(key)
-      }
-    }
-  }
-
-  fun readQuickSettingsTile(): QuickDecisionState = readSlot(QS_TILE_SLOT_ID)
-
-  fun rollQuickSettingsTile(
-    chooseBoolean: () -> Boolean = Random::nextBoolean
-  ): QuickDecisionState {
-    val next = QuickDecisionEngine.rollNext(
-      readSlot(QS_TILE_SLOT_ID),
-      activeModeId(),
-      chooseBoolean
-    )
-    writeSlot(QS_TILE_SLOT_ID, next)
+  fun resetActiveMode(modeId: String = activeModeId()): QuickDecisionState {
+    migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+    val slot = modeSlot(modeId)
+    val next = QuickDecisionEngine.reset(readSlot(slot, modeId), modeId)
+    writeSlot(slot, next)
     return next
   }
 
   fun readSharedQuestion(): String =
     widgetPrefs.getString(SHARED_QUESTION_KEY, null).orEmpty()
 
-  fun writeQuestionFromApp(text: String) {
+  fun readQuestionRevision(): Long =
+    widgetPrefs.getLong(SHARED_QUESTION_REVISION_KEY, 0L)
+
+  fun writeSharedQuestion(text: String): Long {
+    val currentText = readSharedQuestion()
+    val currentRevision = readQuestionRevision()
+    if (currentText == text && widgetPrefs.contains(SHARED_QUESTION_KEY)) {
+      return currentRevision
+    }
+    val nextRevision = currentRevision + 1L
     widgetPrefs.edit {
       putString(SHARED_QUESTION_KEY, text)
-      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
+      putLong(SHARED_QUESTION_REVISION_KEY, nextRevision)
     }
+    return nextRevision
   }
 
-  fun writeQuestionFromWidget(text: String) {
+  private fun migrateLegacyPerSurfaceSlotsIfNeeded(modeId: String) {
+    val targetSlot = modeSlot(modeId)
+    if (widgetPrefs.contains("${targetSlot}_rolls")) return
+
+    val allKeys = widgetPrefs.all.keys
+    val legacyRollKeys = allKeys.filter { key ->
+      key.endsWith("_rolls") && (key.startsWith("widget_") || key == "qs_tile_rolls")
+    }
+    if (legacyRollKeys.isEmpty()) return
+
+    val bestLegacySlot = legacyRollKeys
+      .map { it.removeSuffix("_rolls") }
+      .maxByOrNull { slot -> widgetPrefs.getInt("${slot}_rolls", 0) }
+
+    if (bestLegacySlot != null && widgetPrefs.getInt("${bestLegacySlot}_rolls", 0) > 0) {
+      val migrated = readSlot(bestLegacySlot, modeId).copy(modeId = modeId, revision = 1L)
+      writeSlot(targetSlot, migrated)
+    }
     widgetPrefs.edit {
-      putString(SHARED_QUESTION_KEY, text)
-      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, true)
-    }
-  }
-
-  fun consumePendingQuestionForApp(): String? {
-    if (!widgetPrefs.getBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)) return null
-    val text = readSharedQuestion()
-    widgetPrefs.edit {
-      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
-    }
-    return text
-  }
-
-  fun acknowledgeAppQuestionSynced() {
-    if (widgetPrefs.getBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)) {
-      widgetPrefs.edit {
-        putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
+      for (key in allKeys.filter { it.startsWith("widget_") || it.startsWith("qs_tile_") }) {
+        remove(key)
       }
     }
   }
 
-  private fun widgetKey(appWidgetId: Int): String = "widget_$appWidgetId"
+  private fun modeSlot(modeId: String): String = "mode_$modeId"
 
-  private fun readSlot(slot: String): QuickDecisionState = QuickDecisionState(
-    modeId = widgetPrefs.getString("${slot}_mode", null) ?: MODE_YES_NO,
-    outcomeKey = widgetPrefs.getString("${slot}_outcome", null),
-    customLabel = widgetPrefs.getString("${slot}_label", null),
-    accent = DecisionAccent.fromId(widgetPrefs.getString("${slot}_accent", null)),
-    previousOutcomeKey = widgetPrefs.getString("${slot}_prev_outcome", null),
-    previousCustomLabel = widgetPrefs.getString("${slot}_prev_label", null),
-    previousAccent = DecisionAccent.fromId(widgetPrefs.getString("${slot}_prev_accent", null)),
-    rollCount = widgetPrefs.getInt("${slot}_rolls", 0),
-    yesCount = widgetPrefs.getInt("${slot}_yes", 0),
-    noCount = widgetPrefs.getInt("${slot}_no", 0),
-    displayedSlot = widgetPrefs.getInt("${slot}_slot", 0) and 1
-  )
+  private fun readSlot(slot: String, defaultModeId: String): QuickDecisionState =
+    QuickDecisionState(
+      modeId = widgetPrefs.getString("${slot}_mode", null) ?: defaultModeId,
+      outcomeKey = widgetPrefs.getString("${slot}_outcome", null),
+      customLabel = widgetPrefs.getString("${slot}_label", null),
+      accent = DecisionAccent.fromId(widgetPrefs.getString("${slot}_accent", null)),
+      previousOutcomeKey = widgetPrefs.getString("${slot}_prev_outcome", null),
+      previousCustomLabel = widgetPrefs.getString("${slot}_prev_label", null),
+      previousAccent = DecisionAccent.fromId(widgetPrefs.getString("${slot}_prev_accent", null)),
+      rollCount = widgetPrefs.getInt("${slot}_rolls", 0),
+      yesCount = widgetPrefs.getInt("${slot}_yes", 0),
+      noCount = widgetPrefs.getInt("${slot}_no", 0),
+      displayedSlot = widgetPrefs.getInt("${slot}_slot", 0) and 1,
+      revision = widgetPrefs.getLong("${slot}_rev", 0L)
+    )
 
   private fun writeSlot(slot: String, state: QuickDecisionState) = widgetPrefs.edit {
     putString("${slot}_mode", state.modeId)
@@ -224,11 +242,12 @@ internal class QuickDecisionStore(context: Context) {
     putInt("${slot}_yes", state.yesCount)
     putInt("${slot}_no", state.noCount)
     putInt("${slot}_slot", state.displayedSlot and 1)
+    putLong("${slot}_rev", state.revision)
   }
 
   companion object {
     internal const val WIDGET_PREFS_NAME = "decision_widget_prefs"
     private const val SHARED_QUESTION_KEY = "shared_question_text"
-    private const val QUESTION_PENDING_APP_SYNC_KEY = "shared_question_pending_app_sync"
+    private const val SHARED_QUESTION_REVISION_KEY = "shared_question_revision"
   }
 }

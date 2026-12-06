@@ -31,9 +31,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     appWidgetManager: AppWidgetManager,
     appWidgetIds: IntArray
   ) {
-    val store = QuickDecisionStore(context)
+    val state = QuickDecisionStore(context).readActiveState()
     for (appWidgetId in appWidgetIds) {
-      renderWidget(context, appWidgetManager, appWidgetId, store.readWidget(appWidgetId))
+      renderWidget(context, appWidgetManager, appWidgetId, state)
     }
   }
 
@@ -44,16 +44,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     newOptions: Bundle
   ) {
     super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
-    val state = QuickDecisionStore(context).readWidget(appWidgetId)
+    val state = QuickDecisionStore(context).readActiveState()
     renderWidget(context, appWidgetManager, appWidgetId, state, newOptions)
-  }
-
-  override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-    super.onDeleted(context, appWidgetIds)
-    val store = QuickDecisionStore(context)
-    for (appWidgetId in appWidgetIds) {
-      store.deleteWidget(appWidgetId)
-    }
   }
 
   override fun onReceive(context: Context, intent: Intent) {
@@ -64,12 +56,11 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           AppWidgetManager.INVALID_APPWIDGET_ID
         )
         if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-          val store = QuickDecisionStore(context)
-          val updated = store.rollWidget(appWidgetId)
+          QuickDecisionStore(context).rollActiveMode()
           ReviewPromptController(context).onBackgroundRollCompleted()
           val needsWarmup = QuickFeedbackPlayer.playRollFeedback(context)
-          val manager = AppWidgetManager.getInstance(context)
-          renderWidget(context, manager, appWidgetId, updated)
+          updateAllWidgets(context)
+          DecisionTileService.requestTileRefresh(context)
           if (needsWarmup) {
             val pending = goAsync()
             Handler(Looper.getMainLooper()).postDelayed({
@@ -85,9 +76,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           AppWidgetManager.INVALID_APPWIDGET_ID
         )
         if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-          val updated = QuickDecisionStore(context).resetWidget(appWidgetId)
-          val manager = AppWidgetManager.getInstance(context)
-          renderWidget(context, manager, appWidgetId, updated)
+          QuickDecisionStore(context).resetActiveMode()
+          updateAllWidgets(context)
+          DecisionTileService.requestTileRefresh(context)
         }
       }
 
@@ -130,9 +121,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val component = ComponentName(appContext, DecisionAppWidgetProvider::class.java)
       val ids = manager.getAppWidgetIds(component)
       if (ids.isEmpty()) return
-      val store = QuickDecisionStore(appContext)
+      val state = QuickDecisionStore(appContext).readActiveState()
       for (id in ids) {
-        renderWidget(appContext, manager, id, store.readWidget(id))
+        renderWidget(appContext, manager, id, state)
       }
     }
 
@@ -344,7 +335,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             val noWord = localizedContext.getString(R.string.no_value)
             views.setTextViewText(
               R.id.widget_tally_text,
-              "${state.yesCount} $yesWord · ${state.noCount} $noWord"
+              "#${state.rollCount} · ${state.yesCount} $yesWord · ${state.noCount} $noWord"
             )
             views.setTextViewText(
               R.id.widget_reset_tally,
