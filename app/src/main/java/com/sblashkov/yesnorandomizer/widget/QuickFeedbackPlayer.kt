@@ -1,7 +1,9 @@
 package com.sblashkov.yesnorandomizer.widget
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.os.Build
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -49,20 +51,46 @@ internal object QuickFeedbackPlayer {
         context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
       }
       if (vibrator == null || !vibrator.hasVibrator()) return
+
+      // Android drops unattributed (USAGE_TOUCH) vibrations when no Activity of this UID is in
+      // PROCESS_STATE_TOP (which is always true for Home Screen Widgets and background QS Tiles).
+      // Classifying the click under USAGE_NOTIFICATION allows immediate user-initiated widget/tile
+      // haptics while still honoring system Silent / Do Not Disturb settings.
       when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+          vibrator.vibrate(
+            VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK),
+            VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION)
+          )
+        }
+
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
-          vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
+          @Suppress("DEPRECATION")
+          vibrator.vibrate(
+            VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK),
+            legacyNotificationAudioAttributes()
+          )
         }
 
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
-          vibrator.vibrate(VibrationEffect.createOneShot(18L, VibrationEffect.DEFAULT_AMPLITUDE))
+          @Suppress("DEPRECATION")
+          vibrator.vibrate(
+            VibrationEffect.createOneShot(18L, VibrationEffect.DEFAULT_AMPLITUDE),
+            legacyNotificationAudioAttributes()
+          )
         }
 
         else -> {
           @Suppress("DEPRECATION")
-          vibrator.vibrate(18L)
+          vibrator.vibrate(longArrayOf(0L, 18L), -1, legacyNotificationAudioAttributes())
         }
       }
     }
   }
+
+  private fun legacyNotificationAudioAttributes(): AudioAttributes =
+    AudioAttributes.Builder()
+      .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+      .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+      .build()
 }
