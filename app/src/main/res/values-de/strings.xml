@@ -49,5 +49,4 @@
     <string name="add_widget_label">Startbildschirm-Widget hinzufügen</string>
     <string name="add_widget_unsupported">Halte den Startbildschirm gedrückt und wähle Widgets, um es hinzuzufügen.</string>
     <string name="qs_tile_subtitle_idle">Tippen zum Entscheiden</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Erneut tippen</string>
 </resources>

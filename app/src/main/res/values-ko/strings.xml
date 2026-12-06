@@ -49,5 +49,4 @@
     <string name="add_widget_label">홈 화면 위젯 추가</string>
     <string name="add_widget_unsupported">홈 화면을 길게 누른 뒤 위젯 메뉴에서 추가해 주세요.</string>
     <string name="qs_tile_subtitle_idle">탭하여 결정</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · 다시 탭하기</string>
 </resources>

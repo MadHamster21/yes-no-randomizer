@@ -95,6 +95,7 @@ class WidgetQuestionActivity : ComponentActivity() {
     val normalized = rawText.trim()
     QuickDecisionStore(this).writeQuestionFromWidget(normalized)
     DecisionAppWidgetProvider.updateAllWidgets(this)
+    DecisionTileService.requestTileRefresh(this)
     finish()
   }
 

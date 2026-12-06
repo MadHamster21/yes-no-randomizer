@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -218,6 +219,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
       val app = getApplication<Application>()
       QuickDecisionStore(app).writeQuestionFromApp(question.text)
       DecisionAppWidgetProvider.updateAllWidgets(app)
+      DecisionTileService.requestTileRefresh(app)
     }
   }
 

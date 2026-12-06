@@ -49,5 +49,4 @@
     <string name="add_widget_label">添加主屏幕微件</string>
     <string name="add_widget_unsupported">请长按主屏幕并打开“微件”进行添加。</string>
     <string name="qs_tile_subtitle_idle">点按做决定</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · 再次点按</string>
 </resources>

@@ -32,6 +32,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -282,5 +283,52 @@ class DecisionWidgetTest {
     assertTrue("Expected #N roll counter pixels in bottom half", opaqueBottomHalf > 40)
     assertFalse("Repeated YES rolls must differ via #1 vs #2 badge", yesRoll1.sameAs(yesRoll2))
     assertFalse("YES and NO icons must differ", yesRoll1.sameAs(noRoll3))
+  }
+
+  @Test
+  fun quickSettings1x2PresentationShowsSingleLineQuestionAndYesNoTallyWithoutRedundancy() {
+    val localized = appContext.localizedAppContext()
+
+    // Idle without question
+    val idleEmpty = DecisionTileService.resolveTilePresentation(
+      localized,
+      QuickDecisionState(),
+      ""
+    )
+    assertFalse(idleEmpty.isActive)
+    assertNull(idleEmpty.iconAnswerText)
+    assertEquals("Yes / No", idleEmpty.label)
+    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), idleEmpty.subtitle)
+
+    // Idle with question (normalizes newlines to single line)
+    val idleQuestion = DecisionTileService.resolveTilePresentation(
+      localized,
+      QuickDecisionState(),
+      "  Order\nsushi tonight?  "
+    )
+    assertEquals("Order sushi tonight?", idleQuestion.label)
+    assertEquals(localized.getString(R.string.qs_tile_subtitle_idle), idleQuestion.subtitle)
+
+    // Rolled (2 Yes, 1 No) without question -> left icon has NO, right side shows app name + tally
+    var rolled = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
+    rolled = QuickDecisionEngine.rollNext(rolled) { true }
+    rolled = QuickDecisionEngine.rollNext(rolled) { false }
+
+    val rolledEmpty = DecisionTileService.resolveTilePresentation(localized, rolled, "")
+    assertTrue(rolledEmpty.isActive)
+    assertEquals("NO", rolledEmpty.iconAnswerText)
+    assertEquals(localized.getString(R.string.app_name), rolledEmpty.label)
+    assertEquals("2 Yes · 1 No", rolledEmpty.subtitle)
+
+    // Rolled with question -> left icon has NO, right side shows question + tally
+    val rolledWithQuestion = DecisionTileService.resolveTilePresentation(
+      localized,
+      rolled,
+      "Order sushi tonight?"
+    )
+    assertTrue(rolledWithQuestion.isActive)
+    assertEquals("NO", rolledWithQuestion.iconAnswerText)
+    assertEquals("Order sushi tonight?", rolledWithQuestion.label)
+    assertEquals("2 Yes · 1 No", rolledWithQuestion.subtitle)
   }
 }

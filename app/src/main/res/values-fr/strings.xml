@@ -49,5 +49,4 @@
     <string name="add_widget_label">Ajouter le widget à l’écran d’accueil</string>
     <string name="add_widget_unsupported">Appuyez longuement sur l’écran d’accueil puis ouvrez Widgets pour l’ajouter.</string>
     <string name="qs_tile_subtitle_idle">Appuyer pour décider</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Réessayer</string>
 </resources>

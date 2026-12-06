@@ -49,5 +49,4 @@
     <string name="add_widget_label">Добавить виджет на главный экран</string>
     <string name="add_widget_unsupported">Удерживайте главный экран и откройте «Виджеты», чтобы добавить его.</string>
     <string name="qs_tile_subtitle_idle">Нажмите для выбора</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Ещё раз</string>
 </resources>

@@ -49,5 +49,4 @@
     <string name="add_widget_label">Dodaj widżet do ekranu głównego</string>
     <string name="add_widget_unsupported">Przytrzymaj ekran główny i otwórz Widżety, aby dodać widżet.</string>
     <string name="qs_tile_subtitle_idle">Dotknij, aby wybrać</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Dotknij ponownie</string>
 </resources>

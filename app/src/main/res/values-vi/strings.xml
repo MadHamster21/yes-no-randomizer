@@ -49,5 +49,4 @@
     <string name="add_widget_label">Thêm tiện ích màn hình chính</string>
     <string name="add_widget_unsupported">Nhấn giữ màn hình chính và mở Tiện ích để thêm.</string>
     <string name="qs_tile_subtitle_idle">Nhấn để quyết định</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Nhấn lại</string>
 </resources>

@@ -49,5 +49,4 @@
     <string name="add_widget_label">Add home screen widget</string>
     <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Yes/No Randomizer.</string>
     <string name="qs_tile_subtitle_idle">Tap to decide</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Tap again</string>
 </resources>

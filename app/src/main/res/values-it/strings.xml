@@ -49,5 +49,4 @@
     <string name="add_widget_label">Aggiungi widget alla schermata Home</string>
     <string name="add_widget_unsupported">Tieni premuta la schermata Home e apri Widget per aggiungerlo.</string>
     <string name="qs_tile_subtitle_idle">Tocca per decidere</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Tocca ancora</string>
 </resources>

@@ -49,5 +49,4 @@
     <string name="add_widget_label">Tambahkan widget layar utama</string>
     <string name="add_widget_unsupported">Tekan lama layar utama lalu buka Widget untuk menambahkannya.</string>
     <string name="qs_tile_subtitle_idle">Ketuk untuk putuskan</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Ketuk lagi</string>
 </resources>

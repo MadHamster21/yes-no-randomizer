@@ -49,5 +49,4 @@
     <string name="add_widget_label">Adicionar widget ao ecrã inicial</string>
     <string name="add_widget_unsupported">Mantenha premido o ecrã inicial e abra Widgets para o adicionar.</string>
     <string name="qs_tile_subtitle_idle">Toque para decidir</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Toque novamente</string>
 </resources>

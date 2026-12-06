@@ -49,5 +49,4 @@
     <string name="add_widget_label">เพิ่มวิดเจ็ตบนหน้าจอหลัก</string>
     <string name="add_widget_unsupported">แตะหน้าจอหลักค้างไว้แล้วเปิดเมนูวิดเจ็ตเพื่อเพิ่ม</string>
     <string name="qs_tile_subtitle_idle">แตะเพื่อสุ่ม</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · แตะอีกครั้ง</string>
 </resources>

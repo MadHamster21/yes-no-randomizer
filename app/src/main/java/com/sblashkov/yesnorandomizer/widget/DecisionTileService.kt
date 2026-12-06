@@ -20,55 +20,51 @@ import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
+internal data class QuickTilePresentation(
+  val isActive: Boolean,
+  val iconAnswerText: String?,
+  val label: String,
+  val subtitle: String,
+  val legacySingleLineLabel: String,
+  val contentDescription: String
+)
+
 class DecisionTileService : TileService() {
 
   override fun onStartListening() {
     super.onStartListening()
-    val state = QuickDecisionStore(this).readQuickSettingsTile()
-    renderTile(state)
+    val store = QuickDecisionStore(this)
+    renderTile(store.readQuickSettingsTile(), store.readSharedQuestion())
   }
 
   override fun onClick() {
     super.onClick()
-    val updated = QuickDecisionStore(this).rollQuickSettingsTile()
+    val store = QuickDecisionStore(this)
+    val updated = store.rollQuickSettingsTile()
     ReviewPromptController(this).onBackgroundRollCompleted()
     val _ = QuickFeedbackPlayer.playRollFeedback(this)
-    renderTile(updated)
+    renderTile(updated, store.readSharedQuestion())
   }
 
-  private fun renderTile(state: QuickDecisionState) {
+  private fun renderTile(state: QuickDecisionState, sharedQuestion: String) {
     val tile = qsTile ?: return
     val localized = localizedAppContext()
+    val presentation = resolveTilePresentation(localized, state, sharedQuestion)
 
-    if (!state.hasAnswer) {
-      val defaultTitle =
-        "${localized.getString(R.string.yes_value)} / ${localized.getString(R.string.no_value)}"
-      tile.icon = Icon.createWithResource(this, R.drawable.ic_qs_dice)
-      tile.state = Tile.STATE_INACTIVE
-      tile.label = defaultTitle
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        tile.subtitle = localized.getString(R.string.qs_tile_subtitle_idle)
-      }
-      tile.contentDescription = defaultTitle
+    tile.state = if (presentation.isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+    tile.icon = if (presentation.iconAnswerText != null) {
+      Icon.createWithBitmap(createAnswerTileBitmap(presentation.iconAnswerText, state.rollCount))
     } else {
-      val answerText = QuickDecisionEngine.resolveOutcomeText(
-        localized,
-        state.outcomeKey,
-        state.customLabel
-      )
-      // Render the localized answer + roll counter directly into the 24dp monochrome tile icon
-      // so compact 1x1 Quick Settings tiles (top shelf / Android 16 icon-only tiles) display
-      // the generated response instead of a static die icon.
-      tile.icon = Icon.createWithBitmap(createAnswerTileBitmap(answerText, state.rollCount))
-      tile.state = Tile.STATE_ACTIVE
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        tile.label = answerText
-        tile.subtitle = localized.getString(R.string.qs_tile_subtitle_rolled, state.rollCount)
-      } else {
-        tile.label = "$answerText (#${state.rollCount})"
-      }
-      tile.contentDescription = "$answerText (#${state.rollCount})"
+      Icon.createWithResource(this, R.drawable.ic_qs_dice)
     }
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      tile.label = presentation.label
+      tile.subtitle = presentation.subtitle
+    } else {
+      tile.label = presentation.legacySingleLineLabel
+    }
+    tile.contentDescription = presentation.contentDescription
 
     tile.updateTile()
   }
@@ -76,6 +72,57 @@ class DecisionTileService : TileService() {
   companion object {
     private const val ICON_SIZE_PX = 96
     private const val MAX_TEXT_WIDTH_PX = 92f
+    private val WHITESPACE_REGEX = Regex("\\s+")
+
+    internal fun resolveTilePresentation(
+      localizedContext: Context,
+      state: QuickDecisionState,
+      sharedQuestion: String
+    ): QuickTilePresentation {
+      val singleLineQuestion = sharedQuestion.replace(WHITESPACE_REGEX, " ").trim()
+      val hasQuestion = singleLineQuestion.isNotEmpty()
+
+      if (!state.hasAnswer) {
+        val defaultTitle =
+          "${localizedContext.getString(R.string.yes_value)} / ${localizedContext.getString(R.string.no_value)}"
+        val idleSubtitle = localizedContext.getString(R.string.qs_tile_subtitle_idle)
+        val label = if (hasQuestion) singleLineQuestion else defaultTitle
+        return QuickTilePresentation(
+          isActive = false,
+          iconAnswerText = null,
+          label = label,
+          subtitle = idleSubtitle,
+          legacySingleLineLabel = label,
+          contentDescription = if (hasQuestion) "$singleLineQuestion · $idleSubtitle" else defaultTitle
+        )
+      }
+
+      val answerText = QuickDecisionEngine.resolveOutcomeText(
+        localizedContext,
+        state.outcomeKey,
+        state.customLabel
+      )
+      val yesWord = localizedContext.getString(R.string.yes_value)
+      val noWord = localizedContext.getString(R.string.no_value)
+      val tallyText = "${state.yesCount} $yesWord · ${state.noCount} $noWord"
+      val primaryLabel =
+        if (hasQuestion) singleLineQuestion else localizedContext.getString(R.string.app_name)
+      val legacyLabel = if (hasQuestion) "$singleLineQuestion · $tallyText" else tallyText
+      val description = if (hasQuestion) {
+        "$answerText (#${state.rollCount}) · $singleLineQuestion · $tallyText"
+      } else {
+        "$answerText (#${state.rollCount}) · $tallyText"
+      }
+
+      return QuickTilePresentation(
+        isActive = true,
+        iconAnswerText = answerText,
+        label = primaryLabel,
+        subtitle = tallyText,
+        legacySingleLineLabel = legacyLabel,
+        contentDescription = description
+      )
+    }
 
     internal fun createAnswerTileBitmap(answerText: String, rollCount: Int): Bitmap {
       val bitmap = createBitmap(ICON_SIZE_PX, ICON_SIZE_PX).apply {

@@ -244,12 +244,13 @@ class MainActivity : ComponentActivity() {
     } else {
       null
     }
-    val fromWidget = launchIntent.getBooleanExtra(EXTRA_FROM_WIDGET, false)
+    val fromQuickSurface = launchIntent.getBooleanExtra(EXTRA_FROM_WIDGET, false) ||
+        launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES
     val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME) ?: tileOutcome
     val focusQuestion = launchIntent.getBooleanExtra(EXTRA_FOCUS_QUESTION, false)
     val pendingWidgetQuestion = store.consumePendingQuestionForApp()
     val syncedQuestion = when {
-      fromWidget -> {
+      fromQuickSurface -> {
         store.acknowledgeAppQuestionSynced()
         pendingWidgetQuestion ?: store.readSharedQuestion()
       }

@@ -49,5 +49,4 @@
     <string name="add_widget_label">Ana ekrana widget ekle</string>
     <string name="add_widget_unsupported">Eklemek için ana ekrana basılı tutup Widget’lar menüsünü açın.</string>
     <string name="qs_tile_subtitle_idle">Karar için dokunun</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · Tekrar dokunun</string>
 </resources>

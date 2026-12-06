@@ -49,5 +49,4 @@
     <string name="add_widget_label">إضافة أداة للشاشة الرئيسية</string>
     <string name="add_widget_unsupported">اضغط مطولًا على الشاشة الرئيسية وافتح الأدوات لإضافة التطبيق.</string>
     <string name="qs_tile_subtitle_idle">اضغط للقرار</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · اضغط مجددًا</string>
 </resources>

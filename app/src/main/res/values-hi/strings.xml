@@ -49,5 +49,4 @@
     <string name="add_widget_label">होम स्क्रीन विजेट जोड़ें</string>
     <string name="add_widget_unsupported">विजेट जोड़ने के लिए होम स्क्रीन को दबाकर रखें और विजेट्स खोलें।</string>
     <string name="qs_tile_subtitle_idle">फ़ैसले के लिए टैप करें</string>
-    <string name="qs_tile_subtitle_rolled">#%1$d · फिर टैप करें</string>
 </resources>
