@@ -85,7 +85,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.app.LocaleManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
@@ -495,17 +494,7 @@ class MainActivity : ComponentActivity() {
     return image.asAndroidBitmap()
   }
 
-  private fun getSavedLocale(): String {
-    val savedLocale = getSharedPreferences(
-      PREFS_NAME, MODE_PRIVATE
-    ).getString(LANGUAGE_PREF_KEY, null)
-    return resolveAppLanguage(
-      savedLocale,
-      // App locales also change Locale.getDefault(); read the device list instead.
-      LocaleManagerCompat.getSystemLocales(this),
-      languageNames.keys
-    )
-  }
+  private fun getSavedLocale(): String = resolveSavedAppLanguage()
 
   private fun resolveVersionName(): String = runCatching {
     val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -564,29 +553,8 @@ class MainActivity : ComponentActivity() {
 
   private companion object {
     const val ACTION_NEW_ANSWER = "com.sblashkov.yesnorandomizer.NEW_ANSWER"
-    const val LANGUAGE_PREF_KEY = "language_code_pref"
-    const val PREFS_NAME = "yesnorandomizer_prefs"
-
-    val languageNames = mapOf(
-      "en" to "🇺🇸 English (US)",
-      "es" to "🇪🇸 Español",
-      "fr" to "🇫🇷 Français",
-      "ar" to "🇸🇦العربية ",
-      "es-419" to "🇲🇽 Español (Latinoamérica)",
-      "de" to "🇩🇪 Deutsch",
-      "hi" to "🇮🇳 हिन्दी",
-      "id" to "🇮🇩 Indonesia",
-      "it" to "🇮🇹 Italiano",
-      "ja" to "🇯🇵 日本語",
-      "ko" to "🇰🇷 한국어",
-      "pl" to "🇵🇱 Polski",
-      "pt" to "🇵🇹 Português",
-      "ru" to "🇷🇺 Русский",
-      "th" to "🇹🇭 ไทย",
-      "tr" to "🇹🇷 Türkçe",
-      "vi" to "🇻🇳 Tiếng Việt",
-      "zh-CN" to "🇨🇳 简体中文"
-    )
+    const val PREFS_NAME = APP_PREFS_NAME
+    val languageNames = SUPPORTED_LANGUAGES
   }
 }
 

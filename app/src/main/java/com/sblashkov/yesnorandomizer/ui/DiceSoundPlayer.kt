@@ -17,8 +17,11 @@ internal class DiceSoundPlayer(context: Context) {
   private var pendingPlay = false
   private var closed = false
 
+  val isLoaded: Boolean
+    get() = synchronized(lock) { loaded }
+
   init {
-    runCatching {
+    val _ = runCatching {
       val pool = SoundPool.Builder()
         .setMaxStreams(2)
         .setAudioAttributes(
@@ -38,7 +41,7 @@ internal class DiceSoundPlayer(context: Context) {
           }
         }
         if (playNow) {
-          runCatching { loadedPool.play(sampleId, VOLUME, VOLUME, 1, 0, 1.0f) }
+          val _ = runCatching { loadedPool.play(sampleId, VOLUME, VOLUME, 1, 0, 1.0f) }
         }
       }
       soundPool = pool
@@ -60,7 +63,7 @@ internal class DiceSoundPlayer(context: Context) {
         return
       }
     }
-    runCatching { pool.play(id, VOLUME, VOLUME, 1, 0, 1.0f) }
+    val _ = runCatching { pool.play(id, VOLUME, VOLUME, 1, 0, 1.0f) }
   }
 
   fun close() {
@@ -73,7 +76,7 @@ internal class DiceSoundPlayer(context: Context) {
       soundPool = null
       soundId = 0
     }
-    runCatching { poolToRelease?.release() }
+    val _ = runCatching { poolToRelease?.release() }
   }
 
   private companion object {

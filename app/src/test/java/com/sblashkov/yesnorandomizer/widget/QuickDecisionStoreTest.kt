@@ -1,0 +1,90 @@
+package com.sblashkov.yesnorandomizer.widget
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class QuickDecisionStoreTest {
+  @Test
+  fun initialStateStartsNeutralWithoutAnswer() {
+    val initial = QuickDecisionState()
+    assertFalse(initial.hasAnswer)
+    assertNull(initial.outcomeKey)
+    assertEquals(DecisionAccent.NEUTRAL, initial.accent)
+    assertEquals(0, initial.rollCount)
+    assertEquals(0, initial.displayedSlot)
+  }
+
+  @Test
+  fun consecutiveIdenticalOutcomesStillAlternateFlipperSlotAndRetainOutgoingWord() {
+    var state = QuickDecisionState()
+
+    state = QuickDecisionEngine.rollNext(state) { true }
+    assertTrue(state.hasAnswer)
+    assertEquals(OUTCOME_YES, state.outcomeKey)
+    assertEquals(DecisionAccent.PRIMARY, state.accent)
+    assertNull(state.previousOutcomeKey)
+    assertEquals(DecisionAccent.NEUTRAL, state.previousAccent)
+    assertEquals(1, state.displayedSlot)
+    assertEquals(1, state.rollCount)
+    assertEquals(1, state.yesCount)
+    assertEquals(0, state.noCount)
+
+    // Rolling YES a second time in a row must flip displayedSlot (1 -> 0) and keep YES in the
+    // outgoing slot so ViewFlipper runs the full exit/enter animation without ellipses.
+    state = QuickDecisionEngine.rollNext(state) { true }
+    assertEquals(OUTCOME_YES, state.outcomeKey)
+    assertEquals(OUTCOME_YES, state.previousOutcomeKey)
+    assertEquals(DecisionAccent.PRIMARY, state.previousAccent)
+    assertEquals(0, state.displayedSlot)
+    assertEquals(2, state.rollCount)
+    assertEquals(2, state.yesCount)
+    assertEquals(0, state.noCount)
+
+    // Rolling NO next transitions outgoing YES (PRIMARY) -> incoming NO (TERTIARY) on slot 1.
+    state = QuickDecisionEngine.rollNext(state) { false }
+    assertEquals(OUTCOME_NO, state.outcomeKey)
+    assertEquals(DecisionAccent.TERTIARY, state.accent)
+    assertEquals(OUTCOME_YES, state.previousOutcomeKey)
+    assertEquals(DecisionAccent.PRIMARY, state.previousAccent)
+    assertEquals(1, state.displayedSlot)
+    assertEquals(3, state.rollCount)
+    assertEquals(2, state.yesCount)
+    assertEquals(1, state.noCount)
+  }
+
+  @Test
+  fun resetClearsTallyAndAnimatesBackToNeutralOnce() {
+    var state = QuickDecisionEngine.rollNext(QuickDecisionState()) { false }
+    assertEquals(1, state.displayedSlot)
+
+    state = QuickDecisionEngine.reset(state)
+    assertFalse(state.hasAnswer)
+    assertNull(state.outcomeKey)
+    assertEquals(DecisionAccent.NEUTRAL, state.accent)
+    assertEquals(OUTCOME_NO, state.previousOutcomeKey)
+    assertEquals(DecisionAccent.TERTIARY, state.previousAccent)
+    assertEquals(0, state.rollCount)
+    assertEquals(0, state.yesCount)
+    assertEquals(0, state.noCount)
+    assertEquals(0, state.displayedSlot)
+
+    // Resetting an already-empty state does not flip the slot again.
+    val idempotent = QuickDecisionEngine.reset(state)
+    assertEquals(0, idempotent.displayedSlot)
+  }
+
+  @Test
+  fun switchingActiveModeResetsModeSpecificTalliesCleanly() {
+    val yesNoRolled = QuickDecisionEngine.rollNext(QuickDecisionState(), MODE_YES_NO) { true }
+    assertEquals(1, yesNoRolled.rollCount)
+
+    val customModeFirstRoll = QuickDecisionEngine.rollNext(yesNoRolled, "custom_die") { false }
+    assertEquals("custom_die", customModeFirstRoll.modeId)
+    assertEquals(1, customModeFirstRoll.rollCount)
+    assertEquals(0, customModeFirstRoll.yesCount)
+    assertEquals(1, customModeFirstRoll.noCount)
+  }
+}

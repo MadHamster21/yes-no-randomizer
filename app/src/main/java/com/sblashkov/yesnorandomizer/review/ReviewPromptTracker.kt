@@ -88,6 +88,13 @@ internal class ReviewPromptController(
     }
   }
 
+  /** Records a widget or Quick Settings roll without requiring a foreground Activity. */
+  fun onBackgroundRollCompleted() {
+    val today = epochDayProvider()
+    val updated = ReviewPromptPolicy.recordCompletedRoll(prefs.readState(), today)
+    prefs.writeState(updated)
+  }
+
   private fun SharedPreferences.readState(): ReviewPromptState = ReviewPromptState(
     activeDays = getInt(KEY_ACTIVE_DAYS, 0),
     lastActiveEpochDay = getLong(KEY_LAST_ACTIVE_DAY, Long.MIN_VALUE),
@@ -115,11 +122,11 @@ internal class ReviewPromptController(
 }
 
 private fun launchGooglePlayReview(activity: Activity) {
-  runCatching {
+  val _ = runCatching {
     val manager = ReviewManagerFactory.create(activity)
     manager.requestReviewFlow().addOnCompleteListener { task ->
       if (task.isSuccessful && !activity.isFinishing && !activity.isDestroyed) {
-        runCatching { manager.launchReviewFlow(activity, task.result) }
+        val _ = runCatching { manager.launchReviewFlow(activity, task.result) }
       }
     }
   }
