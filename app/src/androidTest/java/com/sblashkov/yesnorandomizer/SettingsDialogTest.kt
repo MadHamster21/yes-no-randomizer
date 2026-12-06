@@ -81,7 +81,7 @@ class SettingsDialogTest {
     compose.onNodeWithTag("haptics-toggle").performScrollTo().assertIsOn()
     compose.onNodeWithTag("enable-question-translation").performScrollTo().assertIsOn()
 
-    for (tag in listOf("send-feedback", "privacy-policy", "more-apps")) {
+    for (tag in listOf("add-widget", "send-feedback", "privacy-policy", "more-apps")) {
       val node = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
       val bounds = node.getUnclippedBoundsInRoot()
       assertTrue("$tag height must be at least 48 dp", (bounds.bottom - bounds.top).value >= 47.9f)

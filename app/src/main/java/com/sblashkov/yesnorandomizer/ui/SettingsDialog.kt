@@ -52,6 +52,7 @@ internal fun SettingsButton(
   onOpenPrivacyPolicy: () -> Unit,
   onOpenMoreApps: () -> Unit,
   modifier: Modifier = Modifier,
+  onAddWidget: (() -> Unit)? = null,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
@@ -76,6 +77,7 @@ internal fun SettingsButton(
       onOpenPrivacyPolicy = onOpenPrivacyPolicy,
       onOpenMoreApps = onOpenMoreApps,
       onDismiss = { open = false },
+      onAddWidget = onAddWidget,
       translationEnabled = translationEnabled,
       onTranslationEnabledChange = onTranslationEnabledChange
     )
@@ -93,6 +95,7 @@ internal fun SettingsDialog(
   onOpenPrivacyPolicy: () -> Unit,
   onOpenMoreApps: () -> Unit,
   onDismiss: () -> Unit,
+  onAddWidget: (() -> Unit)? = null,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
@@ -218,6 +221,24 @@ internal fun SettingsDialog(
           }
         }
         HorizontalDivider()
+        if (onAddWidget != null) {
+          TextButton(
+            onClick = {
+              onDismiss()
+              onAddWidget()
+            },
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 48.dp)
+              .testTag("add-widget")
+          ) {
+            Text(
+              text = stringResource(R.string.add_widget_label),
+              modifier = Modifier.fillMaxWidth(),
+              textAlign = TextAlign.Start
+            )
+          }
+        }
         TextButton(
           onClick = onSendFeedback,
           modifier = Modifier

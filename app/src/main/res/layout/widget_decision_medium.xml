@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_surface_bg"
-    android:orientation="vertical"
     android:padding="10dp">
 
     <!-- Header: Mode/Title + Roll count + Open App -->
     <LinearLayout
+        android:id="@+id/widget_header_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -50,67 +51,12 @@
             android:src="@drawable/ic_open_in_new" />
     </LinearLayout>
 
-    <!-- Animated Hero Answer Card -->
-    <FrameLayout
-        android:id="@+id/widget_hero_card"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="8dp"
-        android:layout_weight="1"
-        android:background="@drawable/widget_hero_yes_bg"
-        android:padding="6dp">
-
-        <ViewFlipper
-            android:id="@+id/widget_answer_flipper"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipChildren="true"
-            android:clipToPadding="true"
-            android:inAnimation="@anim/widget_answer_in"
-            android:outAnimation="@anim/widget_answer_out">
-
-            <TextView
-                android:id="@+id/widget_answer_slot_0"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="34sp"
-                android:autoSizeMinTextSize="16sp"
-                android:autoSizeStepGranularity="1sp"
-                android:autoSizeTextType="uniform"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:maxLines="1"
-                android:text="@string/yes_value"
-                android:textColor="@color/widget_yes_text"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:targetApi="26" />
-
-            <TextView
-                android:id="@+id/widget_answer_slot_1"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="34sp"
-                android:autoSizeMinTextSize="16sp"
-                android:autoSizeStepGranularity="1sp"
-                android:autoSizeTextType="uniform"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:maxLines="1"
-                android:text="@string/no_value"
-                android:textColor="@color/widget_no_text"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:targetApi="26" />
-        </ViewFlipper>
-    </FrameLayout>
-
     <!-- Primary Decide! Button -->
     <TextView
         android:id="@+id/widget_decide_button"
         android:layout_width="match_parent"
         android:layout_height="36dp"
+        android:layout_alignParentBottom="true"
         android:background="@drawable/widget_decide_button_bg"
         android:ellipsize="end"
         android:gravity="center"
@@ -121,4 +67,55 @@
         android:textColor="@color/widget_button_text"
         android:textSize="13sp"
         android:textStyle="bold" />
-</LinearLayout>
+
+    <!-- Animated Hero Answer Card (ViewFlipper IS a FrameLayout) -->
+    <ViewFlipper
+        android:id="@+id/widget_answer_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/widget_decide_button"
+        android:layout_below="@id/widget_header_row"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/widget_hero_yes_bg"
+        android:clipChildren="true"
+        android:clipToPadding="true"
+        android:inAnimation="@anim/widget_answer_in"
+        android:outAnimation="@anim/widget_answer_out"
+        android:padding="6dp">
+
+        <TextView
+            android:id="@+id/widget_answer_slot_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="34sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/yes_value"
+            android:textColor="@color/widget_yes_text"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:targetApi="26" />
+
+        <TextView
+            android:id="@+id/widget_answer_slot_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="34sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/no_value"
+            android:textColor="@color/widget_no_text"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:targetApi="26" />
+    </ViewFlipper>
+</RelativeLayout>

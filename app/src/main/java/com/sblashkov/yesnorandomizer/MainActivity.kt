@@ -5,7 +5,9 @@ import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.PictureInPictureUiState
 import android.app.RemoteAction
+import android.appwidget.AppWidgetManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -19,6 +21,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.LocaleList
+import android.service.quicksettings.TileService
 import android.util.Rational
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -114,10 +117,12 @@ import com.sblashkov.yesnorandomizer.ui.writeHapticsEnabled
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
 import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import java.util.Locale
 import kotlin.random.Random
 
@@ -222,11 +227,19 @@ class MainActivity : ComponentActivity() {
 
   private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
     if (launchIntent == null) return
-    val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME)
+    val tileOutcome = if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
+      QuickDecisionStore(this).readQuickSettingsTile().outcomeKey
+    } else {
+      null
+    }
+    val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME) ?: tileOutcome
     val focusQuestion = launchIntent.getBooleanExtra(EXTRA_FOCUS_QUESTION, false)
     if (outcome == null && !focusQuestion) return
     launchIntent.removeExtra(EXTRA_SYNC_OUTCOME)
     launchIntent.removeExtra(EXTRA_FOCUS_QUESTION)
+    if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
+      launchIntent.action = null
+    }
     pendingSyncOutcome = outcome
     pendingFocusQuestion = focusQuestion
     launchCommandSequence++
@@ -434,6 +447,7 @@ class MainActivity : ComponentActivity() {
               onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
               onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
               onOpenMoreApps = { if (!isInPreview) openMoreApps() },
+              onAddWidget = { if (!isInPreview) requestPinDecisionWidget() },
               translationEnabled = questionState?.translationEnabled ?: true,
               onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
               modifier = Modifier.align(Alignment.CenterStart)
@@ -451,6 +465,7 @@ class MainActivity : ComponentActivity() {
                   }
                   setLocale(resources)
                   DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                  DecisionTileService.requestTileRefresh(this@MainActivity)
                   if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     // The legacy Resources update has no framework configuration
                     // dispatch. Notify Compose and the existing embedded GL view.
@@ -569,8 +584,23 @@ class MainActivity : ComponentActivity() {
     PackageInfoCompat.getLongVersionCode(info)
   }.getOrDefault(0L)
 
+  private fun requestPinDecisionWidget() {
+    val manager = AppWidgetManager.getInstance(this)
+    val provider = ComponentName(this, DecisionAppWidgetProvider::class.java)
+    val pinned = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+      manager.isRequestPinAppWidgetSupported
+    ) {
+      runCatching { manager.requestPinAppWidget(provider, null, null) }.getOrDefault(false)
+    } else {
+      false
+    }
+    if (!pinned) {
+      Toast.makeText(this, R.string.add_widget_unsupported, Toast.LENGTH_LONG).show()
+    }
+  }
+
   private fun openPrivacyPolicy() {
-    runCatching {
+    val _ = runCatching {
       startActivity(Intent(Intent.ACTION_VIEW, PRIVACY_POLICY_URL.toUri()))
     }.onFailure {
       Toast.makeText(this, R.string.privacy_policy_unavailable, Toast.LENGTH_LONG).show()
@@ -578,7 +608,7 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun openMoreApps() {
-    runCatching {
+    val _ = runCatching {
       startActivity(Intent(Intent.ACTION_VIEW, MORE_APPS_URL.toUri()))
     }.onFailure {
       Toast.makeText(this, R.string.more_apps_unavailable, Toast.LENGTH_LONG).show()
@@ -589,7 +619,7 @@ class MainActivity : ComponentActivity() {
     val label = getString(R.string.app_name)
     val subject = if (versionName.isBlank()) label else "$label ($versionName)"
     val mailto = "mailto:$FEEDBACK_EMAIL?subject=${Uri.encode(subject)}".toUri()
-    runCatching {
+    val _ = runCatching {
       startActivity(Intent(Intent.ACTION_SENDTO, mailto))
     }.onFailure {
       Toast.makeText(this, R.string.feedback_unavailable, Toast.LENGTH_LONG).show()

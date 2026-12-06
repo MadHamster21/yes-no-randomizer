@@ -199,7 +199,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       views.setDisplayedChild(R.id.widget_answer_flipper, activeSlot)
 
       val heroBg = resolveHeroBackground(state.accent, compact = tier == SizeTier.COMPACT)
-      views.setInt(R.id.widget_hero_card, "setBackgroundResource", heroBg)
+      val heroTargetId =
+        if (tier == SizeTier.COMPACT) android.R.id.background else R.id.widget_answer_flipper
+      views.setInt(heroTargetId, "setBackgroundResource", heroBg)
 
       val rollPendingIntent = broadcastPendingIntent(
         localizedContext,
@@ -207,7 +209,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         ACTION_ROLL_WIDGET,
         ACTION_ORDINAL_ROLL
       )
-      views.setOnClickPendingIntent(R.id.widget_hero_card, rollPendingIntent)
+      views.setOnClickPendingIntent(heroTargetId, rollPendingIntent)
 
       when (tier) {
         SizeTier.COMPACT -> {
@@ -275,7 +277,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             localizedContext.getString(R.string.question_text_hint)
           )
           views.setOnClickPendingIntent(
-            R.id.widget_ask_question,
+            R.id.widget_question_hint,
             openAppPendingIntent(
               localizedContext,
               appWidgetId,
