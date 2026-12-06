@@ -101,6 +101,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
   internal enum class SizeTier {
     COMPACT,
+    ROW,
     MEDIUM,
     WIDE
   }
@@ -116,7 +117,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     private const val ACTION_ORDINAL_ASK = 4
 
     internal fun resolveSizeTier(minWidthDp: Int, minHeightDp: Int): SizeTier = when {
-      minHeightDp < 100 || minWidthDp < 130 -> SizeTier.COMPACT
+      minWidthDp < 130 -> SizeTier.COMPACT
+      minHeightDp < 145 -> SizeTier.ROW
       minWidthDp >= 250 -> SizeTier.WIDE
       else -> SizeTier.MEDIUM
     }
@@ -143,14 +145,15 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val localizedContext = context.localizedAppContext()
       val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val compact = buildTierViews(localizedContext, appWidgetId, state, SizeTier.COMPACT)
+        val row = buildTierViews(localizedContext, appWidgetId, state, SizeTier.ROW)
         val medium = buildTierViews(localizedContext, appWidgetId, state, SizeTier.MEDIUM)
         val wide = buildTierViews(localizedContext, appWidgetId, state, SizeTier.WIDE)
         RemoteViews(
           mapOf(
             SizeF(48f, 48f) to compact,
-            SizeF(110f, 48f) to compact,
-            SizeF(130f, 100f) to medium,
-            SizeF(250f, 100f) to wide
+            SizeF(130f, 48f) to row,
+            SizeF(130f, 145f) to medium,
+            SizeF(250f, 145f) to wide
           )
         )
       } else {
@@ -170,6 +173,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact
+        SizeTier.ROW -> R.layout.widget_decision_row
         SizeTier.MEDIUM -> R.layout.widget_decision_medium
         SizeTier.WIDE -> R.layout.widget_decision_wide
       }
@@ -219,6 +223,28 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           } else {
             views.setViewVisibility(R.id.widget_roll_badge, View.GONE)
           }
+        }
+
+        SizeTier.ROW -> {
+          views.setContentDescription(
+            R.id.widget_open_app,
+            localizedContext.getString(R.string.widget_open_app_label)
+          )
+          views.setOnClickPendingIntent(
+            R.id.widget_open_app,
+            openAppPendingIntent(
+              localizedContext,
+              appWidgetId,
+              state.outcomeKey,
+              focusQuestion = false,
+              actionOrdinal = ACTION_ORDINAL_OPEN
+            )
+          )
+          views.setTextViewText(
+            R.id.widget_decide_button,
+            localizedContext.getString(R.string.decide_button_text)
+          )
+          views.setOnClickPendingIntent(R.id.widget_decide_button, rollPendingIntent)
         }
 
         SizeTier.MEDIUM -> {

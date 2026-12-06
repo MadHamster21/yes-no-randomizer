@@ -87,4 +87,37 @@ class QuickDecisionStoreTest {
     assertEquals(0, customModeFirstRoll.yesCount)
     assertEquals(1, customModeFirstRoll.noCount)
   }
+
+  @Test
+  fun resolveSizeTierSeparatesSingleRowWidgetsFromMultiRowCards() {
+    // 1x1 and narrow vertical 1-col x 2-row use COMPACT
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.COMPACT,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 80, minHeightDp = 95)
+    )
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.COMPACT,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 90, minHeightDp = 210)
+    )
+
+    // Horizontal single-row 1x2 / 2x1 and 4x1 (including tall ~115dp launcher rows) use ROW
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.ROW,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 180, minHeightDp = 108)
+    )
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.ROW,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 340, minHeightDp = 120)
+    )
+
+    // 2x2 and 4x2 multi-row widgets use MEDIUM and WIDE
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.MEDIUM,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 180, minHeightDp = 190)
+    )
+    assertEquals(
+      DecisionAppWidgetProvider.SizeTier.WIDE,
+      DecisionAppWidgetProvider.resolveSizeTier(minWidthDp = 320, minHeightDp = 190)
+    )
+  }
 }

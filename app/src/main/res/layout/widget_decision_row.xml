@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_surface_bg"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <!-- Animated Hero Answer Card: takes full row height so YES/NO is never squashed -->
+    <ViewFlipper
+        android:id="@+id/widget_answer_flipper"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1.15"
+        android:background="@drawable/widget_hero_yes_bg"
+        android:clipChildren="true"
+        android:clipToPadding="true"
+        android:inAnimation="@anim/widget_answer_in"
+        android:outAnimation="@anim/widget_answer_out"
+        android:padding="4dp">
+
+        <TextView
+            android:id="@+id/widget_answer_slot_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeMinTextSize="13sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/yes_value"
+            android:textColor="@color/widget_yes_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:targetApi="26" />
+
+        <TextView
+            android:id="@+id/widget_answer_slot_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeMinTextSize="13sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/no_value"
+            android:textColor="@color/widget_no_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:targetApi="26" />
+    </ViewFlipper>
+
+    <!-- Primary Decide! Button -->
+    <TextView
+        android:id="@+id/widget_decide_button"
+        android:layout_width="0dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="0.85"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="11sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:background="@drawable/widget_decide_button_bg"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="@string/decide_button_text"
+        android:textColor="@color/widget_button_text"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:targetApi="26" />
+
+    <!-- Open App Button -->
+    <ImageButton
+        android:id="@+id/widget_open_app"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/widget_open_app_label"
+        android:padding="4dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_open_in_new" />
+</LinearLayout>
