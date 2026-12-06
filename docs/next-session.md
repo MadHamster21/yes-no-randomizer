@@ -1,8 +1,22 @@
 # Next session
 
-Originally saved October 23, 2026; updated November 28 for Phase 1 / release 3.7 (28).
+Originally saved October 23, 2026; updated December 5 for Phase 2 / release 3.8 (29).
 
-## Current release preparation — 3.7 (28)
+## Active work — Phase 2 (`3.8` / versionCode `29`)
+
+`v3.7` (`aa461c5`) is tagged on `origin` and submitted to Google Play Publishing review. `main` is bumped to **3.8 (29)** for Phase 2:
+
+- **Completed — Phase 2.1 (Home Screen Widget & Quick Settings Tile):**
+  - Resizable 3-tier native animated **Home Screen Widget** (`1×1` Compact, `2×2` Standard default, `4×2` Wide with Ask-a-Question launcher + per-widget Yes/No tally & Reset) using `<ViewFlipper>` (`260 ms` in / `180 ms` out matching `PinnedAnswer` without ellipses, even across repeated identical outcomes), Light/Dark support, 18-locale sync, and background sound + `VIBRATE` haptics.
+  - **Quick Settings Tile** (`DecisionTileService`) with localized instant flip in the notification shade and long-press sync into `MainActivity`.
+  - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales.
+  - Mode-agnostic `QuickDecisionStore` / `QuickDecisionEngine` ready to reflect future modes (Custom 6-Face Die, Spin the Wheel, Coin Flip) and Phase 2.3 History/Fairness Stats.
+- **Remaining in Phase 2:**
+  1. **Custom 6-Face 3D Die** (`Yes/No`, `Yes/No/Maybe`, custom 2–6 faces + weights).
+  2. **Local Decision History + Fairness Stats + 1-Tap Shareable Result Card** (`yesno.apps.marserlabs.com` footer).
+  3. **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
+
+## Earlier release — 3.7 (28) (tagged `v3.7`, in Google Play review)
 
 Phase 1 from [competitive-analysis-and-growth-plan.md](competitive-analysis-and-growth-plan.md) is implemented on `main` and bumped to **3.7 (28)**, building on **3.6 (27)** (which was approved and rolled out to **100% production**). See [release-3.7.md](release-3.7.md) for the complete changelog, verification summary, and Play Console checklist.
 

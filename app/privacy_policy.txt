@@ -17,12 +17,13 @@ screen, language and lifecycle changes. The app does not maintain a permanent
 question history or send questions or answers to a developer-operated server.
 
 Language preferences, roll speed, sound-effects and haptic-feedback preferences,
-translation preferences, model-download choices, and local usage counts
-(distinct active days, completed rolls, last prompted app version, and last
-prompted date used to decide whether to offer Google Play's rating prompt) are
-stored locally. Downloaded translation models are also stored on the device. The
-app has no account-registration or sign-in feature and no email-address entry
-field. It does not display advertisements.
+translation preferences, model-download choices, optional home-screen widget and
+Quick Settings tile roll state, and local usage counts (distinct active days,
+completed rolls, last prompted app version, and last prompted date used to
+decide whether to offer Google Play's rating prompt) are stored locally.
+Downloaded translation models are also stored on the device. The app has no
+account-registration or sign-in feature and no email-address entry field. It
+does not display advertisements.
 
 On-device language identification and translation
 
