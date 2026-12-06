@@ -3,4 +3,19 @@
     <color name="splash_background">#FF0F172A</color>
     <color name="splash_branding_text">#FFF3F0FA</color>
     <color name="splash_branding_accent">#FFC084FC</color>
+    <color name="widget_surface">#FF0F172A</color>
+    <color name="widget_surface_stroke">#FF1E293B</color>
+    <color name="widget_on_surface">#FFF8FAFC</color>
+    <color name="widget_on_surface_variant">#FF94A3B8</color>
+    <color name="widget_hero_neutral_bg">#FF1E293B</color>
+    <color name="widget_hero_yes_bg">#FF1E2952</color>
+    <color name="widget_hero_yes_stroke">#FF3B5BDB</color>
+    <color name="widget_hero_no_bg">#FF3B1325</color>
+    <color name="widget_hero_no_stroke">#FF9F1239</color>
+    <color name="widget_yes_text">#FF93C5FD</color>
+    <color name="widget_no_text">#FFFDA4AF</color>
+    <color name="widget_neutral_text">#FF94A3B8</color>
+    <color name="widget_button_bg">#FF6366F1</color>
+    <color name="widget_button_text">#FFFFFFFF</color>
+    <color name="widget_prompt_bg">#FF1E293B</color>
 </resources>

@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Impossibile aprire il link di Marser Labs.</string>
     <string name="app_version_format">Versione %1$s</string>
     <string name="close_label">Chiudi</string>
+    <string name="widget_description">Prendi decisioni Sì o No istantanee direttamente dalla schermata Home.</string>
+    <string name="widget_idle_hint">Tocca Decidi! per lanciare</string>
+    <string name="widget_reset_label">Azzera</string>
+    <string name="widget_open_app_label">Apri app</string>
+    <string name="add_widget_label">Aggiungi widget alla schermata Home</string>
+    <string name="add_widget_unsupported">Tieni premuta la schermata Home e apri Widget per aggiungerlo.</string>
+    <string name="qs_tile_subtitle_idle">Tocca per decidere</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Tocca ancora</string>
 </resources>

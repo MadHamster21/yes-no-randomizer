@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_surface_bg"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- Left Column: Title, Ask-a-Question launcher, and Session Tally + Reset -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1.08"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_mode_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textColor="@color/widget_on_surface"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/widget_open_app"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/widget_open_app_label"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_open_in_new" />
+        </LinearLayout>
+
+        <!-- Tappable Question Prompt Bar (opens app focused on the question field) -->
+        <FrameLayout
+            android:id="@+id/widget_ask_question"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_prompt_field_bg"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:id="@+id/widget_question_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@string/question_text_hint"
+                android:textColor="@color/widget_on_surface_variant"
+                android:textSize="12sp" />
+        </FrameLayout>
+
+        <!-- Tally + Reset Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_tally_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_idle_hint"
+                android:textColor="@color/widget_on_surface_variant"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/widget_reset_tally"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingStart="6dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="2dp"
+                android:text="@string/widget_reset_label"
+                android:textColor="@color/widget_button_bg"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Right Column: Animated Hero Card + Decide! Button -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.92"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/widget_hero_card"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_hero_yes_bg"
+            android:padding="6dp">
+
+            <ViewFlipper
+                android:id="@+id/widget_answer_flipper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="true"
+                android:clipToPadding="true"
+                android:inAnimation="@anim/widget_answer_in"
+                android:outAnimation="@anim/widget_answer_out">
+
+                <TextView
+                    android:id="@+id/widget_answer_slot_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autoSizeMaxTextSize="34sp"
+                    android:autoSizeMinTextSize="16sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:autoSizeTextType="uniform"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="@string/yes_value"
+                    android:textColor="@color/widget_yes_text"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    tools:targetApi="26" />
+
+                <TextView
+                    android:id="@+id/widget_answer_slot_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autoSizeMaxTextSize="34sp"
+                    android:autoSizeMinTextSize="16sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:autoSizeTextType="uniform"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="@string/no_value"
+                    android:textColor="@color/widget_no_text"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    tools:targetApi="26" />
+            </ViewFlipper>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_decide_button"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@drawable/widget_decide_button_bg"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/decide_button_text"
+            android:textColor="@color/widget_button_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

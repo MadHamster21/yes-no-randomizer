@@ -62,6 +62,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -78,6 +80,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -110,6 +113,11 @@ import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import com.sblashkov.yesnorandomizer.ui.writeHapticsEnabled
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
+import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import java.util.Locale
 import kotlin.random.Random
 
@@ -118,6 +126,9 @@ class MainActivity : ComponentActivity() {
   private var isEnteringPictureInPicture by mutableStateOf(false)
   private var answerBounds: Rect? = null
   private var refreshActionBitmap: Bitmap? = null
+  private var launchCommandSequence by mutableIntStateOf(0)
+  private var pendingSyncOutcome: String? = null
+  private var pendingFocusQuestion = false
 
   private fun supportsPictureInPicture(): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
@@ -184,6 +195,9 @@ class MainActivity : ComponentActivity() {
     // Set the locale before the activity is created.
     setLocale(this.resources)
     super.onCreate(savedInstanceState)
+    if (savedInstanceState == null) {
+      consumeExternalLaunchIntent(intent)
+    }
     showPictureInPicture = isInPictureInPictureMode
     // Bar backgrounds and cutout behavior come from the versioned window theme.
     // Avoid the deprecated bar-color setters in Activity.enableEdgeToEdge().
@@ -198,6 +212,24 @@ class MainActivity : ComponentActivity() {
         }
       }
     }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    consumeExternalLaunchIntent(intent)
+  }
+
+  private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
+    if (launchIntent == null) return
+    val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME)
+    val focusQuestion = launchIntent.getBooleanExtra(EXTRA_FOCUS_QUESTION, false)
+    if (outcome == null && !focusQuestion) return
+    launchIntent.removeExtra(EXTRA_SYNC_OUTCOME)
+    launchIntent.removeExtra(EXTRA_FOCUS_QUESTION)
+    pendingSyncOutcome = outcome
+    pendingFocusQuestion = focusQuestion
+    launchCommandSequence++
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
@@ -245,6 +277,25 @@ class MainActivity : ComponentActivity() {
     val diceState = rememberAnswerDiceState()
     val scrollState = rememberScrollState()
     val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val questionFocusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(launchCommandSequence) {
+      val outcome = pendingSyncOutcome
+      val focusQuestion = pendingFocusQuestion
+      pendingSyncOutcome = null
+      pendingFocusQuestion = false
+      when (outcome) {
+        OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
+        OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
+      }
+      if (focusQuestion) {
+        val _ = runCatching {
+          questionFocusRequester.requestFocus()
+          keyboardController?.show()
+        }
+      }
+    }
     var currentLanguage by remember {
       mutableStateOf(
         if (isInPreview) "en" else getSavedLocale()
@@ -399,6 +450,7 @@ class MainActivity : ComponentActivity() {
                     putString(LANGUAGE_PREF_KEY, languageCode)
                   }
                   setLocale(resources)
+                  DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
                   if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     // The legacy Resources update has no framework configuration
                     // dispatch. Notify Compose and the existing embedded GL view.
@@ -437,6 +489,7 @@ class MainActivity : ComponentActivity() {
             },
             scrollState = scrollState,
             modifier = Modifier.weight(1f),
+            questionModifier = Modifier.focusRequester(questionFocusRequester),
             diceModifier = Modifier
               .testTag("answer-dice")
               .onGloballyPositioned { coordinates ->

@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Marser Labs のリンクを開けませんでした。</string>
     <string name="app_version_format">バージョン %1$s</string>
     <string name="close_label">閉じる</string>
+    <string name="widget_description">ホーム画面からすぐに Yes / No を決められます。</string>
+    <string name="widget_idle_hint">ボタンをタップして決定</string>
+    <string name="widget_reset_label">リセット</string>
+    <string name="widget_open_app_label">アプリを開く</string>
+    <string name="add_widget_label">ホーム画面にウィジェットを追加</string>
+    <string name="add_widget_unsupported">ホーム画面を長押しして「ウィジェット」から追加してください。</string>
+    <string name="qs_tile_subtitle_idle">タップして決定</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · もう一度タップ</string>
 </resources>

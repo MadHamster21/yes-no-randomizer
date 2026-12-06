@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Could not open the Marser Labs link.</string>
     <string name="app_version_format">Version %1$s</string>
     <string name="close_label">Close</string>
+    <string name="widget_description">Roll instant Yes or No decisions right from your home screen.</string>
+    <string name="widget_idle_hint">Tap Decide! to roll</string>
+    <string name="widget_reset_label">Reset</string>
+    <string name="widget_open_app_label">Open app</string>
+    <string name="add_widget_label">Add home screen widget</string>
+    <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Yes/No Randomizer.</string>
+    <string name="qs_tile_subtitle_idle">Tap to decide</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Tap again</string>
 </resources>

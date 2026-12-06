@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Marser Labs 링크를 열 수 없습니다.</string>
     <string name="app_version_format">버전 %1$s</string>
     <string name="close_label">닫기</string>
+    <string name="widget_description">홈 화면에서 바로 예/아니요 결정을 내려보세요.</string>
+    <string name="widget_idle_hint">버튼을 눌러 결정하세요</string>
+    <string name="widget_reset_label">초기화</string>
+    <string name="widget_open_app_label">앱 열기</string>
+    <string name="add_widget_label">홈 화면 위젯 추가</string>
+    <string name="add_widget_unsupported">홈 화면을 길게 누른 뒤 위젯 메뉴에서 추가해 주세요.</string>
+    <string name="qs_tile_subtitle_idle">탭하여 결정</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · 다시 탭하기</string>
 </resources>

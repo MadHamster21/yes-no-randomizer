@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Не удалось открыть ссылку Marser Labs.</string>
     <string name="app_version_format">Версия %1$s</string>
     <string name="close_label">Закрыть</string>
+    <string name="widget_description">Мгновенные решения «Да или Нет» прямо на главном экране.</string>
+    <string name="widget_idle_hint">Нажмите «Решить!» для броска</string>
+    <string name="widget_reset_label">Сброс</string>
+    <string name="widget_open_app_label">Открыть приложение</string>
+    <string name="add_widget_label">Добавить виджет на главный экран</string>
+    <string name="add_widget_unsupported">Удерживайте главный экран и откройте «Виджеты», чтобы добавить его.</string>
+    <string name="qs_tile_subtitle_idle">Нажмите для выбора</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Ещё раз</string>
 </resources>

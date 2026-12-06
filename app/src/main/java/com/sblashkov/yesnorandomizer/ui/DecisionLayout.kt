@@ -42,6 +42,7 @@ internal fun DecisionLayout(
   scrollState: ScrollState,
   modifier: Modifier = Modifier,
   diceModifier: Modifier = Modifier,
+  questionModifier: Modifier = Modifier,
   soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true,
   questionSupport: (@Composable () -> Unit)? = null,
@@ -87,7 +88,7 @@ internal fun DecisionLayout(
           value = question,
           onValueChange = onQuestionChange,
           label = { Text(stringResource(R.string.question_text_hint)) },
-          modifier = Modifier
+          modifier = questionModifier
             .fillMaxWidth()
             .testTag("question-field"),
           textStyle = MaterialTheme.typography.bodyLarge,

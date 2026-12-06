@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">ไม่สามารถเปิดลิงก์ Marser Labs ได้</string>
     <string name="app_version_format">เวอร์ชัน %1$s</string>
     <string name="close_label">ปิด</string>
+    <string name="widget_description">สุ่มคำตอบ ใช่ หรือ ไม่ ทันทีจากหน้าจอหลัก</string>
+    <string name="widget_idle_hint">แตะปุ่มเพื่อสุ่มคำตอบ</string>
+    <string name="widget_reset_label">รีเซ็ต</string>
+    <string name="widget_open_app_label">เปิดแอป</string>
+    <string name="add_widget_label">เพิ่มวิดเจ็ตบนหน้าจอหลัก</string>
+    <string name="add_widget_unsupported">แตะหน้าจอหลักค้างไว้แล้วเปิดเมนูวิดเจ็ตเพื่อเพิ่ม</string>
+    <string name="qs_tile_subtitle_idle">แตะเพื่อสุ่ม</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · แตะอีกครั้ง</string>
 </resources>

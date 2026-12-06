@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">تعذر فتح رابط Marser Labs.</string>
     <string name="app_version_format">الإصدار %1$s</string>
     <string name="close_label">إغلاق</string>
+    <string name="widget_description">احصل على قرارات نعم أو لا فورية مباشرةً من الشاشة الرئيسية.</string>
+    <string name="widget_idle_hint">اضغط قرّر! للرمي</string>
+    <string name="widget_reset_label">إعادة ضبط</string>
+    <string name="widget_open_app_label">فتح التطبيق</string>
+    <string name="add_widget_label">إضافة أداة للشاشة الرئيسية</string>
+    <string name="add_widget_unsupported">اضغط مطولًا على الشاشة الرئيسية وافتح الأدوات لإضافة التطبيق.</string>
+    <string name="qs_tile_subtitle_idle">اضغط للقرار</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · اضغط مجددًا</string>
 </resources>

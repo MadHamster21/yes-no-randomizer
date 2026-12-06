@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Marser Labs bağlantısı açılamadı.</string>
     <string name="app_version_format">Sürüm %1$s</string>
     <string name="close_label">Kapat</string>
+    <string name="widget_description">Ana ekranınızdan anında Evet veya Hayır kararları verin.</string>
+    <string name="widget_idle_hint">Atmak için Karar ver! düğmesine dokunun</string>
+    <string name="widget_reset_label">Sıfırla</string>
+    <string name="widget_open_app_label">Uygulamayı aç</string>
+    <string name="add_widget_label">Ana ekrana widget ekle</string>
+    <string name="add_widget_unsupported">Eklemek için ana ekrana basılı tutup Widget’lar menüsünü açın.</string>
+    <string name="qs_tile_subtitle_idle">Karar için dokunun</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Tekrar dokunun</string>
 </resources>

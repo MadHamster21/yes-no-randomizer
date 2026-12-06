@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Impossible d’ouvrir le lien Marser Labs.</string>
     <string name="app_version_format">Version %1$s</string>
     <string name="close_label">Fermer</string>
+    <string name="widget_description">Obtenez une réponse Oui ou Non instantanée depuis l’écran d’accueil.</string>
+    <string name="widget_idle_hint">Appuyez sur Décider !</string>
+    <string name="widget_reset_label">Réinitialiser</string>
+    <string name="widget_open_app_label">Ouvrir l’application</string>
+    <string name="add_widget_label">Ajouter le widget à l’écran d’accueil</string>
+    <string name="add_widget_unsupported">Appuyez longuement sur l’écran d’accueil puis ouvrez Widgets pour l’ajouter.</string>
+    <string name="qs_tile_subtitle_idle">Appuyer pour décider</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Réessayer</string>
 </resources>

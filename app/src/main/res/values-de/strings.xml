@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Der Marser Labs-Link konnte nicht geöffnet werden.</string>
     <string name="app_version_format">Version %1$s</string>
     <string name="close_label">Schließen</string>
+    <string name="widget_description">Triff sofortige Ja/Nein-Entscheidungen direkt auf dem Startbildschirm.</string>
+    <string name="widget_idle_hint">Zum Würfeln tippen</string>
+    <string name="widget_reset_label">Zurücksetzen</string>
+    <string name="widget_open_app_label">App öffnen</string>
+    <string name="add_widget_label">Startbildschirm-Widget hinzufügen</string>
+    <string name="add_widget_unsupported">Halte den Startbildschirm gedrückt und wähle Widgets, um es hinzuzufügen.</string>
+    <string name="qs_tile_subtitle_idle">Tippen zum Entscheiden</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Erneut tippen</string>
 </resources>

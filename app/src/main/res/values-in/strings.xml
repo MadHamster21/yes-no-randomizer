@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Tidak dapat membuka tautan Marser Labs.</string>
     <string name="app_version_format">Versi %1$s</string>
     <string name="close_label">Tutup</string>
+    <string name="widget_description">Ambil keputusan Ya atau Tidak seketika langsung dari layar utama.</string>
+    <string name="widget_idle_hint">Ketuk Putuskan! untuk mulai</string>
+    <string name="widget_reset_label">Reset</string>
+    <string name="widget_open_app_label">Buka aplikasi</string>
+    <string name="add_widget_label">Tambahkan widget layar utama</string>
+    <string name="add_widget_unsupported">Tekan lama layar utama lalu buka Widget untuk menambahkannya.</string>
+    <string name="qs_tile_subtitle_idle">Ketuk untuk putuskan</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Ketuk lagi</string>
 </resources>

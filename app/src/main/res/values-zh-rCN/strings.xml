@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">无法打开 Marser Labs 链接。</string>
     <string name="app_version_format">版本 %1$s</string>
     <string name="close_label">关闭</string>
+    <string name="widget_description">直接从主屏幕快速做出“是或否”决定。</string>
+    <string name="widget_idle_hint">点按“决定！”开始掷骰</string>
+    <string name="widget_reset_label">重置</string>
+    <string name="widget_open_app_label">打开应用</string>
+    <string name="add_widget_label">添加主屏幕微件</string>
+    <string name="add_widget_unsupported">请长按主屏幕并打开“微件”进行添加。</string>
+    <string name="qs_tile_subtitle_idle">点按做决定</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · 再次点按</string>
 </resources>

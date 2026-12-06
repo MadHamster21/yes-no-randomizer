@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Marser Labs लिंक नहीं खोला जा सका।</string>
     <string name="app_version_format">संस्करण %1$s</string>
     <string name="close_label">बंद करें</string>
+    <string name="widget_description">अपनी होम स्क्रीन से तुरंत हाँ या ना में फ़ैसला लें।</string>
+    <string name="widget_idle_hint">रोल करने के लिए टैप करें</string>
+    <string name="widget_reset_label">रीसेट</string>
+    <string name="widget_open_app_label">ऐप खोलें</string>
+    <string name="add_widget_label">होम स्क्रीन विजेट जोड़ें</string>
+    <string name="add_widget_unsupported">विजेट जोड़ने के लिए होम स्क्रीन को दबाकर रखें और विजेट्स खोलें।</string>
+    <string name="qs_tile_subtitle_idle">फ़ैसले के लिए टैप करें</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · फिर टैप करें</string>
 </resources>

@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Nie udało się otworzyć linku Marser Labs.</string>
     <string name="app_version_format">Wersja %1$s</string>
     <string name="close_label">Zamknij</string>
+    <string name="widget_description">Podejmuj szybkie decyzje Tak lub Nie prosto z ekranu głównego.</string>
+    <string name="widget_idle_hint">Dotknij, aby wylosować</string>
+    <string name="widget_reset_label">Resetuj</string>
+    <string name="widget_open_app_label">Otwórz aplikację</string>
+    <string name="add_widget_label">Dodaj widżet do ekranu głównego</string>
+    <string name="add_widget_unsupported">Przytrzymaj ekran główny i otwórz Widżety, aby dodać widżet.</string>
+    <string name="qs_tile_subtitle_idle">Dotknij, aby wybrać</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Dotknij ponownie</string>
 </resources>

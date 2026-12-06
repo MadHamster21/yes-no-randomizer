@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/widget_hero_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_compact_yes_bg"
+        android:padding="6dp">
+
+        <ViewFlipper
+            android:id="@+id/widget_answer_flipper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/widget_roll_badge"
+            android:layout_alignWithParentIfMissing="true"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:inAnimation="@anim/widget_answer_in"
+            android:outAnimation="@anim/widget_answer_out">
+
+            <TextView
+                android:id="@+id/widget_answer_slot_0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="26sp"
+                android:autoSizeMinTextSize="13sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/yes_value"
+                android:textColor="@color/widget_yes_text"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:targetApi="26" />
+
+            <TextView
+                android:id="@+id/widget_answer_slot_1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="26sp"
+                android:autoSizeMinTextSize="13sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/no_value"
+                android:textColor="@color/widget_no_text"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:targetApi="26" />
+        </ViewFlipper>
+
+        <TextView
+            android:id="@+id/widget_roll_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_on_surface_variant"
+            android:textSize="10sp"
+            android:visibility="gone" />
+    </RelativeLayout>
+</FrameLayout>

@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Không thể mở liên kết Marser Labs.</string>
     <string name="app_version_format">Phiên bản %1$s</string>
     <string name="close_label">Đóng</string>
+    <string name="widget_description">Ra quyết định Có hoặc Không tức thì ngay trên màn hình chính.</string>
+    <string name="widget_idle_hint">Nhấn Quyết định! để gieo</string>
+    <string name="widget_reset_label">Đặt lại</string>
+    <string name="widget_open_app_label">Mở ứng dụng</string>
+    <string name="add_widget_label">Thêm tiện ích màn hình chính</string>
+    <string name="add_widget_unsupported">Nhấn giữ màn hình chính và mở Tiện ích để thêm.</string>
+    <string name="qs_tile_subtitle_idle">Nhấn để quyết định</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Nhấn lại</string>
 </resources>

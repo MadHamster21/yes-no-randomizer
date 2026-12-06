@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">No se pudo abrir el enlace de Marser Labs.</string>
     <string name="app_version_format">Versión %1$s</string>
     <string name="close_label">Cerrar</string>
+    <string name="widget_description">Toma decisiones instantáneas de Sí o No desde tu pantalla de inicio.</string>
+    <string name="widget_idle_hint">Toca ¡Decidir! para tirar</string>
+    <string name="widget_reset_label">Reiniciar</string>
+    <string name="widget_open_app_label">Abrir app</string>
+    <string name="add_widget_label">Agregar widget a la pantalla de inicio</string>
+    <string name="add_widget_unsupported">Mantén presionada la pantalla de inicio y abre Widgets para agregarlo.</string>
+    <string name="qs_tile_subtitle_idle">Toca para decidir</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Toca otra vez</string>
 </resources>

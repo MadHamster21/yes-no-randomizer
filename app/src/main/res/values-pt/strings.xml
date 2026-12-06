@@ -42,4 +42,12 @@
     <string name="more_apps_unavailable">Não foi possível abrir a ligação de Marser Labs.</string>
     <string name="app_version_format">Versão %1$s</string>
     <string name="close_label">Fechar</string>
+    <string name="widget_description">Tome decisões rápidas de Sim ou Não diretamente no ecrã inicial.</string>
+    <string name="widget_idle_hint">Toque em Decidir! para lançar</string>
+    <string name="widget_reset_label">Repor</string>
+    <string name="widget_open_app_label">Abrir aplicação</string>
+    <string name="add_widget_label">Adicionar widget ao ecrã inicial</string>
+    <string name="add_widget_unsupported">Mantenha premido o ecrã inicial e abra Widgets para o adicionar.</string>
+    <string name="qs_tile_subtitle_idle">Toque para decidir</string>
+    <string name="qs_tile_subtitle_rolled">#%1$d · Toque novamente</string>
 </resources>

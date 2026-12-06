@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_surface_bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Header: Mode/Title + Roll count + Open App -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_mode_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/app_name"
+            android:textColor="@color/widget_on_surface_variant"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_roll_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_on_surface_variant"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/widget_open_app"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/widget_open_app_label"
+            android:padding="4dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_open_in_new" />
+    </LinearLayout>
+
+    <!-- Animated Hero Answer Card -->
+    <FrameLayout
+        android:id="@+id/widget_hero_card"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_hero_yes_bg"
+        android:padding="6dp">
+
+        <ViewFlipper
+            android:id="@+id/widget_answer_flipper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:inAnimation="@anim/widget_answer_in"
+            android:outAnimation="@anim/widget_answer_out">
+
+            <TextView
+                android:id="@+id/widget_answer_slot_0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="34sp"
+                android:autoSizeMinTextSize="16sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/yes_value"
+                android:textColor="@color/widget_yes_text"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                tools:targetApi="26" />
+
+            <TextView
+                android:id="@+id/widget_answer_slot_1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="34sp"
+                android:autoSizeMinTextSize="16sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/no_value"
+                android:textColor="@color/widget_no_text"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                tools:targetApi="26" />
+        </ViewFlipper>
+    </FrameLayout>
+
+    <!-- Primary Decide! Button -->
+    <TextView
+        android:id="@+id/widget_decide_button"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:background="@drawable/widget_decide_button_bg"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="@string/decide_button_text"
+        android:textColor="@color/widget_button_text"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+</LinearLayout>
