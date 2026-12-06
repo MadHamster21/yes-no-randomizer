@@ -22,6 +22,7 @@ import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
 internal const val EXTRA_SYNC_OUTCOME = "com.sblashkov.yesnorandomizer.EXTRA_SYNC_OUTCOME"
 internal const val EXTRA_FOCUS_QUESTION = "com.sblashkov.yesnorandomizer.EXTRA_FOCUS_QUESTION"
+internal const val EXTRA_FROM_WIDGET = "com.sblashkov.yesnorandomizer.EXTRA_FROM_WIDGET"
 
 class DecisionAppWidgetProvider : AppWidgetProvider() {
 
@@ -143,11 +144,16 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       optionsOverride: Bundle? = null
     ) {
       val localizedContext = context.localizedAppContext()
+      val sharedQuestion = QuickDecisionStore(context).readSharedQuestion()
       val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val compact = buildTierViews(localizedContext, appWidgetId, state, SizeTier.COMPACT)
-        val row = buildTierViews(localizedContext, appWidgetId, state, SizeTier.ROW)
-        val medium = buildTierViews(localizedContext, appWidgetId, state, SizeTier.MEDIUM)
-        val wide = buildTierViews(localizedContext, appWidgetId, state, SizeTier.WIDE)
+        val compact =
+          buildTierViews(localizedContext, appWidgetId, state, SizeTier.COMPACT, sharedQuestion)
+        val row =
+          buildTierViews(localizedContext, appWidgetId, state, SizeTier.ROW, sharedQuestion)
+        val medium =
+          buildTierViews(localizedContext, appWidgetId, state, SizeTier.MEDIUM, sharedQuestion)
+        val wide =
+          buildTierViews(localizedContext, appWidgetId, state, SizeTier.WIDE, sharedQuestion)
         RemoteViews(
           mapOf(
             SizeF(48f, 48f) to compact,
@@ -160,7 +166,13 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         val options = optionsOverride ?: appWidgetManager.getAppWidgetOptions(appWidgetId)
         val minW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 140)
         val minH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
-        buildTierViews(localizedContext, appWidgetId, state, resolveSizeTier(minW, minH))
+        buildTierViews(
+          localizedContext,
+          appWidgetId,
+          state,
+          resolveSizeTier(minW, minH),
+          sharedQuestion
+        )
       }
       appWidgetManager.updateAppWidget(appWidgetId, remoteViews)
     }
@@ -169,7 +181,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       localizedContext: Context,
       appWidgetId: Int,
       state: QuickDecisionState,
-      tier: SizeTier
+      tier: SizeTier,
+      sharedQuestion: String = QuickDecisionStore(localizedContext).readSharedQuestion()
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact
@@ -248,9 +261,21 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         }
 
         SizeTier.MEDIUM -> {
+          val hasQuestion = sharedQuestion.isNotBlank()
           views.setTextViewText(
             R.id.widget_mode_title,
-            localizedContext.getString(R.string.app_name)
+            if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
+          )
+          views.setTextColor(
+            R.id.widget_mode_title,
+            ContextCompat.getColor(
+              localizedContext,
+              if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
+            )
+          )
+          views.setOnClickPendingIntent(
+            R.id.widget_mode_title,
+            editQuestionPendingIntent(localizedContext, appWidgetId)
           )
           if (state.rollCount > 0) {
             views.setTextViewText(R.id.widget_roll_badge, "#${state.rollCount}")
@@ -298,19 +323,21 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
               actionOrdinal = ACTION_ORDINAL_OPEN
             )
           )
+          val hasQuestion = sharedQuestion.isNotBlank()
           views.setTextViewText(
             R.id.widget_question_hint,
-            localizedContext.getString(R.string.question_text_hint)
+            if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
+          )
+          views.setTextColor(
+            R.id.widget_question_hint,
+            ContextCompat.getColor(
+              localizedContext,
+              if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
+            )
           )
           views.setOnClickPendingIntent(
             R.id.widget_question_hint,
-            openAppPendingIntent(
-              localizedContext,
-              appWidgetId,
-              state.outcomeKey,
-              focusQuestion = true,
-              actionOrdinal = ACTION_ORDINAL_ASK
-            )
+            editQuestionPendingIntent(localizedContext, appWidgetId)
           )
           if (state.rollCount > 0) {
             val yesWord = localizedContext.getString(R.string.yes_value)
@@ -389,6 +416,23 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       )
     }
 
+    internal fun editQuestionPendingIntent(
+      context: Context,
+      appWidgetId: Int
+    ): PendingIntent {
+      val intent = Intent(context, WidgetQuestionActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+        data = "yesnorandomizer://widget-question/$appWidgetId".toUri()
+      }
+      return PendingIntent.getActivity(
+        context,
+        (appWidgetId shl 3) or ACTION_ORDINAL_ASK,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+      )
+    }
+
     internal fun openAppPendingIntent(
       context: Context,
       instanceId: Int,
@@ -399,6 +443,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val intent = Intent(context, MainActivity::class.java).apply {
         flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP or
             Intent.FLAG_ACTIVITY_NEW_TASK
+        putExtra(EXTRA_FROM_WIDGET, true)
         if (outcomeKey != null) {
           putExtra(EXTRA_SYNC_OUTCOME, outcomeKey)
         }

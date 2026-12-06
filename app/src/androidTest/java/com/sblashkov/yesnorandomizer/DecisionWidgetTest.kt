@@ -2,23 +2,31 @@ package com.sblashkov.yesnorandomizer
 
 import android.content.Context
 import android.content.Intent
+import android.util.TypedValue
 import android.view.View
+import android.view.View.MeasureSpec
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.ViewFlipper
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
+import com.sblashkov.yesnorandomizer.widget.EXTRA_FROM_WIDGET
 import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
+import com.sblashkov.yesnorandomizer.widget.WidgetQuestionActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -27,6 +35,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
 class DecisionWidgetTest {
@@ -39,15 +48,19 @@ class DecisionWidgetTest {
   @Before
   fun clearPrefs() {
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+    appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
+      .edit().clear().commit()
   }
 
   @After
   fun restorePrefs() {
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+    appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
+      .edit().clear().commit()
   }
 
   @Test
-  fun allThreeTiersInflateReapplyAndAnimateFlipperAcrossRepeatedYesRolls() {
+  fun allFourTiersInflateReapplyAndAnimateFlipperAcrossRepeatedYesRolls() {
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
       val localized = appContext.localizedAppContext()
       val host = FrameLayout(localized)
@@ -99,6 +112,49 @@ class DecisionWidgetTest {
   }
 
   @Test
+  fun singleRow1x2AndVertical1x2WidgetsGiveAnswerLabelGenerousUnsquashedBounds() {
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val localized = appContext.localizedAppContext()
+      val state = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
+      val metrics = localized.resources.displayMetrics
+      fun dp(value: Int): Int =
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), metrics)
+          .roundToInt()
+
+      val cases = listOf(
+        Triple(180, 108, SizeTier.ROW),     // 1-row x 2-col horizontal ("1x2")
+        Triple(80, 210, SizeTier.COMPACT),  // 1-col x 2-row vertical ("1x2")
+        Triple(180, 190, SizeTier.MEDIUM)   // 2x2 standard card
+      )
+
+      for ((widthDp, heightDp, expectedTier) in cases) {
+        val resolved = DecisionAppWidgetProvider.resolveSizeTier(widthDp, heightDp)
+        assertEquals(expectedTier, resolved)
+
+        val host = FrameLayout(localized)
+        val root = DecisionAppWidgetProvider
+          .buildTierViews(localized, 105, state, resolved)
+          .apply(localized, host)
+        val wSpec = MeasureSpec.makeMeasureSpec(dp(widthDp), MeasureSpec.EXACTLY)
+        val hSpec = MeasureSpec.makeMeasureSpec(dp(heightDp), MeasureSpec.EXACTLY)
+        root.measure(wSpec, hSpec)
+        root.layout(0, 0, dp(widthDp), dp(heightDp))
+
+        val answerView = root.findViewById<TextView>(R.id.widget_answer_slot_1)
+        assertEquals("YES", answerView.text.toString())
+        assertTrue(
+          "Answer width too narrow (${answerView.width}px) in $resolved (${widthDp}x${heightDp}dp)",
+          answerView.width >= dp(48)
+        )
+        assertTrue(
+          "Answer height squashed (${answerView.height}px) in $resolved (${widthDp}x${heightDp}dp)",
+          answerView.height >= dp(40)
+        )
+      }
+    }
+  }
+
+  @Test
   fun widgetHonorsSavedInAppLanguageIndependentlyOfSystemLocale() {
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE)
       .edit()
@@ -126,8 +182,63 @@ class DecisionWidgetTest {
   }
 
   @Test
-  fun openingAppFromWidgetSyncsCubeToWidgetOutcome() {
+  fun questionSyncsTwoWaysBetweenMainActivityAndWidgetQuestionOverlay() {
+    // 1. Typing in MainActivity syncs the question to QuickDecisionStore & widget RemoteViews
+    ActivityScenario.launch(MainActivity::class.java).use {
+      compose.waitForIdle()
+      compose.onNode(hasSetTextAction()).performTextInput("Order sushi tonight?")
+      compose.waitForIdle()
+    }
+
+    val store = QuickDecisionStore(appContext)
+    assertEquals("Order sushi tonight?", store.readSharedQuestion())
+
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val localized = appContext.localizedAppContext()
+      val host = FrameLayout(localized)
+      val wideRoot = DecisionAppWidgetProvider
+        .buildTierViews(localized, 303, QuickDecisionState(), SizeTier.WIDE)
+        .apply(localized, host)
+      assertEquals(
+        "Order sushi tonight?",
+        wideRoot.findViewById<TextView>(R.id.widget_question_hint).text.toString()
+      )
+      val mediumRoot = DecisionAppWidgetProvider
+        .buildTierViews(localized, 304, QuickDecisionState(), SizeTier.MEDIUM)
+        .apply(localized, host)
+      assertEquals(
+        "Order sushi tonight?",
+        mediumRoot.findViewById<TextView>(R.id.widget_mode_title).text.toString()
+      )
+    }
+
+    // 2. Editing the question in WidgetQuestionActivity updates the store and syncs back to MainActivity
+    val overlayIntent = Intent(appContext, WidgetQuestionActivity::class.java)
+    ActivityScenario.launch<WidgetQuestionActivity>(overlayIntent).use {
+      compose.waitForIdle()
+      compose.onNodeWithTag("widget-question-clear").performClick()
+      compose.onNodeWithTag("widget-question-input").performTextInput("Bring an umbrella?")
+      compose.onNodeWithTag("widget-question-save").performClick()
+    }
+
+    assertEquals("Bring an umbrella?", store.readSharedQuestion())
+
+    ActivityScenario.launch(MainActivity::class.java).use {
+      compose.waitForIdle()
+      val syncedInApp = compose.onNode(hasSetTextAction())
+        .fetchSemanticsNode()
+        .config[SemanticsProperties.EditableText]
+        .text
+      assertEquals("Bring an umbrella?", syncedInApp)
+    }
+  }
+
+  @Test
+  fun openingAppFromWidgetSyncsCubeAndSharedQuestion() {
+    QuickDecisionStore(appContext).writeQuestionFromApp("Take the train?")
+
     val intent = Intent(appContext, MainActivity::class.java).apply {
+      putExtra(EXTRA_FROM_WIDGET, true)
       putExtra(EXTRA_SYNC_OUTCOME, OUTCOME_NO)
     }
     ActivityScenario.launch<MainActivity>(intent).use { scenario ->
@@ -138,6 +249,12 @@ class DecisionWidgetTest {
         .fetchSemanticsNode()
         .config[SemanticsProperties.StateDescription]
       assertEquals(expectedNo, description)
+
+      val questionInApp = compose.onNode(hasSetTextAction())
+        .fetchSemanticsNode()
+        .config[SemanticsProperties.EditableText]
+        .text
+      assertEquals("Take the train?", questionInApp)
     }
   }
 }

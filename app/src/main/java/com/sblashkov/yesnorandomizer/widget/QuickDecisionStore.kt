@@ -162,6 +162,40 @@ internal class QuickDecisionStore(context: Context) {
     return next
   }
 
+  fun readSharedQuestion(): String =
+    widgetPrefs.getString(SHARED_QUESTION_KEY, null).orEmpty()
+
+  fun writeQuestionFromApp(text: String) {
+    widgetPrefs.edit {
+      putString(SHARED_QUESTION_KEY, text)
+      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
+    }
+  }
+
+  fun writeQuestionFromWidget(text: String) {
+    widgetPrefs.edit {
+      putString(SHARED_QUESTION_KEY, text)
+      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, true)
+    }
+  }
+
+  fun consumePendingQuestionForApp(): String? {
+    if (!widgetPrefs.getBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)) return null
+    val text = readSharedQuestion()
+    widgetPrefs.edit {
+      putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
+    }
+    return text
+  }
+
+  fun acknowledgeAppQuestionSynced() {
+    if (widgetPrefs.getBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)) {
+      widgetPrefs.edit {
+        putBoolean(QUESTION_PENDING_APP_SYNC_KEY, false)
+      }
+    }
+  }
+
   private fun widgetKey(appWidgetId: Int): String = "widget_$appWidgetId"
 
   private fun readSlot(slot: String): QuickDecisionState = QuickDecisionState(
@@ -194,5 +228,7 @@ internal class QuickDecisionStore(context: Context) {
 
   companion object {
     internal const val WIDGET_PREFS_NAME = "decision_widget_prefs"
+    private const val SHARED_QUESTION_KEY = "shared_question_text"
+    private const val QUESTION_PENDING_APP_SYNC_KEY = "shared_question_pending_app_sync"
   }
 }

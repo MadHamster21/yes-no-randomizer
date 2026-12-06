@@ -119,6 +119,7 @@ import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
+import com.sblashkov.yesnorandomizer.widget.EXTRA_FROM_WIDGET
 import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
@@ -133,6 +134,7 @@ class MainActivity : ComponentActivity() {
   private var refreshActionBitmap: Bitmap? = null
   private var launchCommandSequence by mutableIntStateOf(0)
   private var pendingSyncOutcome: String? = null
+  private var pendingSyncQuestion: String? = null
   private var pendingFocusQuestion = false
 
   private fun supportsPictureInPicture(): Boolean =
@@ -225,22 +227,48 @@ class MainActivity : ComponentActivity() {
     consumeExternalLaunchIntent(intent)
   }
 
+  override fun onResume() {
+    super.onResume()
+    val pendingWidgetQuestion = QuickDecisionStore(this).consumePendingQuestionForApp()
+    if (pendingWidgetQuestion != null) {
+      pendingSyncQuestion = pendingWidgetQuestion
+      launchCommandSequence++
+    }
+  }
+
   private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
     if (launchIntent == null) return
+    val store = QuickDecisionStore(this)
     val tileOutcome = if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
-      QuickDecisionStore(this).readQuickSettingsTile().outcomeKey
+      store.readQuickSettingsTile().outcomeKey
     } else {
       null
     }
+    val fromWidget = launchIntent.getBooleanExtra(EXTRA_FROM_WIDGET, false)
     val outcome = launchIntent.getStringExtra(EXTRA_SYNC_OUTCOME) ?: tileOutcome
     val focusQuestion = launchIntent.getBooleanExtra(EXTRA_FOCUS_QUESTION, false)
-    if (outcome == null && !focusQuestion) return
+    val pendingWidgetQuestion = store.consumePendingQuestionForApp()
+    val syncedQuestion = when {
+      fromWidget -> {
+        store.acknowledgeAppQuestionSynced()
+        pendingWidgetQuestion ?: store.readSharedQuestion()
+      }
+      pendingWidgetQuestion != null -> pendingWidgetQuestion
+      else -> null
+    }
+    if (outcome == null && !focusQuestion && syncedQuestion == null) return
+    launchIntent.removeExtra(EXTRA_FROM_WIDGET)
     launchIntent.removeExtra(EXTRA_SYNC_OUTCOME)
     launchIntent.removeExtra(EXTRA_FOCUS_QUESTION)
     if (launchIntent.action == TileService.ACTION_QS_TILE_PREFERENCES) {
       launchIntent.action = null
     }
-    pendingSyncOutcome = outcome
+    if (outcome != null) {
+      pendingSyncOutcome = outcome
+    }
+    if (syncedQuestion != null) {
+      pendingSyncQuestion = syncedQuestion
+    }
     pendingFocusQuestion = focusQuestion
     launchCommandSequence++
   }
@@ -295,12 +323,21 @@ class MainActivity : ComponentActivity() {
 
     LaunchedEffect(launchCommandSequence) {
       val outcome = pendingSyncOutcome
+      val syncedQuestion = pendingSyncQuestion
       val focusQuestion = pendingFocusQuestion
       pendingSyncOutcome = null
+      pendingSyncQuestion = null
       pendingFocusQuestion = false
       when (outcome) {
         OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
         OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
+      }
+      if (syncedQuestion != null) {
+        if (questionModel == null) {
+          previewQuestion = syncedQuestion
+        } else {
+          questionModel.syncExternalQuestion(syncedQuestion)
+        }
       }
       if (focusQuestion) {
         val _ = runCatching {

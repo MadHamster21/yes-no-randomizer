@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
@@ -54,7 +56,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
   init {
     if (!state.translationEnabled) {
       session.showOriginal()
-      publish()
+      publish(syncToWidgets = false)
     }
     // A retained ViewModel keeps requests through locale/theme recreation.
     // Resume detection after process restoration if a request was interrupted.
@@ -69,6 +71,14 @@ internal class QuestionViewModel @JvmOverloads constructor(
     identifySourceSilently()
   }
 
+  fun syncExternalQuestion(text: String) {
+    if (session.snapshot.text == text && !session.snapshot.translated) return
+    cancel()
+    session.edit(text)
+    publish(syncToWidgets = false)
+    identifySourceSilently()
+  }
+
   fun showOriginal() {
     cancel()
     session.showOriginal()
@@ -80,18 +90,18 @@ internal class QuestionViewModel @JvmOverloads constructor(
     selectedLanguage = language
     savedState[SELECTED_LANGUAGE] = language
     if (!state.translationEnabled) {
-      publish()
+      publish(syncToWidgets = false)
       identifySourceSilently()
       return
     }
     val request = session.begin(language)
     if (request == null) {
-      publish()
+      publish(syncToWidgets = false)
       return
     }
     val serial = requestSerial
     savedState[PENDING_LANGUAGE] = language
-    publish(QuestionTranslationStatus.Translating)
+    publish(QuestionTranslationStatus.Translating, syncToWidgets = false)
     job = viewModelScope.launch {
       try {
         val result = withTimeout(120_000) {
@@ -103,7 +113,9 @@ internal class QuestionViewModel @JvmOverloads constructor(
                 savedState[SOURCE_LANGUAGE] = session.sourceLanguage
               }
             }) {
-            if (serial == requestSerial) publish(QuestionTranslationStatus.Downloading)
+            if (serial == requestSerial) {
+              publish(QuestionTranslationStatus.Downloading, syncToWidgets = false)
+            }
           }
         }
         if (serial == requestSerial && session.complete(request, result)) {
@@ -129,7 +141,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     cancel()
     selectedLanguage = language
     savedState[SELECTED_LANGUAGE] = language
-    publish()
+    publish(syncToWidgets = false)
     identifySourceSilently()
   }
 
@@ -142,7 +154,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     cancel()
     preferences.edit().putBoolean(ENABLED, enabled).apply()
     if (!enabled) session.showOriginal()
-    publish()
+    publish(syncToWidgets = !enabled)
     identifySourceSilently()
   }
 
@@ -164,7 +176,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
         delay(500)
         val source = withTimeout(30_000) { translator.identifyLanguage(request.original) }
         if (source != null && serial == requestSerial && session.identifySource(request, source)) {
-          publish(state.status)
+          publish(state.status, syncToWidgets = false)
         }
       } catch (cancelled: CancellationException) {
         throw cancelled
@@ -178,7 +190,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
   private fun finishFailure(serial: Long, status: QuestionTranslationStatus) {
     if (serial == requestSerial) {
       savedState.remove<String>(PENDING_LANGUAGE)
-      publish(status)
+      publish(status, syncToWidgets = false)
     }
   }
 
@@ -189,7 +201,10 @@ internal class QuestionViewModel @JvmOverloads constructor(
     savedState.remove<String>(PENDING_LANGUAGE)
   }
 
-  private fun publish(status: QuestionTranslationStatus = QuestionTranslationStatus.Idle) {
+  private fun publish(
+    status: QuestionTranslationStatus = QuestionTranslationStatus.Idle,
+    syncToWidgets: Boolean = true
+  ) {
     val question = session.snapshot
     savedState[TEXT] = question.text
     savedState[ORIGINAL] = question.original
@@ -199,6 +214,11 @@ internal class QuestionViewModel @JvmOverloads constructor(
         question.original.isNotBlank() && session.sourceLanguage != null &&
         session.sourceLanguage != translationLanguage(selectedLanguage)
     state = QuestionUiState(question, status, preferences.getBoolean(ENABLED, true), canTranslate)
+    if (syncToWidgets) {
+      val app = getApplication<Application>()
+      QuickDecisionStore(app).writeQuestionFromApp(question.text)
+      DecisionAppWidgetProvider.updateAllWidgets(app)
+    }
   }
 
   private companion object {
