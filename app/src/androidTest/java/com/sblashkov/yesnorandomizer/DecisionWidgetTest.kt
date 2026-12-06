@@ -20,6 +20,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
+import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FROM_WIDGET
 import com.sblashkov.yesnorandomizer.widget.EXTRA_SYNC_OUTCOME
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
@@ -29,6 +30,7 @@ import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import com.sblashkov.yesnorandomizer.widget.WidgetQuestionActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -256,5 +258,29 @@ class DecisionWidgetTest {
         .text
       assertEquals("Take the train?", questionInApp)
     }
+  }
+
+  @Test
+  fun quickSettingsAnswerTileBitmapRendersDistinctMonochromeFramesFor1x1Tiles() {
+    val yesRoll1 = DecisionTileService.createAnswerTileBitmap("YES", 1)
+    val yesRoll2 = DecisionTileService.createAnswerTileBitmap("YES", 2)
+    val noRoll3 = DecisionTileService.createAnswerTileBitmap("NO", 3)
+
+    // Corners remain transparent so SystemUI SRC_IN tinting masks only the glyphs
+    assertEquals(0, yesRoll1.getPixel(0, 0) ushr 24)
+
+    var opaqueTopHalf = 0
+    var opaqueBottomHalf = 0
+    for (y in 0 until yesRoll1.height) {
+      for (x in 0 until yesRoll1.width) {
+        if ((yesRoll1.getPixel(x, y) ushr 24) > 32) {
+          if (y < yesRoll1.height / 2) opaqueTopHalf++ else opaqueBottomHalf++
+        }
+      }
+    }
+    assertTrue("Expected answer glyph pixels in top half", opaqueTopHalf > 100)
+    assertTrue("Expected #N roll counter pixels in bottom half", opaqueBottomHalf > 40)
+    assertFalse("Repeated YES rolls must differ via #1 vs #2 badge", yesRoll1.sameAs(yesRoll2))
+    assertFalse("YES and NO icons must differ", yesRoll1.sameAs(noRoll3))
   }
 }
