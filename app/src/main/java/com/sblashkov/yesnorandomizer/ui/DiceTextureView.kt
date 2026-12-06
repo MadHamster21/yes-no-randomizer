@@ -39,6 +39,7 @@ class DiceTextureView(
     attrs = attrs,
     defStyleAttr = defStyleAttr
   )
+
   private val thread = HandlerThread("AnswerDiceGL").apply { start() }
   private val handler = Handler(thread.looper)
   private val renderer = DiceRenderer(

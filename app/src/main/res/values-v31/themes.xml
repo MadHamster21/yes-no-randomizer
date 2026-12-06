@@ -4,6 +4,7 @@
     <style name="Theme.Yesnorandomizer" parent="Base.Theme.Yesnorandomizer">
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_branding_marser_labs</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_branding_marser_labs
+        </item>
     </style>
 </resources>
