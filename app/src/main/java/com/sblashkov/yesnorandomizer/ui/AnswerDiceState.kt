@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,9 +23,11 @@ import kotlin.random.Random
 
 @Composable
 fun rememberAnswerDiceState(
-  @StringRes initialAnswer: Int = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value
+  @StringRes initialAnswer: Int = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value,
+  onRollCommitted: (Int) -> Unit = {}
 ): AnswerDiceState {
   val scope = rememberCoroutineScope()
+  val currentOnRollCommitted by rememberUpdatedState(onRollCommitted)
   return rememberSaveable(
     saver = Saver(
       save = { if (it.answerForRestore == R.string.yes_value) 1 else 0 },
@@ -35,14 +38,15 @@ fun rememberAnswerDiceState(
             0 -> R.string.no_value
             else -> initialAnswer // Compatibility with the old undecided sentinel.
           }, scope
-        )
+        ) { answer -> currentOnRollCommitted(answer) }
       }
-    )) { AnswerDiceState(initialAnswer, scope) }
+    )) { AnswerDiceState(initialAnswer, scope) { answer -> currentOnRollCommitted(answer) } }
 }
 
 class AnswerDiceState internal constructor(
   @StringRes initialAnswer: Int,
-  private val scope: CoroutineScope
+  private val scope: CoroutineScope,
+  private val onRollCommitted: (Int) -> Unit = {}
 ) {
   private val initialFace =
     if (initialAnswer == R.string.yes_value) DiceFace.FRONT else DiceFace.BACK
@@ -82,7 +86,7 @@ class AnswerDiceState internal constructor(
     animate: Boolean = true,
     durationMillis: Int = RollSpeed.CLASSIC.durationMillis
   ) {
-    if (isRolling) return
+    if (isRolling && animate) return
     val target = DiceFace.entries.filter { it.answer == selectedAnswer }.random()
     val generation = cancelMotion()
     pendingFace = target
@@ -91,7 +95,7 @@ class AnswerDiceState internal constructor(
     // Gesture outcomes are committed only after they land.
     answer = selectedAnswer
     if (!animate || durationMillis <= 0) {
-      finish(target, feedback = animate)
+      finish(target, feedback = animate, recordRoll = animate)
       return
     }
     val startX = rotationXDegrees
@@ -176,7 +180,7 @@ class AnswerDiceState internal constructor(
     }
   }
 
-  private fun finish(face: DiceFace, feedback: Boolean) {
+  private fun finish(face: DiceFace, feedback: Boolean, recordRoll: Boolean = true) {
     orientation = face.orientation
     rotationXDegrees = normalizeDegrees(face.rotationX)
     rotationYDegrees = normalizeDegrees(face.rotationY)
@@ -187,6 +191,7 @@ class AnswerDiceState internal constructor(
     isRolling = false
     motion = null
     if (feedback) landingFeedback++
+    if (recordRoll) onRollCommitted(answer)
   }
 }
 

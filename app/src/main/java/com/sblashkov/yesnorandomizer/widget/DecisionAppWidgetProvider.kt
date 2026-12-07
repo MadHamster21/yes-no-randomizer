@@ -20,9 +20,7 @@ import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
-internal const val EXTRA_SYNC_OUTCOME = "com.sblashkov.yesnorandomizer.EXTRA_SYNC_OUTCOME"
 internal const val EXTRA_FOCUS_QUESTION = "com.sblashkov.yesnorandomizer.EXTRA_FOCUS_QUESTION"
-internal const val EXTRA_FROM_WIDGET = "com.sblashkov.yesnorandomizer.EXTRA_FROM_WIDGET"
 
 class DecisionAppWidgetProvider : AppWidgetProvider() {
 
@@ -236,13 +234,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           )
           views.setOnClickPendingIntent(
             R.id.widget_open_app,
-            openAppPendingIntent(
-              localizedContext,
-              appWidgetId,
-              state.outcomeKey,
-              focusQuestion = false,
-              actionOrdinal = ACTION_ORDINAL_OPEN
-            )
+            openAppPendingIntent(localizedContext, appWidgetId)
           )
           views.setTextViewText(
             R.id.widget_decide_button,
@@ -280,13 +272,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           )
           views.setOnClickPendingIntent(
             R.id.widget_open_app,
-            openAppPendingIntent(
-              localizedContext,
-              appWidgetId,
-              state.outcomeKey,
-              focusQuestion = false,
-              actionOrdinal = ACTION_ORDINAL_OPEN
-            )
+            openAppPendingIntent(localizedContext, appWidgetId)
           )
           views.setTextViewText(
             R.id.widget_decide_button,
@@ -306,13 +292,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           )
           views.setOnClickPendingIntent(
             R.id.widget_open_app,
-            openAppPendingIntent(
-              localizedContext,
-              appWidgetId,
-              state.outcomeKey,
-              focusQuestion = false,
-              actionOrdinal = ACTION_ORDINAL_OPEN
-            )
+            openAppPendingIntent(localizedContext, appWidgetId)
           )
           val hasQuestion = sharedQuestion.isNotBlank()
           views.setTextViewText(
@@ -426,28 +406,18 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       )
     }
 
-    internal fun openAppPendingIntent(
+    private fun openAppPendingIntent(
       context: Context,
-      instanceId: Int,
-      outcomeKey: String?,
-      focusQuestion: Boolean,
-      actionOrdinal: Int
+      instanceId: Int
     ): PendingIntent {
       val intent = Intent(context, MainActivity::class.java).apply {
         flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP or
             Intent.FLAG_ACTIVITY_NEW_TASK
-        putExtra(EXTRA_FROM_WIDGET, true)
-        if (outcomeKey != null) {
-          putExtra(EXTRA_SYNC_OUTCOME, outcomeKey)
-        }
-        if (focusQuestion) {
-          putExtra(EXTRA_FOCUS_QUESTION, true)
-        }
-        data = "yesnorandomizer://open/$instanceId/$actionOrdinal/${outcomeKey.orEmpty()}".toUri()
+        data = "yesnorandomizer://open/$instanceId/$ACTION_ORDINAL_OPEN".toUri()
       }
       return PendingIntent.getActivity(
         context,
-        (instanceId shl 3) or actionOrdinal,
+        (instanceId shl 3) or ACTION_ORDINAL_OPEN,
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
       )

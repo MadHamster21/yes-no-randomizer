@@ -21,6 +21,9 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -110,9 +113,31 @@ class DecisionContinuityTest {
     compose.mainClock.autoAdvance = true
     compose.waitForIdle()
     assertDecision(isYes)
+    val store = QuickDecisionStore(compose.activity)
+    assertEquals(1, store.readActiveState().rollCount)
+    assertEquals(if (isYes) OUTCOME_YES else OUTCOME_NO, store.readActiveState().outcomeKey)
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
     compose.onNodeWithTag("decide-button").assertIsEnabled()
+    assertEquals(2, store.readActiveState().rollCount)
+  }
+
+  @Test
+  fun newerExternalDecisionSupersedesAnUnfinishedRoll() {
+    val store = QuickDecisionStore(compose.activity)
+    compose.mainClock.autoAdvance = false
+    try {
+      compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+      compose.mainClock.advanceTimeBy(100)
+      compose.onNodeWithTag("decide-button").assertIsNotEnabled()
+      val externalYes = answer() != compose.activity.getString(R.string.yes_value)
+      compose.runOnUiThread { store.rollActiveMode { externalYes } }
+      compose.mainClock.advanceTimeBy(4000)
+      assertDecision(externalYes, expectedQuestion = "")
+      assertEquals(1, store.readActiveState().rollCount)
+    } finally {
+      compose.mainClock.autoAdvance = true
+    }
   }
 
   @Test
