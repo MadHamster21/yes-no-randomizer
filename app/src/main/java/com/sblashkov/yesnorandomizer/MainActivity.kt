@@ -1,6 +1,5 @@
 package com.sblashkov.yesnorandomizer
 
-import android.app.LocaleManager
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.PictureInPictureUiState
@@ -14,14 +13,12 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.LocaleList
 import android.util.Rational
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -81,6 +78,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -93,7 +91,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
@@ -125,7 +122,6 @@ import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
-import java.util.Locale
 import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
@@ -199,7 +195,7 @@ class MainActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     // Set the locale before the activity is created.
-    setLocale(this.resources)
+    applySavedAppLanguage()
     super.onCreate(savedInstanceState)
     if (savedInstanceState == null) {
       consumeExternalLaunchIntent(intent)
@@ -250,7 +246,7 @@ class MainActivity : ComponentActivity() {
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
     // Also apply the locale on configuration changes.
-    setLocale(this.resources)
+    applySavedAppLanguage()
     updateSystemBarAppearance()
   }
 
@@ -260,25 +256,6 @@ class MainActivity : ComponentActivity() {
     WindowCompat.getInsetsController(window, window.decorView).apply {
       isAppearanceLightStatusBars = !isDark
       isAppearanceLightNavigationBars = !isDark
-    }
-  }
-
-  @Suppress("DEPRECATION")
-  private fun setLocale(resources: Resources) {
-    val languageCode = getSavedLocale()
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-      val appLocale = LocaleList.forLanguageTags(languageCode)
-      val localeManager = getSystemService(LOCALE_SERVICE) as LocaleManager
-      localeManager.applicationLocales = appLocale
-    } else {
-      val config = Configuration(resources.configuration)
-      val locale = getLocale(getSavedLocale())
-      Locale.setDefault(locale)
-      config.setLocale(locale)
-
-      createConfigurationContext(config)
-      resources.updateConfiguration(config, resources.displayMetrics)
     }
   }
 
@@ -361,11 +338,10 @@ class MainActivity : ComponentActivity() {
         }
       }
     }
-    var currentLanguage by remember {
-      mutableStateOf(
-        if (isInPreview) "en" else getSavedLocale()
-      )
+    val currentLanguage = remember(LocalConfiguration.current.locales) {
+      if (isInPreview) "en" else resolveSavedAppLanguage()
     }
+    var previousLanguage by remember { mutableStateOf(currentLanguage) }
     var appSettings by remember {
       mutableStateOf(
         if (isInPreview) AppSettings()
@@ -389,7 +365,13 @@ class MainActivity : ComponentActivity() {
     }
 
     LaunchedEffect(questionModel, currentLanguage) {
-      questionModel?.updateSelectedLanguage(currentLanguage)
+      if (previousLanguage == currentLanguage) questionModel?.updateSelectedLanguage(currentLanguage)
+      else if (!isInPreview) {
+        questionModel?.changeLanguage(currentLanguage)
+        DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+        DecisionTileService.requestTileRefresh(this@MainActivity)
+      }
+      previousLanguage = currentLanguage
     }
 
     // Use Google's Material Refresh icon for the native PiP RemoteAction. The
@@ -504,15 +486,10 @@ class MainActivity : ComponentActivity() {
               selected = currentLanguage,
               modifier = Modifier.align(Alignment.CenterEnd),
               onSelect = { languageCode ->
-                questionModel?.changeLanguage(languageCode)
-                currentLanguage = languageCode
+                if (languageCode == currentLanguage) questionModel?.changeLanguage(languageCode)
                 if (!isInPreview) {
-                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit {
-                    putString(LANGUAGE_PREF_KEY, languageCode)
-                  }
-                  setLocale(resources)
-                  DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
-                  DecisionTileService.requestTileRefresh(this@MainActivity)
+                  selectAppLanguage(languageCode)
+                  applySavedAppLanguage()
                   if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     // The legacy Resources update has no framework configuration
                     // dispatch. Notify Compose and the existing embedded GL view.
@@ -604,13 +581,6 @@ class MainActivity : ComponentActivity() {
     }
   }
 
-  private fun getLocale(language: String): Locale {
-    // Locale.forLanguageTag is the modern and robust way to create a Locale
-    // from a language string (available since API 21). It correctly handles
-    // complex tags like "es-419" and "zh-CN", resolving deprecation warnings.
-    return Locale.forLanguageTag(language)
-  }
-
   private fun renderActionIcon(painter: Painter): Bitmap {
     val size = 48
     val image = ImageBitmap(size, size)
@@ -629,8 +599,6 @@ class MainActivity : ComponentActivity() {
     }
     return image.asAndroidBitmap()
   }
-
-  private fun getSavedLocale(): String = resolveSavedAppLanguage()
 
   private fun resolveVersionName(): String = runCatching {
     val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

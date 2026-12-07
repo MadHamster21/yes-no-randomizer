@@ -1,6 +1,10 @@
 package com.sblashkov.yesnorandomizer
 
+import android.content.Context
+import android.content.res.Configuration
+import android.os.LocaleList
 import androidx.core.os.LocaleListCompat
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -20,6 +24,19 @@ class AppLanguageTest {
   fun unsupportedPrimaryLanguageUsesTheNextSupportedPreference() {
     assertEquals("fr", language("nl-NL,fr-FR,en-US"))
     assertEquals("de", language("nl-NL,sv-SE,de-DE,fr-FR"))
+  }
+
+  @Test
+  fun defaultInterfaceResourcesMatchTheFirstSupportedDeviceLanguage() {
+    val app = ApplicationProvider.getApplicationContext<Context>()
+    for (tags in listOf("nl-NL,fr-FR,en-US", "en-US,fr-FR", "zh-Hant-TW,de-DE")) {
+      fun label(locales: String): String {
+        val config = Configuration(app.resources.configuration)
+        config.setLocales(LocaleList.forLanguageTags(locales))
+        return app.createConfigurationContext(config).getString(R.string.decide_button_text)
+      }
+      assertEquals(tags, label(language(tags)), label(tags))
+    }
   }
 
   @Test

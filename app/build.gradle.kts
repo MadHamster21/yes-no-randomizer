@@ -51,6 +51,13 @@ android {
   buildFeatures {
     compose = true
   }
+  androidResources {
+    // A library-only locale can otherwise mask the next supported device language.
+    localeFilters += listOf(
+      "en", "ar", "de", "es", "b+es+419", "fr", "hi", "in", "it",
+      "ja", "ko", "pl", "pt", "ru", "th", "tr", "vi", "zh-rCN"
+    )
+  }
   packaging {
     resources {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"

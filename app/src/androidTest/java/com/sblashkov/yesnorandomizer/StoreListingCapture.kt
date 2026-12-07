@@ -3,7 +3,6 @@ package com.sblashkov.yesnorandomizer
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.LocaleManager
 import android.app.UiAutomation
-import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -57,8 +56,6 @@ class StoreListingCapture {
     val instrumentation = InstrumentationRegistry.getInstrumentation()
     val automation = instrumentation.uiAutomation
     val context = instrumentation.targetContext
-    val preferences = context.getSharedPreferences("yesnorandomizer_prefs", Context.MODE_PRIVATE)
-    val originalLanguage = preferences.getString("language_code_pref", null)
     val localeManager = context.getSystemService(LocaleManager::class.java)
     val originalLocales = localeManager.applicationLocales
     val originalServiceInfo = automation.serviceInfo
@@ -141,7 +138,7 @@ class StoreListingCapture {
         compose.onNodeWithTag("language-list").performScrollToNode(label)
         compose.onNode(label and hasAnyAncestor(hasTestTag("language-list"))).performClick()
         compose.waitUntil(15_000) {
-          preferences.getString("language_code_pref", "") == item.getString("appLocale") &&
+          compose.activity.resolveSavedAppLanguage() == item.getString("appLocale") &&
               compose.activity.resources.configuration.locales[0].language ==
               java.util.Locale.forLanguageTag(item.getString("appLocale")).language
         }
@@ -179,7 +176,7 @@ class StoreListingCapture {
           }
         }
         save(File(folder, "floating.png"), floating = true)
-        shell("am start -W -n ${context.packageName}/.MainActivity")
+        shell("am start -W -n ${context.packageName}/${MainActivity::class.java.name}")
         SystemClock.sleep(2_000)
         compose.waitForIdle()
         instrumentation.sendStatus(0, Bundle().apply { putString("stream", "Captured $locale\n") })
@@ -189,10 +186,6 @@ class StoreListingCapture {
       // Activity while Compose's test rule is disposing its owner.
       compose.activityRule.scenario.close()
       shell("cmd uimode night $originalNight")
-      preferences.edit().apply {
-        if (originalLanguage == null) remove("language_code_pref")
-        else putString("language_code_pref", originalLanguage)
-      }.commit()
       instrumentation.runOnMainSync { localeManager.applicationLocales = originalLocales }
       automation.serviceInfo = originalServiceInfo
     }

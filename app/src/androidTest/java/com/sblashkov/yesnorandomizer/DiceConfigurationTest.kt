@@ -9,6 +9,7 @@ import android.os.ParcelFileDescriptor
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
@@ -143,9 +144,7 @@ class DiceConfigurationTest {
     assertEquals("Atlas allocation must be reused", before.texture, after.texture)
   }
 
-  private fun originalLanguage(): String = compose.activity
-    .getSharedPreferences("yesnorandomizer_prefs", 0).getString("language_code_pref", "en")
-    ?.takeIf { it in languages } ?: "en"
+  private fun originalLanguage(): String = compose.activity.resolveSavedAppLanguage()
 
   private fun awaitLanguage(tag: String) {
     compose.waitUntil(10000) {
@@ -176,8 +175,6 @@ class DiceConfigurationTest {
   private fun changeLanguageDuringMotion(tag: String) {
     val activity = compose.activity
     instrumentation.runOnMainSync {
-      activity.getSharedPreferences("yesnorandomizer_prefs", 0).edit()
-        .putString("language_code_pref", tag).commit()
       activity.getSystemService(LocaleManager::class.java).applicationLocales =
         LocaleList.forLanguageTags(tag)
     }
@@ -188,6 +185,28 @@ class DiceConfigurationTest {
     var frame: Bitmap? = null
     instrumentation.runOnMainSync { frame = view.bitmap }
     return checkNotNull(frame)
+  }
+
+  @Test
+  fun androidLanguageSelectionUpdatesPickerAndSystemDefaultSurvivesRecreation() {
+    val activity = compose.activity
+    val manager = activity.getSystemService(LocaleManager::class.java)
+    val original = manager.applicationLocales
+    try {
+      selectLanguage("de")
+      changeLanguageDuringMotion("fr")
+      compose.onNodeWithTag("language-picker").assert(hasText("Français", substring = true))
+      assertEquals("Oui", activity.localizedAppContext().getString(R.string.yes_value))
+      instrumentation.runOnMainSync { manager.applicationLocales = LocaleList.getEmptyLocaleList() }
+      compose.activityRule.scenario.recreate()
+      compose.waitForIdle()
+      assertTrue(manager.applicationLocales.isEmpty)
+      val expected = compose.activity.resolveSavedAppLanguage()
+      compose.onNodeWithTag("language-picker")
+        .assert(hasText(languages.getValue(expected), substring = true))
+    } finally {
+      instrumentation.runOnMainSync { manager.applicationLocales = original }
+    }
   }
 
   @Test

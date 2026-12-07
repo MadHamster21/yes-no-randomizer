@@ -1,10 +1,6 @@
 package com.sblashkov.yesnorandomizer.widget
 
-import android.app.LocaleManager
-import android.content.res.Configuration
-import android.os.Build
 import android.os.Bundle
-import android.os.LocaleList
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -59,10 +55,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.sblashkov.yesnorandomizer.APP_PREFS_NAME
 import com.sblashkov.yesnorandomizer.R
-import com.sblashkov.yesnorandomizer.resolveSavedAppLanguage
+import com.sblashkov.yesnorandomizer.applySavedAppLanguage
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
-import java.util.Locale
 
 /**
  * Lightweight translucent floating prompt launched from the home-screen widget so users can
@@ -71,7 +66,7 @@ import java.util.Locale
 class WidgetQuestionActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    applySavedLocale()
+    applySavedAppLanguage()
     super.onCreate(savedInstanceState)
     WindowCompat.setDecorFitsSystemWindows(window, false)
 
@@ -99,21 +94,6 @@ class WidgetQuestionActivity : ComponentActivity() {
     finish()
   }
 
-  @Suppress("DEPRECATION")
-  private fun applySavedLocale() {
-    val languageCode = resolveSavedAppLanguage()
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-      val localeManager = getSystemService(LOCALE_SERVICE) as LocaleManager
-      localeManager.applicationLocales = LocaleList.forLanguageTags(languageCode)
-    } else {
-      val locale = Locale.forLanguageTag(languageCode)
-      Locale.setDefault(locale)
-      val config = Configuration(resources.configuration)
-      config.setLocale(locale)
-      createConfigurationContext(config)
-      resources.updateConfiguration(config, resources.displayMetrics)
-    }
-  }
 }
 
 @Composable
