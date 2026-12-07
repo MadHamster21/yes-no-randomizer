@@ -13,11 +13,13 @@ Questions, answers and local settings
 The app lets you enter an optional question and obtain a yes/no answer in the
 app, a floating Picture-in-Picture window, a home-screen widget, or a Quick
 Settings tile. The active question, the latest answer, and running yes/no roll
-counts are stored locally in app preferences and Android's saved state (along
-with any in-session original or translated question state) so all app, widget,
-and Quick Settings entry points stay synchronized across screen, language, and
-device restarts until you edit or clear the question or tap Reset on the roll
-tally. The app does not maintain a multi-question log or send questions or
+counts are stored locally in app preferences. While a translation is displayed,
+the same preferences keep the original so you can return to it after reopening
+the app. The app, widgets and tile read the same local data after a restart.
+Android also saves the current interaction when it restores a task.
+Clearing or replacing the question removes the previous original and
+translation. Reset clears the recorded result and counts and keeps the question.
+The app does not maintain a multi-question log or send questions or
 answers to a developer-operated server.
 
 Language preferences, roll speed, sound-effects and haptic-feedback preferences,

@@ -36,16 +36,19 @@ internal class QuestionViewModel @JvmOverloads constructor(
     application.getSharedPreferences("question_translation", Context.MODE_PRIVATE)
   private val quickStore = QuickDecisionStore(application)
   private var lastSyncedQuestionRevision = quickStore.readQuestionRevision()
-  private val initialPersistedQuestion =
-    savedState.get<String>(TEXT) ?: quickStore.readSharedQuestion()
-  private val session = QuestionTranslationSession(
-    QuestionSnapshot(
-      text = initialPersistedQuestion,
-      original = savedState[ORIGINAL] ?: initialPersistedQuestion,
-      translated = savedState[TRANSLATED] ?: false
-    ),
-    initialSourceLanguage = savedState[SOURCE_LANGUAGE]
-  )
+  // A widget can edit the question after Android saves the task but before it restores it.
+  // Older tasks did not save a revision. Recover their original only if the text still matches.
+  private val restoreTaskQuestion = savedState.get<String>(TEXT)?.let { text ->
+    savedState.get<Long>(QUESTION_REVISION)?.let { it == lastSyncedQuestionRevision }
+      ?: (lastSyncedQuestionRevision == 0L || text == quickStore.readSharedQuestion())
+  } == true
+  private var session = if (restoreTaskQuestion) {
+    val text = checkNotNull(savedState.get<String>(TEXT))
+    QuestionTranslationSession(
+      QuestionSnapshot(text, savedState[ORIGINAL] ?: text, savedState[TRANSLATED] ?: false),
+      initialSourceLanguage = savedState[SOURCE_LANGUAGE]
+    )
+  } else QuestionTranslationSession(quickStore.readQuestionSnapshot())
   private var job: Job? = null
   private var detectionJob: Job? = null
   private var selectedLanguage = savedState.get<String>(SELECTED_LANGUAGE)
@@ -60,12 +63,9 @@ internal class QuestionViewModel @JvmOverloads constructor(
     private set
 
   init {
-    if (!state.translationEnabled) {
-      session.showOriginal()
-      publish(syncToWidgets = false)
-    }
-    // A retained ViewModel keeps requests through locale/theme recreation.
-    // Resume detection after process restoration if a request was interrupted.
+    if (!restoreTaskQuestion) savedState.remove<String>(PENDING_LANGUAGE)
+    if (!state.translationEnabled) session.showOriginal()
+    publish()
     savedState.get<String>(PENDING_LANGUAGE)?.let(::changeLanguage)
     if (job == null) identifySourceSilently()
   }
@@ -81,10 +81,8 @@ internal class QuestionViewModel @JvmOverloads constructor(
     val storeRevision = quickStore.readQuestionRevision()
     if (storeRevision == lastSyncedQuestionRevision) return
     lastSyncedQuestionRevision = storeRevision
-    val storeQuestion = quickStore.readSharedQuestion()
-    if (session.snapshot.text == storeQuestion && !session.snapshot.translated) return
     cancel()
-    session.edit(storeQuestion)
+    session = QuestionTranslationSession(quickStore.readQuestionSnapshot())
     publish(syncToWidgets = false)
     identifySourceSilently()
   }
@@ -93,6 +91,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     cancel()
     session.showOriginal()
     publish()
+    identifySourceSilently()
   }
 
   fun changeLanguage(language: String) {
@@ -106,7 +105,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     }
     val request = session.begin(language)
     if (request == null) {
-      publish(syncToWidgets = false)
+      publish()
       return
     }
     val serial = requestSerial
@@ -128,6 +127,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
             }
           }
         }
+        syncFromStoreIfChanged()
         if (serial == requestSerial && session.complete(request, result)) {
           savedState.remove<String>(PENDING_LANGUAGE)
           publish()
@@ -227,14 +227,19 @@ internal class QuestionViewModel @JvmOverloads constructor(
     state = QuestionUiState(question, status, preferences.getBoolean(ENABLED, true), canTranslate)
     if (syncToWidgets) {
       val app = getApplication<Application>()
-      lastSyncedQuestionRevision = quickStore.writeSharedQuestion(question.text)
-      DecisionAppWidgetProvider.updateAllWidgets(app)
-      DecisionTileService.requestTileRefresh(app)
+      val revision = quickStore.writeQuestionSnapshot(question)
+      if (revision != lastSyncedQuestionRevision) {
+        lastSyncedQuestionRevision = revision
+        DecisionAppWidgetProvider.updateAllWidgets(app)
+        DecisionTileService.requestTileRefresh(app)
+      }
     }
+    savedState[QUESTION_REVISION] = lastSyncedQuestionRevision
   }
 
   private companion object {
     const val TEXT = "question.text"
+    const val QUESTION_REVISION = "question.revision"
     const val ORIGINAL = "question.original"
     const val TRANSLATED = "question.translated"
     const val SOURCE_LANGUAGE = "question.sourceLanguage"

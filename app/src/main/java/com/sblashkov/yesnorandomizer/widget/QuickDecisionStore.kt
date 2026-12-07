@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.sblashkov.yesnorandomizer.APP_PREFS_NAME
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.translation.QuestionSnapshot
 import kotlin.random.Random
 
 internal const val MODE_YES_NO = "yes_no"
@@ -173,15 +174,24 @@ internal class QuickDecisionStore(context: Context) {
   fun readQuestionRevision(): Long =
     widgetPrefs.getLong(SHARED_QUESTION_REVISION_KEY, 0L)
 
+  fun readQuestionSnapshot(): QuestionSnapshot {
+    val text = readSharedQuestion()
+    val original = widgetPrefs.getString(SHARED_QUESTION_ORIGINAL_KEY, null)
+    return QuestionSnapshot(text, original ?: text, translated = original != null)
+  }
+
   fun writeSharedQuestion(text: String): Long {
-    val currentText = readSharedQuestion()
+    if (text == readSharedQuestion()) return readQuestionRevision()
+    return writeQuestionSnapshot(QuestionSnapshot(text))
+  }
+
+  fun writeQuestionSnapshot(question: QuestionSnapshot): Long {
     val currentRevision = readQuestionRevision()
-    if (currentText == text && widgetPrefs.contains(SHARED_QUESTION_KEY)) {
-      return currentRevision
-    }
+    if (readQuestionSnapshot() == question) return currentRevision
     val nextRevision = currentRevision + 1L
     widgetPrefs.edit {
-      putString(SHARED_QUESTION_KEY, text)
+      putString(SHARED_QUESTION_KEY, question.text)
+      putString(SHARED_QUESTION_ORIGINAL_KEY, question.original.takeIf { question.translated })
       putLong(SHARED_QUESTION_REVISION_KEY, nextRevision)
     }
     return nextRevision
@@ -256,6 +266,7 @@ internal class QuickDecisionStore(context: Context) {
   companion object {
     internal const val WIDGET_PREFS_NAME = "decision_widget_prefs"
     private const val SHARED_QUESTION_KEY = "shared_question_text"
+    private const val SHARED_QUESTION_ORIGINAL_KEY = "shared_question_original"
     private const val SHARED_QUESTION_REVISION_KEY = "shared_question_revision"
   }
 }

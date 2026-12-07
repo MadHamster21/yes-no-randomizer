@@ -18,6 +18,7 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslator
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -27,9 +28,13 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class QuestionTranslationFailureTest {
-  @get:Rule
+  @get:Rule(order = 0)
+  internal val cleanPrefs = CleanDecisionPrefsRule()
+
+  @get:Rule(order = 1)
   val compose = createComposeRule()
   private val store = ViewModelStore()
+  private val saved = SavedStateHandle()
   private lateinit var model: QuestionViewModel
   private val original = "Should I drink that herbal tea?"
   private var attempts = 0
@@ -41,7 +46,7 @@ class QuestionTranslationFailureTest {
     application.getSharedPreferences("question_translation", 0).edit().clear().commit()
     errorText = application.getString(R.string.translation_unavailable)
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
-      model = QuestionViewModel(application, SavedStateHandle(), object : QuestionTranslator {
+      model = QuestionViewModel(application, saved, object : QuestionTranslator {
         override suspend fun translate(
           text: String,
           targetLanguage: String,
@@ -94,5 +99,43 @@ class QuestionTranslationFailureTest {
     compose.onNodeWithText(errorText).assertDoesNotExist()
     compose.onNodeWithTag("translation-attribution").assertIsDisplayed()
     compose.runOnIdle { assertEquals(2, attempts) }
+  }
+
+  @Test
+  fun cachedLanguageSwitchesUpdateTheWidgetAndKeepTheOriginalAcrossColdLaunch() {
+    compose.onNodeWithTag("retry-translation").performClick()
+    compose.waitUntil { model.state.question.translated }
+    compose.runOnIdle {
+      val app = ApplicationProvider.getApplicationContext<Application>()
+      val shared = QuickDecisionStore(app)
+      val translated = model.state.question
+      model.changeLanguage("en-US")
+      assertEquals(original, shared.readSharedQuestion())
+      model.changeLanguage("ru")
+      assertEquals(translated.text, shared.readSharedQuestion())
+      assertEquals(2, attempts)
+      val fresh = QuestionViewModel(app, SavedStateHandle())
+      store.put("fresh", fresh)
+      assertEquals(translated, fresh.state.question)
+      fresh.showOriginal()
+      assertEquals(original, shared.readSharedQuestion())
+    }
+  }
+
+  @Test
+  fun restoredTaskHonorsWidgetEditEvenIfItWasCleared() {
+    compose.runOnIdle {
+      val app = ApplicationProvider.getApplicationContext<Application>()
+      val shared = QuickDecisionStore(app)
+      shared.writeSharedQuestion("A newer question?")
+      val restored = QuestionViewModel(app, saved)
+      store.put("restored", restored)
+      assertEquals("A newer question?", restored.state.question.original)
+      shared.writeSharedQuestion("")
+      val cleared = QuestionViewModel(app, saved)
+      store.put("cleared", cleared)
+      assertEquals("", cleared.state.question.text)
+      assertEquals(QuestionTranslationStatus.Idle, cleared.state.status)
+    }
   }
 }
