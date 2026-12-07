@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.util.TypedValue
@@ -60,6 +61,30 @@ class DecisionWidgetTest {
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
     appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
       .edit().clear().commit()
+  }
+
+  @Test
+  fun widgetRollAndResetReachThePrivateReceiverViaItsPendingIntents() {
+    val provider = ComponentName(appContext, DecisionAppWidgetProvider::class.java)
+    assertFalse(appContext.packageManager.getReceiverInfo(provider, 0).exported)
+    val store = QuickDecisionStore(appContext)
+    fun clickWidget(id: Int) {
+      InstrumentationRegistry.getInstrumentation().runOnMainSync {
+        val context = appContext.localizedAppContext()
+        val widget = DecisionAppWidgetProvider.buildTierViews(
+          context,
+          331,
+          store.readActiveState(),
+          SizeTier.WIDE
+        )
+          .apply(context, FrameLayout(context))
+        assertTrue(widget.findViewById<View>(id).performClick())
+      }
+    }
+    clickWidget(R.id.widget_decide_button)
+    compose.waitUntil(5000) { store.readActiveState().rollCount == 1 }
+    clickWidget(R.id.widget_reset_tally)
+    compose.waitUntil(5000) { store.readActiveState().rollCount == 0 }
   }
 
   @Test
