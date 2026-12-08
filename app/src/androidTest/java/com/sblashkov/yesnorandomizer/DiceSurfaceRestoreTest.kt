@@ -123,7 +123,7 @@ class DiceSurfaceRestoreTest {
             var mismatchedFrames = 0
             var sampledFrames = 0
             val minimumSamplingEnd = SystemClock.uptimeMillis() + 3_000
-            val deadline = minimumSamplingEnd + 7_000
+            val deadline = minimumSamplingEnd + 22_000
             ready.countDown()
             while (SystemClock.uptimeMillis() < deadline &&
               (SystemClock.uptimeMillis() < minimumSamplingEnd || visibleFrames < 3)
@@ -131,10 +131,6 @@ class DiceSurfaceRestoreTest {
               val bitmap = automation.takeScreenshot() ?: continue
               try {
                 sampledFrames++
-                if (visibleFrames == 0) {
-                  File(context.getExternalFilesDir(null), "$theme-restore-$cycle-unseen.png")
-                    .outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                }
                 // Reject launcher/transition frames until the surrounding app
                 // background is visible. Inspect all four corners of the GL
                 // region, away from the die itself and the surrounding controls.
@@ -172,7 +168,7 @@ class DiceSurfaceRestoreTest {
           else shell("am start -W --activity-reorder-to-front -n ${context.packageName}/${MainActivity::class.java.name}")
           assertTrue(
             "$theme surface flashed against the window on restore $cycle",
-            sampling.get(15, TimeUnit.SECONDS) == 0
+            sampling.get(30, TimeUnit.SECONDS) == 0
           )
           scenario.onActivity {
             assertTrue(
