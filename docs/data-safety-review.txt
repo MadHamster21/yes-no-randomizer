@@ -1,6 +1,10 @@
 YES/NO RANDOMIZER — DATA SAFETY REVIEW
 23 November 2026
 
+Historical review of the initial rejection. The owner subsequently confirmed
+the issue was resolved. The findings and proposed actions below describe the
+November submission. The current repository policy is app/privacy_policy.txt.
+
 Status
 
 Release 3.6 (27) was rejected. The owner reports that Data safety currently

@@ -1,6 +1,10 @@
 YES/NO RANDOMIZER — PLAY CONSOLE ANSWERS AND POLICY PLACEMENT
 23 November 2026 — release 3.6 (27)
 
+Archived worksheet for the initial version 27 rejection, which was later
+resolved. For current behavior and the policy linked in Settings, see
+app/privacy_policy.txt and https://yesno.apps.marserlabs.com/privacy.
+
 Read this first
 
 These are technical recommendations for the reviewed app, not a guarantee of

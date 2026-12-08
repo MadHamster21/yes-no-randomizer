@@ -1,5 +1,5 @@
 PRIVACY POLICY — YES/NO RANDOMIZER
-Last updated: December 6, 2026
+Last updated: December 7, 2026
 
 Developer and contact
 
@@ -18,7 +18,8 @@ the same preferences keep the original so you can return to it after reopening
 the app. The app, widgets and tile read the same local data after a restart.
 Android also saves the current interaction when it restores a task.
 Clearing or replacing the question removes the previous original and
-translation. Reset clears the recorded result and counts and keeps the question.
+translation. Reset clears the current result and counts and keeps the question.
+The widget also keeps its preceding face locally for the transition animation.
 The app does not maintain a multi-question log or send questions or
 answers to a developer-operated server.
 
@@ -88,12 +89,10 @@ browser are separate services governed by their own settings and policies.
 
 Retention and deletion
 
-The active question, latest answer, roll tally, preferences, and downloaded
-translation models remain stored locally on the device until you clear or reset
-them in the app or widget, clear the app's storage, or uninstall the app
-(subject to Android's backup/restore behavior). In-session translation state is
-also held in Android's saved state while the app task remains in memory. Android
-backup may restore eligible local preferences during a later installation.
+You can clear the current question in the app or widget editor and reset the
+roll tally separately. Android can retain a snapshot of the active interaction
+to restore the task after the app process stops. Downloaded models and settings
+are part of the app's local storage.
 
 Clearing the app's storage or uninstalling it removes its local data, subject to
 Android's backup/restore behavior. Uninstalling stops future transmissions by

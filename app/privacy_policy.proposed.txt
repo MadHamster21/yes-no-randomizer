@@ -1,6 +1,9 @@
 PRIVACY POLICY — YES/NO RANDOMIZER
 
 REVIEW DRAFT — 23 November 2026
+Archived. The current policy is app/privacy_policy.txt and the app links to
+https://yesno.apps.marserlabs.com/privacy from Settings.
+
 This proposed replacement has not replaced the published policy. It reflects
 the owner's confirmed 6-17 target audience and practice of handling and then
 deleting support correspondence. Review it before publication. Google's

@@ -1,11 +1,20 @@
-# yes-no-randomizer
+# Yes/No Randomizer
 
-The most simple app that answers "Yes" or "No" randomly for any question you ask (or no question at
-all)!
+An Android decision die for an optional question. Tap **Decide!** for a random
+Yes or No, or swipe and release the die to choose a face by momentum. On first
+launch the die already shows an answer. The tally starts with the first roll.
 
-See [app quality and release verification](docs/app-quality.md) for memory,
-release optimization, and device migration checks.
+- **Float answer** shows the question and answer in picture-in-picture on supported
+  devices. Its **New Answer** action rolls again.
+- The resizable home-screen widget and Quick Settings tile can roll without
+  opening the app. The medium and wide widgets also let you edit the question.
+  All surfaces share the current question, last recorded answer and Yes/No counts.
+  Reset clears the recorded answer and counts while keeping the question.
+- Settings include button roll speed, sound, haptics, question translation and a
+  shortcut to pin a widget. The app includes 18 interface languages.
+- Rolls work offline. Optional question translation uses on-device language
+  detection and asks before downloading missing models over Wi-Fi.
 
-Questions can be translated on-device when the language picker changes. See
-[question translation](docs/question-translation.md) for detection, model downloads,
-original-text preservation, and release disclosure requirements.
+See [dice gestures](docs/dice-gestures.md), [question translation](docs/question-translation.md)
+and [app quality and verification](docs/app-quality.md). The privacy policy is
+also accessible from Settings.

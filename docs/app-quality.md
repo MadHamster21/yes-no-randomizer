@@ -6,7 +6,11 @@ Reviewed against Google's [August 2026 app quality announcement](https://android
 
 - Memory and DEX requirements start in February 2027. The [technical requirements](https://support.google.com/googleplay/android-developer/answer/17492799) assess memory by process state and RAM tier. DEX thresholds require at least 25% shrinking, optimization, and obfuscation for apps with more than 10 MB of DEX code.
 - Zero-Tap Sign-In starts in April 2027 for apps with sign-in. This project has no accounts or authentication, so Restore Credentials does not apply. If accounts are introduced, revisit that requirement.
-- Language selection is the only persisted app preference. [Auto Backup](https://developer.android.com/identity/data/autobackup) is already enabled in the manifest; the existing backup rules allow preference backup and device transfer. Questions and answers are currently transient UI state.
+- The app keeps the current question, recorded answer and tally across launches.
+  Roll speed, sound, haptics, translation settings and review-prompt counters
+  also persist. Android 13 and later manages the per-app language. Earlier
+  versions use an app preference. Eligible preferences participate in
+  [Android Auto Backup](https://developer.android.com/identity/data/autobackup).
 
 ## Implementation
 
@@ -44,6 +48,42 @@ Reviewed against Google's [August 2026 app quality announcement](https://android
 4. Test cloud restore and device transfer with a non-default language selected. Confirm the first launch uses the saved language on Android 12 and earlier and Android 13+.
 
 5. After uploading the signed AAB, inspect its DEX optimization percentages and split delivery in App Bundle Explorer. In Android vitals, review anonymous RSS + swap, bitmap memory, and out-of-memory terminations by RAM tier and app state. Enabling R8 alone does not prove the uploaded artifact meets the thresholds.
+
+## Shared decisions in 3.8
+
+| Surface | Roll | Question and tally |
+| --- | --- | --- |
+| App | Decide picks randomly. A swipe settles according to its momentum. | Edit or translate the question. The tally and Reset appear after the first recorded roll. |
+| Floating answer | New Answer picks a random result immediately. | Displays the current question and answer. Rolls count toward the shared tally. |
+| Widget | Tap the answer in any size. Larger layouts also have a Decide button. | The compact layout shows the roll number. Medium adds a question editor. Wide shows the question, full tally and Reset. The low, single-row layout has separate Roll and Open actions. |
+| Quick Settings | Tap the tile for a random result. Long-press to open the app. | Android controls the tile size. The app supplies the result icon, question label and counts. Android 7–9 receives a combined label. |
+
+The starting die face is available to float before any roll. The widget and
+tile stay in their idle states until a roll is recorded. The roll-speed setting
+controls button animations. Swipe speed determines gesture momentum.
+
+## UI and accessibility observations (3.8 review)
+
+- In the main app, roll once to reveal **Reset**. Its row reserves 36 dp of
+  height and overrides Material's minimum component size to 36 dp, directly
+  above **Float answer**. Large text also has to share one line with the tally.
+  On the 360 × 640 dp Android 7 emulator the tally could be below the fold
+  and required scrolling after a roll. A dedicated 48 dp target would give
+  both actions more room. Compose can expand
+  hit areas outside layout bounds, so the 36 dp figure describes the layout.
+  [Decision layout](../app/src/main/java/com/sblashkov/yesnorandomizer/ui/DecisionLayout.kt)
+  · [Android touch-target guidance](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-touch-target-sizes)
+- In the widget question editor, the clear icon is announced as **Reset**,
+  the same word used to erase roll counts elsewhere. It clears the draft
+  question, and the change takes effect upon saving. The card also exposes a
+  click action with an empty handler. A descriptive clear label and omission of
+  the inert accessibility action would distinguish the available controls.
+  [Widget question editor](../app/src/main/java/com/sblashkov/yesnorandomizer/widget/WidgetQuestionActivity.kt)
+- With a translated question displayed, the widget and tile show its text
+  without the translation attribution or **Show original** available in the app.
+  Someone reading only the widget cannot tell which wording they entered.
+  [Widget](../app/src/main/java/com/sblashkov/yesnorandomizer/widget/DecisionAppWidgetProvider.kt)
+  · [Tile](../app/src/main/java/com/sblashkov/yesnorandomizer/widget/DecisionTileService.kt)
 
 ## Edge-to-edge
 
@@ -135,7 +175,7 @@ See [Android 15 window behavior changes](https://developer.android.com/about/ver
 
 ## Picture-in-picture
 
-After a roll finishes, **Float answer** pins the answer and optional
+From startup and after each landing, **Float answer** pins the answer and optional
 question in a compact, square window. Use the system PiP controls to return to
 the app or close the window. Entry is explicit: pressing Home does not pin an
 answer automatically. The button is hidden on devices without PiP support
@@ -154,8 +194,7 @@ rendered to the native bitmap required by Android's PiP API; there is no custom
 SVG drawable to maintain.
 See [Android's remote action guidance](https://developer.android.com/develop/ui/compose/system/pip-remote-actions).
 
-On supported devices, Float answer stays in the layout and is disabled until a roll
-finishes, so completing or starting another roll does not shift the controls.
+On supported devices, Float answer stays in the layout and is disabled while the die is moving.
 The cube is the only visible answer in the full app; the separate answer text
 appears only in PiP, using the same primary (blue Yes) and tertiary (red No)
 colors as the cube in both themes. The cube supplies the PiP transition bounds,
@@ -176,8 +215,8 @@ prevents the text from jumping between the full-screen crop and final PiP bounds
 Failed entry restores the normal screen. Android 12+ uses non-seamless resizing for
 text. See [Android's PiP guidance](https://developer.android.com/develop/ui/views/picture-in-picture).
 
-`PictureInPictureTest` checks that pinning is available only after a completed
-roll, enters actual system PiP, verifies the compact content, and returns to the
+`PictureInPictureTest` checks that pinning is available at startup and disabled
+during a roll, enters actual system PiP, verifies the compact content, and returns to the
 same question and answer. Run it with `./gradlew connectedDebugAndroidTest` on a
 PiP-capable device with PiP allowed for this app. Before publishing, also check
 Android 8–11, Android 12+, and a device without PiP support; test empty and long
@@ -202,8 +241,10 @@ theme changes, language changes and Activity recreation keep both values.
 The saved outcome is a small stable value, not a resource ID or animation object;
 on restoration the die lands on a matching face using the current language and
 theme. If recreation interrupts a roll, it settles that roll's selected answer
-and enables the controls. This does not save an answer history or persist a
-decision after the user explicitly ends the task.
+and enables the controls. The current question, last recorded answer and per-mode
+tally also survive ending the task. Widgets and the tile read the same preferences.
+Reset clears the recorded result and tally. The main die still has a face available
+to float. There is no browsable roll history.
 
 `DecisionContinuityTest` exercises real Activity recreation, recreation during a
 roll, rotation in both directions, and English/Spanish language changes.
@@ -343,12 +384,16 @@ The resolver preserves exact variants such as `es-419`, then uses AndroidX's
 language-and-script matching for regional preferences such as `fr-CA` to `fr` and
 `zh-Hans-SG` to `zh-CN`. Unsupported scripts are skipped so a later supported
 preference can match. Automatic selection does not create a saved picker choice.
+The APK packages the app's supported resource locales. This lets Android skip
+a language supplied only by a dependency and load the next supported language.
 
-System preferences come from
-[`LocaleManagerCompat.getSystemLocales`](https://developer.android.com/reference/androidx/core/app/LocaleManagerCompat#getSystemLocales(android.content.Context)),
-which ignores the application's locale override. This avoids treating a previous
-automatic app-language selection as the user's primary device language on the
-next launch or configuration change.
+On Android 13 and later the picker and Android Settings use the same per-app
+locale. Selecting **System default** in Android clears the override. An older
+explicit picker preference transfers once if Android has no existing choice.
+On upgrade, an Android override matching the current automatic language with
+no saved picker choice is treated as the automatic selection written by older
+versions. A different Android override is kept. On Android 12 and
+earlier the app reads the saved picker choice and the device's ordered locales.
 
 Verification on November 22, 2026: all eight language-resolution checks passed on
 the API 37 emulator, covering preference order, regional matches for all 18

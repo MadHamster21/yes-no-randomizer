@@ -31,9 +31,15 @@ a model download and adds about 900 KB according to Google's documentation.
 - Show original restores the original. Editing makes the edit the new source.
 - Generation checks and coroutine cancellation prevent delayed results replacing
   edits or the result of a more recent language selection.
-- A ViewModel retains work across locale/theme Activity recreation. SavedStateHandle
-  retains the visible question, original, attribution state, and pending language
-  across process restoration. These remain task UI state, not permanent question history.
+- The current question is shared with the home-screen widgets and Quick Settings
+  tile. A cached language switch updates those surfaces too. While a translation
+  is displayed, app preferences also retain its original. Reopening the app
+  preserves the attribution and Show original action. Replacing or clearing the
+  question replaces both texts.
+- A ViewModel retains work through configuration changes. Android's saved task
+  state also keeps the detected language and pending translation. A newer edit
+  from a widget takes priority when that task is restored, including an edit that
+  cleared the question.
 - Translation never changes or rerolls the answer. Rotation, theme changes, and PiP
   do not trigger another translation.
 
@@ -103,8 +109,9 @@ manifest. Unexpected SDK exceptions are logged without explicitly logging questi
 
 ## Attribution
 
-The picker explains that question translations use Google Translate. Translated questions
-have Google's official attribution badge adjacent to them, including in PiP. The light
+Settings identifies Google Translate as the question translation provider. The
+main screen and PiP show Google's official attribution badge beside a translated
+question. The widget and tile display the shared question as plain text. The light
 and dark resources are unchanged `png/color-regular@3x.png` and `png/white-regular@3x.png`
 from Google's official attribution ZIP:
 
