@@ -1,8 +1,11 @@
 package com.sblashkov.yesnorandomizer
 
+import android.app.LocaleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.LocaleList
 import android.util.TypedValue
 import android.view.View
 import android.view.View.MeasureSpec
@@ -48,9 +51,15 @@ class DecisionWidgetTest {
 
   private val appContext: Context
     get() = ApplicationProvider.getApplicationContext()
+  private var previousLocales = LocaleList.getEmptyLocaleList()
 
   @Before
   fun clearPrefs() {
+    if (Build.VERSION.SDK_INT >= 33) {
+      val manager = appContext.getSystemService(LocaleManager::class.java)
+      previousLocales = manager.applicationLocales
+      manager.applicationLocales = LocaleList.getEmptyLocaleList()
+    }
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
     appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
       .edit().clear().commit()
@@ -58,9 +67,37 @@ class DecisionWidgetTest {
 
   @After
   fun restorePrefs() {
+    if (Build.VERSION.SDK_INT >= 33) {
+      appContext.getSystemService(LocaleManager::class.java).applicationLocales = previousLocales
+    }
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
     appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
       .edit().clear().commit()
+  }
+
+  @Test
+  fun upgradingUsesTheLargestLegacyTallyOnlyOnceAndKeepsTheQuestion() {
+    val store = QuickDecisionStore(appContext)
+    store.writeSharedQuestion("Take the train?")
+    val prefs =
+      appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
+    prefs.edit()
+      .putInt("widget_16_rolls", 2)
+      .putInt("qs_tile_rolls", 5)
+      .putInt("qs_tile_yes", 3)
+      .putInt("qs_tile_no", 2)
+      .putString("qs_tile_outcome", "no")
+      .apply()
+    val migrated = store.readActiveState()
+    assertEquals(5, migrated.rollCount)
+    assertEquals(3, migrated.yesCount)
+    assertEquals(2, migrated.noCount)
+    assertEquals("no", migrated.outcomeKey)
+    assertFalse(prefs.contains("qs_tile_rolls"))
+    assertFalse(prefs.contains("widget_16_rolls"))
+    store.resetActiveMode()
+    assertEquals(0, QuickDecisionStore(appContext).readActiveState().rollCount)
+    assertEquals("Take the train?", store.readSharedQuestion())
   }
 
   @Test
@@ -285,9 +322,11 @@ class DecisionWidgetTest {
         .text
       assertEquals("Take the train?", questionInApp)
 
-      val tallyNode = compose.onNodeWithTag("decision-tally-text").assertIsDisplayed()
+      val tallyNode =
+        compose.onNodeWithTag("decision-tally-text").performScrollTo().assertIsDisplayed()
+      val localized = appContext.localizedAppContext()
       assertEquals(
-        "#2 · 1 Yes · 1 No",
+        "#2 · 1 ${localized.getString(R.string.yes_value)} · 1 ${localized.getString(R.string.no_value)}",
         tallyNode.fetchSemanticsNode().config[SemanticsProperties.Text].single().text
       )
 
@@ -327,7 +366,7 @@ class DecisionWidgetTest {
       )
 
       // Tapping Reset inside MainActivity clears the tally everywhere
-      compose.onNodeWithTag("decision-tally-reset").performClick()
+      compose.onNodeWithTag("decision-tally-reset").performScrollTo().performClick()
       compose.waitForIdle()
       assertEquals(0, store.readActiveState().rollCount)
       assertEquals(0, compose.onAllNodesWithTag("decision-tally-text").fetchSemanticsNodes().size)

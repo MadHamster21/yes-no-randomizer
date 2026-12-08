@@ -3,6 +3,7 @@ package com.sblashkov.yesnorandomizer
 import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -61,18 +62,25 @@ class DecisionContinuityTest {
       answer()
     )
     compose.onNodeWithTag("decide-button").assertIsEnabled()
-    compose.onNodeWithTag("pin-answer").assertIsEnabled()
+    assertFloatAction()
+  }
+
+  private fun assertFloatAction() {
+    val pin = compose.onNodeWithTag("pin-answer")
+    if (Build.VERSION.SDK_INT >= 26 &&
+      compose.activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    ) pin.assertIsEnabled() else pin.assertDoesNotExist()
   }
 
   @Test
-  fun appStartsWithAnAnswerAndFloatActionAvailable() {
+  fun appStartsWithAnAnswerAndFloatActionOnSupportedDevices() {
     val initialAnswer = answer()
     assertTrue(
       "The initial die face must show Yes or No",
       initialAnswer == compose.activity.getString(R.string.yes_value) ||
           initialAnswer == compose.activity.getString(R.string.no_value)
     )
-    compose.onNodeWithTag("pin-answer").assertIsEnabled()
+    assertFloatAction()
   }
 
   @Test
@@ -81,7 +89,7 @@ class DecisionContinuityTest {
     compose.activityRule.scenario.recreate()
     compose.waitForIdle()
     assertEquals(initialAnswer, answer())
-    compose.onNodeWithTag("pin-answer").assertIsEnabled()
+    assertFloatAction()
   }
 
   @Test

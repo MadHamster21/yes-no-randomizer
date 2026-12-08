@@ -169,7 +169,7 @@ class DiceSurfaceRestoreTest {
           }
           assertTrue(ready.await(2, TimeUnit.SECONDS))
           if (cycle == 0) scenario.moveToState(Lifecycle.State.RESUMED)
-          else shell("am start -W --activity-reorder-to-front -n com.sblashkov.yesnorandomizer/.MainActivity")
+          else shell("am start -W --activity-reorder-to-front -n ${context.packageName}/${MainActivity::class.java.name}")
           assertTrue(
             "$theme surface flashed against the window on restore $cycle",
             sampling.get(15, TimeUnit.SECONDS) == 0
