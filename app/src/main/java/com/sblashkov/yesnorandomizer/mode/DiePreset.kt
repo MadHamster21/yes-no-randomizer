@@ -283,7 +283,7 @@ internal object DieMechanics {
     if (state.rollCount <= 0) return ""
     val options = preset.options
     val entries = if (options.size <= 3) {
-      options.map { option -> formatOptionTally(option.label, state.countForOutcome(option.key)) }
+      options.map { (val key, val label) -> formatOptionTally(label, state.countForOutcome(key)) }
     } else {
       val nonZero = options
         .mapIndexed { index, option -> Triple(index, option, state.countForOutcome(option.key)) }
@@ -291,8 +291,8 @@ internal object DieMechanics {
         .sortedWith(compareByDescending<Triple<Int, DieOption, Int>> { it.third }.thenBy { it.first })
         .map { [_, option, count] -> formatOptionTally(option.label, count) }
       nonZero.ifEmpty {
-        options.take(2).map { option ->
-          formatOptionTally(option.label, state.countForOutcome(option.key))
+        options.take(2).map { (val key, val label) ->
+          formatOptionTally(label, state.countForOutcome(key))
         }
       }
     }
@@ -314,9 +314,9 @@ internal object DieMechanics {
     labels.take(3).joinToString(" / ")
 
   fun serializeCustomPresets(records: List<CustomDieRecord>): String =
-    records.joinToString("\n") { record ->
-      val header = "${escapeField(record.id)}|${escapeField(record.title)}"
-      val encodedOptions = record.options.joinToString(";") { opt ->
+    records.joinToString("\n") { (val id, val title, val options) ->
+      val header = "${escapeField(id)}|${escapeField(title)}"
+      val encodedOptions = options.joinToString(";") { opt ->
         "${escapeField(opt.key)}|${escapeField(opt.label)}|${opt.clampedWeight}|${opt.paletteSlot.ordinal}"
       }
       "$header;$encodedOptions"

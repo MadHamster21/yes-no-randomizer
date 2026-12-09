@@ -36,6 +36,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     application.getSharedPreferences("question_translation", Context.MODE_PRIVATE)
   private val quickStore = QuickDecisionStore(application)
   private var lastSyncedQuestionRevision = quickStore.readQuestionRevision()
+
   // A widget can edit the question after Android saves the task but before it restores it.
   // Older tasks did not save a revision. Recover their original only if the text still matches.
   private val restoreTaskQuestion = savedState.get<String>(TEXT)?.let { text ->

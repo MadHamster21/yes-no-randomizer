@@ -77,7 +77,8 @@ class DieModeTest {
   fun topBarModeChipSitsCleanlyBetweenSettingsAndLanguageAndSwitchesBuiltInDiceWithIsolatedTallies() {
     compose.waitForIdle()
     val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
-    val modeBounds = compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
+    val modeBounds =
+      compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
     val languageBounds = compose.onNodeWithTag("language-picker").getUnclippedBoundsInRoot()
 
     assertTrue(
@@ -116,7 +117,10 @@ class DieModeTest {
     val landedPip = compose.onNodeWithTag("answer-dice")
       .fetchSemanticsNode()
       .config[SemanticsProperties.StateDescription]
-    assertTrue("Expected 1..6 pip answer, got $landedPip", landedPip in setOf("1", "2", "3", "4", "5", "6"))
+    assertTrue(
+      "Expected 1..6 pip answer, got $landedPip",
+      landedPip in setOf("1", "2", "3", "4", "5", "6")
+    )
     compose.onNodeWithTag("decision-tally-text")
       .assertIsDisplayed()
       .assertTextContains("#1 · $landedPip: 1")
@@ -137,10 +141,14 @@ class DieModeTest {
         wideRoot.findViewById<TextView>(R.id.widget_tally_text).text.toString()
       )
 
-      val tile = DecisionTileService.resolveTilePresentation(context, state, "")
-      assertTrue(tile.isActive)
-      assertEquals(landedPip, tile.iconAnswerText)
-      assertEquals("$landedPip: 1", tile.subtitle)
+      (val isActive, val iconAnswerText, val subtitle) = DecisionTileService.resolveTilePresentation(
+        context,
+        state,
+        ""
+      )
+      assertTrue(isActive)
+      assertEquals(landedPip, iconAnswerText)
+      assertEquals("$landedPip: 1", subtitle)
     }
 
     // Switching back to Yes / No restores its untouched #1 roll count and standard Yes/No GL atlas
@@ -168,8 +176,8 @@ class DieModeTest {
     compose.waitForIdle()
 
     val store = QuickDecisionStore(compose.activity)
-    val activePreset = store.readActivePreset(compose.activity)
-    assertEquals("Lunch", activePreset.title)
+    (val id, val title) = store.readActivePreset(compose.activity)
+    assertEquals("Lunch", title)
     compose.onNodeWithTag("die-mode-button").assertTextContains("Lunch")
 
     // Verify 6 physical OpenGL faces distribute 4x Pizza, 1x Sushi, 1x Tacos
@@ -187,12 +195,15 @@ class DieModeTest {
     val landed = compose.onNodeWithTag("answer-dice")
       .fetchSemanticsNode()
       .config[SemanticsProperties.StateDescription]
-    assertTrue("Expected custom lunch option, got $landed", landed in setOf("Pizza", "Sushi", "Tacos"))
-    assertEquals(1, store.readActiveState(activePreset.id).rollCount)
+    assertTrue(
+      "Expected custom lunch option, got $landed",
+      landed in setOf("Pizza", "Sushi", "Tacos")
+    )
+    assertEquals(1, store.readActiveState(id).rollCount)
 
     // Delete the custom die -> falls back cleanly to Yes / No
     compose.onNodeWithTag("die-mode-button").performClick()
-    compose.onNodeWithTag("delete-die-${activePreset.id}").performScrollTo().performClick()
+    compose.onNodeWithTag("delete-die-$id").performScrollTo().performClick()
     compose.onNodeWithTag("die-mode-close").performClick()
     compose.waitForIdle()
 

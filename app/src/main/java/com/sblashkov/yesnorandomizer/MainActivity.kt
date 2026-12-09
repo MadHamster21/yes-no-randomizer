@@ -455,11 +455,11 @@ class MainActivity : ComponentActivity() {
               !isEnteringPictureInPicture
             ) {
               val store = QuickDecisionStore(this@MainActivity)
-              val preset = store.readActivePreset(this@MainActivity)
-              val selectedOption = DieMechanics.chooseWeightedOption(preset.options)
+              (val id, val options) = store.readActivePreset(this@MainActivity)
+              val selectedOption = DieMechanics.chooseWeightedOption(options)
               // Update the shared result and landing immediately; the cube is hidden.
               diceState.rollToOption(selectedOption, animate = false)
-              val updated = store.recordAppOptionOutcome(selectedOption, preset.id)
+              val updated = store.recordAppOptionOutcome(selectedOption, id)
               reviewController?.onBackgroundRollCompleted()
               tallyState = updated
               lastSyncedRevision = updated.revision

@@ -47,13 +47,11 @@ class QuestionTranslationTest {
   @Test
   fun detectsRussianWithEnglishAbbreviationsOnDevice() {
     val identifier = LanguageIdentification.getClient()
-    try {
+    identifier.use { identifier ->
       assertEquals(
         "ru",
         Tasks.await(identifier.identifyLanguage(mixedQuestion), 30, TimeUnit.SECONDS)
       )
-    } finally {
-      identifier.close()
     }
   }
 

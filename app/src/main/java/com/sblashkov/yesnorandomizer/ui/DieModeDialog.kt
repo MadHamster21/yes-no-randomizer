@@ -505,7 +505,7 @@ private fun DieEditorDialog(
             onSaveCustom(
               existingPreset?.id,
               draftTitle,
-              draftOptions.map { it.label to it.weight }
+              draftOptions.map { (val label, val weight) -> label to weight }
             )
           }
         },

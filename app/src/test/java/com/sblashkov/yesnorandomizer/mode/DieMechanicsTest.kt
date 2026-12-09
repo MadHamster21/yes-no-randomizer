@@ -83,7 +83,12 @@ class DieMechanicsTest {
         id = "custom_$optionCount",
         title = "Custom $optionCount",
         options = (1..optionCount).map { idx ->
-          DieOption("opt_$idx", "Option $idx", weight = 1, paletteSlot = DiePaletteSlot.fromIndex(idx - 1))
+          DieOption(
+            "opt_$idx",
+            "Option $idx",
+            weight = 1,
+            paletteSlot = DiePaletteSlot.fromIndex(idx - 1)
+          )
         },
         isBuiltIn = false
       )
@@ -99,7 +104,12 @@ class DieMechanicsTest {
   fun chooseWeightedOptionMatchesExactWeightSharesEvenWhenNotDividingSix() {
     // 4 equal options -> exact 25% each (1/4), 5 equal options -> exact 20% each (1/5)
     val fiveOptions = (1..5).map { idx ->
-      DieOption("opt_$idx", "Item $idx", weight = 1, paletteSlot = DiePaletteSlot.fromIndex(idx - 1))
+      DieOption(
+        "opt_$idx",
+        "Item $idx",
+        weight = 1,
+        paletteSlot = DiePaletteSlot.fromIndex(idx - 1)
+      )
     }
     val chosenFive = (0 until 5).map { bucket ->
       DieMechanics.chooseWeightedOption(fiveOptions) { total ->
@@ -176,14 +186,23 @@ class DieMechanicsTest {
       id = MODE_CLASSIC_D6,
       title = "1–6 Die",
       options = (1..6).map { pip ->
-        DieOption("$OUTCOME_D6_PREFIX$pip", pip.toString(), 1, DiePaletteSlot.fromIndex(pip - 1), true)
+        DieOption(
+          "$OUTCOME_D6_PREFIX$pip",
+          pip.toString(),
+          1,
+          DiePaletteSlot.fromIndex(pip - 1),
+          true
+        )
       },
       isBuiltIn = true
     )
     var d6State = QuickDecisionState(modeId = MODE_CLASSIC_D6)
-    d6State = QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
-    d6State = QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
-    d6State = QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[5], MODE_CLASSIC_D6)
+    d6State =
+      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
+    d6State =
+      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
+    d6State =
+      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[5], MODE_CLASSIC_D6)
     assertEquals(
       "#3 · 4: 2 · 6: 1",
       DieMechanics.formatTallySummary(classicD6, d6State, includeTotalPrefix = true)

@@ -201,7 +201,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       state: QuickDecisionState,
       tier: SizeTier,
       sharedQuestion: String = QuickDecisionStore(localizedContext).readSharedQuestion(),
-      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(localizedContext)
+      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(
+        localizedContext
+      )
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact

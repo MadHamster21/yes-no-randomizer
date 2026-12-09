@@ -87,7 +87,9 @@ class DecisionTileService : TileService() {
       localizedContext: Context,
       state: QuickDecisionState,
       sharedQuestion: String,
-      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(localizedContext)
+      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(
+        localizedContext
+      )
     ): QuickTilePresentation {
       val singleLineQuestion = sharedQuestion.replace(WHITESPACE_REGEX, " ").trim()
       val hasQuestion = singleLineQuestion.isNotEmpty()
