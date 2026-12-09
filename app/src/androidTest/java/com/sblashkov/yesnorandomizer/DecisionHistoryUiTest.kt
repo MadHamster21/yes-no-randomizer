@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -97,8 +98,14 @@ class DecisionHistoryUiTest {
     openHistory()
     compose.onNodeWithText(question).assertIsDisplayed()
     compose.onNodeWithTag("history-favorite-action").assertIsOff().performClick().assertIsOn()
-    compose.onNodeWithTag("history-favorites-tab").performClick()
+    val favoritesTab = compose.onNodeWithTag("history-favorites-tab").performClick()
     compose.onNodeWithText(question).assertIsDisplayed()
+    val tabsBottom = favoritesTab.getUnclippedBoundsInRoot().bottom
+    val firstCardTop = compose.onNodeWithTag("history-entry").getUnclippedBoundsInRoot().top
+    assertTrue(
+      "The first favorite needs space below the tab divider",
+      (firstCardTop - tabsBottom).value >= 7.9f
+    )
     assertEquals(listOf(first), history.read().favorites)
     compose.activityRule.scenario.recreate()
     compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()

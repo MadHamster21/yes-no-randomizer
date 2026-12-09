@@ -114,7 +114,11 @@ internal fun DecisionHistoryScreen(
     }
     LazyColumn(
       state = if (showFavorites) favoritesScroll else recentScroll,
-      modifier = Modifier.weight(1f).fillMaxWidth().testTag("history-entries"),
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth()
+        .padding(top = 8.dp)
+        .testTag("history-entries"),
       verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
       if (!showFavorites && entries.isNotEmpty()) {
@@ -180,7 +184,7 @@ private fun RollStatsPanel(
   onToggle: () -> Unit
 ) {
   val context = LocalContext.current
-  Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+  Column(Modifier.fillMaxWidth()) {
     TextButton(
       onClick = onToggle,
       modifier = Modifier.testTag("history-stats-toggle")
