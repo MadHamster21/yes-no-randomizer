@@ -19,7 +19,9 @@ Originally saved October 23, 2026. Updated December 8 for Phase 2 / release 3.8 
 - **Completed — Phase 2.3 (Decision History, Roll Stats & Shareable Result Cards):**
   - The app keeps the latest 20 completed rolls across all surfaces and up to 20 independently pinned favorites. Each entry stores its timestamp, original question, die, outcome, and roll method.
   - History can re-roll a question with its existing preset, show random-roll counts and streaks for the selected die, and share a square PNG card through Android. Clear history removes recent entries and favorites. See [Decision history](app-quality.md#decision-history-and-result-cards).
-- **Remaining in Phase 2:** **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
+- **Completed — Phase 2.4 (Shake to Roll):** Opt in through Settings and choose Low, Medium, or High sensitivity. A deliberate shake triggers a weighted roll on the active die and uses the same feedback, tally, and history as the other random actions. The foreground die screen handles motion on-device. See [Shake to roll](app-quality.md#shake-to-roll).
+
+The Phase 2 release handoff is in [release-3.8.md](release-3.8.md). Phase 3 remains in the [growth roadmap](competitive-analysis-and-growth-plan.md#6-recommended-solo-dev-roadmap-30--1000-active-devices).
 
 ## Earlier release — 3.7 (28) (tagged `v3.7`, in Google Play review)
 
