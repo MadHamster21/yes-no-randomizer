@@ -134,6 +134,9 @@ import com.sblashkov.yesnorandomizer.ui.HISTORY_ROUTE
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.DieModeButton
 import com.sblashkov.yesnorandomizer.ui.DieModePickerDialog
+import com.sblashkov.yesnorandomizer.ui.DiceColors
+import com.sblashkov.yesnorandomizer.ui.DiceLabels
+import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
 import com.sblashkov.yesnorandomizer.ui.DieEditorScreen
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
@@ -398,18 +401,25 @@ class MainActivity : ComponentActivity() {
     var showDiePicker by rememberSaveable { mutableStateOf(false) }
     val shareScope = rememberCoroutineScope()
     var preparingCard by remember { mutableStateOf(false) }
+    val diceScheme = MaterialTheme.colorScheme
 
-    fun shareResultCard(outcome: HistoryOutcome, accent: DecisionAccent, question: () -> String) {
+    fun shareResultCard(
+      outcome: HistoryOutcome,
+      accent: DecisionAccent,
+      snapshot: DiceSnapshot,
+      question: () -> String
+    ) {
       if (preparingCard) return
       val origin = navController.currentBackStackEntry
       preparingCard = true
       shareScope.launch {
         try {
           val send = withContext(Dispatchers.IO) {
-            ResultCard.createShareIntent(this@MainActivity, question(), outcome, accent)
+            ResultCard.createShareIntent(this@MainActivity, question(), outcome, accent, snapshot)
           }
           if (navController.currentBackStackEntry === origin &&
-            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !showPictureInPicture
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            !showPictureInPicture && !isEnteringPictureInPicture
           ) {
             startActivity(Intent.createChooser(send, getString(R.string.history_share)))
           }
@@ -781,7 +791,20 @@ class MainActivity : ComponentActivity() {
                       result.outcomeKey?.let { key ->
                         focusManager.clearFocus()
                         keyboardController?.hide()
-                        shareResultCard(HistoryOutcome(key, result.customLabel), result.accent) {
+                        val snapshot = DiceSnapshot(
+                          DiceColors.fromScheme(diceScheme),
+                          DiceLabels.forPreset(
+                            this@MainActivity,
+                            diceState.activePreset,
+                            diceScheme
+                          ),
+                          diceState.orientation
+                        )
+                        shareResultCard(
+                          HistoryOutcome(key, result.customLabel),
+                          result.accent,
+                          snapshot
+                        ) {
                           historyStore?.read()?.questionFor(result).orEmpty()
                         }
                       }
@@ -891,7 +914,10 @@ class MainActivity : ComponentActivity() {
                   }
                 },
                 onShare = { entry ->
-                  shareResultCard(entry.outcome, entry.accent) { entry.question }
+                  val preset = allPresets.firstOrNull { it.id == entry.modeId }
+                  val snapshot =
+                    ResultCard.historySnapshot(this@MainActivity, entry, preset, diceScheme)
+                  shareResultCard(entry.outcome, entry.accent, snapshot) { entry.question }
                 },
                 onClear = {
                   store.clear()

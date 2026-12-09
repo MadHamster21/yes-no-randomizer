@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -33,6 +35,10 @@ import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.history.displayLabel
 import com.sblashkov.yesnorandomizer.translation.QuestionSnapshot
+import com.sblashkov.yesnorandomizer.ui.DiceColors
+import com.sblashkov.yesnorandomizer.ui.DiceFace
+import com.sblashkov.yesnorandomizer.ui.DiceLabels
+import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
 import com.sblashkov.yesnorandomizer.ui.ROLL_SPEED_PREF_KEY
 import com.sblashkov.yesnorandomizer.ui.RollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
@@ -201,8 +207,11 @@ class DecisionHistoryUiTest {
     assertEquals(store.readActiveState().outcomeKey, recorded.outcome.key)
     assertEquals(0, history.read().statsFor(store.readActivePreset()).total)
 
+    val snapshot = ResultCard.historySnapshot(
+      compose.activity, recorded, store.readActivePreset(), lightColorScheme()
+    )
     val intent = ResultCard.createShareIntent(
-      compose.activity, recorded.question, recorded.outcome, recorded.accent
+      compose.activity, recorded.question, recorded.outcome, recorded.accent, snapshot
     )
     assertEquals(Intent.ACTION_SEND, intent.action)
     assertEquals("image/png", intent.type)
@@ -224,6 +233,35 @@ class DecisionHistoryUiTest {
       assertNotEquals(bitmap.getPixel(15, 15), bitmap.getPixel(540, 720))
     } finally {
       bitmap.recycle()
+    }
+  }
+
+  @Test
+  fun offscreenShareDieKeepsTheFaceColorAndTransparentCorners() {
+    val context = compose.activity
+    val colors = DiceColors.fromScheme(
+      lightColorScheme(
+        primary = Color(0xFF0060DD),
+        tertiary = Color(0xFFDA2020)
+      )
+    )
+    val snapshot = DiceSnapshot(colors, DiceLabels.from(context), DiceFace.BACK.orientation)
+    val image = checkNotNull(snapshot.render(context))
+    try {
+      assertEquals(0, android.graphics.Color.alpha(image.getPixel(0, 0)))
+      val pixels = IntArray(image.width * image.height)
+      image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
+      val redPixels = pixels.count { pixel ->
+        val red = android.graphics.Color.red(pixel)
+        android.graphics.Color.alpha(pixel) == 255 && red > 120 &&
+            red > android.graphics.Color.blue(pixel) * 2
+      }
+      assertTrue(
+        "The red result face must fill a substantial part of the rendered die",
+        redPixels > pixels.size / 8
+      )
+    } finally {
+      image.recycle()
     }
   }
 

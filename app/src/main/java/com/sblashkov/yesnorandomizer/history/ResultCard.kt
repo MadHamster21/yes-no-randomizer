@@ -8,18 +8,28 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.luminance
 import androidx.core.content.FileProvider
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
+import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.ui.DiceColors
+import com.sblashkov.yesnorandomizer.ui.DiceFace
+import com.sblashkov.yesnorandomizer.ui.DiceFaceSpec
+import com.sblashkov.yesnorandomizer.ui.DiceLabels
+import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import java.io.File
@@ -36,11 +46,49 @@ internal object ResultCard {
   private const val FOLDER = "result-cards"
   private const val FOOTER = "yesno.apps.marserlabs.com"
 
+  fun historySnapshot(
+    context: Context,
+    entry: DecisionHistoryEntry,
+    preset: DiePreset?,
+    scheme: ColorScheme
+  ): DiceSnapshot {
+    val colors = DiceColors.fromScheme(scheme)
+    val archivedLabel = entry.outcome.customLabel
+    val archivedPalette = DiePaletteSlot.entries.firstOrNull { it.accent == entry.accent }
+    if (preset != null) {
+      val faceIndex = DieMechanics.allocateSixFaces(preset)
+        .indexOfFirst { it.key == entry.outcome.key }
+      if (faceIndex >= 0) {
+        val die = if (archivedLabel == null) preset else preset.copy(options = preset.options.map {
+          if (it.key == entry.outcome.key) {
+            it.copy(label = archivedLabel, paletteSlot = archivedPalette ?: it.paletteSlot)
+          } else it
+        })
+        return DiceSnapshot(
+          colors, DiceLabels.forPreset(context, die, scheme),
+          DiceFace.entries[faceIndex].orientation
+        )
+      }
+    }
+
+    // For a deleted preset or option the archived result still identifies the face.
+    val [background, text] = (archivedPalette ?: DiePaletteSlot.SLOT_0).cubeFaceColors(
+      scheme.background.luminance() < 0.5f,
+      colors.yesColor, colors.onYesColor, colors.noColor, colors.onNoColor
+    )
+    val faces = DiceFace.entries.map {
+      if (it == DiceFace.BACK) DiceFaceSpec(entry.outcome.displayLabel(context), background, text)
+      else DiceFaceSpec("", colors.bodyColor, colors.bodyColor)
+    }
+    return DiceSnapshot(colors, DiceLabels("", "", faces), DiceFace.BACK.orientation)
+  }
+
   fun createShareIntent(
     context: Context,
     question: String,
     outcome: HistoryOutcome,
-    accent: DecisionAccent
+    accent: DecisionAccent,
+    die: DiceSnapshot
   ): Intent {
     val cache = File(context.cacheDir, FOLDER)
     val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
@@ -53,7 +101,19 @@ internal object ResultCard {
     val file = File.createTempFile("decision-", ".png", cache)
     val bitmap = createBitmap(SIZE, SIZE)
     try {
-      draw(Canvas(bitmap), context.getString(R.string.app_name), resultLabel, question, accent)
+      val renderedDie = die.render(context)
+      try {
+        draw(
+          Canvas(bitmap),
+          context.getString(R.string.app_name),
+          resultLabel,
+          question,
+          accent,
+          renderedDie
+        )
+      } finally {
+        renderedDie?.recycle()
+      }
       file.outputStream().use { stream ->
         if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
           throw IOException("Result card could not be encoded")
@@ -85,7 +145,8 @@ internal object ResultCard {
     title: String,
     outcome: String,
     question: String,
-    decisionAccent: DecisionAccent
+    decisionAccent: DecisionAccent,
+    die: Bitmap?
   ) {
     val accent = when (decisionAccent) {
       DecisionAccent.PRIMARY -> 0xFF1D4ED8
@@ -108,28 +169,23 @@ internal object ResultCard {
     drawText(canvas, title, 72f, 115f, 936, 48f, Color.WHITE, maxLines = 1, bold = true)
 
     val hasQuestion = question.isNotBlank()
-    canvas.withTranslation(340f, if (hasQuestion) 285f else 355f) {
-      // Three solid faces echo the app's resting three-quarter view.
-      paint.color = ColorUtils.blendARGB(accent, navy, 0.36f)
-      drawPath(Path().apply {
-        moveTo(373f, 14f)
-        lineTo(452f, -40f)
-        lineTo(452f, 263f)
-        lineTo(373f, 321f)
-        close()
-      }, paint)
-      paint.color = ColorUtils.blendARGB(accent, Color.WHITE, 0.28f)
-      drawPath(Path().apply {
-        moveTo(12f, 8f)
-        lineTo(82f, -50f)
-        lineTo(439f, -50f)
-        quadTo(452f, -50f, 452f, -40f)
-        lineTo(374f, 21f)
-        close()
-      }, paint)
+    val centerY = if (hasQuestion) 442f else 541f
+    if (die != null) {
+      val scale = (if (hasQuestion) 443f else 482f) / maxOf(die.width, die.height)
+      val halfWidth = die.width * scale / 2f
+      val halfHeight = die.height * scale / 2f
+      val centerX = SIZE / 2f
+      paint.isFilterBitmap = true
+      canvas.drawBitmap(
+        die,
+        null,
+        RectF(centerX - halfWidth, centerY - halfHeight, centerX + halfWidth, centerY + halfHeight),
+        paint
+      )
+    } else {
       paint.color = accent
-      drawRoundRect(0f, 0f, 388f, 328f, 28f, 28f, paint)
-      drawText(this, outcome, 24f, 164f, 340, 64f, Color.WHITE, maxLines = 3, bold = true)
+      canvas.drawRoundRect(272f, centerY - 124f, 808f, centerY + 124f, 40f, 40f, paint)
+      drawText(canvas, outcome, 316f, centerY, 448, 70f, Color.WHITE, maxLines = 2, bold = true)
     }
 
     if (hasQuestion) {

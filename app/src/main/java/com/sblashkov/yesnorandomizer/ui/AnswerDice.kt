@@ -68,11 +68,7 @@ fun AnswerDice(
   val colorScheme = MaterialTheme.colorScheme
   val preset = state.activePreset
   val labels = remember(context, configuration.locales, colorScheme, preset) {
-    if (preset == null || preset.isDefaultEqualYesNo) {
-      DiceLabels.from(context)
-    } else {
-      DiceLabels.fromPreset(context, preset, colorScheme)
-    }
+    DiceLabels.forPreset(context, preset, colorScheme)
   }
   val soundPlayer = remember(context, isInPreview) {
     if (isInPreview) null else DiceSoundPlayer(context)
@@ -82,19 +78,7 @@ fun AnswerDice(
   }
   val currentSoundEnabled by rememberUpdatedState(soundEnabled)
   val currentHapticsEnabled by rememberUpdatedState(hapticsEnabled)
-  val diceColors = remember(colorScheme) {
-    DiceColors(
-      background = colorScheme.background.toArgb(),
-      // Use Primary and Tertiary for maximum vibrancy
-      yesColor = colorScheme.primary.toArgb(),
-      onYesColor = colorScheme.onPrimary.toArgb(),
-      noColor = colorScheme.tertiary.toArgb(),
-      onNoColor = colorScheme.onTertiary.toArgb(),
-      // Lift the neutral body above a dark background without a bright rim.
-      bodyColor = (if (colorScheme.background.luminance() < 0.5f)
-        colorScheme.surfaceContainerHighest else colorScheme.surfaceContainerLow).toArgb()
-    )
-  }
+  val diceColors = remember(colorScheme) { DiceColors.fromScheme(colorScheme) }
 
   val diceView = remember(context) {
     // Seed the renderer before it can draw its first frame, including when the
@@ -185,7 +169,20 @@ data class DiceColors(
   val noColor: Int,
   val onNoColor: Int,
   val bodyColor: Int = Color.GRAY
-)
+) {
+  companion object {
+    internal fun fromScheme(scheme: ColorScheme) = DiceColors(
+      background = scheme.background.toArgb(),
+      yesColor = scheme.primary.toArgb(),
+      onYesColor = scheme.onPrimary.toArgb(),
+      noColor = scheme.tertiary.toArgb(),
+      onNoColor = scheme.onTertiary.toArgb(),
+      // Lift the neutral body above a dark background without a bright rim.
+      bodyColor = (if (scheme.background.luminance() < 0.5f)
+        scheme.surfaceContainerHighest else scheme.surfaceContainerLow).toArgb()
+    )
+  }
+}
 
 data class DiceFaceSpec(
   val label: String,
@@ -199,6 +196,10 @@ data class DiceLabels(
   val customFaces: List<DiceFaceSpec> = emptyList()
 ) {
   companion object {
+    internal fun forPreset(context: Context, preset: DiePreset?, scheme: ColorScheme): DiceLabels =
+      if (preset == null || preset.isDefaultEqualYesNo) from(context)
+      else fromPreset(context, preset, scheme)
+
     internal fun from(context: Context): DiceLabels {
       val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
       return DiceLabels(
