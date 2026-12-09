@@ -64,21 +64,24 @@ controls button animations. Swipe speed determines gesture momentum.
 
 ## Decision history and result cards
 
-Open **History** beneath the die. The recent tab retains the last 20 completed
-rolls across the app, floating answer, widget, and Quick Settings. Each entry
-records the original question, die, outcome, timestamp, and whether the roll
-was random or driven by a swipe. An app roll captures the question when it
-starts and adds the entry when it settles. The first-launch preview creates
-no history entry.
+Open **History** beneath the die to see the full screen. **Recent** retains the
+last 20 completed rolls across the app, floating answer, widget, and Quick
+Settings. Each entry records the original question, die, outcome, timestamp,
+and whether the roll was a random button or external roll, a shake, or a swipe.
+An app roll captures the question when it starts and adds the entry when it
+settles. The first-launch preview creates no history entry.
 
-The **Favorites** tab keeps up to 20 pinned entries even after they leave
-the recent list. Roll again restores the original question and uses the
-current weights and options of its saved preset if the preset still exists.
+Each roll’s menu contains **Roll this question again**, **Share result card**
+and **Add to favorites** or **Remove from favorites**. Favorites keeps up to 20
+saved entries even after they leave the recent list. Roll again restores the
+original question and uses the current weights and options of its saved preset
+if the preset still exists.
 Historical custom labels keep their original wording after preset edits.
 **Roll stats** shows counts and the current streak for random rolls of the
 active die within the recent list. Results from different dice or swipe rolls
-remain visible in History. **Clear history** deletes the recent list and
-favorites. The main screen's **Reset** independently clears the active tally.
+remain visible in History. The toolbar’s **Clear history** action deletes the
+recent list and favorites. The main screen's **Reset** independently clears the
+active tally.
 
 Share creates a 1080 × 1080 PNG with the original question, outcome, and
 `yesno.apps.marserlabs.com` footer. Android's share sheet lets the user choose
