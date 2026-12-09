@@ -100,10 +100,19 @@ internal fun Context.resolveSavedAppLanguage(): String {
   )
 }
 
-internal fun Context.selectAppLanguage(language: String) {
+internal fun Context.appLanguageOverride(): String? =
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    getSystemService(LocaleManager::class.java).applicationLocales[0]?.toLanguageTag()
+      ?.takeIf { it in SUPPORTED_LANGUAGES }
+  } else {
+    getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE)
+      .getString(LANGUAGE_PREF_KEY, null)?.takeIf { it in SUPPORTED_LANGUAGES }
+  }
+
+internal fun Context.selectAppLanguage(language: String?) {
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
     getSystemService(LocaleManager::class.java).applicationLocales =
-      LocaleList.forLanguageTags(language)
+      LocaleList.forLanguageTags(language.orEmpty())
   } else {
     getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit {
       putString(

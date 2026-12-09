@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">보통</string>
     <string name="shake_sensitivity_high">높음</string>
     <string name="history_shake">흔들기</string>
+    <string name="navigate_back">뒤로</string>
+    <string name="app_language_label">앱 언어</string>
+    <string name="app_language_system_default">시스템 기본값</string>
+    <string name="settings_rolling">굴리기</string>
+    <string name="settings_feedback">소리 및 진동</string>
+    <string name="settings_about">앱 정보</string>
+    <string name="die_edit_title">주사위 수정</string>
+    <string name="die_discard_title">저장하지 않은 변경사항을 삭제할까요?</string>
+    <string name="die_discard_action">삭제</string>
 </resources>

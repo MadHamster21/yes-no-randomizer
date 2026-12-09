@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
@@ -149,6 +150,31 @@ class DecisionContinuityTest {
   }
 
   @Test
+  fun unfinishedRollContinuesWhileSettingsIsOpen() {
+    val store = QuickDecisionStore(compose.activity)
+    compose.mainClock.autoAdvance = false
+    try {
+      compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+      compose.mainClock.advanceTimeBy(100)
+      compose.onNodeWithTag("decide-button").assertIsNotEnabled()
+      val isYes = answer() == compose.activity.getString(R.string.yes_value)
+
+      compose.onNodeWithTag("settings-button").performClick()
+      compose.mainClock.advanceTimeBy(100)
+      compose.onNodeWithTag("settings-screen").assertIsDisplayed()
+      assertEquals(0, store.readActiveState().rollCount)
+
+      compose.mainClock.advanceTimeBy(4000)
+      assertEquals(1, store.readActiveState().rollCount)
+      compose.onNodeWithTag("settings-close").performClick()
+      compose.mainClock.advanceTimeBy(100)
+      assertDecision(isYes, expectedQuestion = "")
+    } finally {
+      compose.mainClock.autoAdvance = true
+    }
+  }
+
+  @Test
   fun questionAndAnswerSurviveRotationInBothDirections() {
     val isYes = roll()
     val original = compose.activity.requestedOrientation
@@ -175,15 +201,16 @@ class DecisionContinuityTest {
     val neutralQuestion = "42?"
     val isYes = roll(neutralQuestion)
     try {
-      compose.onNodeWithTag("language-picker").performClick()
+      compose.openAppLanguagePicker()
       compose.onNodeWithTag("language-list").performScrollToNode(hasText("🇪🇸 Español"))
       compose.onNode(hasText("🇪🇸 Español") and hasAnyAncestor(hasTestTag("language-list")))
         .performClick()
       compose.waitUntil(5_000) { compose.activity.getString(R.string.decide_button_text) == "¡Decidir!" }
+      compose.onNodeWithTag("settings-close").performClick()
       compose.waitForIdle()
       assertDecision(isYes, neutralQuestion)
     } finally {
-      compose.onNodeWithTag("language-picker").performClick()
+      compose.openAppLanguagePicker()
       compose.onNodeWithTag("language-list")
         .performScrollToNode(hasText("English (US)", substring = true))
       compose.onNode(
@@ -193,6 +220,7 @@ class DecisionContinuityTest {
         ) and hasAnyAncestor(hasTestTag("language-list"))
       ).performClick()
       compose.waitUntil(5_000) { compose.activity.getString(R.string.decide_button_text) == "Decide!" }
+      compose.onNodeWithTag("settings-close").performClick()
     }
     assertDecision(isYes, neutralQuestion)
   }

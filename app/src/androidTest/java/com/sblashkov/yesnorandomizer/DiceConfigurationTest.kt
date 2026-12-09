@@ -18,6 +18,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -162,13 +163,14 @@ class DiceConfigurationTest {
   }
 
   private fun selectLanguage(tag: String) {
-    compose.onNodeWithTag("language-picker").performClick()
+    compose.openAppLanguagePicker()
     val text = if (tag == "es") hasText("🇪🇸 Español")
     else hasText(languages.getValue(tag), substring = true)
     compose.onNodeWithTag("language-list").performScrollToNode(text)
     // Match the exact language name: Español also prefixes the Latin America entry.
     compose.onNode(text and hasAnyAncestor(hasTestTag("language-list")))
       .performClick()
+    compose.onNodeWithTag("settings-close").performClick()
     awaitLanguage(tag)
   }
 
@@ -195,22 +197,24 @@ class DiceConfigurationTest {
     try {
       selectLanguage("de")
       changeLanguageDuringMotion("fr")
+      compose.onNodeWithTag("settings-button").performClick()
       compose.onNodeWithTag("language-picker").assert(hasText("Français", substring = true))
       assertEquals("Oui", activity.localizedAppContext().getString(R.string.yes_value))
-      instrumentation.runOnMainSync { manager.applicationLocales = LocaleList.getEmptyLocaleList() }
+      compose.onNodeWithTag("language-picker").performScrollTo().performClick()
+      compose.onNodeWithTag("language-list").performScrollToNode(hasTestTag("app-language-system"))
+      compose.onNodeWithTag("app-language-system").performClick()
       compose.activityRule.scenario.recreate()
       compose.waitForIdle()
       assertTrue(manager.applicationLocales.isEmpty)
-      val expected = compose.activity.resolveSavedAppLanguage()
       compose.onNodeWithTag("language-picker")
-        .assert(hasText(languages.getValue(expected), substring = true))
+        .assert(hasText(compose.activity.getString(R.string.app_language_system_default)))
     } finally {
       instrumentation.runOnMainSync { manager.applicationLocales = original }
     }
   }
 
   @Test
-  fun allLanguagePickerEntriesKeepTheExactPoseAndGpuResourcesWhileUpdatingText() {
+  fun allSystemAppLanguagesKeepTheExactPoseAndGpuResourcesWhileUpdatingText() {
     val original = originalLanguage()
     try {
       selectLanguage("en")
@@ -220,7 +224,7 @@ class DiceConfigurationTest {
       val english = bitmap(die)
       try {
         // German changes both Yes and No, so the visible glyphs must change too.
-        selectLanguage("de")
+        changeLanguageDuringMotion("de")
         var changed = false
         compose.waitUntil(5000) {
           val german = bitmap(view())
@@ -230,7 +234,7 @@ class DiceConfigurationTest {
         }
         assertTrue("The actual GL lettering must refresh", changed)
         for (tag in languages.keys) {
-          selectLanguage(tag)
+          changeLanguageDuringMotion(tag)
           assertSame("Locale must not recreate the activity", activity, compose.activity)
           assertSame("Locale must retain the TextureView", die, view())
           val after = snapshot(die)

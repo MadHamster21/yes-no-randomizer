@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">Sedang</string>
     <string name="shake_sensitivity_high">Tinggi</string>
     <string name="history_shake">Goyang</string>
+    <string name="navigate_back">Kembali</string>
+    <string name="app_language_label">Bahasa aplikasi</string>
+    <string name="app_language_system_default">Default sistem</string>
+    <string name="settings_rolling">Lempar dadu</string>
+    <string name="settings_feedback">Suara dan getaran</string>
+    <string name="settings_about">Tentang</string>
+    <string name="die_edit_title">Edit dadu</string>
+    <string name="die_discard_title">Buang perubahan yang belum disimpan?</string>
+    <string name="die_discard_action">Buang</string>
 </resources>

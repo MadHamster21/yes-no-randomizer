@@ -1,6 +1,7 @@
 package com.sblashkov.yesnorandomizer.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -10,10 +11,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,35 +30,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 
 @Composable
 internal fun LanguagePicker(
   languages: Map<String, String>,
-  selected: String,
-  onSelect: (String) -> Unit,
+  selected: String?,
+  onSelect: (String?) -> Unit,
   modifier: Modifier = Modifier
 ) {
   var open by rememberSaveable { mutableStateOf(false) }
-  TextButton(onClick = { open = true }, modifier = modifier.testTag("language-picker")) {
-    Text(
-      text = languages[selected].orEmpty(),
-      maxLines = 1,
-      softWrap = false,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1f, fill = false)
-    )
-    Icon(Icons.Default.ArrowDropDown, contentDescription = stringResource(R.string.language_label))
+  val systemDefault = stringResource(R.string.app_language_system_default)
+  Row(
+    modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
+      .clickable(role = Role.Button) { open = true }.padding(vertical = 8.dp)
+      .testTag("language-picker"),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Column(Modifier.weight(1f)) {
+      Text(stringResource(R.string.app_language_label), style = MaterialTheme.typography.bodyLarge)
+      Text(
+        languages[selected] ?: systemDefault, style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+    }
+    Icon(Icons.Default.ArrowDropDown, contentDescription = null)
   }
   if (open) {
-    val entries = languages.entries.toList()
+    val entries = listOf(null to systemDefault) + languages.toList()
     val listState =
-      rememberLazyListState(entries.indexOfFirst { it.key == selected }.coerceAtLeast(0))
+      rememberLazyListState(entries.indexOfFirst { it.first == selected }.coerceAtLeast(0))
     AlertDialog(
       onDismissRequest = { open = false },
-      title = { Text(stringResource(R.string.language_label)) },
+      title = { Text(stringResource(R.string.app_language_label)) },
       text = {
         LazyColumn(
           state = listState,
@@ -64,7 +73,7 @@ internal fun LanguagePicker(
             .selectableGroup()
             .testTag("language-list")
         ) {
-          items(entries, key = { it.key }) { [code, name] ->
+          items(entries, key = { it.first ?: "system" }) { [code, name] ->
             Row(
               Modifier
                 .fillMaxWidth()
@@ -73,7 +82,8 @@ internal fun LanguagePicker(
                   open = false
                   onSelect(code)
                 })
-                .padding(vertical = 8.dp),
+                .padding(vertical = 8.dp)
+                .testTag("app-language-${code ?: "system"}"),
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {

@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">मध्यम</string>
     <string name="shake_sensitivity_high">ज़्यादा</string>
     <string name="history_shake">हिलाकर</string>
+    <string name="navigate_back">वापस</string>
+    <string name="app_language_label">ऐप की भाषा</string>
+    <string name="app_language_system_default">सिस्टम की डिफ़ॉल्ट भाषा</string>
+    <string name="settings_rolling">पासा फेंकना</string>
+    <string name="settings_feedback">आवाज़ और कंपन</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="die_edit_title">पासा बदलें</string>
+    <string name="die_discard_title">बिना सेव किए बदलाव छोड़ें?</string>
+    <string name="die_discard_action">बदलाव छोड़ें</string>
 </resources>

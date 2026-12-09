@@ -81,6 +81,7 @@ dependencies {
   implementation(libs.play.review)
   implementation(libs.play.review.ktx)
   implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.navigation.compose)
   // App and instrumented tests intentionally use the BOM in separate configurations.
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.animation)

@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">متوسطة</string>
     <string name="shake_sensitivity_high">عالية</string>
     <string name="history_shake">هزّ</string>
+    <string name="navigate_back">رجوع</string>
+    <string name="app_language_label">لغة التطبيق</string>
+    <string name="app_language_system_default">لغة النظام</string>
+    <string name="settings_rolling">رمي النرد</string>
+    <string name="settings_feedback">الصوت والاهتزاز</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="die_edit_title">تعديل النرد</string>
+    <string name="die_discard_title">هل تريد تجاهل التغييرات غير المحفوظة؟</string>
+    <string name="die_discard_action">تجاهل</string>
 </resources>

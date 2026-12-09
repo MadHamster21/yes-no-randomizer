@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">Средняя</string>
     <string name="shake_sensitivity_high">Высокая</string>
     <string name="history_shake">Встряхивание</string>
+    <string name="navigate_back">Назад</string>
+    <string name="app_language_label">Язык приложения</string>
+    <string name="app_language_system_default">Язык системы</string>
+    <string name="settings_rolling">Броски</string>
+    <string name="settings_feedback">Звук и вибрация</string>
+    <string name="settings_about">О приложении</string>
+    <string name="die_edit_title">Редактировать кубик</string>
+    <string name="die_discard_title">Отменить несохранённые изменения?</string>
+    <string name="die_discard_action">Отменить</string>
 </resources>

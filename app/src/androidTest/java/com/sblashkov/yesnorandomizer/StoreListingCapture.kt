@@ -193,7 +193,8 @@ class StoreListingCapture {
           }
         }
         setTheme(false)
-        compose.onNodeWithTag("language-picker").activate()
+        compose.onNodeWithTag("settings-button").activate()
+        compose.onNodeWithTag("language-picker").performScrollTo().activate()
         val label = hasText(item.getString("label"))
         compose.onNodeWithTag("language-list").performScrollToNode(label)
         compose.onNode(label and hasAnyAncestor(hasTestTag("language-list"))).activate()
@@ -203,6 +204,7 @@ class StoreListingCapture {
               java.util.Locale.forLanguageTag(item.getString("appLocale")).language
         }
         compose.waitForIdle()
+        compose.onNodeWithTag("settings-close").activate()
         compose.onNode(hasSetTextAction()).performTextReplacement(item.getString("question"))
         compose.runOnIdle {
           val window = compose.activity.window
@@ -216,9 +218,11 @@ class StoreListingCapture {
         showResult(true)
         save(File(folder, "light.png"))
         saveWidget(File(folder, "widget.png"))
-        compose.onNodeWithTag("language-picker").activate()
+        compose.onNodeWithTag("settings-button").activate()
+        compose.onNodeWithTag("language-picker").performScrollTo().activate()
         save(File(folder, "languages.png"), dialogTag = "language-list")
         compose.onNode(hasText(compose.activity.getString(android.R.string.cancel))).activate()
+        compose.onNodeWithTag("settings-close").activate()
         compose.onNodeWithTag("die-mode-button").activate()
         save(File(folder, "modes.png"), dialogTag = "die-mode-dialog")
         compose.onNodeWithTag("die-mode-close").activate()
@@ -237,7 +241,7 @@ class StoreListingCapture {
         compose.onNodeWithTag("settings-button").activate()
         compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().activate()
         compose.onNodeWithTag("shake-sensitivity-medium").performScrollTo()
-        save(File(folder, "shake.png"), dialogTag = "settings-dialog")
+        save(File(folder, "shake.png"), dialogTag = "settings-screen")
         compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().activate()
         compose.onNodeWithTag("settings-close").activate()
         compose.onNodeWithTag("pin-answer").performScrollTo().activate()

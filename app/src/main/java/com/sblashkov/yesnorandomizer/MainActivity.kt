@@ -49,7 +49,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
@@ -106,7 +105,10 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.FAVORITE_ROLL_LIMIT
 import com.sblashkov.yesnorandomizer.history.ResultCard
@@ -121,15 +123,22 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationStatus
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.AppSettings
+import com.sblashkov.yesnorandomizer.ui.AppNavigation
+import com.sblashkov.yesnorandomizer.ui.DECISION_ROUTE
 import com.sblashkov.yesnorandomizer.ui.DecisionHistoryDialog
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.DieModeButton
+import com.sblashkov.yesnorandomizer.ui.DieModePickerDialog
+import com.sblashkov.yesnorandomizer.ui.DieEditorScreen
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
 import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
+import com.sblashkov.yesnorandomizer.ui.SettingsScreen
+import com.sblashkov.yesnorandomizer.ui.SETTINGS_ROUTE
 import com.sblashkov.yesnorandomizer.ui.ShakeToRollEffect
+import com.sblashkov.yesnorandomizer.ui.openDieEditor
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.rememberPresetAnswerDiceState
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
@@ -288,6 +297,9 @@ class MainActivity : ComponentActivity() {
   @Composable
   fun YesNoScreen() {
     val isInPreview = LocalInspectionMode.current
+    val navController = rememberNavController()
+    val navEntry by navController.currentBackStackEntryAsState()
+    val onDecisionScreen = isInPreview || navEntry?.destination?.route == DECISION_ROUTE
     var previewQuestion by rememberSaveable { mutableStateOf("") }
     val questionModel = if (isInPreview) null else viewModel<QuestionViewModel>()
     val questionState = questionModel?.state
@@ -339,12 +351,22 @@ class MainActivity : ComponentActivity() {
         DecisionAppWidgetProvider.updateAllWidgets(this)
         DecisionTileService.requestTileRefresh(this)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-          !showPictureInPicture && !isEnteringPictureInPicture
+          onDecisionScreen && !showPictureInPicture && !isEnteringPictureInPicture
         ) {
           reviewController?.onRollLanded(this, resolveVersionCode())
         } else {
           reviewController?.onBackgroundRollCompleted()
         }
+      }
+    }
+
+    if (!isInPreview) {
+      DisposableEffect(diceState) {
+        val observer = LifecycleEventObserver { _, event ->
+          if (event == Lifecycle.Event.ON_STOP) diceState.settleForBackground()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
       }
     }
 
@@ -366,6 +388,7 @@ class MainActivity : ComponentActivity() {
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
     var showHistory by rememberSaveable { mutableStateOf(false) }
+    var showDiePicker by rememberSaveable { mutableStateOf(false) }
     val shareScope = rememberCoroutineScope()
     var preparingCard by remember { mutableStateOf(false) }
 
@@ -398,9 +421,9 @@ class MainActivity : ComponentActivity() {
       }
     }
 
-    LaunchedEffect(resumeSyncSequence) {
-      val focusQuestion = pendingFocusQuestion
-      pendingFocusQuestion = false
+    LaunchedEffect(resumeSyncSequence, onDecisionScreen) {
+      val focusQuestion = onDecisionScreen && pendingFocusQuestion
+      if (focusQuestion) pendingFocusQuestion = false
       if (!isInPreview) {
         questionModel?.syncFromStoreIfChanged()
         val store = QuickDecisionStore(this@MainActivity)
@@ -434,7 +457,7 @@ class MainActivity : ComponentActivity() {
         }
       }
     }
-    val currentLanguage = remember(LocalConfiguration.current.locales) {
+    val currentLanguage = remember(LocalConfiguration.current.locales, resumeSyncSequence) {
       if (isInPreview) "en" else resolveSavedAppLanguage()
     }
     var previousLanguage by remember { mutableStateOf(currentLanguage) }
@@ -464,16 +487,18 @@ class MainActivity : ComponentActivity() {
       manager = sensorManager,
       accelerometer = accelerometer,
       lifecycle = lifecycle,
-      enabled = appSettings.shakeEnabled && dieWindowFocused && !keyboardOpen &&
+      enabled = onDecisionScreen && appSettings.shakeEnabled && dieWindowFocused && !keyboardOpen &&
           !showPictureInPicture && !isEnteringPictureInPicture && !showHistory,
       sensitivity = appSettings.shakeSensitivity
     ) {
-      if (hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture && !diceState.isRolling) {
+      if (onDecisionScreen && hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture && !diceState.isRolling) {
         focusManager.clearFocus()
         rollDie(method = RollMethod.SHAKE)
       }
     }
-    if (questionModel != null && questionState?.status == QuestionTranslationStatus.DownloadRequired) {
+    if (onDecisionScreen && questionModel != null &&
+      questionState?.status == QuestionTranslationStatus.DownloadRequired
+    ) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
         QuestionTranslationDownloadDialog(
           questionModel::approveDownload,
@@ -575,7 +600,7 @@ class MainActivity : ComponentActivity() {
     }
     CompositionLocalProvider(LocalHapticFeedback provides effectiveHaptics) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
-        if (showHistory && decisionStore != null) {
+        if (onDecisionScreen && showHistory && decisionStore != null) {
           val historyStore = remember { DecisionHistoryStore(this@MainActivity) }
           var history by remember(resumeSyncSequence) { mutableStateOf(historyStore.read()) }
           DecisionHistoryDialog(
@@ -641,213 +666,240 @@ class MainActivity : ComponentActivity() {
             }
           )
         }
-        Column(
-          modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .testTag("safe-content")
-        ) {
-          Row(
+        val decisionContent: @Composable () -> Unit = {
+          Column(
             modifier = Modifier
-              .fillMaxWidth()
-              .padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
+              .fillMaxSize()
+              .safeDrawingPadding()
+              .testTag("safe-content")
           ) {
-            SettingsButton(
-              settings = appSettings,
-              appVersion = appVersion,
-              onRollSpeedChange = { speed ->
-                appSettings = appSettings.copy(rollSpeed = speed)
-                if (!isInPreview) {
-                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeRollSpeed(speed)
-                }
-              },
-              onSoundEnabledChange = { enabled ->
-                appSettings = appSettings.copy(soundEnabled = enabled)
-                if (!isInPreview) {
-                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeSoundEnabled(enabled)
-                }
-              },
-              onHapticsEnabledChange = { enabled ->
-                appSettings = appSettings.copy(hapticsEnabled = enabled)
-                if (!isInPreview) {
-                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeHapticsEnabled(enabled)
-                }
-              },
-              shakeAvailable = accelerometer != null,
-              onShakeEnabledChange = { enabled ->
-                appSettings = appSettings.copy(shakeEnabled = enabled)
-                if (!isInPreview) getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeShakeEnabled(
-                  enabled
-                )
-              },
-              onShakeSensitivityChange = { sensitivity ->
-                appSettings = appSettings.copy(shakeSensitivity = sensitivity)
-                if (!isInPreview) getSharedPreferences(
-                  PREFS_NAME,
-                  MODE_PRIVATE
-                ).writeShakeSensitivity(sensitivity)
-              },
-              onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
-              onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
-              onOpenMoreApps = { if (!isInPreview) openMoreApps() },
-              onAddWidget = { if (!isInPreview) requestPinDecisionWidget() },
-              translationEnabled = questionState?.translationEnabled ?: true,
-              onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled }
-            )
-            Box(
-              modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 4.dp),
-              contentAlignment = Alignment.Center
-            ) {
-              DieModeButton(
-                activePreset = activePreset,
+            if (onDecisionScreen && showDiePicker) {
+              DieModePickerDialog(
+                activePresetId = activePreset.id,
                 allPresets = allPresets,
                 onSelectPreset = { presetId ->
-                  if (!isInPreview) {
-                    focusManager.clearFocus()
-                    QuickDecisionStore(this@MainActivity).setActiveModeId(presetId)
-                    refreshSurfacesForActiveMode(snapDice = true)
-                  }
+                  showDiePicker = false
+                  decisionStore?.setActiveModeId(presetId)
+                  refreshSurfacesForActiveMode(snapDice = true)
                 },
-                onSaveBuiltInWeights = { modeId, weights ->
-                  if (!isInPreview) {
-                    QuickDecisionStore(this@MainActivity).saveBuiltInWeights(modeId, weights)
-                    refreshSurfacesForActiveMode(snapDice = true)
-                  }
-                },
-                onSaveCustomPreset = { existingId, title, options ->
-                  if (!isInPreview) {
-                    val store = QuickDecisionStore(this@MainActivity)
-                    val saved = store.saveCustomPreset(existingId, title, options)
-                    if (saved != null && existingId == null) {
-                      store.setActiveModeId(saved.id)
-                    }
-                    refreshSurfacesForActiveMode(snapDice = true)
-                  }
-                },
+                onEditPreset = { navController.openDieEditor(it) },
+                onNewCustomPreset = { navController.openDieEditor() },
                 onDeleteCustomPreset = { presetId ->
-                  if (!isInPreview) {
-                    QuickDecisionStore(this@MainActivity).deleteCustomPreset(presetId)
-                    refreshSurfacesForActiveMode(snapDice = true)
-                  }
-                }
+                  decisionStore?.deleteCustomPreset(presetId)
+                  refreshSurfacesForActiveMode(snapDice = true)
+                },
+                onDismiss = { showDiePicker = false }
               )
             }
-            LanguagePicker(
-              languages = languageNames,
-              selected = currentLanguage,
-              modifier = Modifier.widthIn(max = 172.dp),
-              onSelect = { languageCode ->
-                if (languageCode == currentLanguage) questionModel?.changeLanguage(languageCode)
-                if (!isInPreview) {
-                  selectAppLanguage(languageCode)
-                  applySavedAppLanguage()
-                  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                    // The legacy Resources update has no framework configuration
-                    // dispatch. Notify Compose and the existing embedded GL view.
-                    window.decorView.layoutDirection = resources.configuration.layoutDirection
-                    window.decorView.dispatchConfigurationChanged(Configuration(resources.configuration))
-                  }
-                }
-              }
-            )
-          }
-
-          val tallySummary = if (tallyState.rollCount > 0) {
-            DieMechanics.formatTallySummary(
-              preset = activePreset,
-              state = tallyState,
-              includeTotalPrefix = true
-            )
-          } else {
-            null
-          }
-
-          DecisionLayout(
-            question = question,
-            onQuestionChange = {
-              if (questionModel == null) previewQuestion = it else questionModel.edit(it)
-            },
-            soundEnabled = appSettings.soundEnabled,
-            hapticsEnabled = appSettings.hapticsEnabled,
-            tallySummary = tallySummary,
-            onResetTally = if (isInPreview) {
-              { tallyState = QuickDecisionState() }
-            } else {
-              {
-                focusManager.clearFocus()
-                val updated = QuickDecisionStore(this@MainActivity).resetActiveMode()
-                tallyState = updated
-                lastSyncedRevision = updated.revision
-                DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
-                DecisionTileService.requestTileRefresh(this@MainActivity)
-              }
-            },
-            questionSupport = if (questionState != null) {
-              {
-                QuestionTranslationSupport(
-                  questionState,
-                  onShowOriginal = { questionModel.showOriginal() },
-                  onRetry = { questionModel.changeLanguage(currentLanguage) },
-                  onTranslate = questionModel::translateQuestion
-                )
-              }
-            } else null,
-            diceState = diceState,
-            onDecide = {
-              focusManager.clearFocus()
-              rollDie()
-            },
-            scrollState = scrollState,
-            modifier = Modifier.weight(1f),
-            questionModifier = Modifier.focusRequester(questionFocusRequester),
-            diceModifier = Modifier
-              .testTag("answer-dice")
-              .onGloballyPositioned { coordinates ->
-                (val left, val top, val right, val bottom) = coordinates.boundsInWindow()
-                answerBounds = Rect(
-                  left.toInt(),
-                  top.toInt(),
-                  right.toInt(),
-                  bottom.toInt()
-                )
-              }
-          ) {
-            if (!isInPreview) {
-              FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(
-                  4.dp,
-                  Alignment.CenterHorizontally
-                )
-              ) {
-                TextButton(
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                DieModeButton(
+                  activePreset = activePreset,
                   onClick = {
-                    focusManager.clearFocus()
-                    keyboardController?.hide()
-                    showHistory = true
-                  },
-                  modifier = Modifier.testTag("decision-history")
-                ) {
-                  Text(stringResource(R.string.history_title))
+                    if (!isInPreview) {
+                      focusManager.clearFocus()
+                      showDiePicker = true
+                    }
+                  }
+                )
+              }
+              SettingsButton {
+                if (!isInPreview) {
+                  focusManager.clearFocus()
+                  keyboardController?.hide()
+                  navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true }
                 }
-                // Keep this control in the layout during every roll to avoid recentering.
-                if (supportsPictureInPicture()) {
+              }
+            }
+
+            val tallySummary = if (tallyState.rollCount > 0) {
+              DieMechanics.formatTallySummary(
+                preset = activePreset,
+                state = tallyState,
+                includeTotalPrefix = true
+              )
+            } else {
+              null
+            }
+
+            DecisionLayout(
+              question = question,
+              onQuestionChange = {
+                if (questionModel == null) previewQuestion = it else questionModel.edit(it)
+              },
+              soundEnabled = appSettings.soundEnabled,
+              hapticsEnabled = appSettings.hapticsEnabled,
+              tallySummary = tallySummary,
+              onResetTally = if (isInPreview) {
+                { tallyState = QuickDecisionState() }
+              } else {
+                {
+                  focusManager.clearFocus()
+                  val updated = QuickDecisionStore(this@MainActivity).resetActiveMode()
+                  tallyState = updated
+                  lastSyncedRevision = updated.revision
+                  DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                  DecisionTileService.requestTileRefresh(this@MainActivity)
+                }
+              },
+              questionSupport = if (questionState != null) {
+                {
+                  QuestionTranslationSupport(
+                    questionState,
+                    onShowOriginal = { questionModel.showOriginal() },
+                    onRetry = { questionModel.changeLanguage(currentLanguage) },
+                    onTranslate = questionModel::translateQuestion
+                  )
+                }
+              } else null,
+              diceState = diceState,
+              onDecide = {
+                focusManager.clearFocus()
+                rollDie()
+              },
+              scrollState = scrollState,
+              modifier = Modifier.weight(1f),
+              questionModifier = Modifier.focusRequester(questionFocusRequester),
+              diceModifier = Modifier
+                .testTag("answer-dice")
+                .onGloballyPositioned { coordinates ->
+                  (val left, val top, val right, val bottom) = coordinates.boundsInWindow()
+                  answerBounds = Rect(
+                    left.toInt(),
+                    top.toInt(),
+                    right.toInt(),
+                    bottom.toInt()
+                  )
+                }
+            ) {
+              if (!isInPreview) {
+                FlowRow(
+                  horizontalArrangement = Arrangement.spacedBy(
+                    4.dp,
+                    Alignment.CenterHorizontally
+                  )
+                ) {
                   TextButton(
-                    enabled = !diceState.isRolling,
                     onClick = {
                       focusManager.clearFocus()
-                      pinAnswer()
+                      keyboardController?.hide()
+                      showHistory = true
                     },
-                    modifier = Modifier.testTag("pin-answer")
+                    modifier = Modifier.testTag("decision-history")
                   ) {
-                    Text(stringResource(R.string.pip_button_text))
+                    Text(stringResource(R.string.history_title))
+                  }
+                  // Keep this control in the layout during every roll to avoid recentering.
+                  if (supportsPictureInPicture()) {
+                    TextButton(
+                      enabled = !diceState.isRolling,
+                      onClick = {
+                        focusManager.clearFocus()
+                        pinAnswer()
+                      },
+                      modifier = Modifier.testTag("pin-answer")
+                    ) {
+                      Text(stringResource(R.string.pip_button_text))
+                    }
                   }
                 }
               }
             }
           }
+        }
+        if (isInPreview) {
+          decisionContent()
+        } else {
+          AppNavigation(
+            controller = navController,
+            decision = decisionContent,
+            settings = {
+              val prefs = remember { getSharedPreferences(PREFS_NAME, MODE_PRIVATE) }
+              SettingsScreen(
+                settings = appSettings,
+                appVersion = appVersion,
+                onRollSpeedChange = { speed ->
+                  appSettings = appSettings.copy(rollSpeed = speed)
+                  prefs.writeRollSpeed(speed)
+                },
+                onSoundEnabledChange = { enabled ->
+                  appSettings = appSettings.copy(soundEnabled = enabled)
+                  prefs.writeSoundEnabled(enabled)
+                },
+                onHapticsEnabledChange = { enabled ->
+                  appSettings = appSettings.copy(hapticsEnabled = enabled)
+                  prefs.writeHapticsEnabled(enabled)
+                },
+                shakeAvailable = accelerometer != null,
+                onShakeEnabledChange = { enabled ->
+                  appSettings = appSettings.copy(shakeEnabled = enabled)
+                  prefs.writeShakeEnabled(enabled)
+                },
+                onShakeSensitivityChange = { sensitivity ->
+                  appSettings = appSettings.copy(shakeSensitivity = sensitivity)
+                  prefs.writeShakeSensitivity(sensitivity)
+                },
+                onSendFeedback = { openFeedbackEmail(appVersion) },
+                onOpenPrivacyPolicy = ::openPrivacyPolicy,
+                onOpenMoreApps = ::openMoreApps,
+                onBack = { navController.popBackStack() },
+                onAddWidget = { requestPinDecisionWidget() },
+                translationEnabled = questionState?.translationEnabled ?: true,
+                onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
+                appLanguage = {
+                  LanguagePicker(
+                    languages = languageNames,
+                    selected = appLanguageOverride(),
+                    onSelect = { languageCode ->
+                      if (languageCode == currentLanguage) questionModel?.changeLanguage(
+                        currentLanguage
+                      )
+                      selectAppLanguage(languageCode)
+                      applySavedAppLanguage()
+                      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                        // Update Compose on Android versions without per-app locales.
+                        window.decorView.layoutDirection = resources.configuration.layoutDirection
+                        window.decorView.dispatchConfigurationChanged(Configuration(resources.configuration))
+                      }
+                      resumeSyncSequence++
+                    }
+                  )
+                }
+              )
+            },
+            dieEditor = { presetId ->
+              val preset = allPresets.firstOrNull { it.id == presetId }
+              if (presetId != null && preset == null) {
+                LaunchedEffect(presetId) { navController.popBackStack() }
+              } else {
+                DieEditorScreen(
+                  existingPreset = preset,
+                  onCancel = { navController.popBackStack() },
+                  onSaveBuiltIn = { id, weights ->
+                    decisionStore?.saveBuiltInWeights(id, weights)
+                    refreshSurfacesForActiveMode(snapDice = true)
+                    navController.popBackStack()
+                  },
+                  onSaveCustom = { id, title, options ->
+                    decisionStore?.let { store ->
+                      val saved = store.saveCustomPreset(id, title, options)
+                      if (saved != null) {
+                        if (id == null) {
+                          store.setActiveModeId(saved.id)
+                          showDiePicker = false
+                        }
+                        refreshSurfacesForActiveMode(snapDice = true)
+                        navController.popBackStack()
+                      }
+                    }
+                  }
+                )
+              }
+            }
+          )
         }
       }
     }

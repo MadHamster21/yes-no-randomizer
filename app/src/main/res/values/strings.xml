@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">Medium</string>
     <string name="shake_sensitivity_high">High</string>
     <string name="history_shake">Shake</string>
+    <string name="navigate_back">Back</string>
+    <string name="app_language_label">App language</string>
+    <string name="app_language_system_default">System default</string>
+    <string name="settings_rolling">Rolling</string>
+    <string name="settings_feedback">Sound and haptics</string>
+    <string name="settings_about">About</string>
+    <string name="die_edit_title">Edit die</string>
+    <string name="die_discard_title">Discard unsaved changes?</string>
+    <string name="die_discard_action">Discard</string>
 </resources>

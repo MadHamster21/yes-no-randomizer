@@ -1,8 +1,10 @@
 package com.sblashkov.yesnorandomizer
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorManager
+import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -13,6 +15,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -92,16 +95,16 @@ class SettingsDialogTest {
   }
 
   @Test
-  fun settingsDialogExposesControlsPrivacyPolicyAndPersistsChoicesAcrossRecreation() {
-    // Question translation toggle now lives in Settings, not in the language picker.
-    compose.onNodeWithTag("language-picker").performClick()
+  fun settingsScreenRestoresItsDestinationAndPersistsControlsAcrossRecreation() {
+    compose.onNodeWithTag("language-picker").assertDoesNotExist()
+    compose.openAppLanguagePicker()
     compose.onNodeWithTag("language-list").assertIsDisplayed()
-    compose.onNodeWithTag("enable-question-translation").assertDoesNotExist()
+    compose.onNodeWithText(compose.activity.getString(android.R.string.cancel)).performClick()
     compose.activityRule.scenario.recreate()
     compose.waitForIdle()
 
-    compose.onNodeWithTag("settings-button").assertIsDisplayed().performClick()
-    compose.onNodeWithTag("settings-dialog").assertIsDisplayed()
+    compose.onNodeWithTag("settings-screen").assertIsDisplayed()
+    compose.onNodeWithTag("decide-button").assertDoesNotExist()
     compose.onNodeWithTag("roll-speed-classic").assertIsSelected()
     val instantBounds = compose.onNodeWithTag("roll-speed-instant").getUnclippedBoundsInRoot()
     val quickBounds = compose.onNodeWithTag("roll-speed-quick").getUnclippedBoundsInRoot()
@@ -137,7 +140,14 @@ class SettingsDialogTest {
     compose.mainClock.autoAdvance = false
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.onNodeWithTag("decide-button").assertIsEnabled()
-    compose.onNodeWithTag("pin-answer").assertIsEnabled()
+    val pin = compose.onNodeWithTag("pin-answer")
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+      compose.activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    ) {
+      pin.assertIsEnabled()
+    } else {
+      pin.assertDoesNotExist()
+    }
     compose.mainClock.autoAdvance = true
     compose.waitForIdle()
 

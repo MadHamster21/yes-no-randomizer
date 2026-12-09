@@ -116,7 +116,6 @@ fun AnswerDice(
       when (event) {
         Lifecycle.Event.ON_START -> diceView.onResume()
         Lifecycle.Event.ON_STOP -> {
-          state.settleForBackground()
           diceView.updateOrientation(state.orientation)
           diceView.onPause()
         }

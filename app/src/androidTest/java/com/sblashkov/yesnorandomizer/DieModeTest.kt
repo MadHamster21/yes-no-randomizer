@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -74,20 +75,16 @@ class DieModeTest {
   }
 
   @Test
-  fun topBarModeChipSitsCleanlyBetweenSettingsAndLanguageAndSwitchesBuiltInDiceWithIsolatedTallies() {
+  fun presetIsStartAlignedBesideSettingsAndBuiltInDiceKeepSeparateTallies() {
     compose.waitForIdle()
     val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
     val modeBounds =
       compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
-    val languageBounds = compose.onNodeWithTag("language-picker").getUnclippedBoundsInRoot()
+    compose.onNodeWithTag("language-picker").assertDoesNotExist()
 
     assertTrue(
       "Mode chip must not overlap Settings button ($settingsBounds vs $modeBounds)",
-      modeBounds.left >= settingsBounds.right - 1.dpValue
-    )
-    assertTrue(
-      "Mode chip must not overlap Language picker ($modeBounds vs $languageBounds)",
-      modeBounds.right <= languageBounds.left + 1.dpValue
+      modeBounds.right <= settingsBounds.left + 1.dpValue
     )
 
     // Roll once in default Yes / No mode -> tally #1
@@ -104,6 +101,10 @@ class DieModeTest {
 
     assertEquals(MODE_YES_NO_MAYBE, store.activeModeId())
     assertEquals(0, store.readActiveState(MODE_YES_NO_MAYBE).rollCount)
+    assertEquals(
+      modeBounds.left,
+      compose.onNodeWithTag("die-mode-button").getUnclippedBoundsInRoot().left
+    )
     compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.size == 6 }
 
     // Switch to Classic 1–6 Die and roll -> lands on "1".."6", formats tally "#1 · <pip>: 1", and syncs widget + QS
@@ -164,12 +165,12 @@ class DieModeTest {
     compose.waitForIdle()
     compose.onNodeWithTag("die-mode-button").performClick()
     compose.onNodeWithTag("new-custom-die-button").performScrollTo().performClick()
-    compose.onNodeWithTag("die-editor-dialog").assertIsDisplayed()
+    compose.onNodeWithTag("die-editor-screen").assertIsDisplayed()
 
     compose.onNodeWithTag("die-name-input").performTextInput("Lunch")
     compose.onNodeWithTag("die-option-input-0").performTextInput("Pizza")
-    compose.onNodeWithTag("die-weight-0-4").performClick()
-    compose.onNodeWithTag("die-option-input-1").performTextInput("Sushi")
+    compose.onNodeWithTag("die-weight-0-4").performScrollTo().performClick()
+    compose.onNodeWithTag("die-option-input-1").performScrollTo().performTextInput("Sushi")
     compose.onNodeWithTag("die-add-option-button").performScrollTo().performClick()
     compose.onNodeWithTag("die-option-input-2").performScrollTo().performTextInput("Tacos")
     compose.onNodeWithTag("die-editor-save").performClick()
@@ -210,6 +211,28 @@ class DieModeTest {
     assertEquals(MODE_YES_NO, store.activeModeId())
     compose.onNodeWithTag("die-mode-button")
       .assertTextContains(compose.activity.getString(R.string.die_preset_yes_no))
+  }
+
+  @Test
+  fun dieEditorRestoresDraftAndConfirmsBeforeDiscardingIt() {
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().performClick()
+    compose.onNodeWithTag("die-name-input").performTextInput("Weekend")
+    compose.onNodeWithTag("die-option-input-0").performScrollTo().performTextInput("Walk")
+    compose.onNodeWithTag("die-weight-0-3").performScrollTo().performClick()
+
+    compose.activityRule.scenario.recreate()
+    compose.onNodeWithTag("die-editor-screen").assertIsDisplayed()
+    compose.onNodeWithTag("die-name-input").performScrollTo()
+      .assertTextContains("Weekend")
+    compose.onNodeWithTag("die-option-input-0").performScrollTo()
+      .assertTextContains("Walk")
+    compose.onNodeWithTag("die-weight-0-3").performScrollTo().assertIsSelected()
+
+    compose.onNodeWithTag("die-editor-cancel").performClick()
+    compose.onNodeWithTag("die-discard-confirm").assertIsDisplayed().performClick()
+    compose.onNodeWithTag("die-mode-dialog").assertIsDisplayed()
+    assertEquals(MODE_YES_NO, QuickDecisionStore(compose.activity).activeModeId())
   }
 
   private val Int.dpValue

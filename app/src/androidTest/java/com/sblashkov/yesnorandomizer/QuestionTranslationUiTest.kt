@@ -35,13 +35,14 @@ class QuestionTranslationUiTest {
   private val question = "Нужно ли подключить USB и настроить API?"
 
   private fun selectLanguage(name: String, language: String) {
-    compose.onNodeWithTag("language-picker").performClick()
+    compose.openAppLanguagePicker()
     val label = hasText(name, substring = true)
     compose.onNodeWithTag("language-list").performScrollToNode(label)
     compose.onNode(label and hasAnyAncestor(hasTestTag("language-list"))).performClick()
     compose.waitUntil(10_000) {
       compose.activity.resources.configuration.locales[0].language == language
     }
+    compose.onNodeWithTag("settings-close").performClick()
     compose.waitForIdle()
   }
 

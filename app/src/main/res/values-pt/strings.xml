@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">Média</string>
     <string name="shake_sensitivity_high">Alta</string>
     <string name="history_shake">Agitação</string>
+    <string name="navigate_back">Voltar</string>
+    <string name="app_language_label">Idioma do app</string>
+    <string name="app_language_system_default">Padrão do sistema</string>
+    <string name="settings_rolling">Lançamentos</string>
+    <string name="settings_feedback">Som e vibração</string>
+    <string name="settings_about">Sobre</string>
+    <string name="die_edit_title">Editar dado</string>
+    <string name="die_discard_title">Descartar alterações não salvas?</string>
+    <string name="die_discard_action">Descartar</string>
 </resources>

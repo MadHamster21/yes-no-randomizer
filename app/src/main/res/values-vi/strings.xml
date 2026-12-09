@@ -94,4 +94,13 @@
     <string name="shake_sensitivity_medium">Trung bình</string>
     <string name="shake_sensitivity_high">Cao</string>
     <string name="history_shake">Lắc</string>
+    <string name="navigate_back">Quay lại</string>
+    <string name="app_language_label">Ngôn ngữ ứng dụng</string>
+    <string name="app_language_system_default">Mặc định hệ thống</string>
+    <string name="settings_rolling">Gieo xúc xắc</string>
+    <string name="settings_feedback">Âm thanh và rung</string>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="die_edit_title">Sửa xúc xắc</string>
+    <string name="die_discard_title">Bỏ các thay đổi chưa lưu?</string>
+    <string name="die_discard_action">Bỏ thay đổi</string>
 </resources>
