@@ -36,12 +36,14 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
@@ -72,6 +74,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -96,6 +99,8 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDialog
@@ -104,13 +109,14 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
+import com.sblashkov.yesnorandomizer.ui.DieModeButton
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
 import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
-import com.sblashkov.yesnorandomizer.ui.rememberAnswerDiceState
+import com.sblashkov.yesnorandomizer.ui.rememberPresetAnswerDiceState
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import com.sblashkov.yesnorandomizer.ui.writeHapticsEnabled
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
@@ -118,11 +124,8 @@ import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
-import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
-import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
-import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
   private var showPictureInPicture by mutableStateOf(false)
@@ -266,28 +269,45 @@ class MainActivity : ComponentActivity() {
     val questionModel = if (isInPreview) null else viewModel<QuestionViewModel>()
     val questionState = questionModel?.state
     val question = questionState?.question?.text ?: previewQuestion
+    var presetVersion by remember { mutableIntStateOf(0) }
+    val allPresets = remember(
+      isInPreview,
+      LocalConfiguration.current.locales,
+      presetVersion,
+      resumeSyncSequence
+    ) {
+      if (isInPreview) listOf(DieMechanics.previewYesNoPreset())
+      else QuickDecisionStore(this@MainActivity).readAllPresets(this@MainActivity)
+    }
+    val activePreset = remember(allPresets, presetVersion, resumeSyncSequence) {
+      if (isInPreview) allPresets.first()
+      else {
+        val activeId = QuickDecisionStore(this@MainActivity).activeModeId()
+        allPresets.firstOrNull { it.id == activeId } ?: allPresets.first()
+      }
+    }
     val initialGlobal = remember {
       if (isInPreview) QuickDecisionState()
-      else QuickDecisionStore(this@MainActivity).readActiveState()
-    }
-    val initialDiceAnswer = remember {
-      when (initialGlobal.outcomeKey) {
-        OUTCOME_YES -> R.string.yes_value
-        OUTCOME_NO -> R.string.no_value
-        else -> if (Random.nextBoolean()) R.string.yes_value else R.string.no_value
-      }
+      else QuickDecisionStore(this@MainActivity).readActiveState(activePreset.id)
     }
     var tallyState by remember { mutableStateOf(initialGlobal) }
     var lastSyncedRevision by rememberSaveable { mutableLongStateOf(initialGlobal.revision) }
+    var lastSyncedModeId by rememberSaveable { mutableStateOf(initialGlobal.modeId) }
     val reviewController = remember(isInPreview) {
       if (isInPreview) null else ReviewPromptController(this)
     }
-    val diceState = rememberAnswerDiceState(initialAnswer = initialDiceAnswer) { answer ->
+    val diceState = rememberPresetAnswerDiceState(
+      initialPreset = activePreset,
+      initialOutcomeKey = initialGlobal.outcomeKey
+    ) { committedOption ->
       if (!isInPreview) {
-        val outcomeKey = if (answer == R.string.yes_value) OUTCOME_YES else OUTCOME_NO
-        val updated = QuickDecisionStore(this).recordAppOutcome(outcomeKey)
+        val updated = QuickDecisionStore(this).recordAppOptionOutcome(
+          option = committedOption,
+          modeId = activePreset.id
+        )
         tallyState = updated
         lastSyncedRevision = updated.revision
+        lastSyncedModeId = updated.modeId
         DecisionAppWidgetProvider.updateAllWidgets(this)
         DecisionTileService.requestTileRefresh(this)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
@@ -299,10 +319,42 @@ class MainActivity : ComponentActivity() {
         }
       }
     }
+
+    LaunchedEffect(activePreset) {
+      val existing = diceState.activePreset
+      val structureUnchanged = existing != null &&
+          existing.id == activePreset.id &&
+          existing.options.map { it.key to it.clampedWeight } ==
+          activePreset.options.map { it.key to it.clampedWeight }
+      diceState.syncPreset(
+        preset = activePreset,
+        desiredOutcomeKey = tallyState.outcomeKey,
+        snapToDesiredOutcome = !structureUnchanged
+      )
+    }
+
     val scrollState = rememberScrollState()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
+
+    fun refreshSurfacesForActiveMode(snapDice: Boolean) {
+      if (isInPreview) return
+      val store = QuickDecisionStore(this@MainActivity)
+      presetVersion++
+      val updatedPreset = store.readActivePreset(this@MainActivity)
+      val updatedState = store.readActiveState(updatedPreset.id)
+      tallyState = updatedState
+      lastSyncedRevision = updatedState.revision
+      lastSyncedModeId = updatedState.modeId
+      diceState.syncPreset(
+        preset = updatedPreset,
+        desiredOutcomeKey = updatedState.outcomeKey,
+        snapToDesiredOutcome = snapDice
+      )
+      DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+      DecisionTileService.requestTileRefresh(this@MainActivity)
+    }
 
     if (!isInPreview) {
       DisposableEffect(Unit) {
@@ -320,14 +372,27 @@ class MainActivity : ComponentActivity() {
       pendingFocusQuestion = false
       if (!isInPreview) {
         questionModel?.syncFromStoreIfChanged()
-        val latest = QuickDecisionStore(this@MainActivity).readActiveState()
+        val store = QuickDecisionStore(this@MainActivity)
+        val currentModeId = store.activeModeId()
+        val currentPreset = store.readActivePreset(this@MainActivity)
+        val latest = store.readActiveState(currentModeId)
         tallyState = latest
-        if (latest.revision != lastSyncedRevision) {
+        val modeChanged = currentModeId != lastSyncedModeId
+        if (modeChanged || latest.revision != lastSyncedRevision) {
+          lastSyncedModeId = currentModeId
           lastSyncedRevision = latest.revision
-          when (latest.outcomeKey) {
-            OUTCOME_YES -> diceState.rollTo(R.string.yes_value, animate = false)
-            OUTCOME_NO -> diceState.rollTo(R.string.no_value, animate = false)
-            null -> if (diceState.isRolling) diceState.rollTo(diceState.answer, animate = false)
+          if (latest.outcomeKey != null || modeChanged) {
+            diceState.syncPreset(
+              preset = currentPreset,
+              desiredOutcomeKey = latest.outcomeKey,
+              snapToDesiredOutcome = true
+            )
+          } else if (diceState.isRolling) {
+            diceState.syncPreset(
+              preset = currentPreset,
+              desiredOutcomeKey = diceState.activeOption?.key,
+              snapToDesiredOutcome = true
+            )
           }
         }
       }
@@ -389,16 +454,16 @@ class MainActivity : ComponentActivity() {
             if (intent.action == ACTION_NEW_ANSWER && isInPictureInPictureMode &&
               !isEnteringPictureInPicture
             ) {
-              val selectedAnswer =
-                if (Random.nextBoolean()) R.string.yes_value else R.string.no_value
+              val store = QuickDecisionStore(this@MainActivity)
+              val preset = store.readActivePreset(this@MainActivity)
+              val selectedOption = DieMechanics.chooseWeightedOption(preset.options)
               // Update the shared result and landing immediately; the cube is hidden.
-              diceState.rollTo(selectedAnswer, animate = false)
-              val outcomeKey =
-                if (selectedAnswer == R.string.yes_value) OUTCOME_YES else OUTCOME_NO
-              val updated = QuickDecisionStore(this@MainActivity).recordAppOutcome(outcomeKey)
+              diceState.rollToOption(selectedOption, animate = false)
+              val updated = store.recordAppOptionOutcome(selectedOption, preset.id)
               reviewController?.onBackgroundRollCompleted()
               tallyState = updated
               lastSyncedRevision = updated.revision
+              lastSyncedModeId = updated.modeId
               DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
               DecisionTileService.requestTileRefresh(this@MainActivity)
             }
@@ -422,10 +487,16 @@ class MainActivity : ComponentActivity() {
       return
     }
     if (showPictureInPicture && !isInPreview) {
+      val colorScheme = MaterialTheme.colorScheme
+      val isDark = colorScheme.background.luminance() < 0.5f
+      val currentOption = diceState.activeOption
+      val slot = currentOption?.paletteSlot
+        ?: if (diceState.answer == R.string.yes_value) DiePaletteSlot.SLOT_0 else DiePaletteSlot.SLOT_1
       PinnedAnswer(
         question = question,
+        answerLabel = currentOption?.label ?: stringResource(diceState.answer),
+        answerColor = slot.swatchColor(isDark, colorScheme.primary, colorScheme.tertiary),
         translatedQuestion = questionState?.question?.translated == true,
-        answer = diceState.answer,
         animationKey = diceState.answerGeneration,
         modifier = Modifier.fillMaxSize()
       )
@@ -447,10 +518,11 @@ class MainActivity : ComponentActivity() {
             .safeDrawingPadding()
             .testTag("safe-content")
         ) {
-          Box(
-            Modifier
+          Row(
+            modifier = Modifier
               .fillMaxWidth()
-              .padding(horizontal = 16.dp, vertical = 4.dp)
+              .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
           ) {
             SettingsButton(
               settings = appSettings,
@@ -478,13 +550,52 @@ class MainActivity : ComponentActivity() {
               onOpenMoreApps = { if (!isInPreview) openMoreApps() },
               onAddWidget = { if (!isInPreview) requestPinDecisionWidget() },
               translationEnabled = questionState?.translationEnabled ?: true,
-              onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled },
-              modifier = Modifier.align(Alignment.CenterStart)
+              onTranslationEnabledChange = questionModel?.let { it::setTranslationEnabled }
             )
+            Box(
+              modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 4.dp),
+              contentAlignment = Alignment.Center
+            ) {
+              DieModeButton(
+                activePreset = activePreset,
+                allPresets = allPresets,
+                onSelectPreset = { presetId ->
+                  if (!isInPreview) {
+                    focusManager.clearFocus()
+                    QuickDecisionStore(this@MainActivity).setActiveModeId(presetId)
+                    refreshSurfacesForActiveMode(snapDice = true)
+                  }
+                },
+                onSaveBuiltInWeights = { modeId, weights ->
+                  if (!isInPreview) {
+                    QuickDecisionStore(this@MainActivity).saveBuiltInWeights(modeId, weights)
+                    refreshSurfacesForActiveMode(snapDice = true)
+                  }
+                },
+                onSaveCustomPreset = { existingId, title, options ->
+                  if (!isInPreview) {
+                    val store = QuickDecisionStore(this@MainActivity)
+                    val saved = store.saveCustomPreset(existingId, title, options)
+                    if (saved != null && existingId == null) {
+                      store.setActiveModeId(saved.id)
+                    }
+                    refreshSurfacesForActiveMode(snapDice = true)
+                  }
+                },
+                onDeleteCustomPreset = { presetId ->
+                  if (!isInPreview) {
+                    QuickDecisionStore(this@MainActivity).deleteCustomPreset(presetId)
+                    refreshSurfacesForActiveMode(snapDice = true)
+                  }
+                }
+              )
+            }
             LanguagePicker(
               languages = languageNames,
               selected = currentLanguage,
-              modifier = Modifier.align(Alignment.CenterEnd),
+              modifier = Modifier.widthIn(max = 172.dp),
               onSelect = { languageCode ->
                 if (languageCode == currentLanguage) questionModel?.changeLanguage(languageCode)
                 if (!isInPreview) {
@@ -501,10 +612,12 @@ class MainActivity : ComponentActivity() {
             )
           }
 
-          val yesWord = stringResource(R.string.yes_value)
-          val noWord = stringResource(R.string.no_value)
           val tallySummary = if (tallyState.rollCount > 0) {
-            "#${tallyState.rollCount} · ${tallyState.yesCount} $yesWord · ${tallyState.noCount} $noWord"
+            DieMechanics.formatTallySummary(
+              preset = activePreset,
+              state = tallyState,
+              includeTotalPrefix = true
+            )
           } else {
             null
           }
@@ -542,8 +655,9 @@ class MainActivity : ComponentActivity() {
             diceState = diceState,
             onDecide = {
               focusManager.clearFocus()
-              diceState.rollTo(
-                selectedAnswer = if (Random.nextBoolean()) R.string.yes_value else R.string.no_value,
+              val chosen = DieMechanics.chooseWeightedOption(activePreset.options)
+              diceState.rollToOption(
+                selectedOption = chosen,
                 durationMillis = appSettings.rollSpeed.durationMillis
               )
             },
@@ -685,6 +799,29 @@ internal fun PinnedAnswer(
   animationKey: Int = 0,
   translatedQuestion: Boolean = false
 ) {
+  PinnedAnswer(
+    question = question,
+    answerLabel = stringResource(answer),
+    answerColor = if (answer == R.string.yes_value) {
+      MaterialTheme.colorScheme.primary
+    } else {
+      MaterialTheme.colorScheme.tertiary
+    },
+    modifier = modifier,
+    animationKey = animationKey,
+    translatedQuestion = translatedQuestion
+  )
+}
+
+@Composable
+internal fun PinnedAnswer(
+  question: String,
+  answerLabel: String,
+  answerColor: Color,
+  modifier: Modifier = Modifier,
+  animationKey: Int = 0,
+  translatedQuestion: Boolean = false
+) {
   Column(
     modifier = modifier
       .padding(12.dp)
@@ -706,7 +843,7 @@ internal fun PinnedAnswer(
       Spacer(Modifier.height(4.dp))
     }
     AnimatedContent(
-      targetState = answer to animationKey,
+      targetState = Triple(answerLabel, answerColor, animationKey),
       transitionSpec = {
         (fadeIn(animationSpec = tween(260)) +
             scaleIn(initialScale = 0.65f, animationSpec = tween(260)) +
@@ -716,15 +853,11 @@ internal fun PinnedAnswer(
                 slideOutVertically(animationSpec = tween(180)) { height -> -height / 3 })
       },
       label = "pinned-answer-change"
-    ) { [answerResource, _] ->
+    ) { [label, color, _] ->
       Text(
-        text = stringResource(answerResource),
+        text = label,
         style = MaterialTheme.typography.headlineLarge,
-        color = if (answerResource == R.string.yes_value) {
-          MaterialTheme.colorScheme.primary
-        } else {
-          MaterialTheme.colorScheme.tertiary
-        },
+        color = color,
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

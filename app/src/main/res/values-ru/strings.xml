@@ -49,4 +49,20 @@
     <string name="add_widget_label">Добавить виджет на главный экран</string>
     <string name="add_widget_unsupported">Удерживайте главный экран и откройте «Виджеты», чтобы добавить его.</string>
     <string name="qs_tile_subtitle_idle">Нажмите для выбора</string>
+    <string name="maybe_value">Может быть</string>
+    <string name="die_mode_label">Режим кубика</string>
+    <string name="die_preset_yes_no">Да / Нет</string>
+    <string name="die_preset_yes_no_maybe">Да / Нет / Может быть</string>
+    <string name="die_preset_classic_d6">Кубик 1–6</string>
+    <string name="die_builtin_section">Стандартные кубики</string>
+    <string name="die_custom_section">Свои кубики</string>
+    <string name="die_new_custom">Новый свой кубик</string>
+    <string name="die_edit_label">Изменить</string>
+    <string name="die_delete_label">Удалить</string>
+    <string name="die_name_hint">Название кубика</string>
+    <string name="die_option_hint">Вариант %1$d</string>
+    <string name="die_add_option">Добавить вариант</string>
+    <string name="die_remove_option">Удалить вариант</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Сохранить</string>
 </resources>

@@ -49,4 +49,20 @@
     <string name="add_widget_label">Startbildschirm-Widget hinzufügen</string>
     <string name="add_widget_unsupported">Halte den Startbildschirm gedrückt und wähle Widgets, um es hinzuzufügen.</string>
     <string name="qs_tile_subtitle_idle">Tippen zum Entscheiden</string>
+    <string name="maybe_value">Vielleicht</string>
+    <string name="die_mode_label">Würfelmodus</string>
+    <string name="die_preset_yes_no">Ja / Nein</string>
+    <string name="die_preset_yes_no_maybe">Ja / Nein / Vielleicht</string>
+    <string name="die_preset_classic_d6">1–6 Würfel</string>
+    <string name="die_builtin_section">Standardwürfel</string>
+    <string name="die_custom_section">Eigene Würfel</string>
+    <string name="die_new_custom">Neuer eigener Würfel</string>
+    <string name="die_edit_label">Bearbeiten</string>
+    <string name="die_delete_label">Löschen</string>
+    <string name="die_name_hint">Würfelname</string>
+    <string name="die_option_hint">Option %1$d</string>
+    <string name="die_add_option">Option hinzufügen</string>
+    <string name="die_remove_option">Option entfernen</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Speichern</string>
 </resources>

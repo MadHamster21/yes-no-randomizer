@@ -11,10 +11,14 @@ Originally saved October 23, 2026; updated December 6 for Phase 2 / release 3.8 
   - Adaptive **Quick Settings Tile** (`DecisionTileService`) supporting both `1×1` compact/top-shelf mode (3D `1-2-3` die icon when idle, dynamic `YES/NO + #N` bitmap icon once rolled) and `1×2` wide mode (synced single-line question + `Yes · No` tally), with long-press opening `MainActivity`.
   - **Real-time global per-mode sync + In-App Tally (`#Total · Yes · No` + `Reset`)** across Main App (including live `OnSharedPreferenceChangeListener` sync when pulling Quick Settings over the open app), Floating PiP, Home Screen Widgets, and Quick Settings Tile, surviving app kills and phone restarts until manually reset.
   - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales, and updated [app/privacy_policy.txt](../app/privacy_policy.txt) to match `HEAD`.
+- **Completed — Phase 2.2 (Custom 6-Face 3D Die):**
+  - Top-bar **Die mode** chip (`DieModeButton` / `DieModeDialog`) between Settings and Language Picker (0 extra vertical height), localized across all 18 languages.
+  - Built-in presets (**Yes / No**, **Yes / No / Maybe**, right-handed **1–6 Die** where opposite faces sum to 7) plus user-created **Custom Dice** (`2–6` text/emoji options, create/edit/select/delete, pure-Kotlin local persistence with zero added SDK dependencies).
+  - Exact `1×–5×` per-option weights for rolls across App, Floating PiP, Home Screen Widgets, and Quick Settings Tile, paired with proportional 6-face 3D OpenGL cube mapping (guaranteeing every option appears on at least 1 physical cube face, opposite-face pairing to minimize same-color edge adjacency, 6-slot Light/Dark WCAG AA palette, and balanced 1-or-2-line face text fitting).
+  - Isolated per-preset tallies and global active-mode sync across the 3D cube, Floating PiP, all 4 Home Screen Widget tiers, and `1×1`/`1×2` Quick Settings Tiles.
 - **Remaining in Phase 2:**
-  1. **Custom 6-Face 3D Die** (`Yes/No`, `Yes/No/Maybe`, custom 2–6 faces + weights).
-  2. **Local Decision History + Fairness Stats + 1-Tap Shareable Result Card** (`yesno.apps.marserlabs.com` footer).
-  3. **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
+  1. **Local Decision History + Fairness Stats + 1-Tap Shareable Result Card** (`yesno.apps.marserlabs.com` footer).
+  2. **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
 
 ## Earlier release — 3.7 (28) (tagged `v3.7`, in Google Play review)
 

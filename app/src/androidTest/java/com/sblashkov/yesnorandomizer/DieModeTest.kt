@@ -1,0 +1,206 @@
+package com.sblashkov.yesnorandomizer
+
+import android.content.Context
+import android.os.Handler
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
+import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
+import com.sblashkov.yesnorandomizer.ui.DiceLabels
+import com.sblashkov.yesnorandomizer.ui.DiceTextureView
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
+import com.sblashkov.yesnorandomizer.widget.DecisionTileService
+import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
+
+@RunWith(AndroidJUnit4::class)
+class DieModeTest {
+  @get:Rule(order = 0)
+  internal val cleanPrefs = CleanDecisionPrefsRule()
+
+  @get:Rule(order = 1)
+  val compose = createAndroidComposeRule<MainActivity>()
+
+  private fun Any.field(name: String): Any =
+    javaClass.getDeclaredField(name).apply { isAccessible = true }.get(this)!!
+
+  private fun findDiceView(): DiceTextureView {
+    var found: DiceTextureView? = null
+    fun visit(view: View) {
+      if (view is DiceTextureView) found = view
+      if (view is ViewGroup) for (i in 0 until view.childCount) visit(view.getChildAt(i))
+    }
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      visit(compose.activity.window.decorView)
+    }
+    return checkNotNull(found)
+  }
+
+  private fun glLabels(view: DiceTextureView): DiceLabels {
+    val result = AtomicReference<DiceLabels>()
+    val done = CountDownLatch(1)
+    assertTrue((view.field("handler") as Handler).post {
+      try {
+        val cube = view.field("renderer").field("cube")
+        result.set(cube.field("labels") as DiceLabels)
+      } finally {
+        done.countDown()
+      }
+    })
+    assertTrue(done.await(5, TimeUnit.SECONDS))
+    return checkNotNull(result.get())
+  }
+
+  @Test
+  fun topBarModeChipSitsCleanlyBetweenSettingsAndLanguageAndSwitchesBuiltInDiceWithIsolatedTallies() {
+    compose.waitForIdle()
+    val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
+    val modeBounds = compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
+    val languageBounds = compose.onNodeWithTag("language-picker").getUnclippedBoundsInRoot()
+
+    assertTrue(
+      "Mode chip must not overlap Settings button ($settingsBounds vs $modeBounds)",
+      modeBounds.left >= settingsBounds.right - 1.dpValue
+    )
+    assertTrue(
+      "Mode chip must not overlap Language picker ($modeBounds vs $languageBounds)",
+      modeBounds.right <= languageBounds.left + 1.dpValue
+    )
+
+    // Roll once in default Yes / No mode -> tally #1
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    val store = QuickDecisionStore(compose.activity)
+    assertEquals(1, store.readActiveState(MODE_YES_NO).rollCount)
+
+    // Switch to Yes / No / Maybe -> isolated mode starts at 0 rolls and updates GL atlas to 6 customFaces
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("die-mode-dialog").assertIsDisplayed()
+    compose.onNodeWithTag("select-die-$MODE_YES_NO_MAYBE").performClick()
+    compose.waitForIdle()
+
+    assertEquals(MODE_YES_NO_MAYBE, store.activeModeId())
+    assertEquals(0, store.readActiveState(MODE_YES_NO_MAYBE).rollCount)
+    compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.size == 6 }
+
+    // Switch to Classic 1–6 Die and roll -> lands on "1".."6", formats tally "#1 · <pip>: 1", and syncs widget + QS
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("select-die-$MODE_CLASSIC_D6").performClick()
+    compose.waitForIdle()
+
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+
+    val landedPip = compose.onNodeWithTag("answer-dice")
+      .fetchSemanticsNode()
+      .config[SemanticsProperties.StateDescription]
+    assertTrue("Expected 1..6 pip answer, got $landedPip", landedPip in setOf("1", "2", "3", "4", "5", "6"))
+    compose.onNodeWithTag("decision-tally-text")
+      .assertIsDisplayed()
+      .assertTextContains("#1 · $landedPip: 1")
+
+    // Verify 4x2 Wide Widget and Quick Settings presentation reflect the active 1–6 Die roll
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val context: Context = compose.activity.localizedAppContext()
+      val state = store.readActiveState()
+      val wideRoot = DecisionAppWidgetProvider
+        .buildTierViews(context, 701, state, SizeTier.WIDE)
+        .apply(context, FrameLayout(context))
+      assertEquals(
+        context.getString(R.string.die_preset_classic_d6),
+        wideRoot.findViewById<TextView>(R.id.widget_mode_title).text.toString()
+      )
+      assertEquals(
+        "#1 · $landedPip: 1",
+        wideRoot.findViewById<TextView>(R.id.widget_tally_text).text.toString()
+      )
+
+      val tile = DecisionTileService.resolveTilePresentation(context, state, "")
+      assertTrue(tile.isActive)
+      assertEquals(landedPip, tile.iconAnswerText)
+      assertEquals("$landedPip: 1", tile.subtitle)
+    }
+
+    // Switching back to Yes / No restores its untouched #1 roll count and standard Yes/No GL atlas
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("select-die-$MODE_YES_NO").performClick()
+    compose.waitForIdle()
+    assertEquals(1, store.readActiveState(MODE_YES_NO).rollCount)
+    compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.isEmpty() }
+  }
+
+  @Test
+  fun creatingWeightedCustomDieUpdates3dCubeRollsAndDeletesCleanlyBackToYesNo() {
+    compose.waitForIdle()
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().performClick()
+    compose.onNodeWithTag("die-editor-dialog").assertIsDisplayed()
+
+    compose.onNodeWithTag("die-name-input").performTextInput("Lunch")
+    compose.onNodeWithTag("die-option-input-0").performTextInput("Pizza")
+    compose.onNodeWithTag("die-weight-0-4").performClick()
+    compose.onNodeWithTag("die-option-input-1").performTextInput("Sushi")
+    compose.onNodeWithTag("die-add-option-button").performScrollTo().performClick()
+    compose.onNodeWithTag("die-option-input-2").performScrollTo().performTextInput("Tacos")
+    compose.onNodeWithTag("die-editor-save").performClick()
+    compose.waitForIdle()
+
+    val store = QuickDecisionStore(compose.activity)
+    val activePreset = store.readActivePreset(compose.activity)
+    assertEquals("Lunch", activePreset.title)
+    compose.onNodeWithTag("die-mode-button").assertTextContains("Lunch")
+
+    // Verify 6 physical OpenGL faces distribute 4x Pizza, 1x Sushi, 1x Tacos
+    compose.waitUntil(5_000) {
+      val faces = glLabels(findDiceView()).customFaces
+      faces.size == 6 && faces.count { it.label == "Pizza" } == 4
+    }
+    val glFaceCounts = glLabels(findDiceView()).customFaces.groupingBy { it.label }.eachCount()
+    assertEquals(mapOf("Pizza" to 4, "Sushi" to 1, "Tacos" to 1), glFaceCounts)
+
+    // Roll in-app and verify custom answer commits across App, Widget, and Quick Settings
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+
+    val landed = compose.onNodeWithTag("answer-dice")
+      .fetchSemanticsNode()
+      .config[SemanticsProperties.StateDescription]
+    assertTrue("Expected custom lunch option, got $landed", landed in setOf("Pizza", "Sushi", "Tacos"))
+    assertEquals(1, store.readActiveState(activePreset.id).rollCount)
+
+    // Delete the custom die -> falls back cleanly to Yes / No
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("delete-die-${activePreset.id}").performScrollTo().performClick()
+    compose.onNodeWithTag("die-mode-close").performClick()
+    compose.waitForIdle()
+
+    assertEquals(MODE_YES_NO, store.activeModeId())
+    compose.onNodeWithTag("die-mode-button")
+      .assertTextContains(compose.activity.getString(R.string.die_preset_yes_no))
+  }
+
+  private val Int.dpValue
+    get() = androidx.compose.ui.unit.Dp(this.toFloat())
+}

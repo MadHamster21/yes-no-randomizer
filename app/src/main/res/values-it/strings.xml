@@ -49,4 +49,20 @@
     <string name="add_widget_label">Aggiungi widget alla schermata Home</string>
     <string name="add_widget_unsupported">Tieni premuta la schermata Home e apri Widget per aggiungerlo.</string>
     <string name="qs_tile_subtitle_idle">Tocca per decidere</string>
+    <string name="maybe_value">Forse</string>
+    <string name="die_mode_label">Modalità dado</string>
+    <string name="die_preset_yes_no">Sì / No</string>
+    <string name="die_preset_yes_no_maybe">Sì / No / Forse</string>
+    <string name="die_preset_classic_d6">Dado 1–6</string>
+    <string name="die_builtin_section">Dadi predefiniti</string>
+    <string name="die_custom_section">Dadi personalizzati</string>
+    <string name="die_new_custom">Nuovo dado personalizzato</string>
+    <string name="die_edit_label">Modifica</string>
+    <string name="die_delete_label">Elimina</string>
+    <string name="die_name_hint">Nome del dado</string>
+    <string name="die_option_hint">Opzione %1$d</string>
+    <string name="die_add_option">Aggiungi opzione</string>
+    <string name="die_remove_option">Rimuovi opzione</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Salva</string>
 </resources>

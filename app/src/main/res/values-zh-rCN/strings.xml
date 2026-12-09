@@ -49,4 +49,20 @@
     <string name="add_widget_label">添加主屏幕微件</string>
     <string name="add_widget_unsupported">请长按主屏幕并打开“微件”进行添加。</string>
     <string name="qs_tile_subtitle_idle">点按做决定</string>
+    <string name="maybe_value">也许</string>
+    <string name="die_mode_label">骰子模式</string>
+    <string name="die_preset_yes_no">是 / 否</string>
+    <string name="die_preset_yes_no_maybe">是 / 否 / 也许</string>
+    <string name="die_preset_classic_d6">1–6 骰子</string>
+    <string name="die_builtin_section">内置骰子</string>
+    <string name="die_custom_section">自定义骰子</string>
+    <string name="die_new_custom">新建自定义骰子</string>
+    <string name="die_edit_label">编辑</string>
+    <string name="die_delete_label">删除</string>
+    <string name="die_name_hint">骰子名称</string>
+    <string name="die_option_hint">选项 %1$d</string>
+    <string name="die_add_option">添加选项</string>
+    <string name="die_remove_option">移除选项</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">保存</string>
 </resources>

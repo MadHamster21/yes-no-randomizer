@@ -49,4 +49,20 @@
     <string name="add_widget_label">Ajouter le widget à l’écran d’accueil</string>
     <string name="add_widget_unsupported">Appuyez longuement sur l’écran d’accueil puis ouvrez Widgets pour l’ajouter.</string>
     <string name="qs_tile_subtitle_idle">Appuyer pour décider</string>
+    <string name="maybe_value">Peut-être</string>
+    <string name="die_mode_label">Mode de dé</string>
+    <string name="die_preset_yes_no">Oui / Non</string>
+    <string name="die_preset_yes_no_maybe">Oui / Non / Peut-être</string>
+    <string name="die_preset_classic_d6">Dé 1–6</string>
+    <string name="die_builtin_section">Dés intégrés</string>
+    <string name="die_custom_section">Dés personnalisés</string>
+    <string name="die_new_custom">Nouveau dé personnalisé</string>
+    <string name="die_edit_label">Modifier</string>
+    <string name="die_delete_label">Supprimer</string>
+    <string name="die_name_hint">Nom du dé</string>
+    <string name="die_option_hint">Option %1$d</string>
+    <string name="die_add_option">Ajouter une option</string>
+    <string name="die_remove_option">Supprimer l’option</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Enregistrer</string>
 </resources>

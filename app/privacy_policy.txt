@@ -10,10 +10,12 @@ support@marserlabs.com).
 
 Questions, answers and local settings
 
-The app lets you enter an optional question and obtain a yes/no answer in the
-app, a floating Picture-in-Picture window, a home-screen widget, or a Quick
-Settings tile. The active question, the latest answer, and running yes/no roll
-counts are stored locally in app preferences. While a translation is displayed,
+The app lets you enter an optional question and obtain a decision (such as Yes/No,
+Yes/No/Maybe, 1–6, or a custom die option) in the app, a floating
+Picture-in-Picture window, a home-screen widget, or a Quick Settings tile. The
+active question, custom die presets and option weights, the latest answer, and
+running roll counts are stored locally in app preferences. While a translation
+is displayed,
 the same preferences keep the original so you can return to it after reopening
 the app. The app, widgets and tile read the same local data after a restart.
 Android also saves the current interaction when it restores a task.
@@ -89,8 +91,9 @@ browser are separate services governed by their own settings and policies.
 
 Retention and deletion
 
-You can clear the current question in the app or widget editor and reset the
-roll tally separately. Android can retain a snapshot of the active interaction
+You can clear the current question in the app or widget editor, edit or delete
+custom dice in the die-mode dialog, and reset the roll tally separately. Android
+can retain a snapshot of the active interaction
 to restore the task after the app process stops. Downloaded models and settings
 are part of the app's local storage.
 

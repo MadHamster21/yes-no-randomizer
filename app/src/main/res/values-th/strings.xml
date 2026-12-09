@@ -49,4 +49,20 @@
     <string name="add_widget_label">เพิ่มวิดเจ็ตบนหน้าจอหลัก</string>
     <string name="add_widget_unsupported">แตะหน้าจอหลักค้างไว้แล้วเปิดเมนูวิดเจ็ตเพื่อเพิ่ม</string>
     <string name="qs_tile_subtitle_idle">แตะเพื่อสุ่ม</string>
+    <string name="maybe_value">อาจจะ</string>
+    <string name="die_mode_label">โหมดลูกเต๋า</string>
+    <string name="die_preset_yes_no">ใช่ / ไม่</string>
+    <string name="die_preset_yes_no_maybe">ใช่ / ไม่ / อาจจะ</string>
+    <string name="die_preset_classic_d6">ลูกเต๋า 1–6</string>
+    <string name="die_builtin_section">ลูกเต๋ามาตรฐาน</string>
+    <string name="die_custom_section">ลูกเต๋ากำหนดเอง</string>
+    <string name="die_new_custom">สร้างลูกเต๋าใหม่</string>
+    <string name="die_edit_label">แก้ไข</string>
+    <string name="die_delete_label">ลบ</string>
+    <string name="die_name_hint">ชื่อลูกเต๋า</string>
+    <string name="die_option_hint">ตัวเลือก %1$d</string>
+    <string name="die_add_option">เพิ่มตัวเลือก</string>
+    <string name="die_remove_option">ลบตัวเลือก</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">บันทึก</string>
 </resources>

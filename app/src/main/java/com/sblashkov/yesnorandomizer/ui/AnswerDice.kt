@@ -11,10 +11,13 @@ import android.opengl.GLSurfaceView
 import android.opengl.GLUtils
 import android.opengl.Matrix
 import android.os.Build
+import android.text.TextPaint
+import android.text.TextUtils
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -41,6 +44,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DiePreset
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
@@ -60,7 +65,15 @@ fun AnswerDice(
   val context = LocalContext.current
   val isInPreview = LocalInspectionMode.current
   val configuration = LocalConfiguration.current
-  val labels = remember(context, configuration.locales) { DiceLabels.from(context) }
+  val colorScheme = MaterialTheme.colorScheme
+  val preset = state.activePreset
+  val labels = remember(context, configuration.locales, colorScheme, preset) {
+    if (preset == null || preset.isDefaultEqualYesNo) {
+      DiceLabels.from(context)
+    } else {
+      DiceLabels.fromPreset(context, preset, colorScheme)
+    }
+  }
   val soundPlayer = remember(context, isInPreview) {
     if (isInPreview) null else DiceSoundPlayer(context)
   }
@@ -69,7 +82,6 @@ fun AnswerDice(
   }
   val currentSoundEnabled by rememberUpdatedState(soundEnabled)
   val currentHapticsEnabled by rememberUpdatedState(hapticsEnabled)
-  val colorScheme = MaterialTheme.colorScheme
   val diceColors = remember(colorScheme) {
     DiceColors(
       background = colorScheme.background.toArgb(),
@@ -152,7 +164,7 @@ fun AnswerDice(
     }
   }
 
-  val answerDescription = stringResource(state.answer)
+  val answerDescription = state.activeAnswerLabel ?: stringResource(state.answer)
   Box(
     modifier = modifier
       .size(300.dp)
@@ -176,13 +188,55 @@ data class DiceColors(
   val bodyColor: Int = Color.GRAY
 )
 
-data class DiceLabels(val yes: String, val no: String) {
+data class DiceFaceSpec(
+  val label: String,
+  val backgroundColor: Int,
+  val textColor: Int
+)
+
+data class DiceLabels(
+  val yes: String,
+  val no: String,
+  val customFaces: List<DiceFaceSpec> = emptyList()
+) {
   companion object {
     internal fun from(context: Context): DiceLabels {
       val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
       return DiceLabels(
         context.getString(R.string.yes_value).uppercase(locale),
         context.getString(R.string.no_value).uppercase(locale)
+      )
+    }
+
+    internal fun fromPreset(
+      context: Context,
+      preset: DiePreset,
+      colorScheme: ColorScheme
+    ): DiceLabels {
+      val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
+      val isDark = colorScheme.background.luminance() < 0.5f
+      val primaryArgb = colorScheme.primary.toArgb()
+      val onPrimaryArgb = colorScheme.onPrimary.toArgb()
+      val tertiaryArgb = colorScheme.tertiary.toArgb()
+      val onTertiaryArgb = colorScheme.onTertiary.toArgb()
+      val specs = DieMechanics.allocateSixFaces(preset).map { option ->
+        val [bgColor, textColor] = option.paletteSlot.cubeFaceColors(
+          isDark = isDark,
+          primaryArgb = primaryArgb,
+          onPrimaryArgb = onPrimaryArgb,
+          tertiaryArgb = tertiaryArgb,
+          onTertiaryArgb = onTertiaryArgb
+        )
+        DiceFaceSpec(
+          label = option.cubeDisplayLabel(locale),
+          backgroundColor = bgColor,
+          textColor = textColor
+        )
+      }
+      return DiceLabels(
+        yes = context.getString(R.string.yes_value).uppercase(locale),
+        no = context.getString(R.string.no_value).uppercase(locale),
+        customFaces = specs
       )
     }
   }
@@ -415,7 +469,7 @@ class Cube(
     val size = 512
     val bitmap = createBitmap(size, size)
     val canvas = Canvas(bitmap)
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
       textAlign = Paint.Align.CENTER
       isFakeBoldText = true
       typeface = Typeface.SANS_SERIF
@@ -437,11 +491,13 @@ class Cube(
     // instead of revealing the view background through the old face margins.
     canvas.drawColor(Color.TRANSPARENT, android.graphics.PorterDuff.Mode.CLEAR)
 
+    val hasCustomFaces = labels.customFaces.size == DiceFace.entries.size
     DiceFace.entries.forEachIndexed { index, face ->
-      val text = if (face.answer == R.string.yes_value) labels.yes else labels.no
+      val customSpec = if (hasCustomFaces) labels.customFaces[index] else null
       val isYes = face.answer == R.string.yes_value
-      val color = if (isYes) yesColor else noColor
-      val textColor = if (isYes) onYesColor else onNoColor
+      val text = customSpec?.label ?: if (isYes) labels.yes else labels.no
+      val color = customSpec?.backgroundColor ?: if (isYes) yesColor else noColor
+      val textColor = customSpec?.textColor ?: if (isYes) onYesColor else onNoColor
       val col = index % 3
       val row = index / 3
       val left = col * cellW
@@ -468,21 +524,14 @@ class Cube(
       paint.color = textColor
 
       val maxTextWidth = rect.width() - horizontalPadding
-      var targetTextSize = 85f // Start with a large size
-      paint.textSize = targetTextSize
-
-      // Shrink text size until it fits the cell width
-      while (paint.measureText(text) > maxTextWidth && targetTextSize > 20f) {
-        targetTextSize -= 2f
-        paint.textSize = targetTextSize
-      }
-
-      // Perfectly center text vertically
-      val textBounds = android.graphics.Rect()
-      paint.getTextBounds(text, 0, text.length, textBounds)
-      val centerY = rect.centerY() - textBounds.centerY()
-
-      canvas.drawText(text, rect.centerX(), centerY, paint)
+      drawFaceLabel(
+        canvas = canvas,
+        rect = rect,
+        rawText = text,
+        maxTextWidth = maxTextWidth,
+        paint = paint,
+        allowMultiLine = hasCustomFaces
+      )
     }
 
     val textures = intArrayOf(textureId)
@@ -506,6 +555,93 @@ class Cube(
     }
 
     return textures[0]
+  }
+
+  private fun drawFaceLabel(
+    canvas: Canvas,
+    rect: RectF,
+    rawText: String,
+    maxTextWidth: Float,
+    paint: TextPaint,
+    allowMultiLine: Boolean
+  ) {
+    val text = rawText.trim().ifEmpty { "?" }
+    var singleLineSize = 85f
+    paint.textSize = singleLineSize
+    while (paint.measureText(text) > maxTextWidth && singleLineSize > 20f) {
+      singleLineSize -= 2f
+      paint.textSize = singleLineSize
+    }
+
+    if (allowMultiLine && singleLineSize < 42f && ' ' in text) {
+      val split = splitBalancedTwoLines(text)
+      if (split != null) {
+        val [firstLine, secondLine] = split
+        var twoLineSize = 60f
+        paint.textSize = twoLineSize
+        val maxHeight = rect.height() - 16f
+        while (twoLineSize > 18f &&
+          (maxOf(paint.measureText(firstLine), paint.measureText(secondLine)) > maxTextWidth ||
+              (paint.descent() - paint.ascent()) * 2.15f > maxHeight)
+        ) {
+          twoLineSize -= 2f
+          paint.textSize = twoLineSize
+        }
+        if (twoLineSize > singleLineSize + 4f) {
+          val fittedFirst = ellipsizeFaceLine(firstLine, paint, maxTextWidth)
+          val fittedSecond = ellipsizeFaceLine(secondLine, paint, maxTextWidth)
+          val lineHeight = (paint.descent() - paint.ascent()) * 1.08f
+          val baselineOffset = (paint.descent() + paint.ascent()) / 2f
+          canvas.drawText(
+            fittedFirst,
+            rect.centerX(),
+            rect.centerY() - lineHeight / 2f - baselineOffset,
+            paint
+          )
+          canvas.drawText(
+            fittedSecond,
+            rect.centerX(),
+            rect.centerY() + lineHeight / 2f - baselineOffset,
+            paint
+          )
+          return
+        }
+        paint.textSize = singleLineSize
+      }
+    }
+
+    val fitted = if (allowMultiLine) ellipsizeFaceLine(text, paint, maxTextWidth) else text
+    val textBounds = android.graphics.Rect()
+    paint.getTextBounds(fitted, 0, fitted.length, textBounds)
+    val centerY = rect.centerY() - textBounds.centerY()
+    canvas.drawText(fitted, rect.centerX(), centerY, paint)
+  }
+
+  private fun ellipsizeFaceLine(line: String, paint: TextPaint, maxWidth: Float): String =
+    if (paint.measureText(line) > maxWidth) {
+      TextUtils.ellipsize(line, paint, maxWidth, TextUtils.TruncateAt.END).toString()
+    } else {
+      line
+    }
+
+  private fun splitBalancedTwoLines(text: String): Pair<String, String>? {
+    val normalized = text.replace(Regex("\\s+"), " ").trim()
+    val mid = normalized.length / 2
+    var bestSpace = -1
+    var bestDistance = Int.MAX_VALUE
+    for (i in 1 until normalized.lastIndex) {
+      if (normalized[i] == ' ') {
+        val distance = kotlin.math.abs(i - mid)
+        if (distance < bestDistance) {
+          bestDistance = distance
+          bestSpace = i
+        }
+      }
+    }
+    if (bestSpace <= 0) return null
+    val first = normalized.substring(0, bestSpace).trim()
+    val second = normalized.substring(bestSpace + 1).trim()
+    return if (first.isNotEmpty() && second.isNotEmpty()) first to second else null
   }
 
   fun draw(vPMatrix: FloatArray, rotationMatrix: FloatArray) {

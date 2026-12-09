@@ -4,12 +4,16 @@ An Android decision die for an optional question. Tap **Decide!** for a random
 Yes or No, or swipe and release the die to choose a face by momentum. On first
 launch the die already shows an answer. The tally starts with the first roll.
 
+- **Die modes** include **Yes / No**, **Yes / No / Maybe**, **1–6 Die**, and custom
+  2–6 option dice with per-option weights (`1×–5×`) and proportional 6-face 3D
+  cube mapping.
 - **Float answer** shows the question and answer in picture-in-picture on supported
   devices. Its **New Answer** action rolls again.
 - The resizable home-screen widget and Quick Settings tile can roll without
   opening the app. The medium and wide widgets also let you edit the question.
-  All surfaces share the current question, last recorded answer and Yes/No counts.
-  Reset clears the recorded answer and counts while keeping the question.
+  All surfaces share the current question, active die mode, last recorded answer
+  and per-mode roll counts. Reset clears the recorded answer and counts while
+  keeping the question.
 - Settings include button roll speed, sound, haptics, question translation and a
   shortcut to pin a widget. The app includes 18 interface languages.
 - Rolls work offline. Optional question translation uses on-device language

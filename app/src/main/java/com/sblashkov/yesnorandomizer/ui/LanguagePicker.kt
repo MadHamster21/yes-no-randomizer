@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 
@@ -39,7 +40,13 @@ internal fun LanguagePicker(
 ) {
   var open by rememberSaveable { mutableStateOf(false) }
   TextButton(onClick = { open = true }, modifier = modifier.testTag("language-picker")) {
-    Text(languages[selected].orEmpty())
+    Text(
+      text = languages[selected].orEmpty(),
+      maxLines = 1,
+      softWrap = false,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.weight(1f, fill = false)
+    )
     Icon(Icons.Default.ArrowDropDown, contentDescription = stringResource(R.string.language_label))
   }
   if (open) {

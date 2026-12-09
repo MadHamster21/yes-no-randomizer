@@ -18,6 +18,8 @@ import androidx.core.net.toUri
 import com.sblashkov.yesnorandomizer.MainActivity
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
 internal const val EXTRA_FOCUS_QUESTION = "com.sblashkov.yesnorandomizer.EXTRA_FOCUS_QUESTION"
@@ -133,16 +135,42 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       optionsOverride: Bundle? = null
     ) {
       val localizedContext = context.localizedAppContext()
-      val sharedQuestion = QuickDecisionStore(context).readSharedQuestion()
+      val store = QuickDecisionStore(context)
+      val sharedQuestion = store.readSharedQuestion()
+      val activePreset = store.readActivePreset(localizedContext)
       val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val compact =
-          buildTierViews(localizedContext, appWidgetId, state, SizeTier.COMPACT, sharedQuestion)
-        val row =
-          buildTierViews(localizedContext, appWidgetId, state, SizeTier.ROW, sharedQuestion)
-        val medium =
-          buildTierViews(localizedContext, appWidgetId, state, SizeTier.MEDIUM, sharedQuestion)
-        val wide =
-          buildTierViews(localizedContext, appWidgetId, state, SizeTier.WIDE, sharedQuestion)
+        val compact = buildTierViews(
+          localizedContext,
+          appWidgetId,
+          state,
+          SizeTier.COMPACT,
+          sharedQuestion,
+          activePreset
+        )
+        val row = buildTierViews(
+          localizedContext,
+          appWidgetId,
+          state,
+          SizeTier.ROW,
+          sharedQuestion,
+          activePreset
+        )
+        val medium = buildTierViews(
+          localizedContext,
+          appWidgetId,
+          state,
+          SizeTier.MEDIUM,
+          sharedQuestion,
+          activePreset
+        )
+        val wide = buildTierViews(
+          localizedContext,
+          appWidgetId,
+          state,
+          SizeTier.WIDE,
+          sharedQuestion,
+          activePreset
+        )
         RemoteViews(
           mapOf(
             SizeF(48f, 48f) to compact,
@@ -160,7 +188,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           appWidgetId,
           state,
           resolveSizeTier(minW, minH),
-          sharedQuestion
+          sharedQuestion,
+          activePreset
         )
       }
       appWidgetManager.updateAppWidget(appWidgetId, remoteViews)
@@ -171,7 +200,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       appWidgetId: Int,
       state: QuickDecisionState,
       tier: SizeTier,
-      sharedQuestion: String = QuickDecisionStore(localizedContext).readSharedQuestion()
+      sharedQuestion: String = QuickDecisionStore(localizedContext).readSharedQuestion(),
+      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(localizedContext)
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact
@@ -282,10 +312,12 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         }
 
         SizeTier.WIDE -> {
-          views.setTextViewText(
-            R.id.widget_mode_title,
+          val modeHeader = if (activePreset.id == MODE_YES_NO) {
             localizedContext.getString(R.string.app_name)
-          )
+          } else {
+            activePreset.title
+          }
+          views.setTextViewText(R.id.widget_mode_title, modeHeader)
           views.setContentDescription(
             R.id.widget_open_app,
             localizedContext.getString(R.string.widget_open_app_label)
@@ -311,11 +343,13 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             editQuestionPendingIntent(localizedContext, appWidgetId)
           )
           if (state.rollCount > 0) {
-            val yesWord = localizedContext.getString(R.string.yes_value)
-            val noWord = localizedContext.getString(R.string.no_value)
             views.setTextViewText(
               R.id.widget_tally_text,
-              "#${state.rollCount} · ${state.yesCount} $yesWord · ${state.noCount} $noWord"
+              DieMechanics.formatTallySummary(
+                preset = activePreset,
+                state = state,
+                includeTotalPrefix = true
+              )
             )
             views.setTextViewText(
               R.id.widget_reset_tally,
@@ -357,6 +391,18 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         DecisionAccent.TERTIARY ->
           if (compact) R.drawable.widget_compact_no_bg else R.drawable.widget_hero_no_bg
 
+        DecisionAccent.SECONDARY ->
+          if (compact) R.drawable.widget_compact_secondary_bg else R.drawable.widget_hero_secondary_bg
+
+        DecisionAccent.VIOLET ->
+          if (compact) R.drawable.widget_compact_violet_bg else R.drawable.widget_hero_violet_bg
+
+        DecisionAccent.EMERALD ->
+          if (compact) R.drawable.widget_compact_emerald_bg else R.drawable.widget_hero_emerald_bg
+
+        DecisionAccent.AMBER ->
+          if (compact) R.drawable.widget_compact_amber_bg else R.drawable.widget_hero_amber_bg
+
         DecisionAccent.NEUTRAL ->
           if (compact) R.drawable.widget_compact_neutral_bg else R.drawable.widget_hero_neutral_bg
       }
@@ -365,6 +411,10 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val colorRes = when (accent) {
         DecisionAccent.PRIMARY -> R.color.widget_yes_text
         DecisionAccent.TERTIARY -> R.color.widget_no_text
+        DecisionAccent.SECONDARY -> R.color.widget_secondary_text
+        DecisionAccent.VIOLET -> R.color.widget_violet_text
+        DecisionAccent.EMERALD -> R.color.widget_emerald_text
+        DecisionAccent.AMBER -> R.color.widget_amber_text
         DecisionAccent.NEUTRAL -> R.color.widget_neutral_text
       }
       return ContextCompat.getColor(context, colorRes)

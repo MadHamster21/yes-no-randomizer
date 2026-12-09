@@ -16,6 +16,10 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DieOption
+import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -33,29 +37,88 @@ fun rememberAnswerDiceState(
       save = { if (it.answerForRestore == R.string.yes_value) 1 else 0 },
       restore = {
         AnswerDiceState(
-          when (it) {
+          initialAnswer = when (it) {
             1 -> R.string.yes_value
             0 -> R.string.no_value
             else -> initialAnswer // Compatibility with the old undecided sentinel.
-          }, scope
-        ) { answer -> currentOnRollCommitted(answer) }
+          },
+          scope = scope,
+          onRollCommitted = { answer -> currentOnRollCommitted(answer) }
+        )
       }
-    )) { AnswerDiceState(initialAnswer, scope) { answer -> currentOnRollCommitted(answer) } }
+    )
+  ) {
+    AnswerDiceState(
+      initialAnswer = initialAnswer,
+      scope = scope,
+      onRollCommitted = { answer -> currentOnRollCommitted(answer) }
+    )
+  }
+}
+
+@Composable
+internal fun rememberPresetAnswerDiceState(
+  initialPreset: DiePreset,
+  initialOutcomeKey: String?,
+  onOptionCommitted: (DieOption) -> Unit
+): AnswerDiceState {
+  val scope = rememberCoroutineScope()
+  val currentPreset by rememberUpdatedState(initialPreset)
+  val currentOnOptionCommitted by rememberUpdatedState(onOptionCommitted)
+  return rememberSaveable(
+    saver = Saver(
+      save = { state -> state.optionKeyForRestore },
+      restore = { savedKey ->
+        AnswerDiceState.forPreset(
+          preset = currentPreset,
+          initialOutcomeKey = savedKey,
+          scope = scope,
+          onOptionCommitted = { option -> currentOnOptionCommitted(option) }
+        )
+      }
+    )
+  ) {
+    AnswerDiceState.forPreset(
+      preset = initialPreset,
+      initialOutcomeKey = initialOutcomeKey,
+      scope = scope,
+      onOptionCommitted = { option -> currentOnOptionCommitted(option) }
+    )
+  }
 }
 
 class AnswerDiceState internal constructor(
   @StringRes initialAnswer: Int,
   private val scope: CoroutineScope,
-  private val onRollCommitted: (Int) -> Unit = {}
+  private val onRollCommitted: (Int) -> Unit = {},
+  initialPreset: DiePreset? = null,
+  initialFaceOverride: DiceFace? = null,
+  private val onOptionCommitted: ((DieOption) -> Unit)? = null
 ) {
-  private val initialFace =
-    if (initialAnswer == R.string.yes_value) DiceFace.FRONT else DiceFace.BACK
+  private val initialFace = initialFaceOverride
+    ?: if (initialAnswer == R.string.yes_value) DiceFace.FRONT else DiceFace.BACK
+
+  internal var activePreset by mutableStateOf(initialPreset)
+    private set
+
+  internal var faceOptions: List<DieOption> by mutableStateOf(
+    initialPreset?.let(DieMechanics::allocateSixFaces) ?: emptyList()
+  )
+    private set
+
+  internal var activeOption: DieOption? by mutableStateOf(
+    faceOptions.getOrNull(initialFace.ordinal)
+  )
+    private set
+
+  internal val activeAnswerLabel: String?
+    get() = activeOption?.label
 
   @get:StringRes
   var answer by mutableIntStateOf(initialAnswer)
     internal set
 
-  // Repeated Yes/No landings still animate the floating answer.
+  // Repeated landings on the same option still animate the floating answer.
   var answerGeneration by mutableIntStateOf(0)
     internal set
 
@@ -72,6 +135,7 @@ class AnswerDiceState internal constructor(
   internal var landingFeedback by mutableIntStateOf(0)
     private set
 
+  private var landedFace: DiceFace = initialFace
   private var motion: Job? = null
   private var motionGeneration = 0
   private var dragging = false
@@ -79,7 +143,15 @@ class AnswerDiceState internal constructor(
 
   // Restore a definite upright result, including recreation while held/coasting.
   internal val answerForRestore: Int
-    get() = pendingFace?.answer ?: if (dragging) orientation.nearestFace().answer else answer
+    get() = pendingFace?.let(::answerResForFace)
+      ?: if (dragging) answerResForFace(orientation.nearestFace()) else answer
+
+  internal val optionKeyForRestore: String
+    get() {
+      val face = pendingFace ?: if (dragging) orientation.nearestFace() else landedFace
+      return faceOptions.getOrNull(face.ordinal)?.key
+        ?: if (answerForRestore == R.string.yes_value) OUTCOME_YES else "no"
+    }
 
   fun rollTo(
     @StringRes selectedAnswer: Int,
@@ -87,13 +159,97 @@ class AnswerDiceState internal constructor(
     durationMillis: Int = RollSpeed.CLASSIC.durationMillis
   ) {
     if (isRolling && animate) return
-    val target = DiceFace.entries.filter { it.answer == selectedAnswer }.random()
+    val target = DiceFace.entries.filter { answerResForFace(it) == selectedAnswer }
+      .ifEmpty { DiceFace.entries }
+      .random()
+    startRollToFace(
+      target = target,
+      preselectedAnswer = selectedAnswer,
+      preselectedOption = faceOptions.getOrNull(target.ordinal),
+      animate = animate,
+      durationMillis = durationMillis
+    )
+  }
+
+  internal fun rollToOption(
+    selectedOption: DieOption,
+    animate: Boolean = true,
+    durationMillis: Int = RollSpeed.CLASSIC.durationMillis
+  ) {
+    if (isRolling && animate) return
+    val matchingFaces = DiceFace.entries.filter { face ->
+      faceOptions.getOrNull(face.ordinal)?.key == selectedOption.key
+    }
+    val target = matchingFaces.ifEmpty { listOf(DiceFace.FRONT) }.random()
+    val resolvedOption = faceOptions.getOrNull(target.ordinal) ?: selectedOption
+    startRollToFace(
+      target = target,
+      preselectedAnswer = answerResForOptionKey(resolvedOption.key),
+      preselectedOption = resolvedOption,
+      animate = animate,
+      durationMillis = durationMillis
+    )
+  }
+
+  /**
+   * Updates the 6-face preset (e.g. on locale refresh, weight edit, or mode switch) while
+   * preserving exact 3D pose whenever the active face still represents the desired outcome.
+   */
+  internal fun syncPreset(
+    preset: DiePreset,
+    desiredOutcomeKey: String?,
+    snapToDesiredOutcome: Boolean
+  ) {
+    val newFaces = DieMechanics.allocateSixFaces(preset)
+    val samePresetId = activePreset?.id == preset.id
+    activePreset = preset
+    faceOptions = newFaces
+
+    if (!snapToDesiredOutcome && samePresetId) {
+      val currentFace = pendingFace ?: landedFace
+      val updatedOption = newFaces.getOrNull(currentFace.ordinal)
+      if (updatedOption != null) {
+        activeOption = updatedOption
+        answer = answerResForOptionKey(updatedOption.key)
+      }
+      return
+    }
+
+    val targetKey = desiredOutcomeKey ?: activeOption?.key?.takeIf { key ->
+      newFaces.any { it.key == key }
+    }
+    val currentFaceOption = newFaces.getOrNull(landedFace.ordinal)
+    if (!isRolling && targetKey != null && currentFaceOption?.key == targetKey) {
+      activeOption = currentFaceOption
+      answer = answerResForOptionKey(currentFaceOption.key)
+      return
+    }
+
+    val targetFace = if (targetKey != null) {
+      DiceFace.entries.firstOrNull { newFaces[it.ordinal].key == targetKey } ?: DiceFace.FRONT
+    } else {
+      DiceFace.FRONT
+    }
+    cancelMotion()
+    finish(targetFace, feedback = false, recordRoll = false)
+  }
+
+  private fun startRollToFace(
+    target: DiceFace,
+    @StringRes preselectedAnswer: Int,
+    preselectedOption: DieOption?,
+    animate: Boolean,
+    durationMillis: Int
+  ) {
     val generation = cancelMotion()
     pendingFace = target
     isRolling = true
     // Button outcomes are selected in advance, preserving the existing saved-state contract.
     // Gesture outcomes are committed only after they land.
-    answer = selectedAnswer
+    answer = preselectedAnswer
+    if (preselectedOption != null) {
+      activeOption = preselectedOption
+    }
     if (!animate || durationMillis <= 0) {
       finish(target, feedback = animate, recordRoll = animate)
       return
@@ -181,17 +337,60 @@ class AnswerDiceState internal constructor(
   }
 
   private fun finish(face: DiceFace, feedback: Boolean, recordRoll: Boolean = true) {
+    landedFace = face
     orientation = face.orientation
     rotationXDegrees = normalizeDegrees(face.rotationX)
     rotationYDegrees = normalizeDegrees(face.rotationY)
-    answer = face.answer
+    val committedOption = faceOptions.getOrNull(face.ordinal)
+    activeOption = committedOption
+    answer = answerResForFace(face)
     answerGeneration++
     dragging = false
     pendingFace = null
     isRolling = false
     motion = null
     if (feedback) landingFeedback++
-    if (recordRoll) onRollCommitted(answer)
+    if (recordRoll) {
+      onRollCommitted(answer)
+      if (committedOption != null) {
+        onOptionCommitted?.invoke(committedOption)
+      }
+    }
+  }
+
+  @StringRes
+  private fun answerResForFace(face: DiceFace): Int {
+    val option = faceOptions.getOrNull(face.ordinal) ?: return face.answer
+    return answerResForOptionKey(option.key)
+  }
+
+  companion object {
+    @StringRes
+    internal fun answerResForOptionKey(key: String?): Int =
+      if (key == OUTCOME_YES) R.string.yes_value else R.string.no_value
+
+    internal fun forPreset(
+      preset: DiePreset,
+      initialOutcomeKey: String?,
+      scope: CoroutineScope,
+      onOptionCommitted: (DieOption) -> Unit
+    ): AnswerDiceState {
+      val faces = DieMechanics.allocateSixFaces(preset)
+      val matchedFace = if (initialOutcomeKey != null) {
+        DiceFace.entries.firstOrNull { faces[it.ordinal].key == initialOutcomeKey }
+      } else {
+        null
+      }
+      val resolvedFace = matchedFace ?: DiceFace.entries[Random.nextInt(DiceFace.entries.size)]
+      val resolvedOption = faces[resolvedFace.ordinal]
+      return AnswerDiceState(
+        initialAnswer = answerResForOptionKey(resolvedOption.key),
+        scope = scope,
+        initialPreset = preset,
+        initialFaceOverride = resolvedFace,
+        onOptionCommitted = onOptionCommitted
+      )
+    }
   }
 }
 

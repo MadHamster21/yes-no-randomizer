@@ -49,4 +49,20 @@
     <string name="add_widget_label">Ana ekrana widget ekle</string>
     <string name="add_widget_unsupported">Eklemek için ana ekrana basılı tutup Widget’lar menüsünü açın.</string>
     <string name="qs_tile_subtitle_idle">Karar için dokunun</string>
+    <string name="maybe_value">Belki</string>
+    <string name="die_mode_label">Zar modu</string>
+    <string name="die_preset_yes_no">Evet / Hayır</string>
+    <string name="die_preset_yes_no_maybe">Evet / Hayır / Belki</string>
+    <string name="die_preset_classic_d6">1–6 Zar</string>
+    <string name="die_builtin_section">Hazır zarlar</string>
+    <string name="die_custom_section">Özel zarlar</string>
+    <string name="die_new_custom">Yeni özel zar</string>
+    <string name="die_edit_label">Düzenle</string>
+    <string name="die_delete_label">Sil</string>
+    <string name="die_name_hint">Zar adı</string>
+    <string name="die_option_hint">Seçenek %1$d</string>
+    <string name="die_add_option">Seçenek ekle</string>
+    <string name="die_remove_option">Seçeneği kaldır</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Kaydet</string>
 </resources>

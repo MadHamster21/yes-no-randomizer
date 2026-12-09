@@ -49,4 +49,20 @@
     <string name="add_widget_label">إضافة أداة للشاشة الرئيسية</string>
     <string name="add_widget_unsupported">اضغط مطولًا على الشاشة الرئيسية وافتح الأدوات لإضافة التطبيق.</string>
     <string name="qs_tile_subtitle_idle">اضغط للقرار</string>
+    <string name="maybe_value">ربما</string>
+    <string name="die_mode_label">نوع النرد</string>
+    <string name="die_preset_yes_no">نعم / لا</string>
+    <string name="die_preset_yes_no_maybe">نعم / لا / ربما</string>
+    <string name="die_preset_classic_d6">نرد 1–6</string>
+    <string name="die_builtin_section">نرد جاهز</string>
+    <string name="die_custom_section">نرد مخصص</string>
+    <string name="die_new_custom">نرد مخصص جديد</string>
+    <string name="die_edit_label">تعديل</string>
+    <string name="die_delete_label">حذف</string>
+    <string name="die_name_hint">اسم النرد</string>
+    <string name="die_option_hint">الخيار %1$d</string>
+    <string name="die_add_option">إضافة خيار</string>
+    <string name="die_remove_option">إزالة الخيار</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">حفظ</string>
 </resources>

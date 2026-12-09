@@ -18,6 +18,8 @@ import android.util.DisplayMetrics
 import androidx.core.graphics.createBitmap
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
+import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
 internal data class QuickTilePresentation(
@@ -50,10 +52,12 @@ class DecisionTileService : TileService() {
   private fun renderTile(state: QuickDecisionState, sharedQuestion: String) {
     val tile = qsTile ?: return
     val localized = localizedAppContext()
+    val activePreset = QuickDecisionStore(this).readActivePreset(localized)
     (val isActive, val iconAnswerText, val label, val subtitle, val legacySingleLineLabel, val contentDescription) = resolveTilePresentation(
       localized,
       state,
-      sharedQuestion
+      sharedQuestion,
+      activePreset
     )
 
     tile.state = if (isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
@@ -82,14 +86,14 @@ class DecisionTileService : TileService() {
     internal fun resolveTilePresentation(
       localizedContext: Context,
       state: QuickDecisionState,
-      sharedQuestion: String
+      sharedQuestion: String,
+      activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(localizedContext)
     ): QuickTilePresentation {
       val singleLineQuestion = sharedQuestion.replace(WHITESPACE_REGEX, " ").trim()
       val hasQuestion = singleLineQuestion.isNotEmpty()
 
       if (!state.hasAnswer) {
-        val defaultTitle =
-          "${localizedContext.getString(R.string.yes_value)} / ${localizedContext.getString(R.string.no_value)}"
+        val defaultTitle = activePreset.title
         val idleSubtitle = localizedContext.getString(R.string.qs_tile_subtitle_idle)
         val label = if (hasQuestion) singleLineQuestion else defaultTitle
         return QuickTilePresentation(
@@ -107,11 +111,17 @@ class DecisionTileService : TileService() {
         state.outcomeKey,
         state.customLabel
       )
-      val yesWord = localizedContext.getString(R.string.yes_value)
-      val noWord = localizedContext.getString(R.string.no_value)
-      val tallyText = "${state.yesCount} $yesWord · ${state.noCount} $noWord"
-      val primaryLabel =
-        if (hasQuestion) singleLineQuestion else localizedContext.getString(R.string.app_name)
+      val tallyText = DieMechanics.formatTallySummary(
+        preset = activePreset,
+        state = state,
+        includeTotalPrefix = false
+      )
+      val fallbackLabel = if (activePreset.id == MODE_YES_NO) {
+        localizedContext.getString(R.string.app_name)
+      } else {
+        activePreset.title
+      }
+      val primaryLabel = if (hasQuestion) singleLineQuestion else fallbackLabel
       val legacyLabel = if (hasQuestion) "$singleLineQuestion · $tallyText" else tallyText
       val description = if (hasQuestion) {
         "$answerText (#${state.rollCount}) · $singleLineQuestion · $tallyText"

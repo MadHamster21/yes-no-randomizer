@@ -49,4 +49,20 @@
     <string name="add_widget_label">Add home screen widget</string>
     <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Yes/No Randomizer.</string>
     <string name="qs_tile_subtitle_idle">Tap to decide</string>
+    <string name="maybe_value">Maybe</string>
+    <string name="die_mode_label">Die mode</string>
+    <string name="die_preset_yes_no">Yes / No</string>
+    <string name="die_preset_yes_no_maybe">Yes / No / Maybe</string>
+    <string name="die_preset_classic_d6">1–6 Die</string>
+    <string name="die_builtin_section">Built-in dice</string>
+    <string name="die_custom_section">Custom dice</string>
+    <string name="die_new_custom">New custom die</string>
+    <string name="die_edit_label">Edit</string>
+    <string name="die_delete_label">Delete</string>
+    <string name="die_name_hint">Die name</string>
+    <string name="die_option_hint">Option %1$d</string>
+    <string name="die_add_option">Add option</string>
+    <string name="die_remove_option">Remove option</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Save</string>
 </resources>

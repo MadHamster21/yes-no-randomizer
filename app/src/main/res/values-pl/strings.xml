@@ -49,4 +49,20 @@
     <string name="add_widget_label">Dodaj widżet do ekranu głównego</string>
     <string name="add_widget_unsupported">Przytrzymaj ekran główny i otwórz Widżety, aby dodać widżet.</string>
     <string name="qs_tile_subtitle_idle">Dotknij, aby wybrać</string>
+    <string name="maybe_value">Może</string>
+    <string name="die_mode_label">Tryb kostki</string>
+    <string name="die_preset_yes_no">Tak / Nie</string>
+    <string name="die_preset_yes_no_maybe">Tak / Nie / Może</string>
+    <string name="die_preset_classic_d6">Kostka 1–6</string>
+    <string name="die_builtin_section">Kostki wbudowane</string>
+    <string name="die_custom_section">Własne kostki</string>
+    <string name="die_new_custom">Nowa własna kostka</string>
+    <string name="die_edit_label">Edytuj</string>
+    <string name="die_delete_label">Usuń</string>
+    <string name="die_name_hint">Nazwa kostki</string>
+    <string name="die_option_hint">Opcja %1$d</string>
+    <string name="die_add_option">Dodaj opcję</string>
+    <string name="die_remove_option">Usuń opcję</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Zapisz</string>
 </resources>

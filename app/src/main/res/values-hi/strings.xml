@@ -49,4 +49,20 @@
     <string name="add_widget_label">होम स्क्रीन विजेट जोड़ें</string>
     <string name="add_widget_unsupported">विजेट जोड़ने के लिए होम स्क्रीन को दबाकर रखें और विजेट्स खोलें।</string>
     <string name="qs_tile_subtitle_idle">फ़ैसले के लिए टैप करें</string>
+    <string name="maybe_value">शायद</string>
+    <string name="die_mode_label">पासा मोड</string>
+    <string name="die_preset_yes_no">हाँ / नहीं</string>
+    <string name="die_preset_yes_no_maybe">हाँ / नहीं / शायद</string>
+    <string name="die_preset_classic_d6">1–6 पासा</string>
+    <string name="die_builtin_section">बिल्ट-इन पासे</string>
+    <string name="die_custom_section">कस्टम पासे</string>
+    <string name="die_new_custom">नया कस्टम पासा</string>
+    <string name="die_edit_label">संपादित करें</string>
+    <string name="die_delete_label">हटाएँ</string>
+    <string name="die_name_hint">पासे का नाम</string>
+    <string name="die_option_hint">विकल्प %1$d</string>
+    <string name="die_add_option">विकल्प जोड़ें</string>
+    <string name="die_remove_option">विकल्प हटाएँ</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">सहेजें</string>
 </resources>

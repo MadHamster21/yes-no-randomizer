@@ -49,4 +49,20 @@
     <string name="add_widget_label">Agregar widget a la pantalla de inicio</string>
     <string name="add_widget_unsupported">Mantén presionada la pantalla de inicio y abre Widgets para agregarlo.</string>
     <string name="qs_tile_subtitle_idle">Toca para decidir</string>
+    <string name="maybe_value">Quizás</string>
+    <string name="die_mode_label">Modo de dado</string>
+    <string name="die_preset_yes_no">Sí / No</string>
+    <string name="die_preset_yes_no_maybe">Sí / No / Quizás</string>
+    <string name="die_preset_classic_d6">Dado 1–6</string>
+    <string name="die_builtin_section">Dados integrados</string>
+    <string name="die_custom_section">Dados personalizados</string>
+    <string name="die_new_custom">Nuevo dado personalizado</string>
+    <string name="die_edit_label">Editar</string>
+    <string name="die_delete_label">Eliminar</string>
+    <string name="die_name_hint">Nombre del dado</string>
+    <string name="die_option_hint">Opción %1$d</string>
+    <string name="die_add_option">Agregar opción</string>
+    <string name="die_remove_option">Quitar opción</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">Guardar</string>
 </resources>

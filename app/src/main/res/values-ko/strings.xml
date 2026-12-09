@@ -49,4 +49,20 @@
     <string name="add_widget_label">홈 화면 위젯 추가</string>
     <string name="add_widget_unsupported">홈 화면을 길게 누른 뒤 위젯 메뉴에서 추가해 주세요.</string>
     <string name="qs_tile_subtitle_idle">탭하여 결정</string>
+    <string name="maybe_value">아마도</string>
+    <string name="die_mode_label">주사위 모드</string>
+    <string name="die_preset_yes_no">예 / 아니요</string>
+    <string name="die_preset_yes_no_maybe">예 / 아니요 / 아마도</string>
+    <string name="die_preset_classic_d6">1–6 주사위</string>
+    <string name="die_builtin_section">기본 주사위</string>
+    <string name="die_custom_section">맞춤 주사위</string>
+    <string name="die_new_custom">새 맞춤 주사위</string>
+    <string name="die_edit_label">편집</string>
+    <string name="die_delete_label">삭제</string>
+    <string name="die_name_hint">주사위 이름</string>
+    <string name="die_option_hint">옵션 %1$d</string>
+    <string name="die_add_option">옵션 추가</string>
+    <string name="die_remove_option">옵션 삭제</string>
+    <string name="die_weight_format">%1$d×</string>
+    <string name="die_save_label">저장</string>
 </resources>
