@@ -6,7 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const res = path.resolve(root, '../../../app/src/main/res');
 const input = JSON.parse(await readFile(path.join(root, 'i18n.json'), 'utf8'));
 const expected = ['en-US', 'es-ES', 'fr-FR', 'ar', 'es-419', 'de-DE', 'hi-IN', 'id', 'it-IT',
-  'ja-JP', 'ko-KR', 'pl-PL', 'pt-PT', 'ru-RU', 'th', 'tr-TR', 'vi', 'zh-CN'];
+  'ja-JP', 'ko-KR', 'pl-PL', 'pt-BR', 'ru-RU', 'th', 'tr-TR', 'vi', 'zh-CN'];
 if (JSON.stringify(input.map(item => item.locale)) !== JSON.stringify(expected)) throw Error('Locale inventory mismatch');
 function decode(text) {
   return text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')

@@ -2,6 +2,8 @@
 
 Escribe una pregunta opcional —o déjala en blanco— y pulsa ¡Decidir! para obtener un sí o un no al azar con físicas 3D fluidas. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.
 
+Elige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. Revisa tus tiradas, guarda favoritas y comparte tarjetas. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.
+
 Ten tu respuesta a mano mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, pulsa Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps, y usa Nueva respuesta sin volver a pantalla completa.
 
 Sigue automáticamente el tema claro u oscuro de tu dispositivo y ofrece 18 idiomas en la app. Tu pregunta y respuesta se conservan al girar la pantalla o cambiar de idioma o tema.

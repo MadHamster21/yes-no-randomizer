@@ -2,6 +2,8 @@ Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne
 
 Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wylosować wynik z płynną fizyką 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.
 
+Wybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. Przeglądaj historię, zapisuj ulubione i udostępniaj karty wyników. W ustawieniach włącz potrząsanie i wybierz jego czułość.
+
 Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij Pływająca odpowiedź, aby przypiąć pytanie i wynik w pływającym oknie, i użyj Nowa odpowiedź bez powrotu do pełnego ekranu.
 
 Aplikacja dopasowuje się do jasnego i ciemnego motywu systemu i obsługuje 18 języków. Pytanie i odpowiedź pozostają zachowane po obróceniu ekranu oraz zmianie języka lub motywu.

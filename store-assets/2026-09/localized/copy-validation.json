@@ -6,11 +6,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 79,
+      "characters": 74,
       "limit": 80
     },
     "full-description": {
-      "characters": 1394,
+      "characters": 1741,
       "limit": 4000
     }
   },
@@ -21,11 +21,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 78,
+      "characters": 75,
       "limit": 80
     },
     "full-description": {
-      "characters": 1304,
+      "characters": 1627,
       "limit": 4000
     }
   },
@@ -36,11 +36,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 78,
+      "characters": 67,
       "limit": 80
     },
     "full-description": {
-      "characters": 1395,
+      "characters": 1750,
       "limit": 4000
     }
   },
@@ -51,11 +51,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 77,
+      "characters": 74,
       "limit": 80
     },
     "full-description": {
-      "characters": 1057,
+      "characters": 1374,
       "limit": 4000
     }
   },
@@ -66,11 +66,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 78,
+      "characters": 75,
       "limit": 80
     },
     "full-description": {
-      "characters": 1312,
+      "characters": 1647,
       "limit": 4000
     }
   },
@@ -81,11 +81,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 79,
+      "characters": 75,
       "limit": 80
     },
     "full-description": {
-      "characters": 1310,
+      "characters": 1733,
       "limit": 4000
     }
   },
@@ -96,11 +96,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 71,
+      "characters": 56,
       "limit": 80
     },
     "full-description": {
-      "characters": 1116,
+      "characters": 1430,
       "limit": 4000
     }
   },
@@ -111,11 +111,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 75,
+      "characters": 64,
       "limit": 80
     },
     "full-description": {
-      "characters": 1307,
+      "characters": 1645,
       "limit": 4000
     }
   },
@@ -126,11 +126,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 74,
+      "characters": 69,
       "limit": 80
     },
     "full-description": {
-      "characters": 1286,
+      "characters": 1626,
       "limit": 4000
     }
   },
@@ -145,7 +145,7 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 530,
+      "characters": 707,
       "limit": 4000
     }
   },
@@ -156,11 +156,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 47,
+      "characters": 37,
       "limit": 80
     },
     "full-description": {
-      "characters": 662,
+      "characters": 844,
       "limit": 4000
     }
   },
@@ -171,26 +171,26 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 72,
+      "characters": 61,
       "limit": 80
     },
     "full-description": {
-      "characters": 1267,
+      "characters": 1603,
       "limit": 4000
     }
   },
   {
-    "locale": "pt-PT",
+    "locale": "pt-BR",
     "title": {
-      "characters": 29,
+      "characters": 25,
       "limit": 30
     },
     "short-description": {
-      "characters": 74,
+      "characters": 77,
       "limit": 80
     },
     "full-description": {
-      "characters": 1250,
+      "characters": 1466,
       "limit": 4000
     }
   },
@@ -201,11 +201,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 75,
+      "characters": 63,
       "limit": 80
     },
     "full-description": {
-      "characters": 1326,
+      "characters": 1694,
       "limit": 4000
     }
   },
@@ -216,11 +216,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 79,
+      "characters": 67,
       "limit": 80
     },
     "full-description": {
-      "characters": 1005,
+      "characters": 1270,
       "limit": 4000
     }
   },
@@ -231,11 +231,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 74,
+      "characters": 66,
       "limit": 80
     },
     "full-description": {
-      "characters": 1257,
+      "characters": 1618,
       "limit": 4000
     }
   },
@@ -246,11 +246,11 @@
       "limit": 30
     },
     "short-description": {
-      "characters": 75,
+      "characters": 69,
       "limit": 80
     },
     "full-description": {
-      "characters": 1241,
+      "characters": 1563,
       "limit": 4000
     }
   },
@@ -265,7 +265,7 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 454,
+      "characters": 566,
       "limit": 4000
     }
   }

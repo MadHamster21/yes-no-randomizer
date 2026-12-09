@@ -48,8 +48,9 @@ try {
   await send('Runtime.enable');
   const results = [];
   for (const item of checkOnly ? [] : locales) {
-    const cards = tablet ? ['tablet-01', 'tablet-02', 'tablet-03', 'tablet-04']
-      : screenshotsOnly ? ['01', '02', '03', '04'] : ['feature', '01', '02', '03', '04'];
+    const numbers = item.headlines.map((_, index) => String(index + 1).padStart(2, '0'));
+    const cards = tablet ? numbers.map(number => `tablet-${number}`)
+      : screenshotsOnly ? numbers : ['feature', ...numbers];
     for (const card of cards) {
       const [width, height] = tablet ? [1920, 1080] : card === 'feature' ? [1024, 500] : [1080, 1920];
       await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
@@ -85,8 +86,8 @@ try {
       }
       results.push(check.result.value);
     }
-    const rendered = tablet ? 'four landscape tablet screenshots'
-      : screenshotsOnly ? 'four phone screenshots' : 'feature graphic and four phone screenshots';
+    const rendered = tablet ? `${numbers.length} landscape tablet screenshots`
+      : `${screenshotsOnly ? '' : 'feature graphic and '}${numbers.length} phone screenshots`;
     console.log(`Rendered ${item.locale}: ${rendered}; text fits.`);
   }
   if (!checkOnly) {
@@ -101,7 +102,17 @@ try {
       await writeFile(path.join(root, reportName), JSON.stringify(results, null, 2) + '\n');
     }
   }
-  if (!selected.length || checkOnly) {
+  const haveUploadKit = !selected.length && (await Promise.all(catalog.map(async item => {
+    const last = String(item.headlines.length).padStart(2, '0');
+    const files = [
+      `locales/${item.locale}/phone/${last}-${item.locale}-phone-1080x1920.png`,
+      `locales/${item.locale}/tablet-10-landscape/${last}-${item.locale}-tablet-10in-landscape-1920x1080.png`,
+      `bundles/${item.locale}.zip`
+    ];
+    return Promise.all(files.map(file => access(path.join(workspace, file))))
+      .then(() => true, () => false);
+  }))).every(Boolean);
+  if (checkOnly || haveUploadKit) {
     const gallery = pathToFileURL(path.join(workspace, 'index.html'));
     if (selected.length) gallery.hash = selected[0];
     await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
@@ -133,7 +144,7 @@ try {
       await send('Runtime.evaluate', {expression: `window.showLocale(${JSON.stringify(item.locale)})`});
       const result = await waitGallery();
       const expectedCount = workspaceLocales.length;
-      if (result.images !== 9 || result.locales !== expectedCount) throw Error('Incomplete gallery: ' + item.locale);
+      if (result.images !== 1 + 2 * item.headlines.length || result.locales !== expectedCount) throw Error('Incomplete gallery: ' + item.locale);
       const copy = await evaluate(`(async () => {
         const originalWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
         let copiedText;

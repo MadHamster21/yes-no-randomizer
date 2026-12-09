@@ -2,6 +2,8 @@ Pizza tonight? One more episode? Take a walk? Break everyday indecision with a c
 
 Type an optional question—or leave it blank—and tap Decide! for a fair, random Yes or No with smooth 3D dice physics. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.
 
+Choose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Review recent rolls, pin favorites, and share a result card. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.
+
 Keep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to pin your question and answer in a floating window over other apps. Tap the window to use New Answer and roll again without returning to full screen.
 
 Follows your device's light and dark theme automatically and supports 18 languages inside the app. Your question and answer stay preserved across screen rotation, theme changes, and language switches.

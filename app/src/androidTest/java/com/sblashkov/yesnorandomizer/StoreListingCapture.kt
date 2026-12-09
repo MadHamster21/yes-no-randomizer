@@ -5,29 +5,41 @@ import android.app.LocaleManager
 import android.app.UiAutomation
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Rect
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Base64
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.ViewFlipper
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
+import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.json.JSONArray
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -35,8 +47,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import kotlin.math.roundToInt
 
-/** Opt-in store artwork capture. Uses real UI interactions and random rolls. */
+/** Opt-in store artwork capture of the rendered app and actual picture-in-picture window. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = 33)
 class StoreListingCapture {
@@ -68,7 +81,14 @@ class StoreListingCapture {
 
     val originalNight = shell("cmd uimode night").trim().substringAfterLast(' ')
     val tablet = args.getString("storeTablet") == "true"
+    val extras = args.getString("storeExtras") == "true"
     val output = File(context.getExternalFilesDir(null), "store-localized").apply { mkdirs() }
+    val decisions = QuickDecisionStore(context)
+    val sampleOptions = listOf("🍕" to 1, "🍜" to 1, "🌮" to 1)
+
+    fun SemanticsNodeInteraction.activate() = performSemanticsAction(SemanticsActions.OnClick) {
+      check(it())
+    }
 
     fun setTheme(dark: Boolean) {
       shell("cmd uimode night ${if (dark) "yes" else "no"}")
@@ -79,23 +99,19 @@ class StoreListingCapture {
       compose.waitForIdle()
     }
 
-    fun rollUntil(yes: Boolean) {
-      repeat(40) {
-        compose.onNodeWithTag("decide-button").performScrollTo().performClick()
-        compose.waitForIdle()
+    fun showResult(yes: Boolean) {
+      compose.runOnIdle { decisions.rollActivePreset { bound -> if (yes) 0 else bound - 1 } }
+      compose.waitUntil(5_000) {
         val answer = compose.onNodeWithTag("answer-dice").fetchSemanticsNode()
           .config[SemanticsProperties.StateDescription]
-        if (answer == compose.activity.getString(if (yes) R.string.yes_value else R.string.no_value)) {
-          // TextureView draws on its own thread, independently of Compose's clock.
-          SystemClock.sleep(700)
-          return
-        }
+        answer == compose.activity.getString(if (yes) R.string.yes_value else R.string.no_value)
       }
-      error("Did not encounter the requested random outcome")
     }
 
-    fun save(file: File, floating: Boolean = false) {
-      SystemClock.sleep(500)
+    fun save(file: File, floating: Boolean = false, dialogTag: String? = null) {
+      compose.waitForIdle()
+      if (dialogTag != null) compose.onNodeWithTag(dialogTag).assertIsDisplayed()
+      SystemClock.sleep(400)
       val screenshot = checkNotNull(automation.takeScreenshot())
       if (tablet && !floating) {
         check(screenshot.width > screenshot.height) { "Tablet capture must be landscape" }
@@ -121,6 +137,39 @@ class StoreListingCapture {
       screenshot.recycle()
     }
 
+    fun saveWidget(file: File) {
+      compose.runOnIdle {
+        val localized = compose.activity
+        val density = localized.resources.displayMetrics.density
+        val width = (400 * density).roundToInt()
+        val height = (180 * density).roundToInt()
+        val state = decisions.readActiveState().copy(displayedSlot = 0)
+        val widget = DecisionAppWidgetProvider.buildTierViews(
+          localized,
+          0,
+          state,
+          DecisionAppWidgetProvider.SizeTier.WIDE
+        ).apply(localized, FrameLayout(localized))
+        widget.findViewById<ViewFlipper>(R.id.widget_answer_flipper).apply {
+          inAnimation = null
+          outAnimation = null
+          currentView.clearAnimation()
+        }
+        widget.measure(
+          View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+          View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
+        )
+        widget.layout(0, 0, width, height)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        try {
+          widget.draw(Canvas(bitmap))
+          file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } finally {
+          bitmap.recycle()
+        }
+      }
+    }
+
     try {
       if (tablet) {
         automation.setRotation(UiAutomation.ROTATION_FREEZE_0)
@@ -132,11 +181,22 @@ class StoreListingCapture {
         val item = locales.getJSONObject(i)
         val locale = item.getString("locale")
         val folder = File(output, locale).apply { mkdirs() }
+        compose.runOnIdle {
+          decisions.setActiveModeId(MODE_YES_NO)
+          decisions.saveBuiltInWeights(MODE_YES_NO, listOf(1, 1))
+          decisions.resetActiveMode()
+          DecisionHistoryStore(context).clear()
+          if (decisions.readAllPresets()
+              .none { it.options.map { option -> option.label } == sampleOptions.map { it.first } }
+          ) {
+            decisions.saveCustomPreset(null, "", sampleOptions)
+          }
+        }
         setTheme(false)
-        compose.onNodeWithTag("language-picker").performClick()
+        compose.onNodeWithTag("language-picker").activate()
         val label = hasText(item.getString("label"))
         compose.onNodeWithTag("language-list").performScrollToNode(label)
-        compose.onNode(label and hasAnyAncestor(hasTestTag("language-list"))).performClick()
+        compose.onNode(label and hasAnyAncestor(hasTestTag("language-list"))).activate()
         compose.waitUntil(15_000) {
           compose.activity.resolveSavedAppLanguage() == item.getString("appLocale") &&
               compose.activity.resources.configuration.locales[0].language ==
@@ -144,17 +204,43 @@ class StoreListingCapture {
         }
         compose.waitForIdle()
         compose.onNode(hasSetTextAction()).performTextReplacement(item.getString("question"))
-        rollUntil(true)
+        compose.runOnIdle {
+          val window = compose.activity.window
+          WindowCompat.getInsetsController(window, window.decorView)
+            .hide(WindowInsetsCompat.Type.ime())
+        }
+        compose.waitUntil(5_000) {
+          ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) != true
+        }
+        showResult(true)
         save(File(folder, "light.png"))
-        compose.onNodeWithTag("language-picker").performClick()
-        compose.onNodeWithTag("language-list")
-          .performScrollToNode(hasText("English (US)", substring = true))
-        save(File(folder, "languages.png"))
-        pressBack()
+        saveWidget(File(folder, "widget.png"))
+        compose.onNodeWithTag("language-picker").activate()
+        save(File(folder, "languages.png"), dialogTag = "language-list")
+        compose.onNode(hasText(compose.activity.getString(android.R.string.cancel))).activate()
+        compose.onNodeWithTag("die-mode-button").activate()
+        save(File(folder, "modes.png"), dialogTag = "die-mode-dialog")
+        compose.onNodeWithTag("die-mode-close").activate()
+        compose.onNodeWithTag("decision-history").performScrollTo().activate()
+        save(File(folder, "history.png"), dialogTag = "decision-history-dialog")
+        compose.onNodeWithTag("history-close").activate()
+        if (extras) {
+          instrumentation.sendStatus(
+            0,
+            Bundle().apply { putString("stream", "Captured extras $locale\n") })
+          continue
+        }
         setTheme(true)
-        rollUntil(false)
+        showResult(false)
         save(File(folder, "dark.png"))
-        compose.onNodeWithTag("pin-answer").performClick()
+        compose.onNodeWithTag("settings-button").activate()
+        compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().activate()
+        compose.onNodeWithTag("shake-sensitivity-medium").performScrollTo()
+        save(File(folder, "shake.png"), dialogTag = "settings-dialog")
+        compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().activate()
+        compose.onNodeWithTag("settings-close").activate()
+        compose.onNodeWithTag("pin-answer").performScrollTo().activate()
         SystemClock.sleep(3_500)
         instrumentation.runOnMainSync { assertTrue(compose.activity.isInPictureInPictureMode) }
         // The system transition runs in real time; Compose's test clock must
@@ -185,6 +271,8 @@ class StoreListingCapture {
       // Close before restoring locale/theme so cleanup cannot recreate the
       // Activity while Compose's test rule is disposing its owner.
       compose.activityRule.scenario.close()
+      context.getSharedPreferences(APP_PREFS_NAME, android.content.Context.MODE_PRIVATE)
+        .writeShakeEnabled(false)
       shell("cmd uimode night $originalNight")
       instrumentation.runOnMainSync { localeManager.applicationLocales = originalLocales }
       automation.serviceInfo = originalServiceInfo

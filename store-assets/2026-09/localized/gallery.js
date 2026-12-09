@@ -12,6 +12,7 @@ const filePath = relative => {
 const select = document.getElementById('locale');
 select.innerHTML = window.storeLocales.map(item => `<option value="${item.locale}">${esc(item.nativeName)} · ${item.locale}</option>`).join('');
 document.getElementById('all-bundles').href = url('all-locales.zip');
+document.getElementById('release-notes').href = url('release-notes-3.8.xml');
 if (window.storeStandalone) {
   document.getElementById('all-bundles').hidden = true;
   document.getElementById('bundle').hidden = true;
@@ -79,7 +80,7 @@ if (params.has('review')) {
   document.getElementById('listing').innerHTML = window.storeLocales.slice(start, start + 6).map(item => {
     const base = `locales/${item.locale}`;
     const tablet = params.has('tablet');
-    return `<div class="review-row"><div><h2>${item.locale} · ${esc(item.nativeName)}</h2><img src="${url(`${base}/${featureFile(item.locale)}`)}" alt=""></div>${[1, 2, 3, 4].map(i => `<img src="${url(`${base}/${tablet ? 'tablet-10-landscape/' + tabletFile(item.locale, i) : 'phone/' + phoneFile(item.locale, i)}`)}" alt="">`).join('')}</div>`;
+    return `<div class="review-row"><div><h2>${item.locale} · ${esc(item.nativeName)}</h2><img src="${url(`${base}/${featureFile(item.locale)}`)}" alt=""></div>${item.headlines.map((_, i) => `<img src="${url(`${base}/${tablet ? 'tablet-10-landscape/' + tabletFile(item.locale, i + 1) : 'phone/' + phoneFile(item.locale, i + 1)}`)}" alt="">`).join('')}</div>`;
   }).join('');
 }
 window.galleryReady = async () => {

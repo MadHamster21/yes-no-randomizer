@@ -7,8 +7,10 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(root, '../../..');
 const serial = process.env.ANDROID_SERIAL || 'emulator-5554';
 const adb = process.env.ADB || 'C:/Users/sblas/AppData/Local/Android/Sdk/platform-tools/adb.exe';
+const appId = process.env.STORE_APP_ID || 'com.sblashkov.yesnorandomizer';
 const tablet = process.argv.includes('--tablet');
-const selected = process.argv.slice(2).filter(arg => arg !== '--tablet');
+const extras = process.argv.includes('--extras');
+const selected = process.argv.slice(2).filter(arg => !['--tablet', '--extras'].includes(arg));
 const rawFolder = tablet ? 'raw-tablet' : 'raw';
 const locales = JSON.parse(await readFile(path.join(root, 'i18n.json'), 'utf8'))
   .filter(item => !selected.length || selected.includes(item.locale));
@@ -32,6 +34,7 @@ for (const field of ['accelerometer_rotation', 'user_rotation']) {
   original[field] = (await run(['shell', 'settings', 'get', 'system', field])).trim();
 }
 await mkdir(path.join(root, rawFolder), {recursive: true});
+const failed = [];
 try {
   await run(['install', '-r', 'app/build/outputs/apk/debug/app-debug.apk']);
   await run(['install', '-r', 'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk']);
@@ -40,19 +43,37 @@ try {
   await run(['shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0']);
   await run(['shell', 'settings', 'put', 'system', 'user_rotation', '0']);
   await run(['shell', 'wm', 'user-rotation', 'lock', '0']);
-  for (const item of locales) {
+  const batchSize = extras ? 6 : 1;
+  for (let i = 0; i < locales.length; i += batchSize) {
     // Isolate each ActivityScenario so the previous PiP task cannot retain
     // another locale's configuration. Pull each successful locale immediately.
-    const {locale, appLocale, label, question} = item;
-    const input = Buffer.from(JSON.stringify([{locale, appLocale, label, question}])).toString('base64');
-    const result = await run(['shell', 'am', 'instrument', '-w', '-r', '-e', 'storeLocales', input,
-      '-e', 'storeTablet', String(tablet),
+    const batch = locales.slice(i, i + batchSize).map(({locale, appLocale, label, question}) =>
+      ({locale, appLocale, label, question}));
+    const name = batch[0].locale;
+    const input = Buffer.from(JSON.stringify(batch)).toString('base64');
+    const command = ['shell', 'am', 'instrument', '-w', '-r', '-e', 'storeLocales', input,
+      '-e', 'storeTablet', String(tablet), '-e', 'storeExtras', String(extras),
       '-e', 'class', 'com.sblashkov.yesnorandomizer.StoreListingCapture',
-      'com.sblashkov.yesnorandomizer.test/androidx.test.runner.AndroidJUnitRunner'], true);
-    await writeFile(path.join(repo, `build/localized-capture-${tablet ? 'tablet-' : ''}${locale}.txt`), result);
-    if (!result.includes('OK (1 test)')) throw Error(`Capture instrumentation failed: ${locale}`);
-    await run(['pull', '/sdcard/Android/data/com.sblashkov.yesnorandomizer/files/store-localized/' + item.locale,
-      path.join(root, rawFolder)]);
+      `${appId}.test/androidx.test.runner.AndroidJUnitRunner`];
+    let result = await run(command, true);
+    if (!result.includes('OK (1 test)')) {
+      console.log(`Retrying capture for ${batch.map(item => item.locale).join(', ')}.`);
+      result = await run(command, true);
+    }
+    await writeFile(path.join(repo, `build/localized-capture-${tablet ? 'tablet-' : ''}${extras ? 'extras-' : ''}${name}.txt`), result);
+    if (!result.includes('OK (1 test)')) {
+      failed.push(...batch.map(item => item.locale));
+      continue;
+    }
+    for (const {locale} of batch) {
+      // Pull only this run's inputs, keeping captures from other form factors and sessions intact.
+      const source = `/sdcard/Android/data/${appId}/files/store-localized/${locale}`;
+      const destination = path.join(root, rawFolder, locale);
+      await mkdir(destination, {recursive: true});
+      const images = ['light', 'widget', 'languages', 'modes', 'history'];
+      if (!extras) images.push('dark', 'floating', 'shake');
+      for (const image of images) await run(['pull', `${source}/${image}.png`, destination]);
+    }
   }
 } finally {
   for (const field of ['size', 'density']) await run(['shell', 'wm', field, original[field]]);
@@ -62,4 +83,5 @@ try {
   }
   await run(['shell', 'wm', 'user-rotation', ...original.windowRotation]);
 }
+if (failed.length) throw Error(`Capture instrumentation failed: ${failed.join(', ')}`);
 console.log(`Captured ${locales.length} locales on ${serial}; display settings restored.`);

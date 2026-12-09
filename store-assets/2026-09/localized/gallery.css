@@ -26,7 +26,7 @@ textarea.full { min-height: 330px }
 .feature { max-width: 850px }
 .path { overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: 13px }
 #status { min-height: 26px; color: #174eac }
-.review-row { display: grid; grid-template-columns: 430px repeat(4, 1fr); gap: 12px; padding: 12px; margin-bottom: 12px; background: white }
+.review-row { display: grid; grid-template-columns: 300px repeat(6, 1fr); gap: 12px; padding: 12px; margin-bottom: 12px; background: white }
 .review-row img { width: 100%; height: auto }
 [hidden] { display: none !important }
 @media (max-width: 800px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } nav { position: static } }
