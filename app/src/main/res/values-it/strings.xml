@@ -69,7 +69,8 @@
     <string name="history_recent">Recenti</string>
     <string name="history_favorites">Preferiti</string>
     <string name="history_empty">I lanci completati appariranno qui.</string>
-    <string name="history_empty_favorites">Tocca il cuore di un lancio per conservarlo qui.</string>
+    <string name="history_empty_favorites">Apri il menu di un lancio e scegli Aggiungi ai preferiti.</string>
+    <string name="history_entry_actions">Azioni del lancio</string>
     <string name="history_stats">Statistiche</string>
     <string name="history_stats_summary">%1$s · Lanci casuali: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

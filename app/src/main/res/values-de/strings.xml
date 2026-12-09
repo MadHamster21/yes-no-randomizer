@@ -69,7 +69,8 @@
     <string name="history_recent">Zuletzt</string>
     <string name="history_favorites">Favoriten</string>
     <string name="history_empty">Deine abgeschlossenen Würfe erscheinen hier.</string>
-    <string name="history_empty_favorites">Tippe beim Wurf auf das Herz, um ihn hier zu behalten.</string>
+    <string name="history_empty_favorites">Öffne das Menü eines Wurfs und wähle Zu Favoriten hinzufügen.</string>
+    <string name="history_entry_actions">Aktionen für diesen Wurf</string>
     <string name="history_stats">Wurfstatistik</string>
     <string name="history_stats_summary">%1$s · Zufallswürfe: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

@@ -69,7 +69,8 @@
     <string name="history_recent">Ostatnie</string>
     <string name="history_favorites">Ulubione</string>
     <string name="history_empty">Tutaj pojawią się zakończone rzuty.</string>
-    <string name="history_empty_favorites">Dotknij serca przy rzucie, aby go tutaj zachować.</string>
+    <string name="history_empty_favorites">Otwórz menu rzutu i wybierz Dodaj do ulubionych.</string>
+    <string name="history_entry_actions">Opcje rzutu</string>
     <string name="history_stats">Statystyki rzutów</string>
     <string name="history_stats_summary">%1$s · Rzuty losowe: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

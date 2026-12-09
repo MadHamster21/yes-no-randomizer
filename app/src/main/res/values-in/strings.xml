@@ -69,7 +69,8 @@
     <string name="history_recent">Terbaru</string>
     <string name="history_favorites">Favorit</string>
     <string name="history_empty">Lemparan yang selesai akan muncul di sini.</string>
-    <string name="history_empty_favorites">Ketuk ikon hati pada lemparan untuk menyimpannya di sini.</string>
+    <string name="history_empty_favorites">Buka menu lemparan dan pilih Tambah ke favorit.</string>
+    <string name="history_entry_actions">Tindakan untuk lemparan</string>
     <string name="history_stats">Statistik lemparan</string>
     <string name="history_stats_summary">%1$s · Lemparan acak: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

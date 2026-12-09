@@ -1,10 +1,13 @@
 package com.sblashkov.yesnorandomizer
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -12,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
@@ -22,6 +26,9 @@ import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.history.displayLabel
 import com.sblashkov.yesnorandomizer.translation.QuestionSnapshot
+import com.sblashkov.yesnorandomizer.ui.ROLL_SPEED_PREF_KEY
+import com.sblashkov.yesnorandomizer.ui.RollSpeed
+import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.Assert.assertEquals
@@ -41,7 +48,8 @@ class DecisionHistoryUiTest {
 
   private fun openHistory() {
     compose.onNodeWithTag("decision-history").performScrollTo().performClick()
-    compose.onNodeWithTag("decision-history-dialog").assertIsDisplayed()
+    compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()
+    compose.onNodeWithTag("decide-button").assertDoesNotExist()
   }
 
   @Test
@@ -74,13 +82,17 @@ class DecisionHistoryUiTest {
 
     openHistory()
     compose.onNodeWithText(question).assertIsDisplayed()
+    compose.onNodeWithTag("history-entry-menu").performClick()
+    compose.onNodeWithText(compose.activity.getString(R.string.history_share)).assertIsDisplayed()
     compose.onNodeWithTag("history-favorite-action").performClick()
     compose.onNodeWithTag("history-favorites-tab").performClick()
     compose.onNodeWithText(question).assertIsDisplayed()
     assertEquals(listOf(first), history.read().favorites)
     compose.activityRule.scenario.recreate()
-    compose.onNodeWithTag("history-favorites-tab").performClick()
+    compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()
+    compose.onNodeWithTag("history-favorites-tab").assertIsSelected()
     compose.onNodeWithText(question).assertIsDisplayed()
+    compose.onNodeWithTag("history-entry-menu").performClick()
     compose.onNodeWithTag("history-reroll-action").performClick()
     compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }
@@ -98,6 +110,29 @@ class DecisionHistoryUiTest {
     compose.onNodeWithTag("history-clear").assertDoesNotExist()
     assertEquals(2, decisions.readActiveState().rollCount)
     assertEquals(question, decisions.readSharedQuestion())
+  }
+
+  @Test
+  fun historyShowsARollThatFinishesWhileTheScreenIsOpen() {
+    val prefs = compose.activity.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE)
+    val previousSpeed = prefs.getString(ROLL_SPEED_PREF_KEY, null)
+    try {
+      prefs.writeRollSpeed(RollSpeed.CLASSIC)
+      compose.activityRule.scenario.recreate()
+      val decide = compose.onNodeWithTag("decide-button").performScrollTo()
+      compose.mainClock.autoAdvance = false
+      decide.performClick()
+      compose.mainClock.advanceTimeBy(100)
+      compose.onNodeWithTag("decision-history").performSemanticsAction(SemanticsActions.OnClick)
+      compose.mainClock.advanceTimeBy(100)
+      compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()
+      compose.onAllNodesWithTag("history-entry").assertCountEquals(0)
+      compose.mainClock.advanceTimeBy(4000)
+      compose.onAllNodesWithTag("history-entry").assertCountEquals(1)
+    } finally {
+      compose.mainClock.autoAdvance = true
+      prefs.edit().putString(ROLL_SPEED_PREF_KEY, previousSpeed).apply()
+    }
   }
 
   @Test
@@ -158,6 +193,7 @@ class DecisionHistoryUiTest {
     openHistory()
     compose.onNodeWithText("Weekend 🗓", substring = true).assertIsDisplayed()
     compose.onNodeWithText("Park").assertIsDisplayed()
+    compose.onNodeWithTag("history-entry-menu").performClick()
     compose.onNodeWithTag("history-reroll-action").performClick()
     compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }

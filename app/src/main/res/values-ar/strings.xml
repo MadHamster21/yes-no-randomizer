@@ -69,7 +69,8 @@
     <string name="history_recent">الأخيرة</string>
     <string name="history_favorites">المفضلة</string>
     <string name="history_empty">ستظهر رمياتك المكتملة هنا.</string>
-    <string name="history_empty_favorites">اضغط على القلب بجانب الرمية للاحتفاظ بها هنا.</string>
+    <string name="history_empty_favorites">افتح قائمة الرمية واختر إضافة إلى المفضلة.</string>
+    <string name="history_entry_actions">إجراءات الرمية</string>
     <string name="history_stats">إحصاءات الرمي</string>
     <string name="history_stats_summary">%1$s · الرميات العشوائية: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

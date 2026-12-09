@@ -1,28 +1,33 @@
 package com.sblashkov.yesnorandomizer.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,7 +45,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.history.DecisionHistory
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryEntry
@@ -56,12 +60,12 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-internal fun DecisionHistoryDialog(
+internal fun DecisionHistoryScreen(
   history: DecisionHistory,
   activePreset: DiePreset,
   presets: List<DiePreset>,
   canRoll: Boolean,
-  onDismiss: () -> Unit,
+  onBack: () -> Unit,
   onFavorite: (String) -> Unit,
   onReroll: (DecisionHistoryEntry) -> Unit,
   onShare: (DecisionHistoryEntry) -> Unit,
@@ -73,79 +77,71 @@ internal fun DecisionHistoryDialog(
   val entries = if (showFavorites) history.favorites else history.recent
   val favorites = remember(history.favorites) { history.favorites.map { it.id }.toSet() }
   val availableModes = remember(presets) { presets.map { it.id }.toSet() }
+  val recentScroll = rememberLazyListState()
+  val favoritesScroll = rememberLazyListState()
 
-  Dialog(onDismissRequest = onDismiss) {
-    Surface(shape = MaterialTheme.shapes.extraLarge) {
-      Column(Modifier.fillMaxWidth().testTag("decision-history-dialog")) {
-        Row(
-          Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
-          verticalAlignment = Alignment.CenterVertically
+  Subpage(
+    title = stringResource(R.string.history_title),
+    onBack = onBack,
+    backTag = "history-close",
+    modifier = Modifier.testTag("decision-history-screen"),
+    scrollContent = false,
+    actions = {
+      if (history.recent.isNotEmpty() || favorites.isNotEmpty()) {
+        IconButton(
+          onClick = { confirmClear = true },
+          modifier = Modifier.testTag("history-clear")
         ) {
+          Icon(Icons.Default.Delete, stringResource(R.string.history_clear))
+        }
+      }
+    }
+  ) {
+    PrimaryTabRow(selectedTabIndex = if (showFavorites) 1 else 0) {
+      Tab(
+        selected = !showFavorites,
+        onClick = { showFavorites = false },
+        text = { Text(stringResource(R.string.history_recent)) },
+        modifier = Modifier.testTag("history-recent-tab")
+      )
+      Tab(
+        selected = showFavorites,
+        onClick = { showFavorites = true },
+        text = { Text(stringResource(R.string.history_favorites)) },
+        modifier = Modifier.testTag("history-favorites-tab")
+      )
+    }
+    LazyColumn(
+      state = if (showFavorites) favoritesScroll else recentScroll,
+      modifier = Modifier.weight(1f).fillMaxWidth().testTag("history-entries"),
+      verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+      if (!showFavorites && entries.isNotEmpty()) {
+        item(key = "stats") {
+          val stats = remember(history.recent, activePreset) { history.statsFor(activePreset) }
+          RollStatsPanel(activePreset, stats, statsExpanded) { statsExpanded = !statsExpanded }
+        }
+      }
+      if (entries.isEmpty()) {
+        item(key = "empty") {
           Text(
-            stringResource(R.string.history_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.weight(1f)
-          )
-          IconButton(onClick = onDismiss, modifier = Modifier.testTag("history-close")) {
-            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close_label))
-          }
-        }
-        PrimaryTabRow(selectedTabIndex = if (showFavorites) 1 else 0) {
-          Tab(
-            selected = !showFavorites,
-            onClick = { showFavorites = false },
-            text = { Text(stringResource(R.string.history_recent)) },
-            modifier = Modifier.testTag("history-recent-tab")
-          )
-          Tab(
-            selected = showFavorites,
-            onClick = { showFavorites = true },
-            text = { Text(stringResource(R.string.history_favorites)) },
-            modifier = Modifier.testTag("history-favorites-tab")
+            stringResource(
+              if (showFavorites) R.string.history_empty_favorites else R.string.history_empty
+            ),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(vertical = 12.dp)
           )
         }
-        LazyColumn(
-          modifier = Modifier.weight(1f, fill = false).padding(horizontal = 16.dp)
-            .testTag("history-entries"),
-          verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-          if (!showFavorites) {
-            item(key = "stats") {
-              val stats = remember(history.recent, activePreset) { history.statsFor(activePreset) }
-              RollStatsPanel(activePreset, stats, statsExpanded) { statsExpanded = !statsExpanded }
-            }
-          }
-          if (entries.isEmpty()) {
-            item(key = "empty") {
-              Text(
-                stringResource(
-                  if (showFavorites) R.string.history_empty_favorites else R.string.history_empty
-                ),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(vertical = 12.dp)
-              )
-            }
-          }
-          items(entries, key = { it.id }) { entry ->
-            HistoryEntryCard(
-              entry = entry,
-              isFavorite = entry.id in favorites,
-              canRoll = canRoll && entry.modeId in availableModes,
-              onFavorite = { onFavorite(entry.id) },
-              onReroll = { onReroll(entry) },
-              onShare = { onShare(entry) }
-            )
-          }
-        }
-        if (history.recent.isNotEmpty() || favorites.isNotEmpty()) {
-          TextButton(
-            onClick = { confirmClear = true },
-            modifier = Modifier.align(Alignment.End).padding(end = 12.dp)
-              .testTag("history-clear")
-          ) {
-            Text(stringResource(R.string.history_clear))
-          }
-        }
+      }
+      items(entries, key = { it.id }) { entry ->
+        HistoryEntryCard(
+          entry = entry,
+          isFavorite = entry.id in favorites,
+          canRoll = canRoll && entry.modeId in availableModes,
+          onFavorite = { onFavorite(entry.id) },
+          onReroll = { onReroll(entry) },
+          onShare = { onShare(entry) }
+        )
       }
     }
   }
@@ -264,49 +260,94 @@ private fun HistoryEntryCard(
     }
   )
   Card(Modifier.fillMaxWidth().testTag("history-entry")) {
-    Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp)) {
-      Text(
-        stringResource(R.string.history_entry_metadata, title, timestamp, method),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-      )
-      if (entry.question.isNotBlank()) {
-        Text(
-          entry.question,
-          style = MaterialTheme.typography.bodyMedium,
-          maxLines = 3,
-          overflow = TextOverflow.Ellipsis
-        )
-      }
-      Text(
-        entry.outcome.displayLabel(context),
-        style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.primary,
-        maxLines = 3,
-        overflow = TextOverflow.Ellipsis
-      )
-      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        val favoriteState = stringResource(
-          if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
-        )
-        IconButton(
-          onClick = onFavorite,
-          modifier = Modifier.testTag("history-favorite-action")
+    Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 2.dp)) {
+      Column(
+        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+      ) {
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-          Icon(
-            if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-            contentDescription = favoriteState
+          Text(
+            entry.outcome.displayLabel(context),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false)
+          )
+          if (isFavorite) {
+            Icon(
+              Icons.Default.Favorite,
+              contentDescription = stringResource(R.string.history_favorites),
+              modifier = Modifier.size(14.dp),
+              tint = MaterialTheme.colorScheme.primary
+            )
+          }
+        }
+        if (entry.question.isNotBlank()) {
+          Text(
+            entry.question,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
           )
         }
+        Text(
+          stringResource(R.string.history_entry_metadata, title, timestamp, method),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+      }
+      var menuOpen by remember { mutableStateOf(false) }
+      Box {
         IconButton(
-          onClick = onReroll,
-          enabled = canRoll,
-          modifier = Modifier.testTag("history-reroll-action")
+          onClick = { menuOpen = true },
+          modifier = Modifier.testTag("history-entry-menu")
         ) {
-          Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.history_reroll))
+          Icon(Icons.Default.MoreVert, stringResource(R.string.history_entry_actions))
         }
-        IconButton(onClick = onShare, modifier = Modifier.testTag("history-share-action")) {
-          Icon(Icons.Default.Share, contentDescription = stringResource(R.string.history_share))
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.history_reroll)) },
+            onClick = {
+              menuOpen = false
+              onReroll()
+            },
+            leadingIcon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+            enabled = canRoll,
+            modifier = Modifier.testTag("history-reroll-action")
+          )
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.history_share)) },
+            onClick = {
+              menuOpen = false
+              onShare()
+            },
+            leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+            modifier = Modifier.testTag("history-share-action")
+          )
+          DropdownMenuItem(
+            text = {
+              Text(
+                stringResource(
+                  if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
+                )
+              )
+            },
+            onClick = {
+              menuOpen = false
+              onFavorite()
+            },
+            leadingIcon = {
+              Icon(
+                if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                contentDescription = null
+              )
+            },
+            modifier = Modifier.testTag("history-favorite-action")
+          )
         }
       }
     }

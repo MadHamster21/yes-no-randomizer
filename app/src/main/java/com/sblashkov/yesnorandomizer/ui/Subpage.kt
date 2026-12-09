@@ -34,6 +34,7 @@ internal fun Subpage(
   onBack: () -> Unit,
   backTag: String,
   modifier: Modifier = Modifier,
+  scrollContent: Boolean = true,
   actions: @Composable RowScope.() -> Unit = {},
   content: @Composable ColumnScope.() -> Unit
 ) {
@@ -55,8 +56,10 @@ internal fun Subpage(
       Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
       contentAlignment = Alignment.TopCenter
     ) {
+      val scrolling =
+        if (scrollContent) Modifier.verticalScroll(rememberScrollState()) else Modifier
       Column(
-        Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+        Modifier.widthIn(max = 560.dp).fillMaxWidth().then(scrolling)
           .padding(horizontal = 20.dp, vertical = 12.dp),
         content = content
       )

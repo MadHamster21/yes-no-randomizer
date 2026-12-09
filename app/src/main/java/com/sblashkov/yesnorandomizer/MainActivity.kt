@@ -125,7 +125,8 @@ import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.AppNavigation
 import com.sblashkov.yesnorandomizer.ui.DECISION_ROUTE
-import com.sblashkov.yesnorandomizer.ui.DecisionHistoryDialog
+import com.sblashkov.yesnorandomizer.ui.DecisionHistoryScreen
+import com.sblashkov.yesnorandomizer.ui.HISTORY_ROUTE
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.DieModeButton
 import com.sblashkov.yesnorandomizer.ui.DieModePickerDialog
@@ -351,7 +352,8 @@ class MainActivity : ComponentActivity() {
         DecisionAppWidgetProvider.updateAllWidgets(this)
         DecisionTileService.requestTileRefresh(this)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-          onDecisionScreen && !showPictureInPicture && !isEnteringPictureInPicture
+          navController.currentDestination?.route == DECISION_ROUTE &&
+          !showPictureInPicture && !isEnteringPictureInPicture
         ) {
           reviewController?.onRollLanded(this, resolveVersionCode())
         } else {
@@ -387,10 +389,7 @@ class MainActivity : ComponentActivity() {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
-    var showHistory by rememberSaveable { mutableStateOf(false) }
     var showDiePicker by rememberSaveable { mutableStateOf(false) }
-    val shareScope = rememberCoroutineScope()
-    var preparingCard by remember { mutableStateOf(false) }
 
     fun refreshSurfacesForActiveMode(snapDice: Boolean) {
       if (isInPreview) return
@@ -488,7 +487,7 @@ class MainActivity : ComponentActivity() {
       accelerometer = accelerometer,
       lifecycle = lifecycle,
       enabled = onDecisionScreen && appSettings.shakeEnabled && dieWindowFocused && !keyboardOpen &&
-          !showPictureInPicture && !isEnteringPictureInPicture && !showHistory,
+          !showPictureInPicture && !isEnteringPictureInPicture,
       sensitivity = appSettings.shakeSensitivity
     ) {
       if (onDecisionScreen && hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture && !diceState.isRolling) {
@@ -600,72 +599,6 @@ class MainActivity : ComponentActivity() {
     }
     CompositionLocalProvider(LocalHapticFeedback provides effectiveHaptics) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
-        if (onDecisionScreen && showHistory && decisionStore != null) {
-          val historyStore = remember { DecisionHistoryStore(this@MainActivity) }
-          var history by remember(resumeSyncSequence) { mutableStateOf(historyStore.read()) }
-          DecisionHistoryDialog(
-            history = history,
-            activePreset = activePreset,
-            presets = allPresets,
-            canRoll = !diceState.isRolling,
-            onDismiss = { showHistory = false },
-            onFavorite = { id ->
-              val updated = historyStore.toggleFavorite(id)
-              if (updated == history && history.favorites.size >= FAVORITE_ROLL_LIMIT) {
-                Toast.makeText(
-                  this@MainActivity,
-                  getString(R.string.history_favorite_limit, FAVORITE_ROLL_LIMIT),
-                  Toast.LENGTH_SHORT
-                ).show()
-              }
-              history = updated
-            },
-            onReroll = { entry ->
-              val preset = allPresets.firstOrNull { it.id == entry.modeId }
-              if (preset != null && !diceState.isRolling) {
-                showHistory = false
-                focusManager.clearFocus()
-                questionModel?.edit(entry.question)
-                if (preset.id != activePreset.id) {
-                  decisionStore.setActiveModeId(preset.id)
-                  refreshSurfacesForActiveMode(snapDice = true)
-                }
-                rollDie(preset)
-              }
-            },
-            onShare = { entry ->
-              if (!preparingCard) {
-                preparingCard = true
-                shareScope.launch {
-                  try {
-                    val send = withContext(Dispatchers.IO) {
-                      ResultCard.createShareIntent(this@MainActivity, entry)
-                    }
-                    startActivity(Intent.createChooser(send, getString(R.string.history_share)))
-                  } catch (_: IOException) {
-                    Toast.makeText(
-                      this@MainActivity,
-                      R.string.history_share_failed,
-                      Toast.LENGTH_SHORT
-                    ).show()
-                  } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(
-                      this@MainActivity,
-                      R.string.history_share_failed,
-                      Toast.LENGTH_SHORT
-                    ).show()
-                  } finally {
-                    preparingCard = false
-                  }
-                }
-              }
-            },
-            onClear = {
-              historyStore.clear()
-              history = historyStore.read()
-            }
-          )
-        }
         val decisionContent: @Composable () -> Unit = {
           Column(
             modifier = Modifier
@@ -786,7 +719,7 @@ class MainActivity : ComponentActivity() {
                     onClick = {
                       focusManager.clearFocus()
                       keyboardController?.hide()
-                      showHistory = true
+                      navController.navigate(HISTORY_ROUTE) { launchSingleTop = true }
                     },
                     modifier = Modifier.testTag("decision-history")
                   ) {
@@ -867,6 +800,76 @@ class MainActivity : ComponentActivity() {
                       resumeSyncSequence++
                     }
                   )
+                }
+              )
+            },
+            history = {
+              val shareScope = rememberCoroutineScope()
+              var preparingCard by remember { mutableStateOf(false) }
+              val historyStore = remember { DecisionHistoryStore(this@MainActivity) }
+              var history by remember(resumeSyncSequence, tallyState.revision) {
+                mutableStateOf(historyStore.read())
+              }
+              DecisionHistoryScreen(
+                history = history,
+                activePreset = activePreset,
+                presets = allPresets,
+                canRoll = !diceState.isRolling,
+                onBack = { navController.popBackStack() },
+                onFavorite = { id ->
+                  val updated = historyStore.toggleFavorite(id)
+                  if (updated == history && history.favorites.size >= FAVORITE_ROLL_LIMIT) {
+                    Toast.makeText(
+                      this@MainActivity,
+                      getString(R.string.history_favorite_limit, FAVORITE_ROLL_LIMIT),
+                      Toast.LENGTH_SHORT
+                    ).show()
+                  }
+                  history = updated
+                },
+                onReroll = { entry ->
+                  val preset = allPresets.firstOrNull { it.id == entry.modeId }
+                  if (preset != null && !diceState.isRolling) {
+                    navController.popBackStack()
+                    focusManager.clearFocus()
+                    questionModel?.edit(entry.question)
+                    if (preset.id != activePreset.id) {
+                      decisionStore?.setActiveModeId(preset.id)
+                      refreshSurfacesForActiveMode(snapDice = true)
+                    }
+                    rollDie(preset)
+                  }
+                },
+                onShare = { entry ->
+                  if (!preparingCard) {
+                    preparingCard = true
+                    shareScope.launch {
+                      try {
+                        val send = withContext(Dispatchers.IO) {
+                          ResultCard.createShareIntent(this@MainActivity, entry)
+                        }
+                        startActivity(Intent.createChooser(send, getString(R.string.history_share)))
+                      } catch (_: IOException) {
+                        Toast.makeText(
+                          this@MainActivity,
+                          R.string.history_share_failed,
+                          Toast.LENGTH_SHORT
+                        ).show()
+                      } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(
+                          this@MainActivity,
+                          R.string.history_share_failed,
+                          Toast.LENGTH_SHORT
+                        ).show()
+                      } finally {
+                        preparingCard = false
+                      }
+                    }
+                  }
+                },
+                onClear = {
+                  historyStore.clear()
+                  history = historyStore.read()
                 }
               )
             },

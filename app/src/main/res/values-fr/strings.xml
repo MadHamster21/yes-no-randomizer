@@ -69,7 +69,8 @@
     <string name="history_recent">Récents</string>
     <string name="history_favorites">Favoris</string>
     <string name="history_empty">Tes lancers terminés apparaîtront ici.</string>
-    <string name="history_empty_favorites">Appuie sur le cœur d’un lancer pour le garder ici.</string>
+    <string name="history_empty_favorites">Ouvre le menu d’un lancer et choisis Ajouter aux favoris.</string>
+    <string name="history_entry_actions">Actions du lancer</string>
     <string name="history_stats">Statistiques</string>
     <string name="history_stats_summary">%1$s · Lancers aléatoires : %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

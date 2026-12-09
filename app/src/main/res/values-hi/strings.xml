@@ -69,7 +69,8 @@
     <string name="history_recent">हाल के</string>
     <string name="history_favorites">पसंदीदा</string>
     <string name="history_empty">आपके पूरे हुए रोल यहाँ दिखेंगे।</string>
-    <string name="history_empty_favorites">किसी रोल को यहाँ रखने के लिए उसके दिल के निशान पर टैप करें।</string>
+    <string name="history_empty_favorites">किसी रोल का मेनू खोलें और पसंदीदा में जोड़ें चुनें।</string>
+    <string name="history_entry_actions">रोल की कार्रवाइयाँ</string>
     <string name="history_stats">रोल के आँकड़े</string>
     <string name="history_stats_summary">%1$s · रैंडम रोल: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>

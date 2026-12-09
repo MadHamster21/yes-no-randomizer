@@ -227,7 +227,7 @@ class StoreListingCapture {
         save(File(folder, "modes.png"), dialogTag = "die-mode-dialog")
         compose.onNodeWithTag("die-mode-close").activate()
         compose.onNodeWithTag("decision-history").performScrollTo().activate()
-        save(File(folder, "history.png"), dialogTag = "decision-history-dialog")
+        save(File(folder, "history.png"), dialogTag = "decision-history-screen")
         compose.onNodeWithTag("history-close").activate()
         if (extras) {
           instrumentation.sendStatus(

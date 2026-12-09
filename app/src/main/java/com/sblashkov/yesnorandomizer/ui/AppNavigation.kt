@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 
 internal const val DECISION_ROUTE = "decision"
 internal const val SETTINGS_ROUTE = "settings"
+internal const val HISTORY_ROUTE = "history"
 private const val CREATE_DIE_ROUTE = "dice/new"
 private const val EDIT_DIE_ROUTE = "dice/edit"
 private const val PRESET_ID = "presetId"
@@ -28,10 +29,12 @@ internal fun AppNavigation(
   controller: NavHostController,
   decision: @Composable () -> Unit,
   settings: @Composable () -> Unit,
+  history: @Composable () -> Unit,
   dieEditor: @Composable (String?) -> Unit
 ) {
   val currentDecision by rememberUpdatedState(decision)
   val currentSettings by rememberUpdatedState(settings)
+  val currentHistory by rememberUpdatedState(history)
   val currentDieEditor by rememberUpdatedState(dieEditor)
   NavHost(
     navController = controller,
@@ -41,6 +44,7 @@ internal fun AppNavigation(
   ) {
     composable(DECISION_ROUTE) { currentDecision() }
     composable(SETTINGS_ROUTE) { currentSettings() }
+    composable(HISTORY_ROUTE) { currentHistory() }
     composable(CREATE_DIE_ROUTE) { currentDieEditor(null) }
     composable(
       "$EDIT_DIE_ROUTE/{$PRESET_ID}",
