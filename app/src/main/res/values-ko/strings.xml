@@ -65,4 +65,25 @@
     <string name="die_remove_option">옵션 삭제</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">저장</string>
+    <string name="history_title">기록</string>
+    <string name="history_recent">최근</string>
+    <string name="history_favorites">즐겨찾기</string>
+    <string name="history_empty">완료된 굴리기 결과가 여기에 표시됩니다.</string>
+    <string name="history_empty_favorites">결과의 하트를 눌러 여기에 저장하세요.</string>
+    <string name="history_stats">굴리기 통계</string>
+    <string name="history_stats_summary">%1$s · 무작위 굴리기 %2$d회</string>
+    <string name="history_stats_count">%1$s · %2$d회</string>
+    <string name="history_stats_streak">현재 연속 결과: %1$s × %2$d</string>
+    <string name="history_stats_window">최근 결정 %1$d개 중 이 주사위의 무작위 굴리기를 집계합니다.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">스와이프</string>
+    <string name="history_random">무작위</string>
+    <string name="history_add_favorite">즐겨찾기에 추가</string>
+    <string name="history_remove_favorite">즐겨찾기에서 삭제</string>
+    <string name="history_favorite_limit">즐겨찾기가 가득 찼습니다(%1$d개). 하나를 삭제한 뒤 추가하세요.</string>
+    <string name="history_reroll">이 질문으로 다시 굴리기</string>
+    <string name="history_share">결과 카드 공유</string>
+    <string name="history_share_failed">결과 카드를 공유할 수 없습니다.</string>
+    <string name="history_clear">기록 지우기</string>
+    <string name="history_clear_description">이 기기에서 최근 기록과 즐겨찾기를 모두 삭제할까요? 현재 질문과 집계는 유지됩니다.</string>
 </resources>

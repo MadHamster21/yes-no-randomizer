@@ -65,4 +65,25 @@
     <string name="die_remove_option">विकल्प हटाएँ</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">सहेजें</string>
+    <string name="history_title">इतिहास</string>
+    <string name="history_recent">हाल के</string>
+    <string name="history_favorites">पसंदीदा</string>
+    <string name="history_empty">आपके पूरे हुए रोल यहाँ दिखेंगे।</string>
+    <string name="history_empty_favorites">किसी रोल को यहाँ रखने के लिए उसके दिल के निशान पर टैप करें।</string>
+    <string name="history_stats">रोल के आँकड़े</string>
+    <string name="history_stats_summary">%1$s · रैंडम रोल: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">मौजूदा सिलसिला: %1$s × %2$d</string>
+    <string name="history_stats_window">आपके पिछले %1$d फ़ैसलों में इस पासे के रैंडम रोल पर आधारित।</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">स्वाइप</string>
+    <string name="history_random">रैंडम</string>
+    <string name="history_add_favorite">पसंदीदा में जोड़ें</string>
+    <string name="history_remove_favorite">पसंदीदा से हटाएँ</string>
+    <string name="history_favorite_limit">पसंदीदा की सूची भर गई है (%1$d)। नया जोड़ने के लिए एक हटाएँ।</string>
+    <string name="history_reroll">इस सवाल के लिए फिर से पासा फेंकें</string>
+    <string name="history_share">नतीजे का कार्ड शेयर करें</string>
+    <string name="history_share_failed">नतीजे का कार्ड शेयर नहीं हो सका।</string>
+    <string name="history_clear">इतिहास मिटाएँ</string>
+    <string name="history_clear_description">इस डिवाइस से सभी हाल के और पसंदीदा रोल मिटाएँ? आपका मौजूदा सवाल और गिनती बनी रहेगी।</string>
 </resources>

@@ -65,4 +65,25 @@
     <string name="die_remove_option">Rimuovi opzione</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Salva</string>
+    <string name="history_title">Cronologia</string>
+    <string name="history_recent">Recenti</string>
+    <string name="history_favorites">Preferiti</string>
+    <string name="history_empty">I lanci completati appariranno qui.</string>
+    <string name="history_empty_favorites">Tocca il cuore di un lancio per conservarlo qui.</string>
+    <string name="history_stats">Statistiche</string>
+    <string name="history_stats_summary">%1$s · Lanci casuali: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Serie attuale: %1$s × %2$d</string>
+    <string name="history_stats_window">Include i lanci casuali di questo dado tra le ultime %1$d decisioni.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Scorrimento</string>
+    <string name="history_random">Casuale</string>
+    <string name="history_add_favorite">Aggiungi ai preferiti</string>
+    <string name="history_remove_favorite">Rimuovi dai preferiti</string>
+    <string name="history_favorite_limit">I preferiti sono al completo (%1$d). Rimuovine uno per aggiungerne un altro.</string>
+    <string name="history_reroll">Lancia di nuovo per questa domanda</string>
+    <string name="history_share">Condividi la scheda del risultato</string>
+    <string name="history_share_failed">Impossibile condividere la scheda del risultato.</string>
+    <string name="history_clear">Cancella cronologia</string>
+    <string name="history_clear_description">Eliminare tutti i lanci recenti e preferiti da questo dispositivo? La domanda e il conteggio attuali verranno mantenuti.</string>
 </resources>

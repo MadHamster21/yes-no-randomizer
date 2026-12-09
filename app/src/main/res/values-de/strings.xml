@@ -65,4 +65,25 @@
     <string name="die_remove_option">Option entfernen</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Speichern</string>
+    <string name="history_title">Verlauf</string>
+    <string name="history_recent">Zuletzt</string>
+    <string name="history_favorites">Favoriten</string>
+    <string name="history_empty">Deine abgeschlossenen Würfe erscheinen hier.</string>
+    <string name="history_empty_favorites">Tippe beim Wurf auf das Herz, um ihn hier zu behalten.</string>
+    <string name="history_stats">Wurfstatistik</string>
+    <string name="history_stats_summary">%1$s · Zufallswürfe: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Aktuelle Serie: %1$s × %2$d</string>
+    <string name="history_stats_window">Basis sind die Zufallswürfe dieses Würfels in deinen letzten %1$d Entscheidungen.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Wischen</string>
+    <string name="history_random">Zufall</string>
+    <string name="history_add_favorite">Zu Favoriten hinzufügen</string>
+    <string name="history_remove_favorite">Aus Favoriten entfernen</string>
+    <string name="history_favorite_limit">Deine Favoriten sind voll (%1$d). Entferne zuerst einen Eintrag.</string>
+    <string name="history_reroll">Diese Frage erneut würfeln</string>
+    <string name="history_share">Ergebniskarte teilen</string>
+    <string name="history_share_failed">Die Ergebniskarte konnte nicht geteilt werden.</string>
+    <string name="history_clear">Verlauf löschen</string>
+    <string name="history_clear_description">Alle letzten Würfe und Favoriten von diesem Gerät löschen? Deine aktuelle Frage und der Zähler bleiben erhalten.</string>
 </resources>

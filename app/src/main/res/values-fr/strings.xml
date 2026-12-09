@@ -65,4 +65,25 @@
     <string name="die_remove_option">Supprimer l’option</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Enregistrer</string>
+    <string name="history_title">Historique</string>
+    <string name="history_recent">Récents</string>
+    <string name="history_favorites">Favoris</string>
+    <string name="history_empty">Tes lancers terminés apparaîtront ici.</string>
+    <string name="history_empty_favorites">Appuie sur le cœur d’un lancer pour le garder ici.</string>
+    <string name="history_stats">Statistiques</string>
+    <string name="history_stats_summary">%1$s · Lancers aléatoires : %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Série en cours : %1$s × %2$d</string>
+    <string name="history_stats_window">Comprend les lancers aléatoires de ce dé parmi tes %1$d dernières décisions.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Balayage</string>
+    <string name="history_random">Aléatoire</string>
+    <string name="history_add_favorite">Ajouter aux favoris</string>
+    <string name="history_remove_favorite">Retirer des favoris</string>
+    <string name="history_favorite_limit">Tes favoris sont pleins (%1$d). Retires-en un pour en ajouter un autre.</string>
+    <string name="history_reroll">Relancer le dé pour cette question</string>
+    <string name="history_share">Partager la carte du résultat</string>
+    <string name="history_share_failed">Impossible de partager la carte du résultat.</string>
+    <string name="history_clear">Effacer l’historique</string>
+    <string name="history_clear_description">Effacer tous les lancers récents et favoris de cet appareil ? Ta question actuelle et le compteur seront conservés.</string>
 </resources>

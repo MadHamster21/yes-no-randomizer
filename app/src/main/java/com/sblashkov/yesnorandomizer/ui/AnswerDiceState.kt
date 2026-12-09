@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePreset
@@ -60,10 +61,12 @@ fun rememberAnswerDiceState(
 internal fun rememberPresetAnswerDiceState(
   initialPreset: DiePreset,
   initialOutcomeKey: String?,
-  onOptionCommitted: (DieOption) -> Unit
+  onRollStarted: () -> Unit,
+  onOptionCommitted: (DiePreset, DieOption, RollMethod) -> Unit
 ): AnswerDiceState {
   val scope = rememberCoroutineScope()
   val currentPreset by rememberUpdatedState(initialPreset)
+  val currentOnRollStarted by rememberUpdatedState(onRollStarted)
   val currentOnOptionCommitted by rememberUpdatedState(onOptionCommitted)
   return rememberSaveable(
     saver = Saver(
@@ -73,7 +76,10 @@ internal fun rememberPresetAnswerDiceState(
           preset = currentPreset,
           initialOutcomeKey = savedKey,
           scope = scope,
-          onOptionCommitted = { option -> currentOnOptionCommitted(option) }
+          onRollStarted = { currentOnRollStarted() },
+          onOptionCommitted = { preset, option, method ->
+            currentOnOptionCommitted(preset, option, method)
+          }
         )
       }
     )
@@ -82,7 +88,10 @@ internal fun rememberPresetAnswerDiceState(
       preset = initialPreset,
       initialOutcomeKey = initialOutcomeKey,
       scope = scope,
-      onOptionCommitted = { option -> currentOnOptionCommitted(option) }
+      onRollStarted = { currentOnRollStarted() },
+      onOptionCommitted = { preset, option, method ->
+        currentOnOptionCommitted(preset, option, method)
+      }
     )
   }
 }
@@ -93,7 +102,8 @@ class AnswerDiceState internal constructor(
   private val onRollCommitted: (Int) -> Unit = {},
   initialPreset: DiePreset? = null,
   initialFaceOverride: DiceFace? = null,
-  private val onOptionCommitted: ((DieOption) -> Unit)? = null
+  private val onRollStarted: () -> Unit = {},
+  private val onOptionCommitted: ((DiePreset, DieOption, RollMethod) -> Unit)? = null
 ) {
   private val initialFace = initialFaceOverride
     ?: if (initialAnswer == R.string.yes_value) DiceFace.FRONT else DiceFace.BACK
@@ -140,6 +150,7 @@ class AnswerDiceState internal constructor(
   private var motionGeneration = 0
   private var dragging = false
   private var pendingFace: DiceFace? = null
+  private var rollMethod = RollMethod.RANDOM
 
   // Restore a definite upright result, including recreation while held/coasting.
   internal val answerForRestore: Int
@@ -242,6 +253,8 @@ class AnswerDiceState internal constructor(
     durationMillis: Int
   ) {
     val generation = cancelMotion()
+    rollMethod = RollMethod.RANDOM
+    if (animate) onRollStarted()
     pendingFace = target
     isRolling = true
     // Button outcomes are selected in advance, preserving the existing saved-state contract.
@@ -275,7 +288,9 @@ class AnswerDiceState internal constructor(
   }
 
   internal fun beginDrag() {
+    if (!isRolling) onRollStarted()
     cancelMotion()
+    rollMethod = RollMethod.SWIPE
     pendingFace = null
     dragging = true
     isRolling = true
@@ -352,8 +367,9 @@ class AnswerDiceState internal constructor(
     if (feedback) landingFeedback++
     if (recordRoll) {
       onRollCommitted(answer)
-      if (committedOption != null) {
-        onOptionCommitted?.invoke(committedOption)
+      val preset = activePreset
+      if (preset != null && committedOption != null) {
+        onOptionCommitted?.invoke(preset, committedOption, rollMethod)
       }
     }
   }
@@ -373,7 +389,8 @@ class AnswerDiceState internal constructor(
       preset: DiePreset,
       initialOutcomeKey: String?,
       scope: CoroutineScope,
-      onOptionCommitted: (DieOption) -> Unit
+      onRollStarted: () -> Unit,
+      onOptionCommitted: (DiePreset, DieOption, RollMethod) -> Unit
     ): AnswerDiceState {
       val faces = DieMechanics.allocateSixFaces(preset)
       val matchedFace = if (initialOutcomeKey != null) {
@@ -388,6 +405,7 @@ class AnswerDiceState internal constructor(
         scope = scope,
         initialPreset = preset,
         initialFaceOverride = resolvedFace,
+        onRollStarted = onRollStarted,
         onOptionCommitted = onOptionCommitted
       )
     }

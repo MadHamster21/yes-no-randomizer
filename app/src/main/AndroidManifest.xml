@@ -68,5 +68,15 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <provider
+            android:name=".history.ResultCardFileProvider"
+            android:authorities="${applicationId}.result-cards"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/result_card_paths" />
+        </provider>
     </application>
 </manifest>

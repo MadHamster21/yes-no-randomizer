@@ -25,6 +25,7 @@ import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -149,6 +150,8 @@ class PictureInPictureTest {
             "${it.viewIdResourceName}: text=${it.text}, description=${it.contentDescription}, clickable=${it.isClickable}"
           }, failure)
       }
+      val historyStore = DecisionHistoryStore(compose.activity)
+      val previousHistory = historyStore.read().recent
       assertTrue(newAnswerButton()!!.performAction(AccessibilityNodeInfo.ACTION_CLICK))
       automation.waitForIdle(750, 5_000)
       // The broadcast is delivered by Android, but recomposition is driven by
@@ -166,6 +169,9 @@ class PictureInPictureTest {
       }
       // A new answer is allowed to equal the previous one; verify the action's
       // resulting PiP content without assuming a different random value.
+      val recorded = historyStore.read().recent
+      assertEquals(previousHistory.size + 1, recorded.size)
+      assertEquals(question, recorded.first().question)
     } finally {
       automation.serviceInfo = originalServiceInfo
       // Return from outside the paused app, as a launcher does. Starting an

@@ -5,6 +5,8 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.sblashkov.yesnorandomizer.APP_PREFS_NAME
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
+import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.localizedAppContext
 import com.sblashkov.yesnorandomizer.mode.CustomDieRecord
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
@@ -326,74 +328,68 @@ internal class QuickDecisionStore(context: Context) {
     }
   }
 
-  fun readActiveState(modeId: String = activeModeId()): QuickDecisionState {
-    if (modeId == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+  fun readActiveState(modeId: String = activeModeId()): QuickDecisionState =
+    synchronized(rollLock) {
+      if (modeId == MODE_YES_NO) {
+        migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+      }
+      readSlot(modeSlot(modeId), modeId)
     }
-    return readSlot(modeSlot(modeId), modeId)
-  }
 
   fun rollActiveMode(): QuickDecisionState = rollActivePreset()
 
-  fun rollActivePreset(nextRandomInt: (Int) -> Int = Random::nextInt): QuickDecisionState {
-    val preset = readActivePreset()
-    if (preset.id == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(preset.id)
+  fun rollActivePreset(nextRandomInt: (Int) -> Int = Random::nextInt): QuickDecisionState =
+    synchronized(rollLock) {
+      val preset = readActivePreset()
+      val current = readActiveState(preset.id)
+      val next = QuickDecisionEngine.rollNextPreset(current, preset, nextRandomInt)
+      recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
     }
-    val slot = modeSlot(preset.id)
-    val next = QuickDecisionEngine.rollNextPreset(readSlot(slot, preset.id), preset, nextRandomInt)
-    writeSlot(slot, next)
-    return next
-  }
 
   fun rollActiveMode(
     modeId: String = activeModeId(),
     chooseBoolean: () -> Boolean
-  ): QuickDecisionState {
-    if (modeId == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
-    }
-    val slot = modeSlot(modeId)
-    val next = QuickDecisionEngine.rollNext(readSlot(slot, modeId), modeId, chooseBoolean)
-    writeSlot(slot, next)
-    return next
+  ): QuickDecisionState = synchronized(rollLock) {
+    val next = QuickDecisionEngine.rollNext(readActiveState(modeId), modeId, chooseBoolean)
+    recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
   }
 
   fun recordAppOutcome(
     outcomeKey: String,
     modeId: String = activeModeId()
-  ): QuickDecisionState {
-    if (modeId == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
-    }
-    val slot = modeSlot(modeId)
-    val next = QuickDecisionEngine.recordOutcome(readSlot(slot, modeId), outcomeKey, modeId)
-    writeSlot(slot, next)
-    return next
+  ): QuickDecisionState = synchronized(rollLock) {
+    val next = QuickDecisionEngine.recordOutcome(readActiveState(modeId), outcomeKey, modeId)
+    recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
   }
 
   fun recordAppOptionOutcome(
     option: DieOption,
-    modeId: String = activeModeId()
+    modeId: String = activeModeId(),
+    question: String = readQuestionSnapshot().original,
+    method: RollMethod = RollMethod.RANDOM
+  ): QuickDecisionState = synchronized(rollLock) {
+    val next = QuickDecisionEngine.recordOptionOutcome(readActiveState(modeId), option, modeId)
+    recordCompletedRoll(next, question, method)
+  }
+
+  private fun recordCompletedRoll(
+    next: QuickDecisionState,
+    question: String,
+    method: RollMethod
   ): QuickDecisionState {
-    if (modeId == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
-    }
-    val slot = modeSlot(modeId)
-    val next = QuickDecisionEngine.recordOptionOutcome(readSlot(slot, modeId), option, modeId)
-    writeSlot(slot, next)
+    val title = readCustomPresetRecords().firstOrNull { it.id == next.modeId }?.title
+    // Write history before publishing the tally change to the app, widgets, and tile.
+    DecisionHistoryStore(appContext).append(next, title, question, method)
+    writeSlot(modeSlot(next.modeId), next)
     return next
   }
 
-  fun resetActiveMode(modeId: String = activeModeId()): QuickDecisionState {
-    if (modeId == MODE_YES_NO) {
-      migrateLegacyPerSurfaceSlotsIfNeeded(modeId)
+  fun resetActiveMode(modeId: String = activeModeId()): QuickDecisionState =
+    synchronized(rollLock) {
+      val next = QuickDecisionEngine.reset(readActiveState(modeId), modeId)
+      writeSlot(modeSlot(modeId), next)
+      next
     }
-    val slot = modeSlot(modeId)
-    val next = QuickDecisionEngine.reset(readSlot(slot, modeId), modeId)
-    writeSlot(slot, next)
-    return next
-  }
 
   fun readSharedQuestion(): String =
     widgetPrefs.getString(SHARED_QUESTION_KEY, null).orEmpty()
@@ -513,6 +509,7 @@ internal class QuickDecisionStore(context: Context) {
   }
 
   companion object {
+    private val rollLock = Any()
     internal const val WIDGET_PREFS_NAME = "decision_widget_prefs"
     private const val SHARED_QUESTION_KEY = "shared_question_text"
     private const val SHARED_QUESTION_ORIGINAL_KEY = "shared_question_original"

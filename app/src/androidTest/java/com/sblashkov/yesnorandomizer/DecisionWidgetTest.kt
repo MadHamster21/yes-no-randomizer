@@ -25,6 +25,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
@@ -63,6 +64,7 @@ class DecisionWidgetTest {
     appContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
     appContext.getSharedPreferences(QuickDecisionStore.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
       .edit().clear().commit()
+    DecisionHistoryStore(appContext).clear()
   }
 
   @After
@@ -120,8 +122,11 @@ class DecisionWidgetTest {
     }
     clickWidget(R.id.widget_decide_button)
     compose.waitUntil(5000) { store.readActiveState().rollCount == 1 }
+    val recorded = DecisionHistoryStore(appContext).read().recent.single()
+    assertEquals(store.readActiveState().outcomeKey, recorded.outcome.key)
     clickWidget(R.id.widget_reset_tally)
     compose.waitUntil(5000) { store.readActiveState().rollCount == 0 }
+    assertEquals(listOf(recorded), DecisionHistoryStore(appContext).read().recent)
   }
 
   @Test

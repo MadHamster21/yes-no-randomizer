@@ -2,6 +2,7 @@ package com.sblashkov.yesnorandomizer
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.rules.ExternalResource
 
@@ -20,5 +21,6 @@ internal class CleanDecisionPrefsRule : ExternalResource() {
       .edit()
       .clear()
       .commit()
+    DecisionHistoryStore(context).clear()
   }
 }

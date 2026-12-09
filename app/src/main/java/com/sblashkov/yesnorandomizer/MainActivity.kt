@@ -5,6 +5,7 @@ import android.app.PictureInPictureParams
 import android.app.PictureInPictureUiState
 import android.app.RemoteAction
 import android.appwidget.AppWidgetManager
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -36,6 +37,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,6 +63,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -99,6 +102,9 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
+import com.sblashkov.yesnorandomizer.history.FAVORITE_ROLL_LIMIT
+import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
@@ -108,6 +114,7 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationStatus
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
 import com.sblashkov.yesnorandomizer.ui.AppSettings
+import com.sblashkov.yesnorandomizer.ui.DecisionHistoryDialog
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.DieModeButton
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
@@ -126,6 +133,10 @@ import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
 
 class MainActivity : ComponentActivity() {
   private var showPictureInPicture by mutableStateOf(false)
@@ -296,14 +307,19 @@ class MainActivity : ComponentActivity() {
     val reviewController = remember(isInPreview) {
       if (isInPreview) null else ReviewPromptController(this)
     }
+    val decisionStore = remember { if (isInPreview) null else QuickDecisionStore(this) }
+    var rollQuestion by remember { mutableStateOf("") }
     val diceState = rememberPresetAnswerDiceState(
       initialPreset = activePreset,
-      initialOutcomeKey = initialGlobal.outcomeKey
-    ) { committedOption ->
-      if (!isInPreview) {
-        val updated = QuickDecisionStore(this).recordAppOptionOutcome(
+      initialOutcomeKey = initialGlobal.outcomeKey,
+      onRollStarted = { rollQuestion = decisionStore?.readQuestionSnapshot()?.original.orEmpty() }
+    ) { rolledPreset, committedOption, method ->
+      if (decisionStore != null) {
+        val updated = decisionStore.recordAppOptionOutcome(
           option = committedOption,
-          modeId = activePreset.id
+          modeId = rolledPreset.id,
+          question = rollQuestion,
+          method = method
         )
         tallyState = updated
         lastSyncedRevision = updated.revision
@@ -337,6 +353,9 @@ class MainActivity : ComponentActivity() {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
+    val shareScope = rememberCoroutineScope()
+    var preparingCard by remember { mutableStateOf(false) }
 
     fun refreshSurfacesForActiveMode(snapDice: Boolean) {
       if (isInPreview) return
@@ -455,11 +474,14 @@ class MainActivity : ComponentActivity() {
               !isEnteringPictureInPicture
             ) {
               val store = QuickDecisionStore(this@MainActivity)
-              (val id, val options) = store.readActivePreset(this@MainActivity)
-              val selectedOption = DieMechanics.chooseWeightedOption(options)
+              val preset = store.readActivePreset(this@MainActivity)
+              val selectedOption = DieMechanics.chooseWeightedOption(preset.options)
               // Update the shared result and landing immediately; the cube is hidden.
+              if (diceState.activePreset != preset) {
+                diceState.syncPreset(preset, desiredOutcomeKey = null, snapToDesiredOutcome = true)
+              }
               diceState.rollToOption(selectedOption, animate = false)
-              val updated = store.recordAppOptionOutcome(selectedOption, id)
+              val updated = store.recordAppOptionOutcome(selectedOption, preset.id)
               reviewController?.onBackgroundRollCompleted()
               tallyState = updated
               lastSyncedRevision = updated.revision
@@ -512,6 +534,75 @@ class MainActivity : ComponentActivity() {
     }
     CompositionLocalProvider(LocalHapticFeedback provides effectiveHaptics) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
+        if (showHistory && decisionStore != null) {
+          val historyStore = remember { DecisionHistoryStore(this@MainActivity) }
+          var history by remember(resumeSyncSequence) { mutableStateOf(historyStore.read()) }
+          DecisionHistoryDialog(
+            history = history,
+            activePreset = activePreset,
+            presets = allPresets,
+            canRoll = !diceState.isRolling,
+            onDismiss = { showHistory = false },
+            onFavorite = { id ->
+              val updated = historyStore.toggleFavorite(id)
+              if (updated == history && history.favorites.size >= FAVORITE_ROLL_LIMIT) {
+                Toast.makeText(
+                  this@MainActivity,
+                  getString(R.string.history_favorite_limit, FAVORITE_ROLL_LIMIT),
+                  Toast.LENGTH_SHORT
+                ).show()
+              }
+              history = updated
+            },
+            onReroll = { entry ->
+              val preset = allPresets.firstOrNull { it.id == entry.modeId }
+              if (preset != null && !diceState.isRolling) {
+                showHistory = false
+                focusManager.clearFocus()
+                questionModel?.edit(entry.question)
+                if (preset.id != activePreset.id) {
+                  decisionStore.setActiveModeId(preset.id)
+                  refreshSurfacesForActiveMode(snapDice = true)
+                }
+                diceState.rollToOption(
+                  selectedOption = DieMechanics.chooseWeightedOption(preset.options),
+                  durationMillis = appSettings.rollSpeed.durationMillis
+                )
+              }
+            },
+            onShare = { entry ->
+              if (!preparingCard) {
+                preparingCard = true
+                shareScope.launch {
+                  try {
+                    val send = withContext(Dispatchers.IO) {
+                      ResultCard.createShareIntent(this@MainActivity, entry)
+                    }
+                    startActivity(Intent.createChooser(send, getString(R.string.history_share)))
+                  } catch (_: IOException) {
+                    Toast.makeText(
+                      this@MainActivity,
+                      R.string.history_share_failed,
+                      Toast.LENGTH_SHORT
+                    ).show()
+                  } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(
+                      this@MainActivity,
+                      R.string.history_share_failed,
+                      Toast.LENGTH_SHORT
+                    ).show()
+                  } finally {
+                    preparingCard = false
+                  }
+                }
+              }
+            },
+            onClear = {
+              historyStore.clear()
+              history = historyStore.read()
+            }
+          )
+        }
         Column(
           modifier = Modifier
             .fillMaxSize()
@@ -676,17 +767,36 @@ class MainActivity : ComponentActivity() {
                 )
               }
           ) {
-            // Keep this control in the layout during every roll to avoid recentering.
-            if (!isInPreview && supportsPictureInPicture()) {
-              TextButton(
-                enabled = !diceState.isRolling,
-                onClick = {
-                  focusManager.clearFocus()
-                  pinAnswer()
-                },
-                modifier = Modifier.testTag("pin-answer")
+            if (!isInPreview) {
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(
+                  4.dp,
+                  Alignment.CenterHorizontally
+                )
               ) {
-                Text(stringResource(R.string.pip_button_text))
+                TextButton(
+                  onClick = {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    showHistory = true
+                  },
+                  modifier = Modifier.testTag("decision-history")
+                ) {
+                  Text(stringResource(R.string.history_title))
+                }
+                // Keep this control in the layout during every roll to avoid recentering.
+                if (supportsPictureInPicture()) {
+                  TextButton(
+                    enabled = !diceState.isRolling,
+                    onClick = {
+                      focusManager.clearFocus()
+                      pinAnswer()
+                    },
+                    modifier = Modifier.testTag("pin-answer")
+                  ) {
+                    Text(stringResource(R.string.pip_button_text))
+                  }
+                }
               }
             }
           }

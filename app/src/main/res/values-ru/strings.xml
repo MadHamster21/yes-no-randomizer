@@ -65,4 +65,25 @@
     <string name="die_remove_option">Удалить вариант</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Сохранить</string>
+    <string name="history_title">История</string>
+    <string name="history_recent">Недавние</string>
+    <string name="history_favorites">Избранное</string>
+    <string name="history_empty">Здесь появятся результаты бросков.</string>
+    <string name="history_empty_favorites">Нажмите на сердечко рядом с броском, чтобы сохранить его здесь.</string>
+    <string name="history_stats">Статистика бросков</string>
+    <string name="history_stats_summary">%1$s · Случайные броски: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Текущая серия: %1$s × %2$d</string>
+    <string name="history_stats_window">Учитываются случайные броски этого кубика среди последних %1$d решений.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Жест</string>
+    <string name="history_random">Случайный</string>
+    <string name="history_add_favorite">В избранное</string>
+    <string name="history_remove_favorite">Убрать из избранного</string>
+    <string name="history_favorite_limit">В избранном больше нет места (%1$d). Удалите один бросок, чтобы добавить другой.</string>
+    <string name="history_reroll">Бросить кубик ещё раз для этого вопроса</string>
+    <string name="history_share">Поделиться карточкой результата</string>
+    <string name="history_share_failed">Не удалось поделиться карточкой результата.</string>
+    <string name="history_clear">Очистить историю</string>
+    <string name="history_clear_description">Удалить все недавние и избранные броски с этого устройства? Текущий вопрос и счётчик сохранятся.</string>
 </resources>

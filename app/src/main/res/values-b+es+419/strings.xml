@@ -65,4 +65,25 @@
     <string name="die_remove_option">Quitar opción</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Guardar</string>
+    <string name="history_title">Historial</string>
+    <string name="history_recent">Recientes</string>
+    <string name="history_favorites">Favoritos</string>
+    <string name="history_empty">Aquí aparecerán tus tiradas completadas.</string>
+    <string name="history_empty_favorites">Toca el corazón de una tirada para guardarla aquí.</string>
+    <string name="history_stats">Estadísticas</string>
+    <string name="history_stats_summary">%1$s · Tiradas al azar: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Racha actual: %1$s × %2$d</string>
+    <string name="history_stats_window">Incluye tiradas al azar de este dado entre tus últimas %1$d decisiones.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Deslizamiento</string>
+    <string name="history_random">Al azar</string>
+    <string name="history_add_favorite">Agregar a favoritos</string>
+    <string name="history_remove_favorite">Quitar de favoritos</string>
+    <string name="history_favorite_limit">Tus favoritos están llenos (%1$d). Quita uno para agregar otro.</string>
+    <string name="history_reroll">Volver a tirar para esta pregunta</string>
+    <string name="history_share">Compartir tarjeta de resultado</string>
+    <string name="history_share_failed">No se pudo compartir la tarjeta de resultado.</string>
+    <string name="history_clear">Borrar historial</string>
+    <string name="history_clear_description">¿Borrar todas las tiradas recientes y favoritas de este dispositivo? Se conservarán tu pregunta actual y el contador.</string>
 </resources>

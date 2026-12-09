@@ -65,4 +65,25 @@
     <string name="die_remove_option">Remove option</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Save</string>
+    <string name="history_title">History</string>
+    <string name="history_recent">Recent</string>
+    <string name="history_favorites">Favorites</string>
+    <string name="history_empty">Your completed rolls will appear here.</string>
+    <string name="history_empty_favorites">Tap the heart on a roll to keep it here.</string>
+    <string name="history_stats">Roll stats</string>
+    <string name="history_stats_summary">%1$s · Random rolls: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Current streak: %1$s × %2$d</string>
+    <string name="history_stats_window">Counts this die’s random rolls in Recent. The history limit is %1$d.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Swipe</string>
+    <string name="history_random">Random</string>
+    <string name="history_add_favorite">Add to favorites</string>
+    <string name="history_remove_favorite">Remove from favorites</string>
+    <string name="history_favorite_limit">Favorites are full (%1$d). Remove one to add another.</string>
+    <string name="history_reroll">Roll this question again</string>
+    <string name="history_share">Share result card</string>
+    <string name="history_share_failed">Could not share the result card.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_description">Delete all recent rolls and favorites from this device? Your current question and tally will be kept.</string>
 </resources>

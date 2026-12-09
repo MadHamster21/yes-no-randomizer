@@ -65,4 +65,25 @@
     <string name="die_remove_option">ลบตัวเลือก</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">บันทึก</string>
+    <string name="history_title">ประวัติ</string>
+    <string name="history_recent">ล่าสุด</string>
+    <string name="history_favorites">รายการโปรด</string>
+    <string name="history_empty">ผลการทอยที่เสร็จแล้วจะแสดงที่นี่</string>
+    <string name="history_empty_favorites">แตะรูปหัวใจที่ผลการทอยเพื่อเก็บไว้ที่นี่</string>
+    <string name="history_stats">สถิติการทอย</string>
+    <string name="history_stats_summary">%1$s · การทอยแบบสุ่ม: %2$d ครั้ง</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">ผลซ้ำล่าสุด: %1$s × %2$d</string>
+    <string name="history_stats_window">นับการทอยแบบสุ่มด้วยลูกเต๋านี้จากการตัดสินใจล่าสุด %1$d รายการ</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">ปัด</string>
+    <string name="history_random">สุ่ม</string>
+    <string name="history_add_favorite">เพิ่มในรายการโปรด</string>
+    <string name="history_remove_favorite">นำออกจากรายการโปรด</string>
+    <string name="history_favorite_limit">รายการโปรดเต็มแล้ว (%1$d รายการ) นำรายการหนึ่งออกก่อนเพิ่มรายการใหม่</string>
+    <string name="history_reroll">ทอยอีกครั้งสำหรับคำถามนี้</string>
+    <string name="history_share">แชร์การ์ดผลลัพธ์</string>
+    <string name="history_share_failed">ไม่สามารถแชร์การ์ดผลลัพธ์ได้</string>
+    <string name="history_clear">ล้างประวัติ</string>
+    <string name="history_clear_description">ลบการทอยล่าสุดและรายการโปรดทั้งหมดจากอุปกรณ์นี้ไหม ระบบจะเก็บคำถามปัจจุบันและตัวนับไว้</string>
 </resources>

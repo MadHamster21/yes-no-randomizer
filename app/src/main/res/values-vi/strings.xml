@@ -65,4 +65,25 @@
     <string name="die_remove_option">Xóa lựa chọn</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Lưu</string>
+    <string name="history_title">Lịch sử</string>
+    <string name="history_recent">Gần đây</string>
+    <string name="history_favorites">Yêu thích</string>
+    <string name="history_empty">Các lượt đã gieo xong sẽ xuất hiện ở đây.</string>
+    <string name="history_empty_favorites">Chạm vào trái tim của một lượt gieo để lưu tại đây.</string>
+    <string name="history_stats">Thống kê lượt gieo</string>
+    <string name="history_stats_summary">%1$s · Lượt gieo ngẫu nhiên: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Chuỗi hiện tại: %1$s × %2$d</string>
+    <string name="history_stats_window">Tính các lượt gieo ngẫu nhiên của xúc xắc này trong %1$d quyết định gần nhất.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Vuốt</string>
+    <string name="history_random">Ngẫu nhiên</string>
+    <string name="history_add_favorite">Thêm vào mục yêu thích</string>
+    <string name="history_remove_favorite">Xóa khỏi mục yêu thích</string>
+    <string name="history_favorite_limit">Mục yêu thích đã đầy (%1$d). Xóa một mục để thêm mục khác.</string>
+    <string name="history_reroll">Gieo lại cho câu hỏi này</string>
+    <string name="history_share">Chia sẻ thẻ kết quả</string>
+    <string name="history_share_failed">Không thể chia sẻ thẻ kết quả.</string>
+    <string name="history_clear">Xóa lịch sử</string>
+    <string name="history_clear_description">Xóa tất cả lượt gieo gần đây và yêu thích trên thiết bị này? Câu hỏi hiện tại và bộ đếm sẽ được giữ lại.</string>
 </resources>

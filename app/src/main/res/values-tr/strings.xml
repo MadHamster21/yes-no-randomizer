@@ -65,4 +65,25 @@
     <string name="die_remove_option">Seçeneği kaldır</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Kaydet</string>
+    <string name="history_title">Geçmiş</string>
+    <string name="history_recent">Son atışlar</string>
+    <string name="history_favorites">Favoriler</string>
+    <string name="history_empty">Tamamlanan atışların burada görünecek.</string>
+    <string name="history_empty_favorites">Bir atışı burada tutmak için kalbe dokun.</string>
+    <string name="history_stats">Atış istatistikleri</string>
+    <string name="history_stats_summary">%1$s · Rastgele atış: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Mevcut seri: %1$s × %2$d</string>
+    <string name="history_stats_window">Son %1$d kararındaki bu zara ait rastgele atışlar sayılır.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Kaydırma</string>
+    <string name="history_random">Rastgele</string>
+    <string name="history_add_favorite">Favorilere ekle</string>
+    <string name="history_remove_favorite">Favorilerden çıkar</string>
+    <string name="history_favorite_limit">Favoriler dolu (%1$d). Yeni bir atış eklemek için birini çıkar.</string>
+    <string name="history_reroll">Bu soru için yeniden zar at</string>
+    <string name="history_share">Sonuç kartını paylaş</string>
+    <string name="history_share_failed">Sonuç kartı paylaşılamadı.</string>
+    <string name="history_clear">Geçmişi temizle</string>
+    <string name="history_clear_description">Bu cihazdaki tüm son atışlar ve favoriler silinsin mi? Mevcut sorun ve sayaç korunacak.</string>
 </resources>

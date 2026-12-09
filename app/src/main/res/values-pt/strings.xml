@@ -65,4 +65,25 @@
     <string name="die_remove_option">Remover opção</string>
     <string name="die_weight_format">%1$d×</string>
     <string name="die_save_label">Guardar</string>
+    <string name="history_title">Histórico</string>
+    <string name="history_recent">Recentes</string>
+    <string name="history_favorites">Favoritos</string>
+    <string name="history_empty">Suas jogadas concluídas aparecerão aqui.</string>
+    <string name="history_empty_favorites">Toque no coração de uma jogada para salvá-la aqui.</string>
+    <string name="history_stats">Estatísticas</string>
+    <string name="history_stats_summary">%1$s · Jogadas aleatórias: %2$d</string>
+    <string name="history_stats_count">%1$s · %2$d</string>
+    <string name="history_stats_streak">Sequência atual: %1$s × %2$d</string>
+    <string name="history_stats_window">Inclui jogadas aleatórias deste dado entre suas últimas %1$d decisões.</string>
+    <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
+    <string name="history_swipe">Deslize</string>
+    <string name="history_random">Aleatória</string>
+    <string name="history_add_favorite">Adicionar aos favoritos</string>
+    <string name="history_remove_favorite">Remover dos favoritos</string>
+    <string name="history_favorite_limit">Os favoritos estão cheios (%1$d). Remova um para adicionar outro.</string>
+    <string name="history_reroll">Jogar de novo para esta pergunta</string>
+    <string name="history_share">Compartilhar cartão de resultado</string>
+    <string name="history_share_failed">Não foi possível compartilhar o cartão de resultado.</string>
+    <string name="history_clear">Limpar histórico</string>
+    <string name="history_clear_description">Excluir deste dispositivo todas as jogadas recentes e favoritas? A pergunta atual e o contador serão mantidos.</string>
 </resources>
