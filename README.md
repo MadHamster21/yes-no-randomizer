@@ -17,7 +17,8 @@ launch the die already shows an answer. The tally starts with the first roll.
 - **History** keeps the latest 20 completed rolls from all surfaces on this
   device. Pin up to 20 favorites, roll a question again with its saved die,
   view recent random-roll counts and streaks, or share a PNG result card.
-- Settings include button roll speed, sound, haptics, question translation and a
+- Settings include opt-in **Shake to roll** with three sensitivity levels,
+  button roll speed, sound, haptics, question translation and a
   shortcut to pin a widget. The app includes 18 interface languages.
 - Rolls work offline. Optional question translation uses on-device language
   detection and asks before downloading missing models over Wi-Fi.

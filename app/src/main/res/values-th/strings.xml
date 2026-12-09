@@ -86,4 +86,12 @@
     <string name="history_share_failed">ไม่สามารถแชร์การ์ดผลลัพธ์ได้</string>
     <string name="history_clear">ล้างประวัติ</string>
     <string name="history_clear_description">ลบการทอยล่าสุดและรายการโปรดทั้งหมดจากอุปกรณ์นี้ไหม ระบบจะเก็บคำถามปัจจุบันและตัวนับไว้</string>
+    <string name="shake_to_roll_label">เขย่าเพื่อทอย</string>
+    <string name="shake_to_roll_summary">เขย่าอุปกรณ์เมื่อลูกเต๋าอยู่บนหน้าจอ</string>
+    <string name="shake_sensor_unavailable">อุปกรณ์นี้ไม่มีเซ็นเซอร์วัดความเร่ง</string>
+    <string name="shake_sensitivity_label">ความไวต่อการเขย่า</string>
+    <string name="shake_sensitivity_low">ต่ำ</string>
+    <string name="shake_sensitivity_medium">ปานกลาง</string>
+    <string name="shake_sensitivity_high">สูง</string>
+    <string name="history_shake">เขย่า</string>
 </resources>

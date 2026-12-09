@@ -86,6 +86,21 @@ where to send it. The app generates the image in private cache and grants the
 chosen destination read access through a content URI. Decision history and
 favorites are excluded from Android cloud backup and device transfer.
 
+## Shake to roll
+
+On devices with an accelerometer, **Settings → Shake to roll** enables a new
+random roll when the user shakes the device back and forth. Medium is the
+initial sensitivity. Low requires stronger motion and High responds to gentler
+motion. A shake uses the current die, weights, speed, and landing feedback.
+History labels it as a shake and includes its outcome in random-roll stats.
+
+The app listens while the die screen has window focus and the activity is
+resumed. A dialog, keyboard, PiP, or leaving the app pauses listening. The
+detector estimates gravity, requires opposing movements in a short window,
+and waits for a cooldown and a quiet pause before reacting again. It skips
+additional rolls while one is in progress. Sensor samples are handled in
+memory on the device. [Android motion sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion)
+
 ## UI and accessibility observations (3.8 review)
 
 - In the main app, roll once to reveal **Reset**. Its row reserves 36 dp of

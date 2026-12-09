@@ -1,8 +1,11 @@
 package com.sblashkov.yesnorandomizer
 
 import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
@@ -15,6 +18,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sblashkov.yesnorandomizer.ui.HAPTICS_ENABLED_PREF_KEY
 import com.sblashkov.yesnorandomizer.ui.ROLL_SPEED_PREF_KEY
+import com.sblashkov.yesnorandomizer.ui.SHAKE_ENABLED_PREF_KEY
+import com.sblashkov.yesnorandomizer.ui.SHAKE_SENSITIVITY_PREF_KEY
 import com.sblashkov.yesnorandomizer.ui.SOUND_ENABLED_PREF_KEY
 import org.junit.After
 import org.junit.Assert.assertTrue
@@ -42,6 +47,8 @@ class SettingsDialogTest {
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
       .remove(HAPTICS_ENABLED_PREF_KEY)
+      .remove(SHAKE_ENABLED_PREF_KEY)
+      .remove(SHAKE_SENSITIVITY_PREF_KEY)
       .commit()
     translationPrefs().edit().clear().commit()
     compose.activityRule.scenario.recreate()
@@ -54,8 +61,34 @@ class SettingsDialogTest {
       .remove(ROLL_SPEED_PREF_KEY)
       .remove(SOUND_ENABLED_PREF_KEY)
       .remove(HAPTICS_ENABLED_PREF_KEY)
+      .remove(SHAKE_ENABLED_PREF_KEY)
+      .remove(SHAKE_SENSITIVITY_PREF_KEY)
       .commit()
     translationPrefs().edit().clear().commit()
+  }
+
+  @Test
+  fun shakeIsOptInAndKeepsItsSensitivityWhenDisabledAndReenabled() {
+    compose.onNodeWithTag("settings-button").performClick()
+    val toggle = compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().assertIsOff()
+    compose.onNodeWithTag("shake-sensitivity-medium").assertDoesNotExist()
+    val sensor = compose.activity.getSystemService(SensorManager::class.java)
+      ?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    if (sensor == null) {
+      toggle.assertIsNotEnabled()
+      return
+    }
+
+    toggle.performClick()
+    compose.onNodeWithTag("shake-sensitivity-medium").performScrollTo().assertIsSelected()
+    compose.onNodeWithTag("shake-sensitivity-high").performScrollTo().performClick()
+    compose.onNodeWithTag("settings-close").performClick()
+    compose.activityRule.scenario.recreate()
+    compose.onNodeWithTag("settings-button").performClick()
+    toggle.performScrollTo().assertIsOn().performClick()
+    compose.onNodeWithTag("shake-sensitivity-high").assertDoesNotExist()
+    toggle.performScrollTo().performClick()
+    compose.onNodeWithTag("shake-sensitivity-high").performScrollTo().assertIsSelected()
   }
 
   @Test

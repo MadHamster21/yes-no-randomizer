@@ -86,4 +86,12 @@
     <string name="history_share_failed">Nie udało się udostępnić karty wyniku.</string>
     <string name="history_clear">Wyczyść historię</string>
     <string name="history_clear_description">Usunąć wszystkie ostatnie i ulubione rzuty z tego urządzenia? Bieżące pytanie i licznik zostaną zachowane.</string>
+    <string name="shake_to_roll_label">Potrząśnij, aby rzucić</string>
+    <string name="shake_to_roll_summary">Potrząśnij urządzeniem, gdy kostka jest na ekranie.</string>
+    <string name="shake_sensor_unavailable">To urządzenie nie ma akcelerometru.</string>
+    <string name="shake_sensitivity_label">Czułość potrząsania</string>
+    <string name="shake_sensitivity_low">Niska</string>
+    <string name="shake_sensitivity_medium">Średnia</string>
+    <string name="shake_sensitivity_high">Wysoka</string>
+    <string name="history_shake">Potrząśnięcie</string>
 </resources>

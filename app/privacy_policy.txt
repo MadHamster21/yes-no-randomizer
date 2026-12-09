@@ -94,6 +94,11 @@ answer, and tally preferences on your device. When haptic feedback is enabled,
 the app uses Android's vibration permission (VIBRATE) solely to play short
 on-device haptic pulses when a decision lands.
 
+Shake to roll is off by default. If you enable it, the app uses accelerometer
+readings while the main die screen is active to detect a shake. The app processes
+these readings in memory on the device. It keeps the setting and may label the
+result as a shake in history. It does not store or transmit sensor readings.
+
 Android backup is enabled for eligible app data. Depending on your device and
 backup settings, Android may back up and restore eligible data. The developer
 does not receive those backups. Your keyboard, Android backup and external

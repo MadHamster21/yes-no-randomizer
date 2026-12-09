@@ -86,4 +86,12 @@
     <string name="history_share_failed">Kartu hasil tidak dapat dibagikan.</string>
     <string name="history_clear">Hapus riwayat</string>
     <string name="history_clear_description">Hapus semua lemparan terbaru dan favorit dari perangkat ini? Pertanyaan saat ini dan penghitung akan tetap tersimpan.</string>
+    <string name="shake_to_roll_label">Goyang untuk melempar</string>
+    <string name="shake_to_roll_summary">Goyangkan perangkat saat dadu tampil di layar.</string>
+    <string name="shake_sensor_unavailable">Perangkat ini tidak memiliki akselerometer.</string>
+    <string name="shake_sensitivity_label">Sensitivitas goyangan</string>
+    <string name="shake_sensitivity_low">Rendah</string>
+    <string name="shake_sensitivity_medium">Sedang</string>
+    <string name="shake_sensitivity_high">Tinggi</string>
+    <string name="history_shake">Goyang</string>
 </resources>

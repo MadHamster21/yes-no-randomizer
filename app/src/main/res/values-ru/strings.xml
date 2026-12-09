@@ -86,4 +86,12 @@
     <string name="history_share_failed">Не удалось поделиться карточкой результата.</string>
     <string name="history_clear">Очистить историю</string>
     <string name="history_clear_description">Удалить все недавние и избранные броски с этого устройства? Текущий вопрос и счётчик сохранятся.</string>
+    <string name="shake_to_roll_label">Встряхнуть для броска</string>
+    <string name="shake_to_roll_summary">Встряхните устройство, когда кубик на экране.</string>
+    <string name="shake_sensor_unavailable">На этом устройстве нет акселерометра.</string>
+    <string name="shake_sensitivity_label">Чувствительность встряхивания</string>
+    <string name="shake_sensitivity_low">Низкая</string>
+    <string name="shake_sensitivity_medium">Средняя</string>
+    <string name="shake_sensitivity_high">Высокая</string>
+    <string name="history_shake">Встряхивание</string>
 </resources>

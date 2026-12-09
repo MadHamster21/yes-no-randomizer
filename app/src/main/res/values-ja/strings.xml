@@ -86,4 +86,12 @@
     <string name="history_share_failed">結果カードを共有できませんでした。</string>
     <string name="history_clear">履歴を消去</string>
     <string name="history_clear_description">この端末から最近の結果とお気に入りをすべて削除しますか？現在の質問とカウントは残ります。</string>
+    <string name="shake_to_roll_label">振ってサイコロを振る</string>
+    <string name="shake_to_roll_summary">サイコロの画面を開いた状態で端末を振ります。</string>
+    <string name="shake_sensor_unavailable">この端末には加速度センサーがありません。</string>
+    <string name="shake_sensitivity_label">振る動作の感度</string>
+    <string name="shake_sensitivity_low">低</string>
+    <string name="shake_sensitivity_medium">中</string>
+    <string name="shake_sensitivity_high">高</string>
+    <string name="history_shake">端末を振る</string>
 </resources>

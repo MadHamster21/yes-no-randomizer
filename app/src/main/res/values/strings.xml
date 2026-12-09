@@ -86,4 +86,12 @@
     <string name="history_share_failed">Could not share the result card.</string>
     <string name="history_clear">Clear history</string>
     <string name="history_clear_description">Delete all recent rolls and favorites from this device? Your current question and tally will be kept.</string>
+    <string name="shake_to_roll_label">Shake to roll</string>
+    <string name="shake_to_roll_summary">Shake your device while the die is on screen.</string>
+    <string name="shake_sensor_unavailable">This device has no accelerometer.</string>
+    <string name="shake_sensitivity_label">Shake sensitivity</string>
+    <string name="shake_sensitivity_low">Low</string>
+    <string name="shake_sensitivity_medium">Medium</string>
+    <string name="shake_sensitivity_high">High</string>
+    <string name="history_shake">Shake</string>
 </resources>

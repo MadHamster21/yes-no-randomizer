@@ -86,4 +86,12 @@
     <string name="history_share_failed">تعذرت مشاركة بطاقة النتيجة.</string>
     <string name="history_clear">مسح السجل</string>
     <string name="history_clear_description">هل تريد حذف كل الرميات الأخيرة والمفضلة من هذا الجهاز؟ سيبقى سؤالك الحالي والعداد.</string>
+    <string name="shake_to_roll_label">هزّ الجهاز للرمي</string>
+    <string name="shake_to_roll_summary">هزّ جهازك عندما يظهر النرد على الشاشة.</string>
+    <string name="shake_sensor_unavailable">لا يحتوي هذا الجهاز على مقياس تسارع.</string>
+    <string name="shake_sensitivity_label">حساسية الهزّ</string>
+    <string name="shake_sensitivity_low">منخفضة</string>
+    <string name="shake_sensitivity_medium">متوسطة</string>
+    <string name="shake_sensitivity_high">عالية</string>
+    <string name="history_shake">هزّ</string>
 </resources>

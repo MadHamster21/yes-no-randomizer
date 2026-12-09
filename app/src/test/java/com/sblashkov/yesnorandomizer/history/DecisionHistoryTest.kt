@@ -51,7 +51,7 @@ class DecisionHistoryTest {
     val history = DecisionHistory(
       recent = listOf(
         entry(6, newest, preset.id), entry(5, notRolled, preset.id, RollMethod.SWIPE),
-        entry(4, no), entry(3, newest, preset.id), entry(2, renamed, preset.id)
+        entry(4, no), entry(3, newest, preset.id, RollMethod.SHAKE), entry(2, renamed, preset.id)
       ),
       favorites = listOf(entry(1, notRolled, preset.id))
     )

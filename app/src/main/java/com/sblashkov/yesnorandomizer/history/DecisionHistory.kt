@@ -13,7 +13,15 @@ import java.util.UUID
 internal const val RECENT_ROLL_LIMIT = 20
 internal const val FAVORITE_ROLL_LIMIT = 20
 
-internal enum class RollMethod { RANDOM, SWIPE }
+internal enum class RollMethod(val id: String, val isRandom: Boolean) {
+  RANDOM("random", true),
+  SWIPE("swipe", false),
+  SHAKE("shake", true);
+
+  companion object {
+    fun fromId(id: String?): RollMethod? = entries.firstOrNull { it.id == id }
+  }
+}
 
 internal data class HistoryOutcome(val key: String, val customLabel: String?)
 
@@ -45,7 +53,7 @@ internal data class DecisionHistory(
   }
 
   fun statsFor(preset: DiePreset): RollStats {
-    val randomRolls = recent.filter { it.modeId == preset.id && it.method == RollMethod.RANDOM }
+    val randomRolls = recent.filter { it.modeId == preset.id && it.method.isRandom }
     val currentOutcomes = preset.options.map { option ->
       HistoryOutcome(option.key, option.label.takeUnless { option.isBuiltInLabel })
     }
@@ -136,7 +144,8 @@ internal class DecisionHistoryStore(context: Context) {
             row.getString("outcome"),
             row.optString("label").ifEmpty { null }),
           accent = DecisionAccent.fromId(row.getString("accent")),
-          method = if (row.optBoolean("swipe")) RollMethod.SWIPE else RollMethod.RANDOM
+          method = RollMethod.fromId(row.optString("method"))
+            ?: if (row.optBoolean("swipe")) RollMethod.SWIPE else RollMethod.RANDOM
         )
       } catch (_: JSONException) {
         null
@@ -155,7 +164,7 @@ internal class DecisionHistoryStore(context: Context) {
         put("outcome", entry.outcome.key)
         put("label", entry.outcome.customLabel)
         put("accent", entry.accent.id)
-        put("swipe", entry.method == RollMethod.SWIPE)
+        put("method", entry.method.id)
       })
     }
   }.toString()

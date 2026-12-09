@@ -257,7 +257,11 @@ private fun HistoryEntryCard(
     }
   )
   val method = stringResource(
-    if (entry.method == RollMethod.SWIPE) R.string.history_swipe else R.string.history_random
+    when (entry.method) {
+      RollMethod.RANDOM -> R.string.history_random
+      RollMethod.SWIPE -> R.string.history_swipe
+      RollMethod.SHAKE -> R.string.history_shake
+    }
   )
   Card(Modifier.fillMaxWidth().testTag("history-entry")) {
     Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp)) {

@@ -86,4 +86,12 @@
     <string name="history_share_failed">결과 카드를 공유할 수 없습니다.</string>
     <string name="history_clear">기록 지우기</string>
     <string name="history_clear_description">이 기기에서 최근 기록과 즐겨찾기를 모두 삭제할까요? 현재 질문과 집계는 유지됩니다.</string>
+    <string name="shake_to_roll_label">흔들어서 굴리기</string>
+    <string name="shake_to_roll_summary">주사위가 화면에 보일 때 기기를 흔드세요.</string>
+    <string name="shake_sensor_unavailable">이 기기에는 가속도 센서가 없습니다.</string>
+    <string name="shake_sensitivity_label">흔들기 감도</string>
+    <string name="shake_sensitivity_low">낮음</string>
+    <string name="shake_sensitivity_medium">보통</string>
+    <string name="shake_sensitivity_high">높음</string>
+    <string name="history_shake">흔들기</string>
 </resources>

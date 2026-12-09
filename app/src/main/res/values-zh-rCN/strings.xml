@@ -86,4 +86,12 @@
     <string name="history_share_failed">无法分享结果卡片。</string>
     <string name="history_clear">清除历史记录</string>
     <string name="history_clear_description">要删除此设备上的所有近期记录和收藏吗？当前问题和计数将保留。</string>
+    <string name="shake_to_roll_label">摇一摇掷骰子</string>
+    <string name="shake_to_roll_summary">骰子显示在屏幕上时，摇动设备即可掷骰。</string>
+    <string name="shake_sensor_unavailable">此设备没有加速度传感器。</string>
+    <string name="shake_sensitivity_label">摇动灵敏度</string>
+    <string name="shake_sensitivity_low">低</string>
+    <string name="shake_sensitivity_medium">中</string>
+    <string name="shake_sensitivity_high">高</string>
+    <string name="history_shake">摇动</string>
 </resources>

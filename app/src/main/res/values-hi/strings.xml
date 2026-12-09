@@ -86,4 +86,12 @@
     <string name="history_share_failed">नतीजे का कार्ड शेयर नहीं हो सका।</string>
     <string name="history_clear">इतिहास मिटाएँ</string>
     <string name="history_clear_description">इस डिवाइस से सभी हाल के और पसंदीदा रोल मिटाएँ? आपका मौजूदा सवाल और गिनती बनी रहेगी।</string>
+    <string name="shake_to_roll_label">हिलाकर पासा फेंकें</string>
+    <string name="shake_to_roll_summary">स्क्रीन पर पासा दिखे, तब डिवाइस हिलाएँ।</string>
+    <string name="shake_sensor_unavailable">इस डिवाइस में एक्सेलेरोमीटर नहीं है।</string>
+    <string name="shake_sensitivity_label">हिलाने की संवेदनशीलता</string>
+    <string name="shake_sensitivity_low">कम</string>
+    <string name="shake_sensitivity_medium">मध्यम</string>
+    <string name="shake_sensitivity_high">ज़्यादा</string>
+    <string name="history_shake">हिलाकर</string>
 </resources>

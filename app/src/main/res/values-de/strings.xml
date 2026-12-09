@@ -86,4 +86,12 @@
     <string name="history_share_failed">Die Ergebniskarte konnte nicht geteilt werden.</string>
     <string name="history_clear">Verlauf löschen</string>
     <string name="history_clear_description">Alle letzten Würfe und Favoriten von diesem Gerät löschen? Deine aktuelle Frage und der Zähler bleiben erhalten.</string>
+    <string name="shake_to_roll_label">Zum Würfeln schütteln</string>
+    <string name="shake_to_roll_summary">Schüttle dein Gerät, wenn der Würfel zu sehen ist.</string>
+    <string name="shake_sensor_unavailable">Dieses Gerät hat keinen Beschleunigungssensor.</string>
+    <string name="shake_sensitivity_label">Schüttelempfindlichkeit</string>
+    <string name="shake_sensitivity_low">Niedrig</string>
+    <string name="shake_sensitivity_medium">Mittel</string>
+    <string name="shake_sensitivity_high">Hoch</string>
+    <string name="history_shake">Schütteln</string>
 </resources>

@@ -86,4 +86,12 @@
     <string name="history_share_failed">Impossibile condividere la scheda del risultato.</string>
     <string name="history_clear">Cancella cronologia</string>
     <string name="history_clear_description">Eliminare tutti i lanci recenti e preferiti da questo dispositivo? La domanda e il conteggio attuali verranno mantenuti.</string>
+    <string name="shake_to_roll_label">Agita per lanciare</string>
+    <string name="shake_to_roll_summary">Agita il dispositivo quando il dado è sullo schermo.</string>
+    <string name="shake_sensor_unavailable">Questo dispositivo non ha un accelerometro.</string>
+    <string name="shake_sensitivity_label">Sensibilità al movimento</string>
+    <string name="shake_sensitivity_low">Bassa</string>
+    <string name="shake_sensitivity_medium">Media</string>
+    <string name="shake_sensitivity_high">Alta</string>
+    <string name="history_shake">Scossa</string>
 </resources>

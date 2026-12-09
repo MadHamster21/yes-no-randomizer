@@ -86,4 +86,12 @@
     <string name="history_share_failed">Não foi possível compartilhar o cartão de resultado.</string>
     <string name="history_clear">Limpar histórico</string>
     <string name="history_clear_description">Excluir deste dispositivo todas as jogadas recentes e favoritas? A pergunta atual e o contador serão mantidos.</string>
+    <string name="shake_to_roll_label">Agitar para lançar</string>
+    <string name="shake_to_roll_summary">Agite o dispositivo enquanto o dado estiver no ecrã.</string>
+    <string name="shake_sensor_unavailable">Este dispositivo não tem acelerómetro.</string>
+    <string name="shake_sensitivity_label">Sensibilidade à agitação</string>
+    <string name="shake_sensitivity_low">Baixa</string>
+    <string name="shake_sensitivity_medium">Média</string>
+    <string name="shake_sensitivity_high">Alta</string>
+    <string name="history_shake">Agitação</string>
 </resources>

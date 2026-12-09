@@ -185,7 +185,8 @@ class AnswerDiceState internal constructor(
   internal fun rollToOption(
     selectedOption: DieOption,
     animate: Boolean = true,
-    durationMillis: Int = RollSpeed.CLASSIC.durationMillis
+    durationMillis: Int = RollSpeed.CLASSIC.durationMillis,
+    method: RollMethod = RollMethod.RANDOM
   ) {
     if (isRolling && animate) return
     val matchingFaces = DiceFace.entries.filter { face ->
@@ -198,7 +199,8 @@ class AnswerDiceState internal constructor(
       preselectedAnswer = answerResForOptionKey(resolvedOption.key),
       preselectedOption = resolvedOption,
       animate = animate,
-      durationMillis = durationMillis
+      durationMillis = durationMillis,
+      method = method
     )
   }
 
@@ -250,10 +252,11 @@ class AnswerDiceState internal constructor(
     @StringRes preselectedAnswer: Int,
     preselectedOption: DieOption?,
     animate: Boolean,
-    durationMillis: Int
+    durationMillis: Int,
+    method: RollMethod = RollMethod.RANDOM
   ) {
     val generation = cancelMotion()
-    rollMethod = RollMethod.RANDOM
+    rollMethod = method
     if (animate) onRollStarted()
     pendingFace = target
     isRolling = true

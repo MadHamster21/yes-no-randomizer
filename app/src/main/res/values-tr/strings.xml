@@ -86,4 +86,12 @@
     <string name="history_share_failed">Sonuç kartı paylaşılamadı.</string>
     <string name="history_clear">Geçmişi temizle</string>
     <string name="history_clear_description">Bu cihazdaki tüm son atışlar ve favoriler silinsin mi? Mevcut sorun ve sayaç korunacak.</string>
+    <string name="shake_to_roll_label">Sallayarak zar at</string>
+    <string name="shake_to_roll_summary">Zar ekrandayken cihazını salla.</string>
+    <string name="shake_sensor_unavailable">Bu cihazda ivmeölçer yok.</string>
+    <string name="shake_sensitivity_label">Sallama hassasiyeti</string>
+    <string name="shake_sensitivity_low">Düşük</string>
+    <string name="shake_sensitivity_medium">Orta</string>
+    <string name="shake_sensitivity_high">Yüksek</string>
+    <string name="history_shake">Sallama</string>
 </resources>

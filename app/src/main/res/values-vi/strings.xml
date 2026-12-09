@@ -86,4 +86,12 @@
     <string name="history_share_failed">Không thể chia sẻ thẻ kết quả.</string>
     <string name="history_clear">Xóa lịch sử</string>
     <string name="history_clear_description">Xóa tất cả lượt gieo gần đây và yêu thích trên thiết bị này? Câu hỏi hiện tại và bộ đếm sẽ được giữ lại.</string>
+    <string name="shake_to_roll_label">Lắc để gieo</string>
+    <string name="shake_to_roll_summary">Lắc thiết bị khi xúc xắc đang hiện trên màn hình.</string>
+    <string name="shake_sensor_unavailable">Thiết bị này không có cảm biến gia tốc.</string>
+    <string name="shake_sensitivity_label">Độ nhạy khi lắc</string>
+    <string name="shake_sensitivity_low">Thấp</string>
+    <string name="shake_sensitivity_medium">Trung bình</string>
+    <string name="shake_sensitivity_high">Cao</string>
+    <string name="history_shake">Lắc</string>
 </resources>

@@ -86,4 +86,12 @@
     <string name="history_share_failed">No se pudo compartir la tarjeta de resultado.</string>
     <string name="history_clear">Borrar historial</string>
     <string name="history_clear_description">¿Borrar todas las tiradas recientes y favoritas de este dispositivo? Se conservarán tu pregunta actual y el contador.</string>
+    <string name="shake_to_roll_label">Agitar para tirar</string>
+    <string name="shake_to_roll_summary">Agita el dispositivo mientras el dado esté en pantalla.</string>
+    <string name="shake_sensor_unavailable">Este dispositivo no tiene acelerómetro.</string>
+    <string name="shake_sensitivity_label">Sensibilidad al agitar</string>
+    <string name="shake_sensitivity_low">Baja</string>
+    <string name="shake_sensitivity_medium">Media</string>
+    <string name="shake_sensitivity_high">Alta</string>
+    <string name="history_shake">Agitación</string>
 </resources>

@@ -53,6 +53,9 @@ internal fun SettingsButton(
   onOpenMoreApps: () -> Unit,
   modifier: Modifier = Modifier,
   onAddWidget: (() -> Unit)? = null,
+  shakeAvailable: Boolean,
+  onShakeEnabledChange: (Boolean) -> Unit,
+  onShakeSensitivityChange: (ShakeSensitivity) -> Unit,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
@@ -78,6 +81,9 @@ internal fun SettingsButton(
       onOpenMoreApps = onOpenMoreApps,
       onDismiss = { open = false },
       onAddWidget = onAddWidget,
+      shakeAvailable = shakeAvailable,
+      onShakeEnabledChange = onShakeEnabledChange,
+      onShakeSensitivityChange = onShakeSensitivityChange,
       translationEnabled = translationEnabled,
       onTranslationEnabledChange = onTranslationEnabledChange
     )
@@ -96,6 +102,9 @@ internal fun SettingsDialog(
   onOpenMoreApps: () -> Unit,
   onDismiss: () -> Unit,
   onAddWidget: (() -> Unit)? = null,
+  shakeAvailable: Boolean,
+  onShakeEnabledChange: (Boolean) -> Unit,
+  onShakeSensitivityChange: (ShakeSensitivity) -> Unit,
   translationEnabled: Boolean = true,
   onTranslationEnabledChange: ((Boolean) -> Unit)? = null
 ) {
@@ -142,6 +151,8 @@ internal fun SettingsDialog(
             }
           }
         }
+        HorizontalDivider()
+        ShakeSettings(settings, shakeAvailable, onShakeEnabledChange, onShakeSensitivityChange)
         HorizontalDivider()
         Row(
           modifier = Modifier
@@ -302,4 +313,65 @@ internal fun SettingsDialog(
       }
     }
   )
+}
+
+@Composable
+private fun ShakeSettings(
+  settings: AppSettings,
+  available: Boolean,
+  onEnabledChange: (Boolean) -> Unit,
+  onSensitivityChange: (ShakeSensitivity) -> Unit
+) {
+  val enabled = available && settings.shakeEnabled
+  Row(
+    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+      .toggleable(
+        value = enabled,
+        enabled = available,
+        role = Role.Switch,
+        onValueChange = onEnabledChange
+      )
+      .padding(vertical = 4.dp).testTag("shake-to-roll-toggle"),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Column(Modifier.weight(1f)) {
+      Text(stringResource(R.string.shake_to_roll_label), style = MaterialTheme.typography.bodyLarge)
+      Text(
+        stringResource(if (available) R.string.shake_to_roll_summary else R.string.shake_sensor_unavailable),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+    }
+    Switch(checked = enabled, onCheckedChange = null, enabled = available)
+  }
+  if (enabled) {
+    Column(Modifier.fillMaxWidth().selectableGroup()) {
+      Text(
+        stringResource(R.string.shake_sensitivity_label),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary
+      )
+      for (level in ShakeSensitivity.entries) {
+        val label = when (level) {
+          ShakeSensitivity.LOW -> R.string.shake_sensitivity_low
+          ShakeSensitivity.MEDIUM -> R.string.shake_sensitivity_medium
+          ShakeSensitivity.HIGH -> R.string.shake_sensitivity_high
+        }
+        Row(
+          modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .selectable(
+              settings.shakeSensitivity == level,
+              role = Role.RadioButton
+            ) { onSensitivityChange(level) }
+            .testTag("shake-sensitivity-${level.id}"),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+          RadioButton(selected = settings.shakeSensitivity == level, onClick = null)
+          Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+        }
+      }
+    }
+  }
 }

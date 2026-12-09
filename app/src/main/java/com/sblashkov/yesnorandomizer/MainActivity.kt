@@ -17,6 +17,8 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.graphics.drawable.Icon
+import android.hardware.Sensor
+import android.hardware.SensorManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -40,9 +42,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
@@ -85,6 +89,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -105,8 +110,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.FAVORITE_ROLL_LIMIT
 import com.sblashkov.yesnorandomizer.history.ResultCard
+import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
+import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDialog
@@ -122,11 +129,14 @@ import com.sblashkov.yesnorandomizer.ui.LanguagePicker
 import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
+import com.sblashkov.yesnorandomizer.ui.ShakeToRollEffect
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.rememberPresetAnswerDiceState
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 import com.sblashkov.yesnorandomizer.ui.writeHapticsEnabled
 import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
+import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
+import com.sblashkov.yesnorandomizer.ui.writeShakeSensitivity
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
@@ -145,6 +155,7 @@ class MainActivity : ComponentActivity() {
   private var refreshActionBitmap: Bitmap? = null
   private var resumeSyncSequence by mutableIntStateOf(0)
   private var pendingFocusQuestion = false
+  private var dieWindowFocused by mutableStateOf(false)
 
   private fun supportsPictureInPicture(): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
@@ -243,6 +254,7 @@ class MainActivity : ComponentActivity() {
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
+    dieWindowFocused = hasFocus
     if (hasFocus) {
       resumeSyncSequence++
     }
@@ -432,6 +444,36 @@ class MainActivity : ComponentActivity() {
         else getSharedPreferences(PREFS_NAME, MODE_PRIVATE).readAppSettings()
       )
     }
+
+    fun rollCurrentDie(preset: DiePreset = activePreset, method: RollMethod = RollMethod.RANDOM) {
+      if (diceState.isRolling) return
+      focusManager.clearFocus()
+      diceState.rollToOption(
+        selectedOption = DieMechanics.chooseWeightedOption(preset.options),
+        durationMillis = appSettings.rollSpeed.durationMillis,
+        method = method
+      )
+    }
+
+    val sensorManager = remember(isInPreview) {
+      if (isInPreview) null else getSystemService(SensorManager::class.java)
+    }
+    val accelerometer =
+      remember(sensorManager) { sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) }
+    val keyboardOpen =
+      appSettings.shakeEnabled && WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    ShakeToRollEffect(
+      manager = sensorManager,
+      accelerometer = accelerometer,
+      lifecycle = lifecycle,
+      enabled = appSettings.shakeEnabled && dieWindowFocused && !keyboardOpen &&
+          !showPictureInPicture && !isEnteringPictureInPicture && !showHistory,
+      sensitivity = appSettings.shakeSensitivity
+    ) {
+      if (hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture) {
+        rollCurrentDie(method = RollMethod.SHAKE)
+      }
+    }
     if (questionModel != null && questionState?.status == QuestionTranslationStatus.DownloadRequired) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
         QuestionTranslationDownloadDialog(
@@ -558,16 +600,12 @@ class MainActivity : ComponentActivity() {
               val preset = allPresets.firstOrNull { it.id == entry.modeId }
               if (preset != null && !diceState.isRolling) {
                 showHistory = false
-                focusManager.clearFocus()
                 questionModel?.edit(entry.question)
                 if (preset.id != activePreset.id) {
                   decisionStore.setActiveModeId(preset.id)
                   refreshSurfacesForActiveMode(snapDice = true)
                 }
-                diceState.rollToOption(
-                  selectedOption = DieMechanics.chooseWeightedOption(preset.options),
-                  durationMillis = appSettings.rollSpeed.durationMillis
-                )
+                rollCurrentDie(preset)
               }
             },
             onShare = { entry ->
@@ -635,6 +673,20 @@ class MainActivity : ComponentActivity() {
                 if (!isInPreview) {
                   getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeHapticsEnabled(enabled)
                 }
+              },
+              shakeAvailable = accelerometer != null,
+              onShakeEnabledChange = { enabled ->
+                appSettings = appSettings.copy(shakeEnabled = enabled)
+                if (!isInPreview) getSharedPreferences(PREFS_NAME, MODE_PRIVATE).writeShakeEnabled(
+                  enabled
+                )
+              },
+              onShakeSensitivityChange = { sensitivity ->
+                appSettings = appSettings.copy(shakeSensitivity = sensitivity)
+                if (!isInPreview) getSharedPreferences(
+                  PREFS_NAME,
+                  MODE_PRIVATE
+                ).writeShakeSensitivity(sensitivity)
               },
               onSendFeedback = { if (!isInPreview) openFeedbackEmail(appVersion) },
               onOpenPrivacyPolicy = { if (!isInPreview) openPrivacyPolicy() },
@@ -744,14 +796,7 @@ class MainActivity : ComponentActivity() {
               }
             } else null,
             diceState = diceState,
-            onDecide = {
-              focusManager.clearFocus()
-              val chosen = DieMechanics.chooseWeightedOption(activePreset.options)
-              diceState.rollToOption(
-                selectedOption = chosen,
-                durationMillis = appSettings.rollSpeed.durationMillis
-              )
-            },
+            onDecide = { rollCurrentDie() },
             scrollState = scrollState,
             modifier = Modifier.weight(1f),
             questionModifier = Modifier.focusRequester(questionFocusRequester),
