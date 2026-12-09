@@ -84,7 +84,11 @@ recent list and favorites. The main screen's **Reset** independently clears the
 active tally.
 
 Share creates a 1080 × 1080 PNG with the original question, outcome, and
-`yesno.apps.marserlabs.com` footer. Android's share sheet lets the user choose
+`yesno.apps.marserlabs.com` footer. The share icon next to the main result opens
+the same share sheet for the currently displayed completed roll. It uses the
+question attached to that roll, including after the input is edited. When the
+matching history entry is unavailable, the card contains the answer alone.
+Android's share sheet lets the user choose
 where to send it. The app generates the image in private cache and grants the
 chosen destination read access through a content URI. Decision history and
 favorites are excluded from Android cloud backup and device transfer.

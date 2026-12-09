@@ -9,7 +9,8 @@ launch the die already shows an answer. The tally starts with the first roll.
   cube mapping. Tap the preset name to switch dice, then use the die editor to
   add a custom die or change an existing die's weights.
 - **Float answer** shows the question and answer in picture-in-picture on supported
-  devices. Its **New Answer** action rolls again.
+  devices. Its **New Answer** action rolls again. The share icon next to the
+  result opens Android’s share sheet for a completed roll.
 - The resizable home-screen widget and Quick Settings tile can roll without
   opening the app. The medium and wide widgets also let you edit the question.
   All surfaces share the current question, active die mode, last recorded answer
