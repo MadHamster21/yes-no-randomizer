@@ -82,6 +82,7 @@ class DecisionHistoryUiTest {
     compose.onNodeWithTag("history-favorites-tab").performClick()
     compose.onNodeWithText(question).assertIsDisplayed()
     compose.onNodeWithTag("history-reroll-action").performClick()
+    compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }
     assertEquals(question, decisions.readSharedQuestion())
     assertNotEquals(first.id, history.read().recent.first().id)
@@ -158,6 +159,7 @@ class DecisionHistoryUiTest {
     compose.onNodeWithText("Weekend 🗓", substring = true).assertIsDisplayed()
     compose.onNodeWithText("Park").assertIsDisplayed()
     compose.onNodeWithTag("history-reroll-action").performClick()
+    compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }
     assertEquals(custom.id, store.activeModeId())
     assertEquals(custom.id, history.read().recent.first().modeId)

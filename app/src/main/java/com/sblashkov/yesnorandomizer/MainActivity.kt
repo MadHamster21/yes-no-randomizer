@@ -445,9 +445,7 @@ class MainActivity : ComponentActivity() {
       )
     }
 
-    fun rollCurrentDie(preset: DiePreset = activePreset, method: RollMethod = RollMethod.RANDOM) {
-      if (diceState.isRolling) return
-      focusManager.clearFocus()
+    fun rollDie(preset: DiePreset = activePreset, method: RollMethod = RollMethod.RANDOM) {
       diceState.rollToOption(
         selectedOption = DieMechanics.chooseWeightedOption(preset.options),
         durationMillis = appSettings.rollSpeed.durationMillis,
@@ -470,8 +468,9 @@ class MainActivity : ComponentActivity() {
           !showPictureInPicture && !isEnteringPictureInPicture && !showHistory,
       sensitivity = appSettings.shakeSensitivity
     ) {
-      if (hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture) {
-        rollCurrentDie(method = RollMethod.SHAKE)
+      if (hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture && !diceState.isRolling) {
+        focusManager.clearFocus()
+        rollDie(method = RollMethod.SHAKE)
       }
     }
     if (questionModel != null && questionState?.status == QuestionTranslationStatus.DownloadRequired) {
@@ -600,12 +599,13 @@ class MainActivity : ComponentActivity() {
               val preset = allPresets.firstOrNull { it.id == entry.modeId }
               if (preset != null && !diceState.isRolling) {
                 showHistory = false
+                focusManager.clearFocus()
                 questionModel?.edit(entry.question)
                 if (preset.id != activePreset.id) {
                   decisionStore.setActiveModeId(preset.id)
                   refreshSurfacesForActiveMode(snapDice = true)
                 }
-                rollCurrentDie(preset)
+                rollDie(preset)
               }
             },
             onShare = { entry ->
@@ -796,7 +796,10 @@ class MainActivity : ComponentActivity() {
               }
             } else null,
             diceState = diceState,
-            onDecide = { rollCurrentDie() },
+            onDecide = {
+              focusManager.clearFocus()
+              rollDie()
+            },
             scrollState = scrollState,
             modifier = Modifier.weight(1f),
             questionModifier = Modifier.focusRequester(questionFocusRequester),
