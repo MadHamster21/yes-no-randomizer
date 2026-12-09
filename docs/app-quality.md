@@ -151,6 +151,41 @@ destination after activity recreation. The question, active die and recorded
 results are shared across these screens, and a roll can finish while Settings
 is open.
 
+### Recent screen UX review
+
+Reviewed the main result, History, Favorites, Settings, app language picker,
+preset chooser, and die editor on the API 37 emulator. The profiles were
+360 × 640 dp in light English, 360 × 640 dp in dark German at 150% text size,
+and 960 × 600 dp in dark Arabic. The Recent and Favorites lists now leave a
+fixed 8 dp gap between the tab divider and the scrolling content. The star and
+menu swap sides correctly in Arabic.
+
+- **Light theme contrast.** Small action labels and headings use `#3B82F6`,
+  which measures 3.68:1 against white and about 2.8:1 against the light History
+  card. White **Decide!** text on the same blue also measures 3.68:1. A darker
+  blue for interface text and button backgrounds would improve readability
+  while preserving the die’s palette. [WCAG minimum contrast](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
+- **Large text on a compact phone.** In German at 150%, the tally truncates
+  next to **Reset** and both **Float answer** and **Share** move below the fold.
+  Scroll reaches them. The tally also shares its fixed 36 dp row with Reset,
+  as noted in the 3.8 review. [Decision layout](../app/src/main/java/com/sblashkov/yesnorandomizer/ui/DecisionLayout.kt)
+- **Mixed-direction questions.** An English question in the Arabic UI placed
+  the trailing question mark before the first word on both the main screen
+  and the History card. The surrounding interface mirrors correctly. The
+  question itself needs a reading direction based on its content.
+- **Language picker discoverability.** Opening the picker from an explicit
+  language starts the list at the selected language. **System default** is
+  above it, so a user has to scroll up to discover how to return to the
+  device setting. [Language picker](../app/src/main/java/com/sblashkov/yesnorandomizer/ui/LanguagePicker.kt)
+- **Die editor wording.** On the compact German profile the Add title
+  ellipsizes beside **Save**. The weight chips show multipliers with no
+  visible label explaining what is weighted. The **Save** button stays in
+  the toolbar when the keyboard opens.
+- **Wide-screen toolbar alignment.** History and the editor place **Clear
+  history** or **Save** at the edge of the window. Their list and form are
+  centered in a narrower column, which makes the controls feel detached on
+  a wide display. [Shared screen scaffold](../app/src/main/java/com/sblashkov/yesnorandomizer/ui/Subpage.kt)
+
 ## Edge-to-edge
 
 `MainActivity` calls `WindowCompat.setDecorFitsSystemWindows(window, false)`
