@@ -5,6 +5,7 @@ import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -32,6 +33,29 @@ class DecisionHistoryTest {
     }
     assertEquals(FAVORITE_ROLL_LIMIT, history.favorites.size)
     assertFalse(history.favorites.any { it.id == (FAVORITE_ROLL_LIMIT + 1).toString() })
+  }
+
+  @Test
+  fun sharingMatchesTheRollRevisionEvenWhenTwoRollsHaveTheSameAnswer() {
+    val first = entry(1, yes).copy(question = "First question?", revision = 1)
+    val second = entry(2, yes).copy(question = "Second question?", revision = 2)
+    val history = DecisionHistory(recent = listOf(second), favorites = listOf(first))
+    val decision = QuickDecisionState(outcomeKey = yes.key, revision = 2)
+
+    assertEquals(second.question, history.questionFor(decision))
+    assertEquals(first.question, history.questionFor(decision.copy(revision = 1)))
+    assertEquals("", history.questionFor(decision.copy(revision = 3)))
+    assertEquals("", history.questionFor(decision.copy(modeId = "another_die")))
+    assertEquals("", DecisionHistory().questionFor(decision))
+  }
+
+  @Test
+  fun sharingCanUseTheLatestMatchingHistoryEntryFromBeforeRevisionsWereStored() {
+    val latest = entry(2, no)
+    val history = DecisionHistory(recent = listOf(latest, entry(1, yes)))
+
+    assertEquals(latest.question, history.questionFor(QuickDecisionState(outcomeKey = no.key)))
+    assertEquals("", history.questionFor(QuickDecisionState(outcomeKey = yes.key)))
   }
 
   @Test

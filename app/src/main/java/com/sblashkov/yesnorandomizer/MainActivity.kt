@@ -16,7 +16,7 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
-import android.graphics.drawable.Icon
+import android.graphics.drawable.Icon as AndroidIcon
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.net.Uri
@@ -52,6 +52,9 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -111,6 +114,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.FAVORITE_ROLL_LIMIT
+import com.sblashkov.yesnorandomizer.history.HistoryOutcome
 import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
@@ -149,6 +153,7 @@ import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
 import com.sblashkov.yesnorandomizer.ui.writeShakeSensitivity
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
@@ -184,7 +189,7 @@ class MainActivity : ComponentActivity() {
       params.setActions(
         listOf(
           RemoteAction(
-            Icon.createWithBitmap(bitmap), newAnswerLabel, newAnswerLabel, newAnswerIntent
+            AndroidIcon.createWithBitmap(bitmap), newAnswerLabel, newAnswerLabel, newAnswerIntent
           )
         )
       )
@@ -333,6 +338,7 @@ class MainActivity : ComponentActivity() {
       if (isInPreview) null else ReviewPromptController(this)
     }
     val decisionStore = remember { if (isInPreview) null else QuickDecisionStore(this) }
+    val historyStore = remember { if (isInPreview) null else DecisionHistoryStore(this) }
     var rollQuestion by remember { mutableStateOf("") }
     val diceState = rememberPresetAnswerDiceState(
       initialPreset = activePreset,
@@ -390,6 +396,34 @@ class MainActivity : ComponentActivity() {
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
     var showDiePicker by rememberSaveable { mutableStateOf(false) }
+    val shareScope = rememberCoroutineScope()
+    var preparingCard by remember { mutableStateOf(false) }
+
+    fun shareResultCard(outcome: HistoryOutcome, accent: DecisionAccent, question: () -> String) {
+      if (preparingCard) return
+      val origin = navController.currentBackStackEntry
+      preparingCard = true
+      shareScope.launch {
+        try {
+          val send = withContext(Dispatchers.IO) {
+            ResultCard.createShareIntent(this@MainActivity, question(), outcome, accent)
+          }
+          if (navController.currentBackStackEntry === origin &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !showPictureInPicture
+          ) {
+            startActivity(Intent.createChooser(send, getString(R.string.history_share)))
+          }
+        } catch (_: IOException) {
+          Toast.makeText(this@MainActivity, R.string.history_share_failed, Toast.LENGTH_SHORT)
+            .show()
+        } catch (_: ActivityNotFoundException) {
+          Toast.makeText(this@MainActivity, R.string.history_share_failed, Toast.LENGTH_SHORT)
+            .show()
+        } finally {
+          preparingCard = false
+        }
+      }
+    }
 
     fun refreshSurfacesForActiveMode(snapDice: Boolean) {
       if (isInPreview) return
@@ -738,6 +772,24 @@ class MainActivity : ComponentActivity() {
                       Text(stringResource(R.string.pip_button_text))
                     }
                   }
+                  val outcomeKey = tallyState.outcomeKey
+                  IconButton(
+                    enabled = !preparingCard && !diceState.isRolling && outcomeKey != null &&
+                        tallyState.modeId == activePreset.id && diceState.activeOption?.key == outcomeKey,
+                    onClick = {
+                      val result = tallyState
+                      result.outcomeKey?.let { key ->
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        shareResultCard(HistoryOutcome(key, result.customLabel), result.accent) {
+                          historyStore?.read()?.questionFor(result).orEmpty()
+                        }
+                      }
+                    },
+                    modifier = Modifier.testTag("share-answer")
+                  ) {
+                    Icon(Icons.Default.Share, stringResource(R.string.history_share))
+                  }
                 }
               }
             }
@@ -804,11 +856,9 @@ class MainActivity : ComponentActivity() {
               )
             },
             history = {
-              val shareScope = rememberCoroutineScope()
-              var preparingCard by remember { mutableStateOf(false) }
-              val historyStore = remember { DecisionHistoryStore(this@MainActivity) }
+              val store = checkNotNull(historyStore)
               var history by remember(resumeSyncSequence, tallyState.revision) {
-                mutableStateOf(historyStore.read())
+                mutableStateOf(store.read())
               }
               DecisionHistoryScreen(
                 history = history,
@@ -817,7 +867,7 @@ class MainActivity : ComponentActivity() {
                 canRoll = !diceState.isRolling,
                 onBack = { navController.popBackStack() },
                 onFavorite = { id ->
-                  val updated = historyStore.toggleFavorite(id)
+                  val updated = store.toggleFavorite(id)
                   if (updated == history && history.favorites.size >= FAVORITE_ROLL_LIMIT) {
                     Toast.makeText(
                       this@MainActivity,
@@ -841,35 +891,11 @@ class MainActivity : ComponentActivity() {
                   }
                 },
                 onShare = { entry ->
-                  if (!preparingCard) {
-                    preparingCard = true
-                    shareScope.launch {
-                      try {
-                        val send = withContext(Dispatchers.IO) {
-                          ResultCard.createShareIntent(this@MainActivity, entry)
-                        }
-                        startActivity(Intent.createChooser(send, getString(R.string.history_share)))
-                      } catch (_: IOException) {
-                        Toast.makeText(
-                          this@MainActivity,
-                          R.string.history_share_failed,
-                          Toast.LENGTH_SHORT
-                        ).show()
-                      } catch (_: ActivityNotFoundException) {
-                        Toast.makeText(
-                          this@MainActivity,
-                          R.string.history_share_failed,
-                          Toast.LENGTH_SHORT
-                        ).show()
-                      } finally {
-                        preparingCard = false
-                      }
-                    }
-                  }
+                  shareResultCard(entry.outcome, entry.accent) { entry.question }
                 },
                 onClear = {
-                  historyStore.clear()
-                  history = historyStore.read()
+                  store.clear()
+                  history = store.read()
                 }
               )
             },

@@ -33,7 +33,8 @@ class AdaptiveLayoutTest {
       "decision-tally-row",
       "decision-tally-text",
       "decision-tally-reset",
-      "pin-answer"
+      "pin-answer",
+      "share-answer"
     )) {
       val node = compose.onNodeWithTag(tag).assertIsDisplayed()
       val bounds = node.getUnclippedBoundsInRoot()

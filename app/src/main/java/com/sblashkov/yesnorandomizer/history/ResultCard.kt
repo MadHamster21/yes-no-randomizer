@@ -36,7 +36,12 @@ internal object ResultCard {
   private const val FOLDER = "result-cards"
   private const val FOOTER = "yesno.apps.marserlabs.com"
 
-  fun createShareIntent(context: Context, entry: DecisionHistoryEntry): Intent {
+  fun createShareIntent(
+    context: Context,
+    question: String,
+    outcome: HistoryOutcome,
+    accent: DecisionAccent
+  ): Intent {
     val cache = File(context.cacheDir, FOLDER)
     val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
     cache.listFiles()?.filter { it.lastModified() < cutoff }?.forEach { it.delete() }
@@ -44,11 +49,11 @@ internal object ResultCard {
       throw IOException("Result card cache unavailable")
     }
 
-    val outcome = entry.outcome.displayLabel(context)
+    val resultLabel = outcome.displayLabel(context)
     val file = File.createTempFile("decision-", ".png", cache)
     val bitmap = createBitmap(SIZE, SIZE)
     try {
-      draw(Canvas(bitmap), context.getString(R.string.app_name), outcome, entry)
+      draw(Canvas(bitmap), context.getString(R.string.app_name), resultLabel, question, accent)
       file.outputStream().use { stream ->
         if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
           throw IOException("Result card could not be encoded")
@@ -66,7 +71,7 @@ internal object ResultCard {
       type = "image/png"
       putExtra(Intent.EXTRA_STREAM, uri)
       putExtra(
-        Intent.EXTRA_TEXT, listOf(entry.question, outcome, "https://$FOOTER")
+        Intent.EXTRA_TEXT, listOf(question, resultLabel, "https://$FOOTER")
           .filter { it.isNotBlank() }
           .joinToString("\n")
           .take(4000))
@@ -75,8 +80,14 @@ internal object ResultCard {
     }
   }
 
-  private fun draw(canvas: Canvas, title: String, outcome: String, entry: DecisionHistoryEntry) {
-    val accent = when (entry.accent) {
+  private fun draw(
+    canvas: Canvas,
+    title: String,
+    outcome: String,
+    question: String,
+    decisionAccent: DecisionAccent
+  ) {
+    val accent = when (decisionAccent) {
       DecisionAccent.PRIMARY -> 0xFF1D4ED8
       DecisionAccent.TERTIARY -> 0xFFBE123C
       DecisionAccent.SECONDARY -> 0xFF155E75
@@ -96,7 +107,7 @@ internal object ResultCard {
 
     drawText(canvas, title, 72f, 115f, 936, 48f, Color.WHITE, maxLines = 1, bold = true)
 
-    val hasQuestion = entry.question.isNotBlank()
+    val hasQuestion = question.isNotBlank()
     canvas.withTranslation(340f, if (hasQuestion) 285f else 355f) {
       // Three solid faces echo the app's resting three-quarter view.
       paint.color = ColorUtils.blendARGB(accent, navy, 0.36f)
@@ -124,7 +135,7 @@ internal object ResultCard {
     if (hasQuestion) {
       paint.color = 0xFFF8FAFF.toInt()
       canvas.drawRoundRect(72f, 694f, 1008f, 938f, 36f, 36f, paint)
-      drawText(canvas, entry.question, 120f, 815f, 840, 50f, navy, maxLines = 3)
+      drawText(canvas, question, 120f, 815f, 840, 50f, navy, maxLines = 3)
     }
     drawText(canvas, FOOTER, 72f, 1007f, 936, 32f, 0xFFDCE6FC.toInt(), maxLines = 1)
   }

@@ -1,5 +1,7 @@
 package com.sblashkov.yesnorandomizer
 
+import android.app.Activity
+import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -7,6 +9,7 @@ import android.net.Uri
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -21,6 +24,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.core.content.IntentCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
+import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.history.RollMethod
@@ -37,6 +42,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(AndroidJUnit4::class)
 class DecisionHistoryUiTest {
@@ -136,6 +142,47 @@ class DecisionHistoryUiTest {
   }
 
   @Test
+  @SdkSuppress(minSdkVersion = 26)
+  fun mainShareSendsTheCompletedRollWithItsOriginalQuestion() {
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val chooser = AtomicReference<Intent>()
+    val monitor = object : Instrumentation.ActivityMonitor() {
+      override fun onStartActivity(intent: Intent): Instrumentation.ActivityResult? {
+        if (intent.action != Intent.ACTION_CHOOSER) return null
+        chooser.set(intent)
+        return Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null)
+      }
+    }
+    instrumentation.addMonitor(monitor)
+    try {
+      val share = compose.onNodeWithTag("share-answer")
+      share.assertIsNotEnabled()
+      val questionField = compose.onNode(hasSetTextAction())
+      val original = "Coffee today?"
+      questionField.performTextReplacement(original)
+      compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+      compose.waitForIdle()
+      questionField.performTextReplacement("Tea instead?")
+      share.performScrollTo().performClick()
+      compose.waitUntil(5000) { chooser.get() != null }
+
+      val send = checkNotNull(
+        IntentCompat.getParcelableExtra(chooser.get(), Intent.EXTRA_INTENT, Intent::class.java)
+      )
+      val entry = DecisionHistoryStore(compose.activity).read().recent.single()
+      assertEquals(Intent.ACTION_SEND, send.action)
+      assertEquals("image/png", send.type)
+      assertEquals(
+        listOf(original, entry.outcome.displayLabel(compose.activity)),
+        send.getStringExtra(Intent.EXTRA_TEXT)!!.lines().take(2)
+      )
+      compose.onNodeWithTag("decision-history-screen").assertDoesNotExist()
+    } finally {
+      instrumentation.removeMonitor(monitor)
+    }
+  }
+
+  @Test
   fun swipeHistoryStaysOutOfRandomStatsAndRegeneratesAReadablePng() {
     val history = DecisionHistoryStore(compose.activity)
     val store = QuickDecisionStore(compose.activity)
@@ -152,7 +199,9 @@ class DecisionHistoryUiTest {
     assertEquals(store.readActiveState().outcomeKey, recorded.outcome.key)
     assertEquals(0, history.read().statsFor(store.readActivePreset()).total)
 
-    val intent = ResultCard.createShareIntent(compose.activity, recorded)
+    val intent = ResultCard.createShareIntent(
+      compose.activity, recorded.question, recorded.outcome, recorded.accent
+    )
     assertEquals(Intent.ACTION_SEND, intent.action)
     assertEquals("image/png", intent.type)
     assertTrue(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)

@@ -33,7 +33,8 @@ internal data class DecisionHistoryEntry(
   val question: String,
   val outcome: HistoryOutcome,
   val accent: DecisionAccent,
-  val method: RollMethod
+  val method: RollMethod,
+  val revision: Long? = null
 )
 
 internal data class DecisionHistory(
@@ -42,6 +43,18 @@ internal data class DecisionHistory(
 ) {
   fun withRoll(entry: DecisionHistoryEntry): DecisionHistory =
     copy(recent = (listOf(entry) + recent).take(RECENT_ROLL_LIMIT))
+
+  fun questionFor(decision: QuickDecisionState): String {
+    val recorded = (recent.asSequence() + favorites.asSequence()).firstOrNull {
+      it.modeId == decision.modeId && it.revision == decision.revision &&
+          it.outcome.key == decision.outcomeKey
+    }
+    if (recorded != null) return recorded.question
+    // Earlier versions wrote history without a revision. Match the latest roll for this die.
+    return recent.firstOrNull { it.modeId == decision.modeId }
+      ?.takeIf { it.revision == null && it.outcome.key == decision.outcomeKey }
+      ?.question.orEmpty()
+  }
 
   fun toggleFavorite(id: String): DecisionHistory {
     if (favorites.any { it.id == id }) {
@@ -101,7 +114,8 @@ internal class DecisionHistoryStore(context: Context) {
       question = question,
       outcome = HistoryOutcome(checkNotNull(decision.outcomeKey), decision.customLabel),
       accent = decision.accent,
-      method = method
+      method = method,
+      revision = decision.revision
     )
     val updated =
       DecisionHistory(recent = readEntries(RECENT_KEY, RECENT_ROLL_LIMIT)).withRoll(entry)
@@ -145,7 +159,8 @@ internal class DecisionHistoryStore(context: Context) {
             row.optString("label").ifEmpty { null }),
           accent = DecisionAccent.fromId(row.getString("accent")),
           method = RollMethod.fromId(row.optString("method"))
-            ?: if (row.optBoolean("swipe")) RollMethod.SWIPE else RollMethod.RANDOM
+            ?: if (row.optBoolean("swipe")) RollMethod.SWIPE else RollMethod.RANDOM,
+          revision = row.optLong("revision", -1L).takeIf { it >= 0 }
         )
       } catch (_: JSONException) {
         null
@@ -165,6 +180,7 @@ internal class DecisionHistoryStore(context: Context) {
         put("label", entry.outcome.customLabel)
         put("accent", entry.accent.id)
         put("method", entry.method.id)
+        put("revision", entry.revision)
       })
     }
   }.toString()
