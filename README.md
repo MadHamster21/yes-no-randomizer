@@ -6,7 +6,8 @@ launch the die already shows an answer. The tally starts with the first roll.
 
 - **Die modes** include **Yes / No**, **Yes / No / Maybe**, **1–6 Die**, and custom
   2–6 option dice with per-option weights (`1×–5×`) and proportional 6-face 3D
-  cube mapping.
+  cube mapping. Tap the preset name to switch dice, then use the die editor to
+  add a custom die or change an existing die's weights.
 - **Float answer** shows the question and answer in picture-in-picture on supported
   devices. Its **New Answer** action rolls again.
 - The resizable home-screen widget and Quick Settings tile can roll without
@@ -19,7 +20,8 @@ launch the die already shows an answer. The tally starts with the first roll.
   view recent random-roll counts and streaks, or share a PNG result card.
 - Settings include opt-in **Shake to roll** with three sensitivity levels,
   button roll speed, sound, haptics, question translation and a
-  shortcut to pin a widget. The app includes 18 interface languages.
+  shortcut to pin a widget. Under **App language**, choose from 18 interface
+  languages or follow the device with **System default**.
 - Rolls work offline. Optional question translation uses on-device language
   detection and asks before downloading missing models over Wi-Fi.
 

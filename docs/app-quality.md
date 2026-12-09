@@ -124,25 +124,41 @@ memory on the device. [Android motion sensors](https://developer.android.com/dev
   [Widget](../app/src/main/java/com/sblashkov/yesnorandomizer/widget/DecisionAppWidgetProvider.kt)
   · [Tile](../app/src/main/java/com/sblashkov/yesnorandomizer/widget/DecisionTileService.kt)
 
+## Settings and die editor
+
+The main toolbar starts with the active die preset and ends with the Settings
+button. Android's layout direction mirrors that order for Arabic. The preset
+button opens a compact chooser. Adding or editing a die opens the die editor,
+with Save in the toolbar when the draft is valid. Back asks before discarding
+edits and returning to the chooser. The draft survives rotation or
+activity recreation. Built-in faces can be reweighted and custom faces can be
+renamed, added or removed.
+
+Settings is a separate screen that includes **App language** and the question
+translation toggle. Android's back stack restores the Settings or editor
+destination after activity recreation. The question, active die and recorded
+results are shared across these screens, and a roll can finish while Settings
+is open.
+
 ## Edge-to-edge
 
 `MainActivity` calls `WindowCompat.setDecorFitsSystemWindows(window, false)`
 before composing its UI, including before Android 15's edge-to-edge enforcement.
 Versioned window themes supply transparent bars and cutout behavior; the insets
 controller updates icon contrast at creation and on configuration changes.
-The background fills the window; a shared `safeDrawingPadding()` boundary protects the language picker,
-question, button, and dice from system bars, display cutouts, and the keyboard.
-The manifest uses `adjustResize` to support keyboard inset delivery. The main
-content scrolls when the available height is too small, while the language picker
-has its own space above it. See [Android's edge-to-edge setup guide](https://developer.android.com/develop/ui/compose/system/setup-e2e).
+The background fills the window. A shared `safeDrawingPadding()` boundary
+protects the main toolbar, question, button and dice from system bars, display
+cutouts and the keyboard. Settings and the die editor use scaffold insets and
+scrollable content. The manifest uses `adjustResize` to support keyboard inset
+delivery. [Android's edge-to-edge setup guide](https://developer.android.com/develop/ui/compose/system/setup-e2e)
 
 `EdgeToEdgeTest` checks window coverage, safe content bounds, keyboard access,
 system-bar icon appearance, modern cutout mode, and scrolling to the dice in
 landscape. Before publishing, also check an older Android version and Android
 15+, gesture and three-button navigation, light and
 dark themes, and display cutouts. Verify that system bar icons remain readable,
-the question and button are reachable with the keyboard open, and the language
-picker does not overlap the main content.
+the question and button are reachable with the keyboard open, and the editor's
+focused field and Save action remain accessible.
 
 ### Play Console recommendations for version 3.0 (21)
 
@@ -426,9 +442,10 @@ preference can match. Automatic selection does not create a saved picker choice.
 The APK packages the app's supported resource locales. This lets Android skip
 a language supplied only by a dependency and load the next supported language.
 
-On Android 13 and later the picker and Android Settings use the same per-app
-locale. Selecting **System default** in Android clears the override. An older
-explicit picker preference transfers once if Android has no existing choice.
+The picker is under **Settings → App language**. Selecting **System default**
+clears the override. On Android 13 and later the picker and Android Settings
+use the same per-app locale. An older explicit picker preference transfers once
+if Android has no existing choice.
 On upgrade, an Android override matching the current automatic language with
 no saved picker choice is treated as the automatic selection written by older
 versions. A different Android override is kept. On Android 12 and
