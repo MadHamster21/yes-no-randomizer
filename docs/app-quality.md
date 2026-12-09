@@ -71,9 +71,9 @@ and whether the roll was a random button or external roll, a shake, or a swipe.
 An app roll captures the question when it starts and adds the entry when it
 settles. The first-launch preview creates no history entry.
 
-Each roll’s menu contains **Roll this question again**, **Share result card**
-and **Add to favorites** or **Remove from favorites**. Favorites keeps up to 20
-saved entries even after they leave the recent list. Roll again restores the
+Tap a roll’s star to add or remove a favorite. Favorites keeps up to 20
+saved entries even after they leave the recent list. The roll’s menu has
+**Roll this question again** and **Share result card**. Roll again restores the
 original question and uses the current weights and options of its saved preset
 if the preset still exists.
 Historical custom labels keep their original wording after preset edits.
@@ -86,8 +86,12 @@ active tally.
 Share creates a 1080 × 1080 PNG with the original question, outcome, and
 `yesno.apps.marserlabs.com` footer. The share icon next to the main result opens
 the same share sheet for the currently displayed completed roll. It uses the
-question attached to that roll, including after the input is edited. When the
-matching history entry is unavailable, the card contains the answer alone.
+question attached to that roll, including after the input is edited. The card
+uses the app’s 3D renderer with the main die’s current pose and theme. Cards
+shared from History use the recorded face and the available preset. If a preset
+or option has been deleted, the original result appears with neutral side faces.
+When the matching history entry is unavailable, the card contains the answer
+alone. If offscreen rendering is unavailable, the card shows the result as text.
 Android's share sheet lets the user choose
 where to send it. The app generates the image in private cache and grants the
 chosen destination read access through a content URI. Decision history and
