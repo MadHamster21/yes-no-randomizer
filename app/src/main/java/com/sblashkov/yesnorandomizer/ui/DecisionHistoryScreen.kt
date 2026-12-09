@@ -6,25 +6,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
@@ -37,11 +36,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -242,7 +243,7 @@ private fun HistoryEntryCard(
   val context = LocalContext.current
   val locale = LocalConfiguration.current.locales[0] ?: Locale.ROOT
   val timestamp = remember(entry.timeMillis, locale) {
-    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
+    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
       .format(Date(entry.timeMillis))
   }
   val title = entry.customModeTitle ?: stringResource(
@@ -260,32 +261,39 @@ private fun HistoryEntryCard(
     }
   )
   Card(Modifier.fillMaxWidth().testTag("history-entry")) {
-    Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 2.dp)) {
+    Row(Modifier.fillMaxWidth().padding(end = 2.dp)) {
+      val colors = MaterialTheme.colorScheme
+      IconToggleButton(
+        checked = isFavorite,
+        onCheckedChange = { onFavorite() },
+        modifier = Modifier.testTag("history-favorite-action")
+      ) {
+        val gold =
+          if (colors.background.luminance() < 0.5f) Color(0xFFFFCF63) else Color(0xFF8A6100)
+        val description = stringResource(
+          if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
+        )
+        if (isFavorite) {
+          Icon(Icons.Filled.Star, description, tint = gold)
+        } else {
+          Icon(
+            painterResource(R.drawable.ic_star_outline),
+            description,
+            tint = colors.onSurfaceVariant
+          )
+        }
+      }
       Column(
-        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+        modifier = Modifier.weight(1f).padding(start = 2.dp, top = 8.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
       ) {
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-          Text(
-            entry.outcome.displayLabel(context),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
-          )
-          if (isFavorite) {
-            Icon(
-              Icons.Default.Favorite,
-              contentDescription = stringResource(R.string.history_favorites),
-              modifier = Modifier.size(14.dp),
-              tint = MaterialTheme.colorScheme.primary
-            )
-          }
-        }
+        Text(
+          entry.outcome.displayLabel(context),
+          style = MaterialTheme.typography.titleMedium,
+          color = colors.primary,
+          maxLines = 3,
+          overflow = TextOverflow.Ellipsis
+        )
         if (entry.question.isNotBlank()) {
           Text(
             entry.question,
@@ -327,26 +335,6 @@ private fun HistoryEntryCard(
             },
             leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
             modifier = Modifier.testTag("history-share-action")
-          )
-          DropdownMenuItem(
-            text = {
-              Text(
-                stringResource(
-                  if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
-                )
-              )
-            },
-            onClick = {
-              menuOpen = false
-              onFavorite()
-            },
-            leadingIcon = {
-              Icon(
-                if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                contentDescription = null
-              )
-            },
-            modifier = Modifier.testTag("history-favorite-action")
           )
         }
       }

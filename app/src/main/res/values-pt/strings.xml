@@ -69,7 +69,7 @@
     <string name="history_recent">Recentes</string>
     <string name="history_favorites">Favoritos</string>
     <string name="history_empty">Suas jogadas concluídas aparecerão aqui.</string>
-    <string name="history_empty_favorites">Abra o menu de uma jogada e escolha Adicionar aos favoritos.</string>
+    <string name="history_empty_favorites">Toque na estrela de uma jogada para salvá-la aqui.</string>
     <string name="history_entry_actions">Ações da jogada</string>
     <string name="history_stats">Estatísticas</string>
     <string name="history_stats_summary">%1$s · Jogadas aleatórias: %2$d</string>

@@ -69,7 +69,7 @@
     <string name="history_recent">最近</string>
     <string name="history_favorites">お気に入り</string>
     <string name="history_empty">サイコロを振った結果がここに表示されます。</string>
-    <string name="history_empty_favorites">結果のメニューを開き、「お気に入りに追加」を選びます。</string>
+    <string name="history_empty_favorites">結果の星をタップすると、ここに保存できます。</string>
     <string name="history_entry_actions">結果の操作</string>
     <string name="history_stats">ロール統計</string>
     <string name="history_stats_summary">%1$s · ランダム：%2$d 回</string>

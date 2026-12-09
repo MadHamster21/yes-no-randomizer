@@ -10,6 +10,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -88,9 +90,7 @@ class DecisionHistoryUiTest {
 
     openHistory()
     compose.onNodeWithText(question).assertIsDisplayed()
-    compose.onNodeWithTag("history-entry-menu").performClick()
-    compose.onNodeWithText(compose.activity.getString(R.string.history_share)).assertIsDisplayed()
-    compose.onNodeWithTag("history-favorite-action").performClick()
+    compose.onNodeWithTag("history-favorite-action").assertIsOff().performClick().assertIsOn()
     compose.onNodeWithTag("history-favorites-tab").performClick()
     compose.onNodeWithText(question).assertIsDisplayed()
     assertEquals(listOf(first), history.read().favorites)
@@ -98,7 +98,9 @@ class DecisionHistoryUiTest {
     compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()
     compose.onNodeWithTag("history-favorites-tab").assertIsSelected()
     compose.onNodeWithText(question).assertIsDisplayed()
+    compose.onNodeWithTag("history-favorite-action").assertIsOn()
     compose.onNodeWithTag("history-entry-menu").performClick()
+    compose.onNodeWithText(compose.activity.getString(R.string.history_share)).assertIsDisplayed()
     compose.onNodeWithTag("history-reroll-action").performClick()
     compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }

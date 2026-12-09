@@ -69,7 +69,7 @@
     <string name="history_recent">Recent</string>
     <string name="history_favorites">Favorites</string>
     <string name="history_empty">Your completed rolls will appear here.</string>
-    <string name="history_empty_favorites">Open a roll’s menu and choose Add to favorites.</string>
+    <string name="history_empty_favorites">Tap the star on a roll to save it here.</string>
     <string name="history_entry_actions">Roll actions</string>
     <string name="history_stats">Roll stats</string>
     <string name="history_stats_summary">%1$s · Random rolls: %2$d</string>
