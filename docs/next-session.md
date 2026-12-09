@@ -1,6 +1,6 @@
 # Next session
 
-Originally saved October 23, 2026; updated December 6 for Phase 2 / release 3.8 (29).
+Originally saved October 23, 2026. Updated December 8 for Phase 2 / release 3.8 (29).
 
 ## Active work — Phase 2 (`3.8` / versionCode `29`)
 
@@ -16,9 +16,10 @@ Originally saved October 23, 2026; updated December 6 for Phase 2 / release 3.8 
   - Built-in presets (**Yes / No**, **Yes / No / Maybe**, right-handed **1–6 Die** where opposite faces sum to 7) plus user-created **Custom Dice** (`2–6` text/emoji options, create/edit/select/delete, pure-Kotlin local persistence with zero added SDK dependencies).
   - Exact `1×–5×` per-option weights for rolls across App, Floating PiP, Home Screen Widgets, and Quick Settings Tile, paired with proportional 6-face 3D OpenGL cube mapping (guaranteeing every option appears on at least 1 physical cube face, opposite-face pairing to minimize same-color edge adjacency, 6-slot Light/Dark WCAG AA palette, and balanced 1-or-2-line face text fitting).
   - Isolated per-preset tallies and global active-mode sync across the 3D cube, Floating PiP, all 4 Home Screen Widget tiers, and `1×1`/`1×2` Quick Settings Tiles.
-- **Remaining in Phase 2:**
-  1. **Local Decision History + Fairness Stats + 1-Tap Shareable Result Card** (`yesno.apps.marserlabs.com` footer).
-  2. **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
+- **Completed — Phase 2.3 (Decision History, Roll Stats & Shareable Result Cards):**
+  - The app keeps the latest 20 completed rolls across all surfaces and up to 20 independently pinned favorites. Each entry stores its timestamp, original question, die, outcome, and roll method.
+  - History can re-roll a question with its existing preset, show random-roll counts and streaks for the selected die, and share a square PNG card through Android. Clear history removes recent entries and favorites. See [Decision history](app-quality.md#decision-history-and-result-cards).
+- **Remaining in Phase 2:** **Opt-in Shake-to-Roll** (Low / Medium / High sensitivity in Settings).
 
 ## Earlier release — 3.7 (28) (tagged `v3.7`, in Google Play review)
 

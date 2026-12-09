@@ -14,6 +14,9 @@ launch the die already shows an answer. The tally starts with the first roll.
   All surfaces share the current question, active die mode, last recorded answer
   and per-mode roll counts. Reset clears the recorded answer and counts while
   keeping the question.
+- **History** keeps the latest 20 completed rolls from all surfaces on this
+  device. Pin up to 20 favorites, roll a question again with its saved die,
+  view recent random-roll counts and streaks, or share a PNG result card.
 - Settings include button roll speed, sound, haptics, question translation and a
   shortcut to pin a widget. The app includes 18 interface languages.
 - Rolls work offline. Optional question translation uses on-device language

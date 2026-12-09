@@ -1,5 +1,5 @@
 PRIVACY POLICY — YES/NO RANDOMIZER
-Last updated: December 7, 2026
+Last updated: December 8, 2026
 
 Developer and contact
 
@@ -19,11 +19,21 @@ is displayed,
 the same preferences keep the original so you can return to it after reopening
 the app. The app, widgets and tile read the same local data after a restart.
 Android also saves the current interaction when it restores a task.
-Clearing or replacing the question removes the previous original and
-translation. Reset clears the current result and counts and keeps the question.
+Clearing or replacing the active question removes its previous original and
+translation from the active field. Reset clears the current result and counts
+and keeps the active question.
 The widget also keeps its preceding face locally for the transition animation.
-The app does not maintain a multi-question log or send questions or
-answers to a developer-operated server.
+
+Decision history stores the last 20 completed rolls and up to 20 favorites
+on this device. Entries include the original question if supplied, the die,
+result, date and time, and roll method. The app excludes this history from
+Android cloud backup and device transfer. Roll statistics are calculated on
+the device. If you tap Share, the app prepares an image and text with the
+original question and result. Android lets you choose a destination app or
+recipient. The receiving service handles the shared content according to its
+own policy. The app keeps a temporary image in private cache and deletes
+copies older than one day when preparing another card. The app does not send
+questions or answers to a developer-operated server.
 
 Language preferences, roll speed, sound-effects and haptic-feedback preferences,
 translation preferences, model-download choices, active decision mode, and local
@@ -92,7 +102,8 @@ browser are separate services governed by their own settings and policies.
 Retention and deletion
 
 You can clear the current question in the app or widget editor, edit or delete
-custom dice in the die-mode dialog, and reset the roll tally separately. Android
+custom dice in the die-mode dialog, and reset the roll tally separately. Clear
+history removes recent rolls and favorites. Android
 can retain a snapshot of the active interaction
 to restore the task after the app process stops. Downloaded models and settings
 are part of the app's local storage.

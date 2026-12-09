@@ -62,6 +62,30 @@ The starting die face is available to float before any roll. The widget and
 tile stay in their idle states until a roll is recorded. The roll-speed setting
 controls button animations. Swipe speed determines gesture momentum.
 
+## Decision history and result cards
+
+Open **History** beneath the die. The recent tab retains the last 20 completed
+rolls across the app, floating answer, widget, and Quick Settings. Each entry
+records the original question, die, outcome, timestamp, and whether the roll
+was random or driven by a swipe. An app roll captures the question when it
+starts and adds the entry when it settles. The first-launch preview creates
+no history entry.
+
+The **Favorites** tab keeps up to 20 pinned entries even after they leave
+the recent list. Roll again restores the original question and uses the
+current weights and options of its saved preset if the preset still exists.
+Historical custom labels keep their original wording after preset edits.
+**Roll stats** shows counts and the current streak for random rolls of the
+active die within the recent list. Results from different dice or swipe rolls
+remain visible in History. **Clear history** deletes the recent list and
+favorites. The main screen's **Reset** independently clears the active tally.
+
+Share creates a 1080 × 1080 PNG with the original question, outcome, and
+`yesno.apps.marserlabs.com` footer. Android's share sheet lets the user choose
+where to send it. The app generates the image in private cache and grants the
+chosen destination read access through a content URI. Decision history and
+favorites are excluded from Android cloud backup and device transfer.
+
 ## UI and accessibility observations (3.8 review)
 
 - In the main app, roll once to reveal **Reset**. Its row reserves 36 dp of
