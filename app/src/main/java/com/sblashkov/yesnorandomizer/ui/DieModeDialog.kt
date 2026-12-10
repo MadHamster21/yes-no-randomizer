@@ -51,6 +51,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
@@ -353,6 +355,9 @@ internal fun DieEditorScreen(
       )
       draftOptions.forEachIndexed { index, draft ->
         val swatchColor = DiePaletteSlot.fromIndex(index).swatchColor(colorScheme)
+        val optionName = draft.label.trim().ifEmpty {
+          stringResource(R.string.die_option_hint, index + 1)
+        }
         Column(
           modifier = Modifier.fillMaxWidth(),
           verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -393,7 +398,10 @@ internal fun DieEditorScreen(
                 ) {
                   Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = stringResource(R.string.die_remove_option)
+                    contentDescription = stringResource(
+                      R.string.die_remove_option_accessibility,
+                      optionName
+                    )
                   )
                 }
               }
@@ -411,10 +419,16 @@ internal fun DieEditorScreen(
                 selected = draft.weight == weight,
                 onClick = { draftOptions[index] = draft.copy(weight = weight) },
                 label = {
+                  val weightDescription = stringResource(
+                    R.string.die_option_weight_accessibility, optionName, weight
+                  )
                   Text(
                     text = stringResource(R.string.die_weight_format, weight),
                     style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1
+                    maxLines = 1,
+                    modifier = Modifier.clearAndSetSemantics {
+                      contentDescription = weightDescription
+                    }
                   )
                 },
                 modifier = Modifier.testTag("die-weight-$index-$weight")

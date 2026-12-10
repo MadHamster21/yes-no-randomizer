@@ -7,7 +7,7 @@
     <string name="no_value">No</string>
     <string name="pip_button_text">Float answer</string>
     <string name="pip_unavailable">Picture-in-picture is unavailable. Check that it is allowed for this app in Settings.</string>
-    <string name="pip_new_answer">New Answer</string>
+    <string name="pip_new_answer">New answer</string>
     <string name="language_label">Language</string>
     <string name="translation_in_progress">Translating question…</string>
     <string name="translation_downloading">Downloading translation models over Wi-Fi…</string>
@@ -15,7 +15,7 @@
     <string name="translation_unavailable">Could not translate. Your question is unchanged.</string>
     <string name="translation_unknown">Could not identify the language. Your question is unchanged.</string>
     <string name="translation_show_original">Show original</string>
-    <string name="translation_retry">Retry</string>
+    <string name="translation_retry">Retry translation</string>
     <string name="translation_details">Translation details</string>
     <string name="translation_info">Questions are translated on your device using Google Translate. Wi-Fi is needed to download language models. Automatic translations may contain mistakes.</string>
     <string name="translation_language_picker_hint">Translate questions with Google Translate</string>
@@ -42,13 +42,13 @@
     <string name="more_apps_unavailable">Could not open the Marser Labs link.</string>
     <string name="app_version_format">Version %1$s</string>
     <string name="close_label">Close</string>
-    <string name="widget_description">Roll instant Yes or No decisions right from your home screen.</string>
-    <string name="widget_idle_hint">Tap Decide! to roll</string>
+    <string name="widget_description">Roll your decision die from your home screen.</string>
+    <string name="widget_idle_hint">Tap to roll</string>
     <string name="widget_reset_label">Reset</string>
     <string name="widget_open_app_label">Open app</string>
     <string name="add_widget_label">Add home screen widget</string>
     <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Yes/No Randomizer.</string>
-    <string name="qs_tile_subtitle_idle">Tap to decide</string>
+    <string name="qs_tile_subtitle_idle">Tap to roll</string>
     <string name="maybe_value">Maybe</string>
     <string name="die_mode_label">Die mode</string>
     <string name="die_preset_yes_no">Yes / No</string>
@@ -74,7 +74,7 @@
     <string name="history_stats">Roll stats</string>
     <string name="history_stats_summary">%1$s · Random rolls: %2$d</string>
     <string name="history_stats_count">%1$s · %2$d</string>
-    <string name="history_stats_streak">Current streak: %1$s × %2$d</string>
+    <string name="history_stats_streak">Current streak: %1$s, %2$d in a row</string>
     <string name="history_stats_window">Counts this die’s random rolls in Recent. The history limit is %1$d.</string>
     <string name="history_entry_metadata">%1$s · %2$s · %3$s</string>
     <string name="history_swipe">Swipe</string>
@@ -110,6 +110,9 @@
     <string name="roll_tally_reset">Reset tally</string>
     <string name="roll_tally_reset_message">This clears this die’s counts and latest saved result. Your roll history is kept.</string>
     <string name="roll_tally_earlier_options">Earlier options</string>
+    <string name="dice_result_accessibility">Result</string>
+    <string name="die_option_weight_accessibility">%1$s, weight %2$d</string>
+    <string name="die_remove_option_accessibility">Remove %1$s</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d roll</item>
         <item quantity="other">%d rolls</item>

@@ -35,6 +35,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -147,12 +150,17 @@ fun AnswerDice(
     }
   }
 
-  val answerDescription = state.activeAnswerLabel ?: stringResource(state.answer)
+  val answer = state.activeAnswerLabel ?: stringResource(state.answer)
+  val resultLabel = stringResource(R.string.dice_result_accessibility)
   Box(
     modifier = modifier
       .size(300.dp)
       .diceGestures(state)
-      .semantics { stateDescription = answerDescription },
+      .semantics {
+        contentDescription = resultLabel
+        stateDescription = answer
+        liveRegion = LiveRegionMode.Polite
+      },
     contentAlignment = Alignment.Center
   ) {
     AndroidView(

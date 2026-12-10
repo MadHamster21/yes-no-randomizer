@@ -18,6 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -53,6 +57,26 @@ class DiceGestureTest {
   val compose = createComposeRule()
   private lateinit var dice: AnswerDiceState
   private lateinit var scroll: ScrollState
+
+  @Test
+  fun dieExposesItsLocalizedResultAsAPoliteAnnouncement() {
+    showDice()
+    val context = InstrumentationRegistry.getInstrumentation().targetContext
+    compose.onNodeWithTag("gesture-dice")
+      .assert(
+        SemanticsMatcher.expectValue(
+          SemanticsProperties.ContentDescription,
+          listOf(context.getString(R.string.dice_result_accessibility))
+        )
+      )
+      .assert(
+        SemanticsMatcher.expectValue(
+          SemanticsProperties.StateDescription,
+          context.getString(R.string.no_value)
+        )
+      )
+      .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+  }
 
   private fun showDice(restoration: StateRestorationTester? = null) {
     val content: @Composable () -> Unit = {
