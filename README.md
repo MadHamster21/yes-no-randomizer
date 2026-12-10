@@ -13,9 +13,11 @@ launch the die already shows an answer. The tally starts with the first roll.
   result opens Android’s share sheet for a completed roll.
 - The resizable home-screen widget and Quick Settings tile can roll without
   opening the app. The medium and wide widgets also let you edit the question.
+  The short 1×2 widget rolls when you tap its full-width answer card.
   All surfaces share the current question, active die mode, last recorded answer
-  and per-mode roll counts. Reset clears the recorded answer and counts while
-  keeping the question.
+  and per-die roll counts. Tap the color-coded total in the app or long-press the
+  Quick Settings tile to open **Roll tally**. Reset asks for confirmation and
+  preserves the question and History.
 - **History** opens a screen with the latest 20 completed rolls from all surfaces
   on this device. Tap the star to save a favorite. Each roll’s menu can roll the
   question again with its saved die or share a PNG result card. **Roll stats**

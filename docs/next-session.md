@@ -1,31 +1,31 @@
 # Next session
 
-Originally saved October 23, 2026. Updated December 8 for Phase 2 / release 3.8 (29).
+Originally saved October 23, 2026. Updated December 10 for Phase 2 and release 3.8 (29).
 
-## Active work — Phase 2 (`3.8` / versionCode `29`)
+## Phase 2 implemented in 3.8 (29)
 
-`v3.7` (`aa461c5`) is tagged on `origin` and submitted to Google Play Publishing review. `main` is bumped to **3.8 (29)** for Phase 2:
+All four Phase 2 milestones are implemented on `main` for **3.8 (29)**.
 
 - **Completed — Phase 2.1 (Home Screen Widget, Quick Settings Tile & Global Sync):**
-  - Resizable 4-tier native animated **Home Screen Widget** (`1×1` Compact, `1×2` Single-Row, `2×2` Standard default, `4×2` Wide) using `<ViewFlipper>` (`260 ms` in / `180 ms` out matching `PinnedAnswer` without ellipses, even across repeated identical outcomes), WCAG AA Light/Dark contrast, `48dp` touch targets, 18-locale sync, floating home-screen question overlay (`WidgetQuestionActivity`), and background sound + `USAGE_NOTIFICATION` haptics (`VIBRATE`).
-  - Adaptive **Quick Settings Tile** (`DecisionTileService`) supporting both `1×1` compact/top-shelf mode (3D `1-2-3` die icon when idle, dynamic `YES/NO + #N` bitmap icon once rolled) and `1×2` wide mode (synced single-line question + `Yes · No` tally), with long-press opening `MainActivity`.
-  - **Real-time global per-mode sync + In-App Tally (`#Total · Yes · No` + `Reset`)** across Main App (including live `OnSharedPreferenceChangeListener` sync when pulling Quick Settings over the open app), Floating PiP, Home Screen Widgets, and Quick Settings Tile, surviving app kills and phone restarts until manually reset.
+  - Four animated **home-screen widget** layouts follow the system theme. The short `1×2` layout is a single full-width answer card that rolls on tap. Medium and wide widgets can edit the question and open the tally. Taller wide widgets also show count chips.
+  - **Quick Settings** rolls on tap and shows the result and total. Long-press opens **Roll tally**, which includes an **Open app** action.
+  - The app, floating answer, widget, and tile share the question, active die, recorded result, and per-die counts. The app shows color-coded counts. The full tally lists every option and asks for confirmation before resetting the active die.
   - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales, and updated [app/privacy_policy.txt](../app/privacy_policy.txt) to match `HEAD`.
 - **Completed — Phase 2.2 (Custom 6-Face 3D Die):**
-  - Top-bar **Die mode** chip (`DieModeButton` / `DieModeDialog`) between Settings and Language Picker (0 extra vertical height), localized across all 18 languages.
+  - The preset picker sits at the start of the main toolbar, with **Settings** at the end. Settings, the die editor, and History are separate screens. **App language** is under Settings.
   - Built-in presets (**Yes / No**, **Yes / No / Maybe**, right-handed **1–6 Die** where opposite faces sum to 7) plus user-created **Custom Dice** (`2–6` text/emoji options, create/edit/select/delete, pure-Kotlin local persistence with zero added SDK dependencies).
   - Exact `1×–5×` per-option weights for rolls across App, Floating PiP, Home Screen Widgets, and Quick Settings Tile, paired with proportional 6-face 3D OpenGL cube mapping (guaranteeing every option appears on at least 1 physical cube face, opposite-face pairing to minimize same-color edge adjacency, 6-slot Light/Dark WCAG AA palette, and balanced 1-or-2-line face text fitting).
   - Isolated per-preset tallies and global active-mode sync across the 3D cube, Floating PiP, all 4 Home Screen Widget tiers, and `1×1`/`1×2` Quick Settings Tiles.
 - **Completed — Phase 2.3 (Decision History, Roll Stats & Shareable Result Cards):**
   - The app keeps the latest 20 completed rolls across all surfaces and up to 20 independently pinned favorites. Each entry stores its timestamp, original question, die, outcome, and roll method.
-  - History can re-roll a question with its existing preset, show random-roll counts and streaks for the selected die, and share a square PNG card through Android. Clear history removes recent entries and favorites. See [Decision history](app-quality.md#decision-history-and-result-cards).
+  - History can re-roll a question with its saved preset and show recent random-roll counts and streaks. Share a square PNG rendered with the app’s die from History or the latest completed result. Clear history removes recent entries and favorites. See [Decision history](app-quality.md#decision-history-and-result-cards).
 - **Completed — Phase 2.4 (Shake to Roll):** Opt in through Settings and choose Low, Medium, or High sensitivity. A deliberate shake triggers a weighted roll on the active die and uses the same feedback, tally, and history as the other random actions. The foreground die screen handles motion on-device. See [Shake to roll](app-quality.md#shake-to-roll).
 
-The Phase 2 release handoff is in [release-3.8.md](release-3.8.md). Phase 3 remains in the [growth roadmap](competitive-analysis-and-growth-plan.md#6-recommended-solo-dev-roadmap-30--1000-active-devices).
+The [3.8 release handoff](release-3.8.md) links to the final Play Console notes. The existing store screenshots capture an earlier 3.8 build. Phase 3 remains in the [growth roadmap](competitive-analysis-and-growth-plan.md#6-recommended-solo-dev-roadmap-30--1000-active-devices).
 
-## Earlier release — 3.7 (28) (tagged `v3.7`, in Google Play review)
+## Earlier release — 3.7 (28) (tagged `v3.7`)
 
-Phase 1 from [competitive-analysis-and-growth-plan.md](competitive-analysis-and-growth-plan.md) is implemented on `main` and bumped to **3.7 (28)**, building on **3.6 (27)** (which was approved and rolled out to **100% production**). See [release-3.7.md](release-3.7.md) for the complete changelog, verification summary, and Play Console checklist.
+Phase 1 from the [growth roadmap](competitive-analysis-and-growth-plan.md) is in the **3.7 (28)** source tag, building on **3.6 (27)**. See [release-3.7.md](release-3.7.md) for the changelog, verification summary, and Play Console checklist.
 
 Summary of what is ready for manual Play Console submission:
 
@@ -34,8 +34,6 @@ Summary of what is ready for manual Play Console submission:
 - Published the 13+ Privacy Policy at `https://yesno.apps.marserlabs.com/privacy` (mirrored in [app/privacy_policy.txt](../app/privacy_policy.txt)) and switched in-app feedback/privacy links to **Marser Labs** (`support@marserlabs.com`, `privacy@marserlabs.com`).
 - Refreshed 18-locale ASO copy, titles (e.g., `Yes or No: Decision Maker`), and re-rendered/validated 162 store graphics in [store-assets/2026-09/localized/index.html](../store-assets/2026-09/localized/index.html).
 - 18-locale release notes in [release-notes-3.7.xml](../store-assets/2026-11/release-notes-3.7.xml).
-
-After 3.7 (28) is live, proceed to **Phase 2** in [competitive-analysis-and-growth-plan.md](competitive-analysis-and-growth-plan.md) (Glance Home Screen Widget, Quick Settings Tile, Custom 6-Face Die, local Decision History + Fairness Stats, Shareable Result Card, Shake-to-Roll).
 
 ## Earlier 3.6 (27) release notes (resolved — live at 100% production)
 

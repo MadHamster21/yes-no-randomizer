@@ -87,8 +87,8 @@ Historical custom labels keep their original wording after preset edits.
 **Roll stats** shows counts and the current streak for random rolls of the
 active die within the recent list. Results from different dice or swipe rolls
 remain visible in History. The toolbar’s **Clear history** action deletes the
-recent list and favorites. The main screen's **Reset** independently clears the
-active tally.
+recent list and favorites. **Reset tally** in the shared tally sheet clears the
+active tally after confirmation.
 
 Share creates a 1080 × 1080 PNG with the original question, outcome, and
 `yesno.apps.marserlabs.com` footer. The share icon next to the main result opens

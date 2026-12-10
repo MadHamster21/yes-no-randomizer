@@ -5,9 +5,12 @@ needed. Select a language to see its app name, short description, full descripti
 feature graphic, six phone images and six landscape tablet images on one page.
 Every text field and image alt text has its own Copy button.
 
-For release 3.8 (version code 29), use the
-[18-language release notes XML](release-notes-3.8.xml). The workspace and
-downloaded bundles include this file.
+For release 3.8 (version code 29), copy the
+[18-language release notes XML](release-notes-3.8.xml) into Play Console.
+The workspace and freshly generated download bundles include this file.
+The current screenshots capture an earlier 3.8 build. Refresh the phone and
+tablet screenshots to show the current navigation, color-coded tally, berry
+Decide button, and full-width 1×2 widget.
 
 Use **Copy folder path**, then paste the path into the Windows file picker's
 address bar in Play Console. Select the six numbered locale-specific files together. The **Open
