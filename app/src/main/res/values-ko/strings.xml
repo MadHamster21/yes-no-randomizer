@@ -106,4 +106,10 @@
     <string name="die_discard_action">삭제</string>
     <string name="die_new_title">새 주사위</string>
     <string name="die_weights_hint">가중치가 높을수록 해당 옵션이 나올 가능성이 커집니다.</string>
+    <string name="roll_tally_title">굴림 집계</string>
+    <string name="roll_tally_reset">집계 초기화</string>
+    <string name="roll_tally_earlier_options">이전 선택지</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">%d회</item>
+    </plurals>
 </resources>

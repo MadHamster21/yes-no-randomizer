@@ -106,4 +106,12 @@
     <string name="die_discard_action">Ignorer</string>
     <string name="die_new_title">Nouveau dé</string>
     <string name="die_weights_hint">Un poids plus élevé rend une option plus probable.</string>
+    <string name="roll_tally_title">Décompte des lancers</string>
+    <string name="roll_tally_reset">Réinitialiser le décompte</string>
+    <string name="roll_tally_earlier_options">Options précédentes</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d lancer</item>
+        <item quantity="many">%d lancers</item>
+        <item quantity="other">%d lancers</item>
+    </plurals>
 </resources>

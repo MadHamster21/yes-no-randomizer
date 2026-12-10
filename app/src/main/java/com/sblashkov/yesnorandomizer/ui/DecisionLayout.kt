@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,10 +38,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.mode.TallyEntry
 import com.sblashkov.yesnorandomizer.ui.theme.DecideLabelStyle
 
 /** Size from the usable window, including keyboard insets, instead of device type. */
@@ -59,8 +57,10 @@ internal fun DecisionLayout(
   questionModifier: Modifier = Modifier,
   soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true,
-  tallySummary: String? = null,
-  onResetTally: (() -> Unit)? = null,
+  tallyTotal: Int = 0,
+  tallyEntries: List<TallyEntry> = emptyList(),
+  showTallyLabels: Boolean = true,
+  onShowTally: () -> Unit = {},
   questionSupport: (@Composable () -> Unit)? = null,
   floatingAction: @Composable () -> Unit
 ) {
@@ -75,16 +75,21 @@ internal fun DecisionLayout(
       val compact = maxWidth < 400.dp || maxHeight < 560.dp
       val shortLandscape = wide && maxHeight < 300.dp
       val landscapePadding = if (shortLandscape) 4.dp else 16.dp
+      val extraTallyHeight = when {
+        tallyTotal == 0 || showTallyLabels -> 0.dp
+        tallyEntries.size > 3 -> 44.dp
+        else -> 16.dp
+      }
       val titleStyle = if (compact) MaterialTheme.typography.headlineMedium
       else MaterialTheme.typography.displaySmall
       val diceSize = if (wide) {
         // Reserve two rows for the tally and result actions plus the outer padding.
-        val resultHeight = maxHeight - 100.dp - landscapePadding * 2
+        val resultHeight = maxHeight - 100.dp - landscapePadding * 2 - extraTallyHeight
         val minimumDiceSize = if (shortLandscape) 112.dp else 128.dp
         minOf(resultHeight, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(minimumDiceSize)
       } else {
         // Include the reserved translation toolbar and tally row when fitting a compact screen.
-        minOf(maxHeight - 380.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(128.dp)
+        minOf(maxHeight - 380.dp - extraTallyHeight, maxWidth - 48.dp, 300.dp).coerceAtLeast(128.dp)
       }
       val form: @Composable () -> Unit = {
         Column(
@@ -147,34 +152,8 @@ internal fun DecisionLayout(
               .testTag("decision-tally-row"),
             contentAlignment = Alignment.Center
           ) {
-            if (!tallySummary.isNullOrBlank()) {
-              FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                itemVerticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
-              ) {
-                Text(
-                  text = tallySummary,
-                  style = MaterialTheme.typography.labelLarge,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                  textAlign = TextAlign.Center,
-                  modifier = Modifier.testTag("decision-tally-text")
-                )
-                if (onResetTally != null) {
-                  TextButton(
-                    enabled = !diceState.isRolling,
-                    onClick = onResetTally,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    modifier = Modifier.testTag("decision-tally-reset")
-                  ) {
-                    Text(
-                      text = stringResource(R.string.widget_reset_label),
-                      style = MaterialTheme.typography.labelLarge,
-                      maxLines = 1
-                    )
-                  }
-                }
-              }
+            if (tallyTotal > 0) {
+              RollTallySummary(tallyTotal, tallyEntries, showTallyLabels, onShowTally)
             }
           }
           if (!pinActions) floatingAction()

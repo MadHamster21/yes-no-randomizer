@@ -122,6 +122,7 @@ import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.tallyEntries
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDialog
@@ -144,6 +145,7 @@ import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
 import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
+import com.sblashkov.yesnorandomizer.ui.RollTallySheet
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
 import com.sblashkov.yesnorandomizer.ui.SettingsScreen
 import com.sblashkov.yesnorandomizer.ui.SETTINGS_ROUTE
@@ -403,6 +405,7 @@ class MainActivity : ComponentActivity() {
     val resultFocusRequester = remember { FocusRequester() }
     val legacyFocus = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
     var showDiePicker by rememberSaveable { mutableStateOf(false) }
+    var showRollTally by rememberSaveable { mutableStateOf(false) }
     val shareScope = rememberCoroutineScope()
     var preparingCard by remember { mutableStateOf(false) }
     val diceScheme = MaterialTheme.colorScheme
@@ -695,14 +698,24 @@ class MainActivity : ComponentActivity() {
               }
             }
 
-            val tallySummary = if (tallyState.rollCount > 0) {
-              DieMechanics.formatTallySummary(
+            if (showRollTally && onDecisionScreen) {
+              RollTallySheet(
                 preset = activePreset,
                 state = tallyState,
-                includeTotalPrefix = true
+                onDismiss = { showRollTally = false },
+                canReset = !diceState.isRolling,
+                onReset = {
+                  if (decisionStore == null) {
+                    tallyState = QuickDecisionState()
+                  } else {
+                    val updated = decisionStore.resetActiveMode(activePreset.id)
+                    tallyState = updated
+                    lastSyncedRevision = updated.revision
+                    DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                    DecisionTileService.requestTileRefresh(this@MainActivity)
+                  }
+                }
               )
-            } else {
-              null
             }
 
             DecisionLayout(
@@ -712,18 +725,13 @@ class MainActivity : ComponentActivity() {
               },
               soundEnabled = appSettings.soundEnabled,
               hapticsEnabled = appSettings.hapticsEnabled,
-              tallySummary = tallySummary,
-              onResetTally = if (isInPreview) {
-                { tallyState = QuickDecisionState() }
-              } else {
-                {
-                  focusManager.clearFocus()
-                  val updated = QuickDecisionStore(this@MainActivity).resetActiveMode()
-                  tallyState = updated
-                  lastSyncedRevision = updated.revision
-                  DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
-                  DecisionTileService.requestTileRefresh(this@MainActivity)
-                }
+              tallyTotal = tallyState.rollCount,
+              tallyEntries = activePreset.tallyEntries(tallyState),
+              showTallyLabels = activePreset.isBuiltIn && activePreset.options.size <= 3,
+              onShowTally = {
+                focusManager.clearFocus()
+                keyboardController?.hide()
+                showRollTally = true
               },
               questionSupport = if (questionState != null) {
                 {

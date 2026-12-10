@@ -106,4 +106,10 @@
     <string name="die_discard_action">破棄</string>
     <string name="die_new_title">新しいサイコロ</string>
     <string name="die_weights_hint">重みが大きいほど、その選択肢が出やすくなります。</string>
+    <string name="roll_tally_title">出目の集計</string>
+    <string name="roll_tally_reset">集計をリセット</string>
+    <string name="roll_tally_earlier_options">以前の選択肢</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">%d 回</item>
+    </plurals>
 </resources>

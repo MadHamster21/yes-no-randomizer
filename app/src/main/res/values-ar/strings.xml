@@ -106,4 +106,15 @@
     <string name="die_discard_action">تجاهل</string>
     <string name="die_new_title">نرد جديد</string>
     <string name="die_weights_hint">الوزن الأعلى يجعل ظهور الخيار أكثر احتمالاً.</string>
+    <string name="roll_tally_title">حصيلة الرميات</string>
+    <string name="roll_tally_reset">إعادة ضبط الحصيلة</string>
+    <string name="roll_tally_earlier_options">خيارات سابقة</string>
+    <plurals name="roll_tally_total">
+        <item quantity="zero">%d رمية</item>
+        <item quantity="one">%d رمية</item>
+        <item quantity="two">رميتان (%d)</item>
+        <item quantity="few">%d رميات</item>
+        <item quantity="many">%d رمية</item>
+        <item quantity="other">%d رمية</item>
+    </plurals>
 </resources>

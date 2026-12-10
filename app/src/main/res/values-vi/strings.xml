@@ -106,4 +106,10 @@
     <string name="die_discard_action">Bỏ thay đổi</string>
     <string name="die_new_title">Xúc xắc mới</string>
     <string name="die_weights_hint">Trọng số càng cao, tùy chọn càng dễ xuất hiện.</string>
+    <string name="roll_tally_title">Thống kê lượt gieo</string>
+    <string name="roll_tally_reset">Đặt lại thống kê</string>
+    <string name="roll_tally_earlier_options">Các lựa chọn trước</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">%d lượt gieo</item>
+    </plurals>
 </resources>

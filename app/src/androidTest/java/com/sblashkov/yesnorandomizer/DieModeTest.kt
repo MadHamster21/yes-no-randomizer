@@ -107,7 +107,7 @@ class DieModeTest {
     )
     compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.size == 6 }
 
-    // Switch to Classic 1–6 Die and roll -> lands on "1".."6", formats tally "#1 · <pip>: 1", and syncs widget + QS
+    // Switch to Classic 1–6 Die and roll -> lands on "1".."6", records the matching count and syncs widget + QS
     compose.onNodeWithTag("die-mode-button").performClick()
     compose.onNodeWithTag("select-die-$MODE_CLASSIC_D6").performClick()
     compose.waitForIdle()
@@ -122,23 +122,23 @@ class DieModeTest {
       "Expected 1..6 pip answer, got $landedPip",
       landedPip in setOf("1", "2", "3", "4", "5", "6")
     )
-    compose.onNodeWithTag("decision-tally-text")
-      .assertIsDisplayed()
-      .assertTextContains("#1 · $landedPip: 1")
+    compose.onNodeWithTag("decision-tally-text").performScrollTo().performClick()
+    compose.onNodeWithTag("roll-tally-total").assertTextContains("1 roll")
+    compose.onNodeWithTag("roll-tally-close").performScrollTo().performClick()
 
     // Verify 4x2 Wide Widget and Quick Settings presentation reflect the active 1–6 Die roll
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
       val context: Context = compose.activity.localizedAppContext()
       val state = store.readActiveState()
       val wideRoot = DecisionAppWidgetProvider
-        .buildTierViews(context, 701, state, SizeTier.WIDE)
+        .buildTierViews(context, 701, state, SizeTier.WIDE, showTallyChips = true)
         .apply(context, FrameLayout(context))
       assertEquals(
         context.getString(R.string.die_preset_classic_d6),
         wideRoot.findViewById<TextView>(R.id.widget_mode_title).text.toString()
       )
       assertEquals(
-        "#1 · $landedPip: 1",
+        "1 roll ▾",
         wideRoot.findViewById<TextView>(R.id.widget_tally_text).text.toString()
       )
 
@@ -149,7 +149,7 @@ class DieModeTest {
       )
       assertTrue(isActive)
       assertEquals(landedPip, iconAnswerText)
-      assertEquals("$landedPip: 1", subtitle)
+      assertEquals("1 roll", subtitle)
     }
 
     // Switching back to Yes / No restores its untouched #1 roll count and standard Yes/No GL atlas

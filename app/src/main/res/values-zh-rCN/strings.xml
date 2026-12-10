@@ -106,4 +106,10 @@
     <string name="die_discard_action">放弃</string>
     <string name="die_new_title">新骰子</string>
     <string name="die_weights_hint">权重越高，掷出该选项的概率越大。</string>
+    <string name="roll_tally_title">掷骰统计</string>
+    <string name="roll_tally_reset">重置统计</string>
+    <string name="roll_tally_earlier_options">之前的选项</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">%d 次</item>
+    </plurals>
 </resources>

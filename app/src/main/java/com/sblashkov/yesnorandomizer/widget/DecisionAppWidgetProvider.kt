@@ -18,9 +18,10 @@ import androidx.core.net.toUri
 import com.sblashkov.yesnorandomizer.MainActivity
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
-import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.tallyEntries
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
+import java.text.NumberFormat
 
 internal const val EXTRA_FOCUS_QUESTION = "com.sblashkov.yesnorandomizer.EXTRA_FOCUS_QUESTION"
 
@@ -70,18 +71,6 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         }
       }
 
-      ACTION_RESET_WIDGET -> {
-        val appWidgetId = intent.getIntExtra(
-          AppWidgetManager.EXTRA_APPWIDGET_ID,
-          AppWidgetManager.INVALID_APPWIDGET_ID
-        )
-        if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-          QuickDecisionStore(context).resetActiveMode()
-          updateAllWidgets(context)
-          DecisionTileService.requestTileRefresh(context)
-        }
-      }
-
       Intent.ACTION_LOCALE_CHANGED -> {
         super.onReceive(context, intent)
         updateAllWidgets(context)
@@ -100,13 +89,13 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
   companion object {
     internal const val ACTION_ROLL_WIDGET = "com.sblashkov.yesnorandomizer.ACTION_ROLL_WIDGET"
-    internal const val ACTION_RESET_WIDGET = "com.sblashkov.yesnorandomizer.ACTION_RESET_WIDGET"
 
     private const val COLD_SOUND_KEEPALIVE_MS = 160L
     private const val ACTION_ORDINAL_ROLL = 1
-    private const val ACTION_ORDINAL_RESET = 2
     private const val ACTION_ORDINAL_OPEN = 3
     private const val ACTION_ORDINAL_ASK = 4
+    private const val ACTION_ORDINAL_TALLY = 5
+    private const val TALL_WIDGET_MIN_HEIGHT_DP = 185
 
     internal fun resolveSizeTier(minWidthDp: Int, minHeightDp: Int): SizeTier = when {
       minWidthDp < 130 -> SizeTier.COMPACT
@@ -138,59 +127,28 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val store = QuickDecisionStore(context)
       val sharedQuestion = store.readSharedQuestion()
       val activePreset = store.readActivePreset(localizedContext)
+      fun build(tier: SizeTier, showTallyChips: Boolean = false) = buildTierViews(
+        localizedContext, appWidgetId, state, tier, sharedQuestion, activePreset, showTallyChips
+      )
+
       val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val compact = buildTierViews(
-          localizedContext,
-          appWidgetId,
-          state,
-          SizeTier.COMPACT,
-          sharedQuestion,
-          activePreset
-        )
-        val row = buildTierViews(
-          localizedContext,
-          appWidgetId,
-          state,
-          SizeTier.ROW,
-          sharedQuestion,
-          activePreset
-        )
-        val medium = buildTierViews(
-          localizedContext,
-          appWidgetId,
-          state,
-          SizeTier.MEDIUM,
-          sharedQuestion,
-          activePreset
-        )
-        val wide = buildTierViews(
-          localizedContext,
-          appWidgetId,
-          state,
-          SizeTier.WIDE,
-          sharedQuestion,
-          activePreset
-        )
         RemoteViews(
           mapOf(
-            SizeF(48f, 48f) to compact,
-            SizeF(130f, 48f) to row,
-            SizeF(130f, 145f) to medium,
-            SizeF(250f, 145f) to wide
+            SizeF(48f, 48f) to build(SizeTier.COMPACT),
+            SizeF(130f, 48f) to build(SizeTier.ROW),
+            SizeF(130f, 145f) to build(SizeTier.MEDIUM),
+            SizeF(250f, 145f) to build(SizeTier.WIDE),
+            SizeF(250f, TALL_WIDGET_MIN_HEIGHT_DP.toFloat()) to build(
+              SizeTier.WIDE,
+              showTallyChips = true
+            )
           )
         )
       } else {
         val options = optionsOverride ?: appWidgetManager.getAppWidgetOptions(appWidgetId)
         val minW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 140)
         val minH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
-        buildTierViews(
-          localizedContext,
-          appWidgetId,
-          state,
-          resolveSizeTier(minW, minH),
-          sharedQuestion,
-          activePreset
-        )
+        build(resolveSizeTier(minW, minH), minH >= TALL_WIDGET_MIN_HEIGHT_DP)
       }
       appWidgetManager.updateAppWidget(appWidgetId, remoteViews)
     }
@@ -203,7 +161,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       sharedQuestion: String = QuickDecisionStore(localizedContext).readSharedQuestion(),
       activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(
         localizedContext
-      )
+      ),
+      showTallyChips: Boolean = false
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact
@@ -290,7 +249,17 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             editQuestionPendingIntent(localizedContext, appWidgetId)
           )
           if (state.rollCount > 0) {
-            views.setTextViewText(R.id.widget_roll_badge, "#${state.rollCount}")
+            val numbers =
+              NumberFormat.getIntegerInstance(localizedContext.resources.configuration.locales[0])
+            views.setTextViewText(R.id.widget_roll_badge, "#${numbers.format(state.rollCount)} ▾")
+            views.setContentDescription(
+              R.id.widget_roll_badge,
+              tallyDescription(localizedContext, state.rollCount)
+            )
+            views.setOnClickPendingIntent(
+              R.id.widget_roll_badge,
+              tallyPendingIntent(localizedContext, appWidgetId)
+            )
             views.setViewVisibility(R.id.widget_roll_badge, View.VISIBLE)
           } else {
             views.setViewVisibility(R.id.widget_roll_badge, View.GONE)
@@ -338,36 +307,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_question_hint,
             editQuestionPendingIntent(localizedContext, appWidgetId)
           )
-          if (state.rollCount > 0) {
-            views.setTextViewText(
-              R.id.widget_tally_text,
-              DieMechanics.formatTallySummary(
-                preset = activePreset,
-                state = state,
-                includeTotalPrefix = true
-              )
-            )
-            views.setTextViewText(
-              R.id.widget_reset_tally,
-              localizedContext.getString(R.string.widget_reset_label)
-            )
-            views.setViewVisibility(R.id.widget_reset_tally, View.VISIBLE)
-            views.setOnClickPendingIntent(
-              R.id.widget_reset_tally,
-              broadcastPendingIntent(
-                localizedContext,
-                appWidgetId,
-                ACTION_RESET_WIDGET,
-                ACTION_ORDINAL_RESET
-              )
-            )
-          } else {
-            views.setTextViewText(
-              R.id.widget_tally_text,
-              localizedContext.getString(R.string.widget_idle_hint)
-            )
-            views.setViewVisibility(R.id.widget_reset_tally, View.GONE)
-          }
+          views.bindWideTally(localizedContext, appWidgetId, state, activePreset, showTallyChips)
           views.setTextViewText(
             R.id.widget_decide_button,
             localizedContext.getString(R.string.decide_button_text)
@@ -377,6 +317,70 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       }
 
       return views
+    }
+
+    private fun RemoteViews.bindWideTally(
+      context: Context,
+      appWidgetId: Int,
+      state: QuickDecisionState,
+      preset: DiePreset,
+      showChips: Boolean
+    ) {
+      val hasRolls = state.rollCount > 0
+      val total = context.resources.getQuantityString(
+        R.plurals.roll_tally_total,
+        state.rollCount,
+        state.rollCount
+      )
+      val idle = context.getString(R.string.widget_idle_hint)
+      setTextViewText(R.id.widget_tally_text, if (hasRolls) "$total ▾" else idle)
+      setContentDescription(
+        R.id.widget_tally_row,
+        if (hasRolls) tallyDescription(context, state.rollCount) else idle
+      )
+      setOnClickPendingIntent(
+        R.id.widget_tally_row,
+        if (hasRolls) tallyPendingIntent(context, appWidgetId) else null
+      )
+
+      val rows = listOf(R.id.widget_tally_chips_first, R.id.widget_tally_chips_second)
+      val entries = if (hasRolls && showChips) preset.tallyEntries(state) else emptyList()
+      val numbers = NumberFormat.getIntegerInstance(context.resources.configuration.locales[0])
+      for ((rowIndex, rowId) in rows.withIndex()) {
+        removeAllViews(rowId)
+        val rowEntries = entries.drop(rowIndex * 3).take(3)
+        setViewVisibility(rowId, if (rowEntries.isEmpty()) View.GONE else View.VISIBLE)
+        for ((column, entry) in rowEntries.withIndex()) {
+          val index = ('①'.code + rowIndex * 3 + column).toChar()
+          val accent = entry.option.paletteSlot.accent
+          val chip = RemoteViews(context.packageName, R.layout.widget_tally_chip)
+          chip.setTextViewText(R.id.widget_tally_chip, "$index ${numbers.format(entry.count)}")
+          chip.setInt(
+            R.id.widget_tally_chip,
+            "setBackgroundResource",
+            resolveHeroBackground(accent, compact = false)
+          )
+          chip.setThemedTextColor(R.id.widget_tally_chip, resolveTextColor(accent))
+          addView(rowId, chip)
+        }
+      }
+    }
+
+    private fun tallyDescription(context: Context, count: Int): String {
+      val title = context.getString(R.string.roll_tally_title)
+      val total = context.resources.getQuantityString(R.plurals.roll_tally_total, count, count)
+      return "$title, $total"
+    }
+
+    private fun tallyPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
+      val intent = Intent(context, RollTallyActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        data = "yesnorandomizer://widget/$appWidgetId/$ACTION_ORDINAL_TALLY".toUri()
+      }
+      return PendingIntent.getActivity(
+        context, (appWidgetId shl 3) or ACTION_ORDINAL_TALLY, intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+      )
     }
 
     private fun resolveHeroBackground(accent: DecisionAccent, compact: Boolean): Int =

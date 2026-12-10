@@ -10,15 +10,18 @@ import android.os.LocaleList
 import android.util.TypedValue
 import android.view.View
 import android.view.View.MeasureSpec
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.ViewFlipper
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -104,7 +107,7 @@ class DecisionWidgetTest {
   }
 
   @Test
-  fun widgetRollAndResetReachThePrivateReceiverViaItsPendingIntents() {
+  fun widgetRollAndTallyPendingIntentsShareTheResultAndHistory() {
     val provider = ComponentName(appContext, DecisionAppWidgetProvider::class.java)
     assertFalse(appContext.packageManager.getReceiverInfo(provider, 0).exported)
     val store = QuickDecisionStore(appContext)
@@ -121,13 +124,18 @@ class DecisionWidgetTest {
         assertTrue(widget.findViewById<View>(id).performClick())
       }
     }
-    clickWidget(R.id.widget_decide_button)
-    compose.waitUntil(5000) { store.readActiveState().rollCount == 1 }
-    val recorded = DecisionHistoryStore(appContext).read().recent.single()
-    assertEquals(store.readActiveState().outcomeKey, recorded.outcome.key)
-    clickWidget(R.id.widget_reset_tally)
-    compose.waitUntil(5000) { store.readActiveState().rollCount == 0 }
-    assertEquals(listOf(recorded), DecisionHistoryStore(appContext).read().recent)
+    ActivityScenario.launch(MainActivity::class.java).use {
+      clickWidget(R.id.widget_decide_button)
+      compose.waitUntil(5000) { store.readActiveState().rollCount == 1 }
+      val recorded = DecisionHistoryStore(appContext).read().recent.single()
+      assertEquals(store.readActiveState().outcomeKey, recorded.outcome.key)
+      clickWidget(R.id.widget_tally_row)
+      compose.onNodeWithTag("roll-tally-total").assertTextContains("1 roll")
+      compose.onNodeWithTag("decision-tally-reset").performScrollTo().performClick()
+      compose.waitUntil(5000) { store.readActiveState().rollCount == 0 }
+      assertEquals(listOf(recorded), DecisionHistoryStore(appContext).read().recent)
+      compose.onNodeWithTag("roll-tally-close").performClick()
+    }
   }
 
   @Test
@@ -168,14 +176,14 @@ class DecisionWidgetTest {
 
         if (tier == SizeTier.WIDE) {
           val tally = root.findViewById<TextView>(R.id.widget_tally_text)
-          val reset = root.findViewById<TextView>(R.id.widget_reset_tally)
-          assertEquals("#2 · 2 Yes · 0 No", tally.text.toString())
-          assertEquals(View.VISIBLE, reset.visibility)
+          val summary = root.findViewById<View>(R.id.widget_tally_row)
+          assertEquals("2 rolls ▾", tally.text.toString())
+          assertTrue(summary.hasOnClickListeners())
 
           state = QuickDecisionEngine.reset(state)
           DecisionAppWidgetProvider.buildTierViews(localized, 101, state, tier)
             .reapply(localized, root)
-          assertEquals(View.GONE, reset.visibility)
+          assertEquals(localized.getString(R.string.widget_idle_hint), tally.text.toString())
           assertEquals("?", root.findViewById<TextView>(R.id.widget_answer_slot_1).text.toString())
         }
       }
@@ -224,6 +232,50 @@ class DecisionWidgetTest {
           )
         }
       }
+    }
+  }
+
+  @Test
+  fun sixLongOptionsHaveAStableLegendAndOnlyTallWidgetsShowChips() {
+    val store = QuickDecisionStore(appContext)
+    val labels = listOf(
+      "Walk to the lakeside market",
+      "Try the new neighborhood café",
+      "Spend the afternoon at the museum",
+      "Take the train to the coast",
+      "Cook dinner with friends",
+      "Visit the botanical garden"
+    )
+    val preset = checkNotNull(store.saveCustomPreset(null, "Weekend plans", labels.map { it to 1 }))
+    store.setActiveModeId(preset.id)
+    store.recordAppOptionOutcome(preset.options[4], preset.id)
+    val state = store.recordAppOptionOutcome(preset.options[4], preset.id)
+
+    ActivityScenario.launch(MainActivity::class.java).use {
+      compose.onNodeWithTag("decision-tally-text").performScrollTo().performClick()
+      compose.onNodeWithTag("roll-tally-total").assertTextContains("2 rolls")
+      for (label in labels) compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+      compose.onNodeWithTag("roll-tally-close").performScrollTo().performClick()
+    }
+
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val context = appContext.localizedAppContext()
+      fun views(tall: Boolean) = DecisionAppWidgetProvider.buildTierViews(
+        context, 331, state, SizeTier.WIDE, activePreset = preset, showTallyChips = tall
+      )
+
+      val root = views(tall = true).apply(context, FrameLayout(context))
+      val first = root.findViewById<ViewGroup>(R.id.widget_tally_chips_first)
+      val second = root.findViewById<ViewGroup>(R.id.widget_tally_chips_second)
+      assertEquals(3, first.childCount)
+      assertEquals(3, second.childCount)
+      assertEquals("① 0", (first.getChildAt(0) as TextView).text.toString())
+      assertEquals("⑤ 2", (second.getChildAt(1) as TextView).text.toString())
+      views(tall = false).reapply(context, root)
+      assertEquals(View.GONE, first.visibility)
+      assertEquals(View.GONE, second.visibility)
+      assertEquals(0, first.childCount)
+      assertEquals(0, second.childCount)
     }
   }
 
@@ -291,8 +343,8 @@ class DecisionWidgetTest {
         root.findViewById<TextView>(R.id.widget_decide_button).text.toString()
       )
       assertEquals(
-        localized.getString(R.string.widget_reset_label),
-        root.findViewById<TextView>(R.id.widget_reset_tally).text.toString()
+        "1 бросок ▾",
+        root.findViewById<TextView>(R.id.widget_tally_text).text.toString()
       )
     }
   }
@@ -373,26 +425,22 @@ class DecisionWidgetTest {
         .text
       assertEquals("Take the train?", questionInApp)
 
-      val tallyNode =
-        compose.onNodeWithTag("decision-tally-text").performScrollTo().assertIsDisplayed()
-      val localized = appContext.localizedAppContext()
-      assertEquals(
-        "#2 · 1 ${localized.getString(R.string.yes_value)} · 1 ${localized.getString(R.string.no_value)}",
-        tallyNode.fetchSemanticsNode().config[SemanticsProperties.Text].single().text
-      )
+      fun assertTallyTotal(count: Int) {
+        val localized = appContext.localizedAppContext()
+        val total = localized.resources.getQuantityString(R.plurals.roll_tally_total, count, count)
+        val title = localized.getString(R.string.roll_tally_title)
+        assertEquals(
+          listOf("$title, $total"),
+          compose.onNodeWithTag("decision-tally-text").performScrollTo().assertIsDisplayed()
+            .fetchSemanticsNode().config[SemanticsProperties.ContentDescription]
+        )
+      }
+      assertTallyTotal(2)
 
-      // Rolling inside MainActivity increments the global store to #3
       compose.onNodeWithTag("decide-button").performScrollTo().performClick()
       compose.waitForIdle()
       assertEquals(3, store.readActiveState().rollCount)
-      assertTrue(
-        compose.onNodeWithTag("decision-tally-text")
-          .fetchSemanticsNode()
-          .config[SemanticsProperties.Text]
-          .single()
-          .text
-          .startsWith("#3 · ")
-      )
+      assertTallyTotal(3)
 
       // Rolling via Quick Settings while MainActivity stays RESUMED updates MainActivity live to #4
       InstrumentationRegistry.getInstrumentation().runOnMainSync {
@@ -407,17 +455,13 @@ class DecisionWidgetTest {
           .fetchSemanticsNode()
           .config[SemanticsProperties.StateDescription]
       )
-      assertTrue(
-        compose.onNodeWithTag("decision-tally-text")
-          .fetchSemanticsNode()
-          .config[SemanticsProperties.Text]
-          .single()
-          .text
-          .startsWith("#4 · ")
-      )
+      assertTallyTotal(4)
 
-      // Tapping Reset inside MainActivity clears the tally everywhere
+      compose.onNodeWithTag("decision-tally-text").performScrollTo().performClick()
+      compose.onNodeWithTag("roll-tally-total").assertTextContains("4 rolls")
       compose.onNodeWithTag("decision-tally-reset").performScrollTo().performClick()
+      compose.onNodeWithTag("roll-tally-total").assertTextContains("0 rolls")
+      compose.onNodeWithTag("roll-tally-close").performClick()
       compose.waitForIdle()
       assertEquals(0, store.readActiveState().rollCount)
       assertEquals(0, compose.onAllNodesWithTag("decision-tally-text").fetchSemanticsNodes().size)
@@ -485,7 +529,7 @@ class DecisionWidgetTest {
     assertTrue(isActive1)
     assertEquals("NO", iconAnswerText1)
     assertEquals(localized.getString(R.string.app_name), label2)
-    assertEquals("2 Yes · 1 No", subtitle2)
+    assertEquals("3 rolls", subtitle2)
 
     // Rolled with question -> left icon has NO, right side shows question + tally
     (val isActive2 = isActive, val iconAnswerText2 = iconAnswerText, val label3 = label, val subtitle3 = subtitle) = DecisionTileService.resolveTilePresentation(
@@ -496,6 +540,6 @@ class DecisionWidgetTest {
     assertTrue(isActive2)
     assertEquals("NO", iconAnswerText2)
     assertEquals("Order sushi tonight?", label3)
-    assertEquals("2 Yes · 1 No", subtitle3)
+    assertEquals("3 rolls", subtitle3)
   }
 }

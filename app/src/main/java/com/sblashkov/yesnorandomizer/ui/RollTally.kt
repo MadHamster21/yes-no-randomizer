@@ -1,0 +1,222 @@
+package com.sblashkov.yesnorandomizer.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.TallyEntry
+import com.sblashkov.yesnorandomizer.mode.tallyEntries
+import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
+import java.text.NumberFormat
+
+@Composable
+internal fun RollTallySummary(
+  total: Int,
+  entries: List<TallyEntry>,
+  showLabels: Boolean,
+  onClick: () -> Unit
+) {
+  val colors = MaterialTheme.colorScheme
+  val title = stringResource(R.string.roll_tally_title)
+  val totalText = pluralStringResource(R.plurals.roll_tally_total, total, total)
+  val numbers = rememberTallyNumberFormat()
+  val shape = RoundedCornerShape(16.dp)
+  FlowRow(
+    modifier = Modifier
+      .clip(shape)
+      .background(colors.surfaceContainerLow)
+      .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+      .heightIn(min = 48.dp)
+      .padding(horizontal = 10.dp, vertical = 6.dp)
+      .semantics { contentDescription = "$title, $totalText" }
+      .testTag("decision-tally-text"),
+    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    itemVerticalAlignment = Alignment.CenterVertically
+  ) {
+    Row(
+      modifier = if (showLabels) Modifier.clearAndSetSemantics {} else Modifier
+        .fillMaxWidth()
+        .clearAndSetSemantics {},
+      horizontalArrangement = Arrangement.Center,
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(totalText, style = MaterialTheme.typography.labelLarge)
+      Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(18.dp))
+    }
+    FlowRow(
+      modifier = Modifier.clearAndSetSemantics {},
+      maxItemsInEachRow = if (showLabels) entries.size else 3,
+      horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
+      verticalArrangement = Arrangement.spacedBy(4.dp),
+      itemVerticalAlignment = Alignment.CenterVertically
+    ) {
+      entries.forEachIndexed { index, entry ->
+        val (bg, fg) = entry.option.paletteSlot.faceColors(colors)
+        Row(
+          modifier = Modifier.background(bg, CircleShape)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+          horizontalArrangement = Arrangement.spacedBy(5.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          if (showLabels) {
+            Text(entry.option.label, color = fg, style = MaterialTheme.typography.labelMedium)
+          } else {
+            TallyIndex(numbers.format(index + 1), fg)
+          }
+          Text(numbers.format(entry.count), color = fg, style = MaterialTheme.typography.labelLarge)
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun RollTallySheet(
+  preset: DiePreset,
+  state: QuickDecisionState,
+  onDismiss: () -> Unit,
+  onReset: () -> Unit,
+  canReset: Boolean = true
+) {
+  val numbers = rememberTallyNumberFormat()
+  val entries = preset.tallyEntries(state)
+  val previousOptionsCount = state.rollCount - entries.sumOf { it.count }
+  val colors = MaterialTheme.colorScheme
+  ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    sheetState = rememberBottomSheetState(
+      initialValue = SheetValue.Hidden,
+      enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    ),
+    sheetMaxWidth = 520.dp
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .testTag("roll-tally-sheet")
+        .verticalScroll(rememberScrollState())
+        .padding(start = 24.dp, end = 24.dp, bottom = 12.dp)
+    ) {
+      Text(
+        stringResource(R.string.roll_tally_title),
+        style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.semantics { heading() }
+      )
+      Text(
+        pluralStringResource(R.plurals.roll_tally_total, state.rollCount, state.rollCount),
+        color = colors.onSurfaceVariant,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.padding(top = 2.dp, bottom = 12.dp).testTag("roll-tally-total")
+      )
+      entries.forEachIndexed { index, entry ->
+        val (bg, fg) = entry.option.paletteSlot.faceColors(colors)
+        HorizontalDivider()
+        TallyDetailRow(entry.option.label, numbers.format(entry.count)) {
+          Box(Modifier.background(bg, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp)) {
+            TallyIndex(numbers.format(index + 1), fg)
+          }
+        }
+      }
+      if (previousOptionsCount > 0) {
+        HorizontalDivider()
+        TallyDetailRow(
+          stringResource(R.string.roll_tally_earlier_options),
+          numbers.format(previousOptionsCount)
+        )
+      }
+      Row(
+        Modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        TextButton(
+          onClick = onReset,
+          enabled = canReset && state.rollCount > 0,
+          modifier = Modifier.testTag("decision-tally-reset")
+        ) {
+          Text(stringResource(R.string.roll_tally_reset))
+        }
+        TextButton(onClick = onDismiss, modifier = Modifier.testTag("roll-tally-close")) {
+          Text(stringResource(android.R.string.ok))
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun TallyDetailRow(label: String, count: String, marker: (@Composable () -> Unit)? = null) {
+  Row(
+    modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    marker?.invoke()
+    Text(
+      label,
+      modifier = Modifier.weight(1f),
+      style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content)
+    )
+    Text(count, style = MaterialTheme.typography.titleMedium)
+  }
+}
+
+@Composable
+private fun TallyIndex(index: String, color: Color) {
+  Text(
+    index,
+    modifier = Modifier.border(1.dp, color.copy(alpha = 0.65f), CircleShape)
+      .padding(horizontal = 4.dp).clearAndSetSemantics {},
+    color = color,
+    style = MaterialTheme.typography.labelSmall
+  )
+}
+
+@Composable
+private fun rememberTallyNumberFormat(): NumberFormat {
+  val locale = LocalConfiguration.current.locales[0]
+  return remember(locale) { NumberFormat.getIntegerInstance(locale) }
+}

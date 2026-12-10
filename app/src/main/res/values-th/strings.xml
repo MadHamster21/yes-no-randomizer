@@ -106,4 +106,10 @@
     <string name="die_discard_action">ละทิ้ง</string>
     <string name="die_new_title">ลูกเต๋าใหม่</string>
     <string name="die_weights_hint">น้ำหนักที่มากขึ้นทำให้ตัวเลือกนั้นมีโอกาสออกสูงขึ้น</string>
+    <string name="roll_tally_title">สรุปการทอย</string>
+    <string name="roll_tally_reset">รีเซ็ตจำนวนครั้ง</string>
+    <string name="roll_tally_earlier_options">ตัวเลือกก่อนหน้า</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">ทอย %d ครั้ง</item>
+    </plurals>
 </resources>

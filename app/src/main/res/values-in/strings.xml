@@ -106,4 +106,10 @@
     <string name="die_discard_action">Buang</string>
     <string name="die_new_title">Dadu baru</string>
     <string name="die_weights_hint">Bobot yang lebih tinggi membuat opsi lebih mungkin muncul.</string>
+    <string name="roll_tally_title">Rekap lemparan</string>
+    <string name="roll_tally_reset">Setel ulang rekap</string>
+    <string name="roll_tally_earlier_options">Opsi sebelumnya</string>
+    <plurals name="roll_tally_total">
+        <item quantity="other">%d lemparan</item>
+    </plurals>
 </resources>

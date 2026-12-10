@@ -40,7 +40,6 @@ class AdaptiveLayoutTest {
       "answer-dice",
       "decision-tally-row",
       "decision-tally-text",
-      "decision-tally-reset",
       "share-answer"
     )
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&

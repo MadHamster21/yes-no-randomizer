@@ -85,6 +85,11 @@ internal data class DiePreset(
         options[0].clampedWeight == options[1].clampedWeight
 }
 
+internal data class TallyEntry(val option: DieOption, val count: Int)
+
+internal fun DiePreset.tallyEntries(state: QuickDecisionState): List<TallyEntry> =
+  options.map { TallyEntry(it, state.countForOutcome(it.key)) }
+
 internal data class CustomDieRecord(
   val id: String,
   val title: String,
@@ -261,41 +266,6 @@ internal object DieMechanics {
       remaining -= w
     }
     return options.last()
-  }
-
-  fun formatTallySummary(
-    preset: DiePreset,
-    state: QuickDecisionState,
-    includeTotalPrefix: Boolean
-  ): String {
-    if (state.rollCount <= 0) return ""
-    val options = preset.options
-    val entries = if (options.size <= 3) {
-      options.map { (val key, val label) -> formatOptionTally(label, state.countForOutcome(key)) }
-    } else {
-      val nonZero = options
-        .mapIndexed { index, option -> Triple(index, option, state.countForOutcome(option.key)) }
-        .filter { [_, _, count] -> count > 0 }
-        .sortedWith(compareByDescending<Triple<Int, DieOption, Int>> { it.third }.thenBy { it.first })
-        .map { [_, option, count] -> formatOptionTally(option.label, count) }
-      nonZero.ifEmpty {
-        options.take(2).map { (val key, val label) ->
-          formatOptionTally(label, state.countForOutcome(key))
-        }
-      }
-    }
-    val joined = entries.joinToString(" · ")
-    return if (includeTotalPrefix) "#${state.rollCount} · $joined" else joined
-  }
-
-  private fun formatOptionTally(label: String, count: Int): String {
-    val trimmed = label.trim()
-    // Pure numeric face labels (such as 1..6) use "4: 2" so "2 4" never reads like "24".
-    return if (trimmed.isNotEmpty() && trimmed.all(Char::isDigit)) {
-      "$trimmed: $count"
-    } else {
-      "$count $trimmed"
-    }
   }
 
   fun autoTitleForOptions(labels: List<String>): String =

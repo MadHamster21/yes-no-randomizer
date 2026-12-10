@@ -106,4 +106,12 @@
     <string name="die_discard_action">Descartar</string>
     <string name="die_new_title">Nuevo dado</string>
     <string name="die_weights_hint">Un peso mayor aumenta la probabilidad de que salga la opción.</string>
+    <string name="roll_tally_title">Recuento de tiradas</string>
+    <string name="roll_tally_reset">Restablecer el recuento</string>
+    <string name="roll_tally_earlier_options">Opciones anteriores</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d tirada</item>
+        <item quantity="many">%d tiradas</item>
+        <item quantity="other">%d tiradas</item>
+    </plurals>
 </resources>

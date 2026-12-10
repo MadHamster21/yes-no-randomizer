@@ -106,4 +106,13 @@
     <string name="die_discard_action">Odrzuć</string>
     <string name="die_new_title">Nowa kostka</string>
     <string name="die_weights_hint">Większa waga zwiększa szansę na dany wynik.</string>
+    <string name="roll_tally_title">Podsumowanie rzutów</string>
+    <string name="roll_tally_reset">Wyzeruj licznik rzutów</string>
+    <string name="roll_tally_earlier_options">Wcześniejsze opcje</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d rzut</item>
+        <item quantity="few">%d rzuty</item>
+        <item quantity="many">%d rzutów</item>
+        <item quantity="other">%d rzutu</item>
+    </plurals>
 </resources>

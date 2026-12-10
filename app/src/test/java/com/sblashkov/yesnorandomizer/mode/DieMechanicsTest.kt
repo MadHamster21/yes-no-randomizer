@@ -150,66 +150,22 @@ class DieMechanicsTest {
   }
 
   @Test
-  fun formatTallySummaryFormatsTwoThreeCustomAndNumericDiceCleanly() {
-    // 1. Classic 2-option Yes / No keeps exact "#3 · 2 Yes · 1 No" and "2 Yes · 1 No"
-    val yesNo = DieMechanics.previewYesNoPreset()
-    var state = QuickDecisionState(modeId = MODE_YES_NO)
-    state = QuickDecisionEngine.recordOptionOutcome(state, yesNo.options[0], MODE_YES_NO)
-    state = QuickDecisionEngine.recordOptionOutcome(state, yesNo.options[0], MODE_YES_NO)
-    state = QuickDecisionEngine.recordOptionOutcome(state, yesNo.options[1], MODE_YES_NO)
-    assertEquals("#3 · 2 Yes · 1 No", DieMechanics.formatTallySummary(yesNo, state, true))
-    assertEquals("2 Yes · 1 No", DieMechanics.formatTallySummary(yesNo, state, false))
-
-    // 2. 4-option custom die hides 0-count options and orders by highest count
-    val fourWay = DiePreset(
-      id = "custom_lunch",
-      title = "Lunch",
-      options = listOf(
-        DieOption("opt_1", "Pizza", 1, DiePaletteSlot.SLOT_0),
-        DieOption("opt_2", "Tacos", 1, DiePaletteSlot.SLOT_1),
-        DieOption("opt_3", "Sushi", 1, DiePaletteSlot.SLOT_2),
-        DieOption("opt_4", "Salad", 1, DiePaletteSlot.SLOT_3)
-      ),
-      isBuiltIn = false
-    )
-    var lunchState = QuickDecisionState(modeId = fourWay.id)
-    lunchState = QuickDecisionEngine.recordOptionOutcome(lunchState, fourWay.options[2], fourWay.id)
-    lunchState = QuickDecisionEngine.recordOptionOutcome(lunchState, fourWay.options[2], fourWay.id)
-    lunchState = QuickDecisionEngine.recordOptionOutcome(lunchState, fourWay.options[0], fourWay.id)
-    assertEquals(
-      "#3 · 2 Sushi · 1 Pizza",
-      DieMechanics.formatTallySummary(fourWay, lunchState, includeTotalPrefix = true)
-    )
-
-    // 3. Classic 1-6 numeric die uses "4: 2 · 6: 1" so "2 4" never reads as "24"
-    val classicD6 = DiePreset(
-      id = MODE_CLASSIC_D6,
-      title = "1–6 Die",
-      options = (1..6).map { pip ->
-        DieOption(
-          "$OUTCOME_D6_PREFIX$pip",
-          pip.toString(),
-          1,
-          DiePaletteSlot.fromIndex(pip - 1),
-          true
-        )
-      },
-      isBuiltIn = true
-    )
-    var d6State = QuickDecisionState(modeId = MODE_CLASSIC_D6)
-    d6State =
-      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
-    d6State =
-      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[3], MODE_CLASSIC_D6)
-    d6State =
-      QuickDecisionEngine.recordOptionOutcome(d6State, classicD6.options[5], MODE_CLASSIC_D6)
-    assertEquals(
-      "#3 · 4: 2 · 6: 1",
-      DieMechanics.formatTallySummary(classicD6, d6State, includeTotalPrefix = true)
-    )
-    assertEquals(
-      "4: 2 · 6: 1",
-      DieMechanics.formatTallySummary(classicD6, d6State, includeTotalPrefix = false)
-    )
+  fun tallyKeepsAllSixOptionsInPresetOrderAndLooksCountsUpByKey() {
+    val options = (0..5).map { index ->
+      DieOption(
+        "option_$index",
+        "A longer option name $index",
+        paletteSlot = DiePaletteSlot.fromIndex(index)
+      )
+    }
+    val preset = DiePreset("custom", "Weekend plans", options, isBuiltIn = false)
+    var state = QuickDecisionState(modeId = preset.id)
+    for (index in listOf(4, 4, 1, 3)) {
+      state = QuickDecisionEngine.recordOptionOutcome(state, options[index], preset.id)
+    }
+    assertEquals(options, preset.tallyEntries(state).map { it.option })
+    assertEquals(listOf(0, 1, 0, 1, 2, 0), preset.tallyEntries(state).map { it.count })
+    val renamed = preset.copy(options = options.reversed().map { it.copy(label = "Renamed") })
+    assertEquals(listOf(0, 2, 1, 0, 1, 0), renamed.tallyEntries(state).map { it.count })
   }
 }

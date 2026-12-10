@@ -106,4 +106,11 @@
     <string name="die_discard_action">Vazgeç</string>
     <string name="die_new_title">Yeni zar</string>
     <string name="die_weights_hint">Ağırlık arttıkça seçeneğin gelme olasılığı artar.</string>
+    <string name="roll_tally_title">Atış dökümü</string>
+    <string name="roll_tally_reset">Atış sayacını sıfırla</string>
+    <string name="roll_tally_earlier_options">Önceki seçenekler</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d atış</item>
+        <item quantity="other">%d atış</item>
+    </plurals>
 </resources>

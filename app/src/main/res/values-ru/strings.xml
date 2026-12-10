@@ -106,4 +106,13 @@
     <string name="die_discard_action">Отменить</string>
     <string name="die_new_title">Новый кубик</string>
     <string name="die_weights_hint">Чем больше вес, тем вероятнее выпадет этот вариант.</string>
+    <string name="roll_tally_title">Счёт бросков</string>
+    <string name="roll_tally_reset">Сбросить счёт</string>
+    <string name="roll_tally_earlier_options">Прежние варианты</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d бросок</item>
+        <item quantity="few">%d броска</item>
+        <item quantity="many">%d бросков</item>
+        <item quantity="other">%d броска</item>
+    </plurals>
 </resources>

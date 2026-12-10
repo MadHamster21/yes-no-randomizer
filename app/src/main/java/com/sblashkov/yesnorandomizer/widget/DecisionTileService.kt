@@ -18,7 +18,6 @@ import android.util.DisplayMetrics
 import androidx.core.graphics.createBitmap
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.localizedAppContext
-import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.review.ReviewPromptController
 
@@ -113,10 +112,8 @@ class DecisionTileService : TileService() {
         state.outcomeKey,
         state.customLabel
       )
-      val tallyText = DieMechanics.formatTallySummary(
-        preset = activePreset,
-        state = state,
-        includeTotalPrefix = false
+      val tallyText = localizedContext.resources.getQuantityString(
+        R.plurals.roll_tally_total, state.rollCount, state.rollCount
       )
       val fallbackLabel = if (activePreset.id == MODE_YES_NO) {
         localizedContext.getString(R.string.app_name)
@@ -124,11 +121,11 @@ class DecisionTileService : TileService() {
         activePreset.title
       }
       val primaryLabel = if (hasQuestion) singleLineQuestion else fallbackLabel
-      val legacyLabel = if (hasQuestion) "$singleLineQuestion · $tallyText" else tallyText
+      val legacyLabel = "$answerText · $tallyText"
       val description = if (hasQuestion) {
-        "$answerText (#${state.rollCount}) · $singleLineQuestion · $tallyText"
+        "$answerText · $singleLineQuestion · $tallyText"
       } else {
-        "$answerText (#${state.rollCount}) · $tallyText"
+        legacyLabel
       }
 
       return QuickTilePresentation(

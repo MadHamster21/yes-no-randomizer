@@ -106,4 +106,12 @@
     <string name="die_discard_action">Scarta</string>
     <string name="die_new_title">Nuovo dado</string>
     <string name="die_weights_hint">Un peso maggiore rende più probabile un’opzione.</string>
+    <string name="roll_tally_title">Conteggio dei lanci</string>
+    <string name="roll_tally_reset">Azzera il conteggio</string>
+    <string name="roll_tally_earlier_options">Opzioni precedenti</string>
+    <plurals name="roll_tally_total">
+        <item quantity="one">%d lancio</item>
+        <item quantity="many">%d lanci</item>
+        <item quantity="other">%d lanci</item>
+    </plurals>
 </resources>
