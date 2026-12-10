@@ -104,4 +104,6 @@
     <string name="die_edit_title">Edytuj kostkę</string>
     <string name="die_discard_title">Odrzucić niezapisane zmiany?</string>
     <string name="die_discard_action">Odrzuć</string>
+    <string name="die_new_title">Nowa kostka</string>
+    <string name="die_weights_hint">Większa waga zwiększa szansę na dany wynik.</string>
 </resources>

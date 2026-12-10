@@ -15,6 +15,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -59,36 +60,30 @@ internal fun LanguagePicker(
     Icon(Icons.Default.ArrowDropDown, contentDescription = null)
   }
   if (open) {
-    val entries = listOf(null to systemDefault) + languages.toList()
+    val entries = languages.toList()
     val listState =
       rememberLazyListState(entries.indexOfFirst { it.first == selected }.coerceAtLeast(0))
     AlertDialog(
       onDismissRequest = { open = false },
       title = { Text(stringResource(R.string.app_language_label)) },
       text = {
-        LazyColumn(
-          state = listState,
-          modifier = Modifier
-            .heightIn(max = 360.dp)
-            .selectableGroup()
-            .testTag("language-list")
-        ) {
-          items(entries, key = { it.first ?: "system" }) { [code, name] ->
-            Row(
-              Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .selectable(selected = code == selected, role = Role.RadioButton, onClick = {
-                  open = false
-                  onSelect(code)
-                })
-                .padding(vertical = 8.dp)
-                .testTag("app-language-${code ?: "system"}"),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-              RadioButton(selected = code == selected, onClick = null)
-              Text(name)
+        Column(Modifier.selectableGroup()) {
+          LanguageOption(systemDefault, selected == null, "app-language-system") {
+            open = false
+            onSelect(null)
+          }
+          HorizontalDivider()
+          LazyColumn(
+            state = listState,
+            modifier = Modifier
+              .heightIn(max = 360.dp)
+              .testTag("language-list")
+          ) {
+            items(entries, key = { it.first }) { [code, name] ->
+              LanguageOption(name, code == selected, "app-language-$code") {
+                open = false
+                onSelect(code)
+              }
             }
           }
         }
@@ -97,5 +92,20 @@ internal fun LanguagePicker(
         TextButton(onClick = { open = false }) { Text(stringResource(android.R.string.cancel)) }
       }
     )
+  }
+}
+
+@Composable
+private fun LanguageOption(name: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+  Row(
+    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+      .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+      .padding(vertical = 8.dp)
+      .testTag(tag),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    RadioButton(selected = selected, onClick = null)
+    Text(name)
   }
 }

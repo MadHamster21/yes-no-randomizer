@@ -104,4 +104,6 @@
     <string name="die_edit_title">Modifier le dé</string>
     <string name="die_discard_title">Ignorer les modifications non enregistrées ?</string>
     <string name="die_discard_action">Ignorer</string>
+    <string name="die_new_title">Nouveau dé</string>
+    <string name="die_weights_hint">Un poids plus élevé rend une option plus probable.</string>
 </resources>

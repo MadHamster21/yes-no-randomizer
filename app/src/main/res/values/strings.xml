@@ -104,4 +104,6 @@
     <string name="die_edit_title">Edit die</string>
     <string name="die_discard_title">Discard unsaved changes?</string>
     <string name="die_discard_action">Discard</string>
+    <string name="die_new_title">New die</string>
+    <string name="die_weights_hint">Higher weights make an option more likely.</string>
 </resources>

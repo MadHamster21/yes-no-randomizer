@@ -14,6 +14,7 @@ import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.TextDirectionHeuristics
 import android.text.TextUtils
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.luminance
@@ -215,6 +216,7 @@ internal object ResultCard {
     val clipped = text.take(1200)
     val layout = StaticLayout.Builder.obtain(clipped, 0, clipped.length, paint, width)
       .setAlignment(Layout.Alignment.ALIGN_CENTER)
+      .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
       .setMaxLines(maxLines)
       .setEllipsize(TextUtils.TruncateAt.END)
       .build()

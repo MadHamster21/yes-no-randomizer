@@ -104,4 +104,6 @@
     <string name="die_edit_title">Würfel bearbeiten</string>
     <string name="die_discard_title">Ungespeicherte Änderungen verwerfen?</string>
     <string name="die_discard_action">Verwerfen</string>
+    <string name="die_new_title">Neuer Würfel</string>
+    <string name="die_weights_hint">Ein höheres Gewicht macht ein Ergebnis wahrscheinlicher.</string>
 </resources>

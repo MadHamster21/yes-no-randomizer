@@ -201,7 +201,6 @@ class DiceConfigurationTest {
       compose.onNodeWithTag("language-picker").assert(hasText("Français", substring = true))
       assertEquals("Oui", activity.localizedAppContext().getString(R.string.yes_value))
       compose.onNodeWithTag("language-picker").performScrollTo().performClick()
-      compose.onNodeWithTag("language-list").performScrollToNode(hasTestTag("app-language-system"))
       compose.onNodeWithTag("app-language-system").performClick()
       compose.activityRule.scenario.recreate()
       compose.waitForIdle()

@@ -104,4 +104,6 @@
     <string name="die_edit_title">पासा बदलें</string>
     <string name="die_discard_title">बिना सेव किए बदलाव छोड़ें?</string>
     <string name="die_discard_action">बदलाव छोड़ें</string>
+    <string name="die_new_title">नया पासा</string>
+    <string name="die_weights_hint">अधिक वज़न से विकल्प आने की संभावना बढ़ती है।</string>
 </resources>

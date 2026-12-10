@@ -104,4 +104,6 @@
     <string name="die_edit_title">Zarı düzenle</string>
     <string name="die_discard_title">Kaydedilmemiş değişiklikler silinsin mi?</string>
     <string name="die_discard_action">Vazgeç</string>
+    <string name="die_new_title">Yeni zar</string>
+    <string name="die_weights_hint">Ağırlık arttıkça seçeneğin gelme olasılığı artar.</string>
 </resources>

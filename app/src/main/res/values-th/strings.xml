@@ -104,4 +104,6 @@
     <string name="die_edit_title">แก้ไขลูกเต๋า</string>
     <string name="die_discard_title">ละทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไหม</string>
     <string name="die_discard_action">ละทิ้ง</string>
+    <string name="die_new_title">ลูกเต๋าใหม่</string>
+    <string name="die_weights_hint">น้ำหนักที่มากขึ้นทำให้ตัวเลือกนั้นมีโอกาสออกสูงขึ้น</string>
 </resources>

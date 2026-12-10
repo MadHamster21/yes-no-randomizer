@@ -104,4 +104,6 @@
     <string name="die_edit_title">Modifica dado</string>
     <string name="die_discard_title">Scartare le modifiche non salvate?</string>
     <string name="die_discard_action">Scarta</string>
+    <string name="die_new_title">Nuovo dado</string>
+    <string name="die_weights_hint">Un peso maggiore rende più probabile un’opzione.</string>
 </resources>

@@ -314,7 +314,7 @@ internal fun DieEditorScreen(
 
   Subpage(
     title = when {
-      existingPreset == null -> stringResource(R.string.die_new_custom)
+      existingPreset == null -> stringResource(R.string.die_new_title)
       isBuiltIn -> existingPreset.title
       else -> stringResource(R.string.die_edit_title)
     },
@@ -353,6 +353,11 @@ internal fun DieEditorScreen(
         )
       }
 
+      Text(
+        stringResource(R.string.die_weights_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = colorScheme.onSurfaceVariant
+      )
       draftOptions.forEachIndexed { index, draft ->
         val swatchColor = DiePaletteSlot.fromIndex(index).swatchColor(
           isDark = isDark,

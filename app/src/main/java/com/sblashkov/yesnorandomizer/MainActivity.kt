@@ -36,6 +36,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -100,6 +101,7 @@ import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -107,6 +109,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -398,6 +401,8 @@ class MainActivity : ComponentActivity() {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val questionFocusRequester = remember { FocusRequester() }
+    val resultFocusRequester = remember { FocusRequester() }
+    val legacyFocus = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
     var showDiePicker by rememberSaveable { mutableStateOf(false) }
     val shareScope = rememberCoroutineScope()
     var preparingCard by remember { mutableStateOf(false) }
@@ -734,13 +739,22 @@ class MainActivity : ComponentActivity() {
               } else null,
               diceState = diceState,
               onDecide = {
-                focusManager.clearFocus()
+                // Before Android 9 the window can restore focus to the question when it is cleared.
+                if (!legacyFocus || !resultFocusRequester.requestFocus()) {
+                  focusManager.clearFocus()
+                }
+                WindowCompat.getInsetsController(window, window.decorView)
+                  .hide(WindowInsetsCompat.Type.ime())
                 rollDie()
               },
               scrollState = scrollState,
               modifier = Modifier.weight(1f),
               questionModifier = Modifier.focusRequester(questionFocusRequester),
               diceModifier = Modifier
+                .then(
+                  if (legacyFocus) Modifier.focusRequester(resultFocusRequester)
+                    .focusable() else Modifier
+                )
                 .testTag("answer-dice")
                 .onGloballyPositioned { coordinates ->
                   (val left, val top, val right, val bottom) = coordinates.boundsInWindow()
@@ -1097,7 +1111,7 @@ internal fun PinnedAnswer(
     if (question.isNotBlank()) {
       Text(
         text = question,
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
         textAlign = TextAlign.Center,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis

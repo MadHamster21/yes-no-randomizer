@@ -104,4 +104,6 @@
     <string name="die_edit_title">サイコロを編集</string>
     <string name="die_discard_title">保存していない変更を破棄しますか？</string>
     <string name="die_discard_action">破棄</string>
+    <string name="die_new_title">新しいサイコロ</string>
+    <string name="die_weights_hint">重みが大きいほど、その選択肢が出やすくなります。</string>
 </resources>

@@ -104,4 +104,6 @@
     <string name="die_edit_title">Editar dado</string>
     <string name="die_discard_title">Descartar alterações não salvas?</string>
     <string name="die_discard_action">Descartar</string>
+    <string name="die_new_title">Novo dado</string>
+    <string name="die_weights_hint">Um peso maior aumenta a chance de a opção sair.</string>
 </resources>

@@ -104,4 +104,6 @@
     <string name="die_edit_title">Edit dadu</string>
     <string name="die_discard_title">Buang perubahan yang belum disimpan?</string>
     <string name="die_discard_action">Buang</string>
+    <string name="die_new_title">Dadu baru</string>
+    <string name="die_weights_hint">Bobot yang lebih tinggi membuat opsi lebih mungkin muncul.</string>
 </resources>

@@ -104,4 +104,6 @@
     <string name="die_edit_title">تعديل النرد</string>
     <string name="die_discard_title">هل تريد تجاهل التغييرات غير المحفوظة؟</string>
     <string name="die_discard_action">تجاهل</string>
+    <string name="die_new_title">نرد جديد</string>
+    <string name="die_weights_hint">الوزن الأعلى يجعل ظهور الخيار أكثر احتمالاً.</string>
 </resources>

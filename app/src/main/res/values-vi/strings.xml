@@ -104,4 +104,6 @@
     <string name="die_edit_title">Sửa xúc xắc</string>
     <string name="die_discard_title">Bỏ các thay đổi chưa lưu?</string>
     <string name="die_discard_action">Bỏ thay đổi</string>
+    <string name="die_new_title">Xúc xắc mới</string>
+    <string name="die_weights_hint">Trọng số càng cao, tùy chọn càng dễ xuất hiện.</string>
 </resources>

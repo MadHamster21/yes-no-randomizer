@@ -5,32 +5,35 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.SoundEffectOnInteraction
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,113 +57,116 @@ internal fun DecisionLayout(
   questionSupport: (@Composable () -> Unit)? = null,
   floatingAction: @Composable () -> Unit
 ) {
-  BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-    val wide = maxWidth >= 600.dp && maxWidth > maxHeight
-    val compact = maxWidth < 400.dp || maxHeight < 560.dp
-    val titleStyle = if (compact) MaterialTheme.typography.headlineMedium
-    else MaterialTheme.typography.displaySmall
-    val diceSize = if (wide) {
-      minOf(maxHeight - 132.dp, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(128.dp)
-    } else {
-      // Include the reserved translation toolbar and tally row when fitting a compact screen.
-      minOf(maxHeight - 368.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(160.dp)
-    }
-    val form: @Composable () -> Unit = {
-      Column(
-        Modifier
-          .widthIn(max = 480.dp)
-          .fillMaxWidth()
-          .testTag("decision-form"),
-        horizontalAlignment = Alignment.CenterHorizontally
-      ) {
-        Text(
-          stringResource(R.string.app_name),
-          modifier = Modifier
-            .fillMaxWidth()
-            .testTag("app-title"),
-          style = titleStyle,
-          color = MaterialTheme.colorScheme.primary,
-          textAlign = TextAlign.Center,
-          maxLines = 1,
-          softWrap = false,
-          autoSize = TextAutoSize.StepBased(
-            minFontSize = 16.sp,
-            maxFontSize = titleStyle.fontSize,
-            stepSize = 0.5.sp
-          )
-        )
-        Spacer(Modifier.height(20.dp))
-        TextField(
-          value = question,
-          onValueChange = onQuestionChange,
-          label = { Text(stringResource(R.string.question_text_hint)) },
-          modifier = questionModifier
-            .fillMaxWidth()
-            .testTag("question-field"),
-          textStyle = MaterialTheme.typography.bodyLarge,
-          singleLine = true
-        )
-        // Reserve the same compact toolbar for idle, progress, and translated
-        // questions. Keep it outside TextField's variable-height supporting text.
-        Box(
+  val density = LocalDensity.current
+  val pinActions = density.fontScale >= 1.3f && WindowInsets.ime.getBottom(density) == 0
+  Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    BoxWithConstraints(
+      Modifier.weight(1f).fillMaxWidth(),
+      contentAlignment = Alignment.Center
+    ) {
+      val wide = maxWidth >= 600.dp && maxWidth > maxHeight
+      val compact = maxWidth < 400.dp || maxHeight < 560.dp
+      val titleStyle = if (compact) MaterialTheme.typography.headlineMedium
+      else MaterialTheme.typography.displaySmall
+      val diceSize = if (wide) {
+        minOf(maxHeight - 132.dp, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(128.dp)
+      } else {
+        // Include the reserved translation toolbar and tally row when fitting a compact screen.
+        minOf(maxHeight - 380.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(128.dp)
+      }
+      val form: @Composable () -> Unit = {
+        Column(
           Modifier
+            .widthIn(max = 480.dp)
             .fillMaxWidth()
-            .height(48.dp), contentAlignment = Alignment.CenterStart
+            .testTag("decision-form"),
+          horizontalAlignment = Alignment.CenterHorizontally
         ) {
-          questionSupport?.invoke()
-        }
-        // Suppress the platform tap click on Decide!; the die provides its own
-        // sound and haptic feedback strictly when it settles.
-        SoundEffectOnInteraction(enabled = false) {
-          Button(
-            enabled = !diceState.isRolling,
-            onClick = onDecide,
-            // Material medium sizing pairs a 56 dp container with titleMedium
-            // (16 sp / 24 sp). Let enlarged accessibility text grow the button.
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+          Text(
+            stringResource(R.string.app_name),
             modifier = Modifier
               .fillMaxWidth()
-              .heightIn(min = 56.dp)
-              .testTag("decide-button")
-          ) {
-            Text(
-              stringResource(R.string.decide_button_text),
-              style = MaterialTheme.typography.titleMedium,
-              textAlign = TextAlign.Center
+              .testTag("app-title"),
+            style = titleStyle,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(
+              minFontSize = 16.sp,
+              maxFontSize = titleStyle.fontSize,
+              stepSize = 0.5.sp
             )
+          )
+          Spacer(Modifier.height(20.dp))
+          TextField(
+            value = question,
+            onValueChange = onQuestionChange,
+            label = { Text(stringResource(R.string.question_text_hint)) },
+            modifier = questionModifier
+              .fillMaxWidth()
+              .testTag("question-field"),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+            singleLine = true
+          )
+          // Reserve the same compact toolbar for idle, progress, and translated
+          // questions. Keep it outside TextField's variable-height supporting text.
+          Box(
+            Modifier
+              .fillMaxWidth()
+              .height(48.dp), contentAlignment = Alignment.CenterStart
+          ) {
+            questionSupport?.invoke()
+          }
+          // Suppress the platform tap click on Decide!; the die provides its own
+          // sound and haptic feedback strictly when it settles.
+          SoundEffectOnInteraction(enabled = false) {
+            Button(
+              enabled = !diceState.isRolling,
+              onClick = onDecide,
+              // Material medium sizing pairs a 56 dp container with titleMedium
+              // (16 sp / 24 sp). Let enlarged accessibility text grow the button.
+              contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+              modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .testTag("decide-button")
+            ) {
+              Text(
+                stringResource(R.string.decide_button_text),
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center
+              )
+            }
           }
         }
       }
-    }
-    val result: @Composable () -> Unit = {
-      Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        AnswerDice(
-          diceState,
-          diceModifier.size(diceSize),
-          soundEnabled = soundEnabled,
-          hapticsEnabled = hapticsEnabled
-        )
-        Box(
-          modifier = Modifier
-            .height(36.dp)
-            .testTag("decision-tally-row"),
-          contentAlignment = Alignment.Center
-        ) {
-          if (!tallySummary.isNullOrBlank()) {
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 36.dp) {
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+      val result: @Composable () -> Unit = {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+          AnswerDice(
+            diceState,
+            diceModifier.size(diceSize),
+            soundEnabled = soundEnabled,
+            hapticsEnabled = hapticsEnabled
+          )
+          Box(
+            modifier = Modifier
+              .heightIn(min = 48.dp)
+              .testTag("decision-tally-row"),
+            contentAlignment = Alignment.Center
+          ) {
+            if (!tallySummary.isNullOrBlank()) {
+              FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
               ) {
                 Text(
                   text = tallySummary,
                   style = MaterialTheme.typography.labelLarge,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                  modifier = Modifier
-                    .weight(1f, fill = false)
-                    .testTag("decision-tally-text")
+                  textAlign = TextAlign.Center,
+                  modifier = Modifier.testTag("decision-tally-text")
                 )
                 if (onResetTally != null) {
                   TextButton(
@@ -179,41 +185,52 @@ internal fun DecisionLayout(
               }
             }
           }
+          if (!pinActions) floatingAction()
         }
-        floatingAction()
+      }
+      // Both arrangements can still scroll with large accessibility fonts or the
+      // keyboard. With ordinary text sizing the entire flow fits without scrolling.
+      if (wide) {
+        Row(
+          Modifier
+            .widthIn(max = 1000.dp)
+            .fillMaxWidth()
+            .verticalScroll(scrollState)
+            .heightIn(min = maxHeight)
+            .padding(24.dp, 16.dp)
+            .testTag("wide-decision-layout"),
+          horizontalArrangement = Arrangement.spacedBy(32.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { form() }
+          Column(
+            Modifier.weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally
+          ) { result() }
+        }
+      } else {
+        Column(
+          Modifier
+            .widthIn(max = 528.dp)
+            .fillMaxWidth()
+            .verticalScroll(scrollState)
+            .heightIn(min = maxHeight)
+            .padding(24.dp, 16.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.Center
+        ) {
+          form()
+          Spacer(Modifier.height(24.dp))
+          result()
+        }
       }
     }
-    // Both arrangements can still scroll with large accessibility fonts or the
-    // keyboard. With ordinary text sizing the entire flow fits without scrolling.
-    if (wide) {
-      Row(
-        Modifier
-          .widthIn(max = 1000.dp)
-          .fillMaxWidth()
-          .verticalScroll(scrollState)
-          .heightIn(min = maxHeight)
-          .padding(24.dp, 16.dp)
-          .testTag("wide-decision-layout"),
-        horizontalArrangement = Arrangement.spacedBy(32.dp),
-        verticalAlignment = Alignment.CenterVertically
+    if (pinActions) {
+      Box(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center
       ) {
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { form() }
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { result() }
-      }
-    } else {
-      Column(
-        Modifier
-          .widthIn(max = 528.dp)
-          .fillMaxWidth()
-          .verticalScroll(scrollState)
-          .heightIn(min = maxHeight)
-          .padding(24.dp, 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-      ) {
-        form()
-        Spacer(Modifier.height(24.dp))
-        result()
+        floatingAction()
       }
     }
   }

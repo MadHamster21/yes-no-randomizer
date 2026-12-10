@@ -104,4 +104,6 @@
     <string name="die_edit_title">编辑骰子</string>
     <string name="die_discard_title">要放弃未保存的更改吗？</string>
     <string name="die_discard_action">放弃</string>
+    <string name="die_new_title">新骰子</string>
+    <string name="die_weights_hint">权重越高，掷出该选项的概率越大。</string>
 </resources>

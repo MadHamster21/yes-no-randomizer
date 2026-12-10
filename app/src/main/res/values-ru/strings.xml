@@ -104,4 +104,6 @@
     <string name="die_edit_title">Редактировать кубик</string>
     <string name="die_discard_title">Отменить несохранённые изменения?</string>
     <string name="die_discard_action">Отменить</string>
+    <string name="die_new_title">Новый кубик</string>
+    <string name="die_weights_hint">Чем больше вес, тем вероятнее выпадет этот вариант.</string>
 </resources>

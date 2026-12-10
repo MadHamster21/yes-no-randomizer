@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.history.DecisionHistory
@@ -301,7 +302,7 @@ private fun HistoryEntryCard(
         if (entry.question.isNotBlank()) {
           Text(
             entry.question,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
           )
