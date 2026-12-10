@@ -160,7 +160,10 @@ and 960 × 600 dp in dark Arabic. The Recent and Favorites lists now leave a
 fixed 8 dp gap between the tab divider and the scrolling content. The star and
 menu swap sides correctly in Arabic.
 
-- **Light theme contrast.** Small action labels and headings use `#3B82F6`,
+The findings below describe the screens before the accessibility and palette
+follow-up.
+
+- **Light theme contrast.** Small action labels and headings used `#3B82F6`,
   which measures 3.68:1 against white and about 2.8:1 against the light History
   card. White **Decide!** text on the same blue also measures 3.68:1. A darker
   blue for interface text and button backgrounds would improve readability
@@ -185,6 +188,56 @@ menu swap sides correctly in Arabic.
   history** or **Save** at the edge of the window. Their list and form are
   centered in a narrower column, which makes the controls feel detached on
   a wide display. [Shared screen scaffold](../app/src/main/java/com/sblashkov/yesnorandomizer/ui/Subpage.kt)
+
+#### Accessibility and palette follow-up
+
+The tally can wrap and **Reset** has a 48 dp touch target. **Decide!** closes
+the keyboard, and compact layouts allow a smaller die when Android reserves
+more space for system bars. At larger text sizes, History, Float answer,
+and Share stay visible below the scrollable result with the keyboard closed.
+Main, History, floating, and exported questions use content-based text
+direction. **System default** stays
+at the top of the language picker even while the language list scrolls. The
+shared toolbar is centered to the same maximum width as its content. The die
+editor uses a shorter Add title and explains the weights. [Android Compose
+touch targets](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-touch-target-sizes)
+· [Android text direction](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextDirection)
+
+The new palette pairs cobalt and terracotta with paper and ink neutrals.
+Sanzo Wada's color-combination catalog informed the cool and warm pairing.
+Current blue and blue-green forecasts informed the secondary teal. These are
+design references, with contrast and label legibility verified for the app.
+[Seigensha's catalog](https://en.seigensha.com/books/978-4-86152-247-5/)
+· [Pantone Aqua Splash](https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2027-aqua-splash)
+· [WGSN and Coloro's 2027 forecast](https://www.wgsn.com/en/wgsn/press/press-releases/wgsn-and-coloro-reveal-colour-year-2027-luminous-blue-and-s/s-27-key)
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Window and die surround | Paper `#FBF8F2` | Ink `#141C2D` |
+| Yes and primary action | Cobalt `#234B9B` | Light cobalt `#AFC6FF` |
+| No | Terracotta `#A6402B` | Light terracotta `#FFB49C` |
+| Maybe and secondary accent | Teal `#0B6B72` | Light teal `#83DBD4` |
+
+Oklch was used to compare the accents' perceived lightness and chroma.
+The dark Yes and No colors have Oklch lightness of about 0.83, with different
+hues. The app ships sRGB values and tests the actual text and face color pairs
+against a 4.5:1 contrast floor. The light **Decide!** label now measures 8.23:1,
+and the light History result has at least 6.17:1 against the card surface.
+Material 3 assigns separate color roles for backgrounds, text, and controls.
+[CSS Color 4](https://www.w3.org/TR/css-color-4/#specifying-oklab-oklch) ·
+[Material tonal palettes](https://github.com/material-foundation/material-color-utilities/blob/main/concepts/dynamic_color_scheme.md)
+· [WCAG minimum contrast](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
+
+The palette follows the device's light or dark mode and coordinates die
+faces, the editor, picture-in-picture, widgets, and the share artwork. A
+future curated preset could try deep teal `#0F6268` and ochre `#87510D`
+on the same paper surface. These colors both exceed 6.5:1 with white text.
+
+Emulator review covered a 360 × 640 dp phone at default and 150% text size
+and a 960 × 600 dp landscape layout in Arabic. On Android 7, tapping
+**Decide!** after typing dismissed the keyboard and showed the die and tally
+in the compact viewport. The question shortcut still opened the keyboard.
+Screenshots are in the ignored `build/ux-palette-review/` directory.
 
 ## Edge-to-edge
 
