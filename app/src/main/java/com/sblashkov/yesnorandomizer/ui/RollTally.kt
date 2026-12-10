@@ -120,7 +120,8 @@ internal fun RollTallySheet(
   state: QuickDecisionState,
   onDismiss: () -> Unit,
   onReset: () -> Unit,
-  canReset: Boolean = true
+  canReset: Boolean = true,
+  onOpenApp: (() -> Unit)? = null
 ) {
   val numbers = rememberTallyNumberFormat()
   val entries = preset.tallyEntries(state)
@@ -141,11 +142,22 @@ internal fun RollTallySheet(
         .verticalScroll(rememberScrollState())
         .padding(start = 24.dp, end = 24.dp, bottom = 12.dp)
     ) {
-      Text(
-        stringResource(R.string.roll_tally_title),
-        style = MaterialTheme.typography.headlineSmall,
-        modifier = Modifier.semantics { heading() }
-      )
+      FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        itemVerticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          stringResource(R.string.roll_tally_title),
+          style = MaterialTheme.typography.headlineSmall,
+          modifier = Modifier.semantics { heading() }
+        )
+        if (onOpenApp != null) {
+          TextButton(onClick = onOpenApp, modifier = Modifier.testTag("roll-tally-open-app")) {
+            Text(stringResource(R.string.widget_open_app_label))
+          }
+        }
+      }
       Text(
         pluralStringResource(R.plurals.roll_tally_total, state.rollCount, state.rollCount),
         color = colors.onSurfaceVariant,

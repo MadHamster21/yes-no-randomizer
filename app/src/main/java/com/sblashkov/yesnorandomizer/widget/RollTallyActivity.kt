@@ -1,7 +1,9 @@
 package com.sblashkov.yesnorandomizer.widget
 
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.service.quicksettings.TileService
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.DisposableEffect
@@ -13,15 +15,19 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.core.view.WindowCompat
 import com.sblashkov.yesnorandomizer.APP_PREFS_NAME
+import com.sblashkov.yesnorandomizer.MainActivity
 import com.sblashkov.yesnorandomizer.applySavedAppLanguage
 import com.sblashkov.yesnorandomizer.ui.RollTallySheet
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 
 class RollTallyActivity : ComponentActivity() {
+  private var openedFromTile by mutableStateOf(false)
+
   override fun onCreate(savedInstanceState: Bundle?) {
     applySavedAppLanguage()
     super.onCreate(savedInstanceState)
+    openedFromTile = intent.action == TileService.ACTION_QS_TILE_PREFERENCES
     WindowCompat.setDecorFitsSystemWindows(window, false)
     val store = QuickDecisionStore(this)
     val settings = getSharedPreferences(APP_PREFS_NAME, MODE_PRIVATE).readAppSettings()
@@ -43,6 +49,7 @@ class RollTallyActivity : ComponentActivity() {
             preset = preset,
             state = tally,
             onDismiss = ::finish,
+            onOpenApp = if (openedFromTile) ::openApp else null,
             onReset = {
               tally = store.resetActiveMode(preset.id)
               DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)
@@ -52,5 +59,19 @@ class RollTallyActivity : ComponentActivity() {
         }
       }
     }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    openedFromTile = intent.action == TileService.ACTION_QS_TILE_PREFERENCES
+  }
+
+  private fun openApp() {
+    startActivity(Intent(this, MainActivity::class.java).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
+          Intent.FLAG_ACTIVITY_SINGLE_TOP
+    })
+    finish()
   }
 }

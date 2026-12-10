@@ -56,7 +56,7 @@ Reviewed against Google's [August 2026 app quality announcement](https://android
 | App | Decide picks randomly. A swipe settles according to its momentum. | Edit or translate the question. Tap the total or a count chip to open Roll tally. |
 | Floating answer | New Answer picks a random result immediately. | Displays the current question and answer. Rolls count toward the shared tally. |
 | Widget | Tap the answer in any size. Larger layouts also have a Decide button. | The compact layout shows the roll number. Tap the total on medium and wide widgets to open Roll tally. Taller wide widgets also show the option chips. |
-| Quick Settings | Tap the tile for a random result. Long-press to open Roll tally. | Android controls the tile layout. The app supplies a result icon, question or preset label, and a short total. Android 7–9 receives the result and total in one label. |
+| Quick Settings | Tap the tile for a random result. Long-press to open Roll tally, then tap Open app to launch the app. | Android controls the tile layout. The app supplies a result icon, question or preset label, and a short total. Android 7–9 receives the result and total in one label. |
 
 The starting die face is available to float before any roll. The widget and
 tile stay in their idle states until a roll is recorded. The roll-speed setting
