@@ -31,17 +31,17 @@
 
             <TextView
                 android:id="@+id/widget_mode_title"
+                style="@style/WidgetDecisionDisplayText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toStartOf="@+id/widget_open_app"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/app_name"
                 android:textColor="@color/widget_on_surface"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textSize="12sp" />
 
             <ImageButton
                 android:id="@+id/widget_open_app"
@@ -173,20 +173,29 @@
                 tools:targetApi="26" />
         </ViewFlipper>
 
-        <TextView
+        <Button
             android:id="@+id/widget_decide_button"
+            style="@style/WidgetDecisionDisplayText"
             android:layout_width="match_parent"
-            android:layout_height="36dp"
+            android:layout_height="48dp"
             android:layout_alignParentBottom="true"
+            android:autoSizeMaxTextSize="15sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
             android:background="@drawable/widget_decide_button_bg"
             android:ellipsize="end"
             android:gravity="center"
-            android:maxLines="1"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:maxLines="2"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:stateListAnimator="@null"
             android:text="@string/decide_button_text"
+            android:textAllCaps="false"
             android:textColor="@color/widget_button_text"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:textSize="15sp"
+            tools:targetApi="26" />
     </RelativeLayout>
 </LinearLayout>

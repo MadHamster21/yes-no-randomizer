@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,9 +19,13 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -38,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sblashkov.yesnorandomizer.R
+import com.sblashkov.yesnorandomizer.ui.theme.DecideLabelStyle
 
 /** Size from the usable window, including keyboard insets, instead of device type. */
 @Composable
@@ -118,27 +125,7 @@ internal fun DecisionLayout(
           ) {
             questionSupport?.invoke()
           }
-          // Suppress the platform tap click on Decide!; the die provides its own
-          // sound and haptic feedback strictly when it settles.
-          SoundEffectOnInteraction(enabled = false) {
-            Button(
-              enabled = !diceState.isRolling,
-              onClick = onDecide,
-              // Material medium sizing pairs a 56 dp container with titleMedium
-              // (16 sp / 24 sp). Let enlarged accessibility text grow the button.
-              contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
-              modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .testTag("decide-button")
-            ) {
-              Text(
-                stringResource(R.string.decide_button_text),
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center
-              )
-            }
-          }
+          DecideButton(enabled = !diceState.isRolling, onClick = onDecide)
         }
       }
       val result: @Composable () -> Unit = {
@@ -232,6 +219,46 @@ internal fun DecisionLayout(
       ) {
         floatingAction()
       }
+    }
+  }
+}
+
+@Composable
+private fun DecideButton(enabled: Boolean, onClick: () -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  // The die plays the roll feedback when it settles.
+  SoundEffectOnInteraction(enabled = false) {
+    Button(
+      enabled = enabled,
+      onClick = onClick,
+      shapes = ButtonDefaults.shapes(
+        shape = RoundedCornerShape(18.dp),
+        pressedShape = RoundedCornerShape(12.dp)
+      ),
+      colors = ButtonDefaults.buttonColors(
+        containerColor = colors.secondary,
+        contentColor = colors.onSecondary
+      ),
+      contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 56.dp)
+        .testTag("decide-button")
+    ) {
+      Box(
+        modifier = Modifier
+          .size(32.dp)
+          .background(LocalContentColor.current.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
+        contentAlignment = Alignment.Center
+      ) {
+        Icon(painterResource(R.drawable.ic_qs_dice), null, Modifier.size(21.dp))
+      }
+      Spacer(Modifier.size(10.dp))
+      Text(
+        stringResource(R.string.decide_button_text),
+        style = DecideLabelStyle,
+        textAlign = TextAlign.Center
+      )
     }
   }
 }

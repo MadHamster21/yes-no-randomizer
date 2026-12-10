@@ -9,9 +9,9 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="8dp"
-    android:paddingTop="6dp"
+    android:paddingTop="3dp"
     android:paddingEnd="2dp"
-    android:paddingBottom="6dp"
+    android:paddingBottom="3dp"
     tools:layout_height="108dp"
     tools:layout_marginStart="16dp"
     tools:layout_marginTop="64dp"
@@ -68,29 +68,19 @@
             tools:targetApi="26" />
     </ViewFlipper>
 
-    <!-- Primary Decide! Button -->
-    <TextView
+    <!-- The launcher inflates this framework ImageButton and reads android:tint. -->
+    <ImageButton
         android:id="@+id/widget_decide_button"
-        android:layout_width="0dp"
-        android:layout_height="36dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginEnd="4dp"
-        android:layout_weight="0.85"
-        android:autoSizeMaxTextSize="13sp"
-        android:autoSizeMinTextSize="11sp"
-        android:autoSizeStepGranularity="1sp"
-        android:autoSizeTextType="uniform"
         android:background="@drawable/widget_decide_button_bg"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:text="@string/decide_button_text"
-        android:textColor="@color/widget_button_text"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        tools:targetApi="26" />
+        android:contentDescription="@string/decide_button_text"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_qs_dice"
+        android:tint="@color/widget_button_text"
+        tools:ignore="UseAppTint" />
 
     <!-- Open App Button (48dp touch target, 18dp visual icon) -->
     <ImageButton

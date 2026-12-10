@@ -59,22 +59,31 @@
     </LinearLayout>
 
     <!-- Primary Decide! Button -->
-    <TextView
+    <Button
         android:id="@+id/widget_decide_button"
+        style="@style/WidgetDecisionDisplayText"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="48dp"
         android:layout_alignParentBottom="true"
         android:layout_marginEnd="6dp"
+        android:autoSizeMaxTextSize="15sp"
+        android:autoSizeMinTextSize="12sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
         android:background="@drawable/widget_decide_button_bg"
         android:ellipsize="end"
         android:gravity="center"
-        android:maxLines="1"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
+        android:maxLines="2"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:stateListAnimator="@null"
         android:text="@string/decide_button_text"
+        android:textAllCaps="false"
         android:textColor="@color/widget_button_text"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:textSize="15sp"
+        tools:targetApi="26" />
 
     <!-- Animated Hero Answer Card (ViewFlipper IS a FrameLayout) -->
     <ViewFlipper

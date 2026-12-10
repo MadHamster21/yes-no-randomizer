@@ -221,7 +221,7 @@ design references, with contrast and label legibility verified for the app.
 Oklch was used to compare the accents' perceived lightness and chroma.
 The dark Yes and No colors have Oklch lightness of about 0.83, with different
 hues. The app ships sRGB values and tests the actual text and face color pairs
-against a 4.5:1 contrast floor. The light **Decide!** label now measures 8.23:1,
+against a 4.5:1 contrast floor. The light cobalt action label measures 8.23:1,
 and the light History result has at least 6.17:1 against the card surface.
 Material 3 assigns separate color roles for backgrounds, text, and controls.
 [CSS Color 4](https://www.w3.org/TR/css-color-4/#specifying-oklab-oklch) ·
@@ -238,6 +238,24 @@ and a 960 × 600 dp landscape layout in Arabic. On Android 7, tapping
 **Decide!** after typing dismissed the keyboard and showed the die and tally
 in the compact viewport. The question shortcut still opened the keyboard.
 Screenshots are in the ignored `build/ux-palette-review/` directory.
+
+#### Decide button and widget themes
+
+**Decide!** uses teal to distinguish the action from the cobalt Yes and
+terracotta No faces. The rounded rectangle tightens on press and has a die
+icon beside the 18 sp Nunito ExtraBold label. Nunito also appears in headings.
+Body text keeps Android's system font, and Android supplies fallback glyphs
+for scripts outside Nunito. The button keeps a 56 dp minimum and grows with
+its label. Contrast is 6.25:1 in light mode and 7.70:1 in dark mode.
+
+Widget actions use the matching teal and a 48 dp button. The short row uses
+the die icon with a localized accessibility label. Larger widgets use a bold
+system label and the wide title can wrap to two lines. The launcher resolves
+the widget's light and dark resources when applying cached `RemoteViews`.
+Android 12 and higher also resolve accent-specific answer text this way, and
+older versions use theme-aware neutral text on the same tinted answer cards.
+[Material 3 buttons](https://developer.android.com/develop/ui/compose/components/button)
+· [RemoteViews color resources](https://developer.android.com/reference/android/widget/RemoteViews#setColor(int,java.lang.String,int))
 
 ## Edge-to-edge
 

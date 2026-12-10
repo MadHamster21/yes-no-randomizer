@@ -13,7 +13,8 @@ class AppColorContrastTest {
       val scheme = appColorScheme(darkTheme)
       val theme = if (darkTheme) "Dark" else "Light"
       val pairs = mapOf(
-        "Decide label" to (scheme.onPrimary to scheme.primary),
+        "Decide label" to (scheme.onSecondary to scheme.secondary),
+        "Primary button label" to (scheme.onPrimary to scheme.primary),
         "Text actions" to (scheme.primary to scheme.background),
         "History result" to (scheme.primary to scheme.surfaceContainerHighest),
         "History metadata" to (scheme.onSurfaceVariant to scheme.surfaceContainerHighest),

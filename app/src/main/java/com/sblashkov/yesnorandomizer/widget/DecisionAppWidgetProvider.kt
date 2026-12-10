@@ -268,7 +268,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_open_app,
             openAppPendingIntent(localizedContext, appWidgetId)
           )
-          views.setTextViewText(
+          views.setContentDescription(
             R.id.widget_decide_button,
             localizedContext.getString(R.string.decide_button_text)
           )
