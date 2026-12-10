@@ -108,6 +108,7 @@
     <string name="die_weights_hint">가중치가 높을수록 해당 옵션이 나올 가능성이 커집니다.</string>
     <string name="roll_tally_title">굴림 집계</string>
     <string name="roll_tally_reset">집계 초기화</string>
+    <string name="roll_tally_reset_message">이 주사위의 집계와 마지막으로 저장된 결과를 지웁니다. 굴림 기록은 유지됩니다.</string>
     <string name="roll_tally_earlier_options">이전 선택지</string>
     <plurals name="roll_tally_total">
         <item quantity="other">%d회</item>

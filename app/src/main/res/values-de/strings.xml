@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Ein höheres Gewicht macht ein Ergebnis wahrscheinlicher.</string>
     <string name="roll_tally_title">Wurfstatistik</string>
     <string name="roll_tally_reset">Wurfstatistik zurücksetzen</string>
+    <string name="roll_tally_reset_message">Die Wurfzahlen und das zuletzt gespeicherte Ergebnis dieses Würfels werden gelöscht. Der Verlauf bleibt erhalten.</string>
     <string name="roll_tally_earlier_options">Frühere Optionen</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d Wurf</item>

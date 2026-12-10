@@ -108,6 +108,7 @@
     <string name="die_weights_hint">الوزن الأعلى يجعل ظهور الخيار أكثر احتمالاً.</string>
     <string name="roll_tally_title">حصيلة الرميات</string>
     <string name="roll_tally_reset">إعادة ضبط الحصيلة</string>
+    <string name="roll_tally_reset_message">سيتم مسح عدادات هذا النرد وآخر نتيجة محفوظة له. سيبقى سجل الرميات محفوظًا.</string>
     <string name="roll_tally_earlier_options">خيارات سابقة</string>
     <plurals name="roll_tally_total">
         <item quantity="zero">%d رمية</item>

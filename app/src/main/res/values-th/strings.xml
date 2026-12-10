@@ -108,6 +108,7 @@
     <string name="die_weights_hint">น้ำหนักที่มากขึ้นทำให้ตัวเลือกนั้นมีโอกาสออกสูงขึ้น</string>
     <string name="roll_tally_title">สรุปการทอย</string>
     <string name="roll_tally_reset">รีเซ็ตจำนวนครั้ง</string>
+    <string name="roll_tally_reset_message">จำนวนครั้งที่ทอยและผลล่าสุดที่บันทึกไว้ของลูกเต๋านี้จะถูกล้าง ประวัติการทอยจะยังอยู่</string>
     <string name="roll_tally_earlier_options">ตัวเลือกก่อนหน้า</string>
     <plurals name="roll_tally_total">
         <item quantity="other">ทอย %d ครั้ง</item>

@@ -108,6 +108,7 @@
     <string name="die_weights_hint">अधिक वज़न से विकल्प आने की संभावना बढ़ती है।</string>
     <string name="roll_tally_title">रोल की गिनती</string>
     <string name="roll_tally_reset">गिनती रीसेट करें</string>
+    <string name="roll_tally_reset_message">इस पासे की गिनती और पिछला सहेजा गया नतीजा मिट जाएगा। रोल का इतिहास बना रहेगा।</string>
     <string name="roll_tally_earlier_options">पिछले विकल्प</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d रोल</item>

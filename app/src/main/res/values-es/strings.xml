@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Un peso mayor aumenta la probabilidad de que salga la opción.</string>
     <string name="roll_tally_title">Recuento de tiradas</string>
     <string name="roll_tally_reset">Restablecer el recuento</string>
+    <string name="roll_tally_reset_message">Se borrarán el recuento y el último resultado guardado de este dado. Se conservará el historial de tiradas.</string>
     <string name="roll_tally_earlier_options">Opciones anteriores</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d tirada</item>

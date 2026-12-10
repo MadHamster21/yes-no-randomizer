@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Większa waga zwiększa szansę na dany wynik.</string>
     <string name="roll_tally_title">Podsumowanie rzutów</string>
     <string name="roll_tally_reset">Wyzeruj licznik rzutów</string>
+    <string name="roll_tally_reset_message">Licznik i ostatni zapisany wynik tej kostki zostaną wyczyszczone. Historia rzutów zostanie zachowana.</string>
     <string name="roll_tally_earlier_options">Wcześniejsze opcje</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d rzut</item>

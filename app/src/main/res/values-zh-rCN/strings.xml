@@ -108,6 +108,7 @@
     <string name="die_weights_hint">权重越高，掷出该选项的概率越大。</string>
     <string name="roll_tally_title">掷骰统计</string>
     <string name="roll_tally_reset">重置统计</string>
+    <string name="roll_tally_reset_message">此骰子的统计和最近保存的结果将被清除。掷骰历史会保留。</string>
     <string name="roll_tally_earlier_options">之前的选项</string>
     <plurals name="roll_tally_total">
         <item quantity="other">%d 次</item>

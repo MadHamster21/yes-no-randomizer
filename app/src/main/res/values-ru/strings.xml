@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Чем больше вес, тем вероятнее выпадет этот вариант.</string>
     <string name="roll_tally_title">Счёт бросков</string>
     <string name="roll_tally_reset">Сбросить счёт</string>
+    <string name="roll_tally_reset_message">Счёт и последний сохранённый результат для этого кубика будут сброшены. История бросков сохранится.</string>
     <string name="roll_tally_earlier_options">Прежние варианты</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d бросок</item>

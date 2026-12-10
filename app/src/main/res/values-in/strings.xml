@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Bobot yang lebih tinggi membuat opsi lebih mungkin muncul.</string>
     <string name="roll_tally_title">Rekap lemparan</string>
     <string name="roll_tally_reset">Setel ulang rekap</string>
+    <string name="roll_tally_reset_message">Jumlah lemparan dan hasil terakhir yang tersimpan untuk dadu ini akan dihapus. Riwayat lemparan tetap tersimpan.</string>
     <string name="roll_tally_earlier_options">Opsi sebelumnya</string>
     <plurals name="roll_tally_total">
         <item quantity="other">%d lemparan</item>

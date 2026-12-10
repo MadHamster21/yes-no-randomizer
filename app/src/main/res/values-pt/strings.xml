@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Um peso maior aumenta a chance de a opção sair.</string>
     <string name="roll_tally_title">Contagem de lançamentos</string>
     <string name="roll_tally_reset">Zerar a contagem</string>
+    <string name="roll_tally_reset_message">A contagem e o último resultado guardado deste dado serão apagados. O histórico de lançamentos será mantido.</string>
     <string name="roll_tally_earlier_options">Opções anteriores</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d lançamento</item>

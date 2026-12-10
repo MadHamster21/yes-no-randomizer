@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Higher weights make an option more likely.</string>
     <string name="roll_tally_title">Roll tally</string>
     <string name="roll_tally_reset">Reset tally</string>
+    <string name="roll_tally_reset_message">This clears this die’s counts and latest saved result. Your roll history is kept.</string>
     <string name="roll_tally_earlier_options">Earlier options</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d roll</item>

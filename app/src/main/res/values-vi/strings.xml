@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Trọng số càng cao, tùy chọn càng dễ xuất hiện.</string>
     <string name="roll_tally_title">Thống kê lượt gieo</string>
     <string name="roll_tally_reset">Đặt lại thống kê</string>
+    <string name="roll_tally_reset_message">Thống kê và kết quả đã lưu gần nhất của xúc xắc này sẽ bị xóa. Lịch sử gieo vẫn được giữ lại.</string>
     <string name="roll_tally_earlier_options">Các lựa chọn trước</string>
     <plurals name="roll_tally_total">
         <item quantity="other">%d lượt gieo</item>

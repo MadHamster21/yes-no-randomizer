@@ -108,6 +108,7 @@
     <string name="die_weights_hint">Un peso maggiore rende più probabile un’opzione.</string>
     <string name="roll_tally_title">Conteggio dei lanci</string>
     <string name="roll_tally_reset">Azzera il conteggio</string>
+    <string name="roll_tally_reset_message">Il conteggio e l’ultimo risultato salvato per questo dado saranno cancellati. La cronologia dei lanci verrà conservata.</string>
     <string name="roll_tally_earlier_options">Opzioni precedenti</string>
     <plurals name="roll_tally_total">
         <item quantity="one">%d lancio</item>

@@ -66,7 +66,8 @@ Count chips follow the preset's order and use the same colors as its faces.
 Yes/No and Yes/No/Maybe use labels in the app summary. Other presets use
 numbered markers. The shared Roll tally sheet shows each full name and count,
 including zero counts and a separate total for options removed from a preset.
-Reset tally clears the displayed die's tally. History has its own controls.
+Reset tally asks for confirmation before clearing the displayed die's counts.
+History keeps its entries and has its own controls.
 
 ## Decision history and result cards
 
