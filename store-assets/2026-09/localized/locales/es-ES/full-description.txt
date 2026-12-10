@@ -1,8 +1,10 @@
 ¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Rompe la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.
 
-Escribe una pregunta opcional —o déjala en blanco— y pulsa ¡Decidir! para obtener un sí o un no al azar con físicas 3D fluidas. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.
+Escribe una pregunta opcional o deja el campo en blanco y pulsa ¡Decidir! para tirar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.
 
-Elige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. Revisa tus tiradas, guarda favoritas y comparte tarjetas. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.
+Elige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para tirar. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.
+
+Toca el recuento por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de tiradas al azar, guarda favoritos y comparte una tarjeta 3D desde el último resultado o el historial.
 
 Ten tu respuesta a mano mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, pulsa Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps, y usa Nueva respuesta sin volver a pantalla completa.
 

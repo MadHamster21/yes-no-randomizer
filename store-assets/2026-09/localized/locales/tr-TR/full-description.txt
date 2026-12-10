@@ -1,8 +1,10 @@
 Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük kararsızlıkları sade bir 3D Evet/Hayır karar vericiyle aşın — yazı tura veya çark yerine temiz ve hızlı bir alternatif.
 
-İsteğe bağlı bir soru yazın ya da boş bırakın ve akıcı 3D zar fiziğiyle adil, rastgele bir sonuç için Karar vermek! düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.
+İsterseniz bir soru yazın ya da alanı boş bırakın. Akıcı 3D animasyonla, zarın ayarlanan ağırlıklarına göre rastgele sonuç almak için Karar vermek! düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.
 
-Evet/Hayır, Evet/Hayır/Belki veya 1–6 zarı seç. Metin ya da emojiden oluşan iki ila altı seçeneğe ayarlanabilir ağırlıklar vererek kendi zarını da oluşturabilirsin. Uygulamadan, widget’tan, Hızlı Ayarlar’dan veya kayan yanıttan zar at. Geçmişe bak, favorilerini kaydet ve sonuç kartlarını paylaş. Ayarlardan Sallayarak zar at özelliğini aç ve hassasiyeti seç.
+Evet/Hayır, Evet/Hayır/Belki veya 1–6 zarı seç. Metin ya da emojiden oluşan iki ila altı seçeneğe ayarlanabilir ağırlıklar vererek kendi zarını da oluşturabilirsin. Uygulamadan, widget’tan, Hızlı Ayarlar’dan veya kayan yanıttan zar at. Yatay 1×2 widget’ta tüm genişliği kaplayan sonuç kartına dokunarak zar at. Ayarlardan Sallayarak zar at özelliğini aç ve hassasiyeti seç.
+
+Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine bakın, favorilerinizi kaydedin ve son atıştan veya geçmişten bir 3D sonuç kartı paylaşın.
 
 Başka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim destekleyen cihazlarda Yanıtı yüzen pencerede göster düğmesiyle sorunuzu ve yanıtınızı yüzen pencerede sabitleyin, tam ekrana dönmeden Yeni cevap ile yeni sonuç alın.
 

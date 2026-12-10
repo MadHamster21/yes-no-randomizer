@@ -1,8 +1,10 @@
 Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne wahania dzięki przejrzystej kostce 3D Tak lub Nie — wygodnej alternatywie dla rzutu monetą czy koła fortuny.
 
-Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wylosować wynik z płynną fizyką 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.
+Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wykonać losowy rzut z uwzględnieniem wag opcji i płynną animacją 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.
 
-Wybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. Przeglądaj historię, zapisuj ulubione i udostępniaj karty wyników. W ustawieniach włącz potrząsanie i wybierz jego czułość.
+Wybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. W poziomym widżecie 1×2 dotknij karty wyniku, która zajmuje całą szerokość, aby rzucić kostką. W ustawieniach włącz potrząsanie i wybierz jego czułość.
+
+Dotknij kolorowego licznika, aby zobaczyć, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty, sprawdzaj statystyki losowych rzutów i zapisuj ulubione. Udostępnij kartę wyniku 3D z ostatniego rzutu lub historii.
 
 Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij Pływająca odpowiedź, aby przypiąć pytanie i wynik w pływającym oknie, i użyj Nowa odpowiedź bez powrotu do pełnego ekranu.
 

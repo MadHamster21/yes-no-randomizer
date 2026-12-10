@@ -1,8 +1,10 @@
 Pizza tonight? One more episode? Take a walk? Break everyday indecision with a crisp 3D yes or no decision maker—a clean, tactile alternative to a coin flip or spinner.
 
-Type an optional question—or leave it blank—and tap Decide! for a fair, random Yes or No with smooth 3D dice physics. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.
+Type a question or leave it blank, then tap Decide! for a random roll based on your die’s weights. Watch the die land in a smooth 3D animation. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.
 
-Choose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Review recent rolls, pin favorites, and share a result card. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.
+Choose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Tap the full-width answer card on the short 1×2 widget to roll. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.
+
+Tap the color-coded tally to see a count for each option. Browse recent rolls, check random-roll stats, and save favorites. Share a 3D result card from the latest completed roll or from History.
 
 Keep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to pin your question and answer in a floating window over other apps. Tap the window to use New Answer and roll again without returning to full screen.
 

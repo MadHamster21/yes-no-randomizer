@@ -1,8 +1,10 @@
 Pizza ce soir ? Encore un épisode ? Une promenade ? Mettez fin aux petites hésitations avec un dé 3D oui ou non, alternative élégante au pile ou face ou à la roue de décision.
 
-Saisissez une question facultative — ou laissez le champ vide — puis appuyez sur Décider! pour un résultat aléatoire fluide en 3D. Vous pouvez aussi faire tourner le dé du doigt, l’arrêter en plein mouvement ou l’orienter librement. Choisissez une vitesse rapide, classique ou instantanée et activez un clic sonore discret dans les Paramètres.
+Saisissez une question facultative ou laissez le champ vide, puis appuyez sur Décider! pour lancer le dé au hasard selon ses poids, avec une animation 3D fluide. Vous pouvez aussi faire tourner le dé du doigt, l’arrêter en plein mouvement ou l’orienter librement. Choisissez une vitesse rapide, classique ou instantanée et activez un clic sonore discret dans les Paramètres.
 
-Choisis Oui/Non, Oui/Non/Peut-être, un dé de 1 à 6 ou crée un dé avec deux à six choix (texte ou emoji) aux poids ajustables. Lance depuis l’app, le widget, les réglages rapides ou la fenêtre flottante. Retrouve tes lancers, garde tes favoris et partage tes cartes de résultat. Active le lancer en secouant dans les paramètres et choisis la sensibilité.
+Choisissez Oui/Non, Oui/Non/Peut-être, un dé de 1 à 6 ou créez un dé avec deux à six choix (texte ou emoji) aux poids ajustables. Lancez depuis l’app, le widget, les réglages rapides ou la fenêtre flottante. Dans le widget horizontal 1×2, touchez la carte de réponse qui occupe toute la largeur pour lancer le dé. Activez le lancer en secouant dans les paramètres et choisissez la sensibilité.
+
+Touchez le compteur coloré pour voir le nombre de résultats par option. Consultez les lancers récents et les statistiques des lancers aléatoires, enregistrez des favoris et partagez une carte de résultat 3D depuis le dernier lancer ou l’historique.
 
 Gardez votre réponse sous les yeux pendant que vous faites autre chose. Sur les appareils compatibles image dans l’image, appuyez sur Réponse flottante pour épingler la réponse dans une fenêtre flottante, puis utilisez Nouvelle réponse sans revenir en plein écran.
 

@@ -1,8 +1,10 @@
 Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Atasi kebimbangan sehari-hari dengan pembuat keputusan 3D Ya atau Tidak — alternatif bersih dari lempar koin atau roda putar.
 
-Tulis pertanyaan opsional — atau biarkan kosong — lalu ketuk Memutuskan! untuk hasil acak yang adil dengan animasi dadu 3D mulus. Kamu juga bisa menggeser dadu ke segala arah, menangkapnya saat berputar, atau memutarnya pelan. Pilih kecepatan Cepat, Klasik, atau Instan serta efek suara halus di Setelan.
+Tulis pertanyaan opsional atau biarkan kosong, lalu ketuk Memutuskan! untuk lemparan acak sesuai bobot dadu dengan animasi 3D yang mulus. Kamu juga bisa menggeser dadu ke segala arah, menangkapnya saat berputar, atau memutarnya pelan. Pilih kecepatan Cepat, Klasik, atau Instan serta efek suara halus di Setelan.
 
-Pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu 1–6, atau buat dadu dengan dua hingga enam opsi teks atau emoji yang bobotnya bisa diatur. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jawaban mengambang. Lihat riwayat, simpan favorit, dan bagikan kartu hasil. Aktifkan Goyang untuk melempar di Setelan dan pilih sensitivitasnya.
+Pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu 1–6, atau buat dadu dengan dua hingga enam opsi teks atau emoji yang bobotnya bisa diatur. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jawaban mengambang. Ketuk kartu jawaban yang memenuhi lebar widget horizontal 1×2 untuk melempar. Aktifkan Goyang untuk melempar di Setelan dan pilih sensitivitasnya.
+
+Ketuk hitungan berwarna untuk melihat berapa kali setiap opsi muncul. Lihat riwayat dan statistik lemparan acak, simpan favorit, dan bagikan kartu hasil 3D dari lemparan terakhir atau riwayat.
 
 Biarkan jawaban tetap terlihat saat multitasking. Di perangkat yang mendukung picture-in-picture, ketuk Jawaban mengambang untuk menyematkan pertanyaan dan jawaban di jendela mengambang, lalu pakai Jawaban baru tanpa kembali ke layar penuh.
 
