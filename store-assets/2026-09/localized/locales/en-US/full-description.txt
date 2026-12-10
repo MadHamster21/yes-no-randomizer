@@ -6,7 +6,7 @@ Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with tw
 
 Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.
 
-On devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New Answer” and roll again without returning to full screen.
+On devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New answer” and roll again without returning to full screen.
 
 The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.
 

@@ -1,6 +1,6 @@
 Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Zostaw wybór kostce 3D. Sprawdzi się przy codziennych dylematach i zabawie ze znajomymi.
 
-Możesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „Decydować!”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.
+Możesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „Zdecyduj!”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.
 
 Wybierz kostkę „Tak / Nie”, „Tak / Nie / Może” albo kostkę z liczbami od 1 do 6. Możesz też utworzyć własną kostkę i dodać do niej od dwóch do sześciu opcji. Każdą oznacz tekstem lub emoji i nadaj jej wagę, by ustawić szansę na jej wylosowanie. Rzucaj w aplikacji, z widżetu ekranu głównego, z szybkich ustawień lub z pływającego okna. W poziomym widżecie 1×2 wystarczy dotknąć karty z wynikiem, która zajmuje całą jego szerokość. W ustawieniach możesz włączyć rzucanie przez potrząśnięcie urządzeniem i dobrać czułość.
 

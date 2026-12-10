@@ -1,6 +1,6 @@
 Pizza stasera? Un altro episodio? Una passeggiata? Lascia che sia un dado 3D del sì o no a sciogliere i piccoli dubbi di tutti i giorni, come quando fai testa o croce o giri una ruota per decidere.
 
-Scrivi una domanda o lascia il campo vuoto, poi tocca Decidere! per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.
+Scrivi una domanda o lascia il campo vuoto, poi tocca Decidi! per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.
 
 Scegli tra Sì/No, Sì/No/Forse e il dado classico con i numeri da 1 a 6. Puoi anche creare un dado scegliendo da due a sei opzioni in testo o emoji e regolare la probabilità di ciascuna. Lancia il dado dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Nel widget orizzontale 1×2, tocca la scheda della risposta, che occupa tutta la larghezza. Nelle Impostazioni, attiva «Agita per lanciare» e regola la sensibilità.
 

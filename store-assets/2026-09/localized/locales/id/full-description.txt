@@ -1,12 +1,12 @@
 Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Serahkan pilihan sehari-hari pada dadu 3D Ya atau Tidak.
 
-Ketik pertanyaan jika perlu, lalu ketuk Memutuskan! untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.
+Ketik pertanyaan jika perlu, lalu ketuk Putuskan! untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.
 
 Pilih Ya/Tidak, Ya/Tidak/Mungkin, atau dadu angka 1–6. Untuk membuat dadu sendiri, masukkan dua hingga enam pilihan berupa teks atau emoji, lalu atur bobot tiap pilihan. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jendela jawaban mengambang. Di widget 1×2 yang mendatar, ketuk kartu jawaban yang memenuhi lebar widget untuk melempar. Aktifkan “Goyang untuk melempar” di Setelan untuk melempar dengan menggoyangkan perangkat, lalu atur sensitivitasnya.
 
 Ketuk rekap lemparan berkode warna untuk melihat berapa kali tiap pilihan muncul. Lihat riwayat dan statistik lemparan acak. Untuk menyimpan hasil ke Favorit, ketuk bintang di sampingnya. Bagikan kartu hasil bergambar dadu 3D langsung dari hasil terbaru atau dari Riwayat.
 
-Jawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “Jawaban mengambang” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “Jawaban baru” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.
+Jawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “Tampilkan jawaban mengambang” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “Jawaban baru” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.
 
 Aplikasi mengikuti tema terang atau gelap perangkat dan mendukung 18 bahasa. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa atau tema diganti.
 

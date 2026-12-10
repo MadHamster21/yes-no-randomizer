@@ -1,6 +1,6 @@
 Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.
 
-Écris une question ou laisse le champ vide, puis appuie sur Décider! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.
+Écris une question ou laisse le champ vide, puis appuie sur Décider&#160;! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.
 
 Choisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.
 
