@@ -1,15 +1,15 @@
-Pizza hoje à noite? Mais um episódio? Sair para caminhar? Resolva a indecisão do dia a dia com um dado 3D de sim ou não, uma alternativa a jogar uma moeda ou girar uma roleta.
+Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de sim ou não ajudar você a resolver as dúvidas do dia a dia. É como tirar cara ou coroa ou girar uma roleta para decidir.
 
-Escreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. Os pesos do dado definem a chance de cada resultado. Você também pode deslizar o dado em qualquer direção e segurá-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.
+Escreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. O resultado é aleatório e o peso de cada opção define a chance de ela sair. Você também pode girar o dado com o dedo em qualquer direção ou pará-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.
 
-Escolha Sim/Não, Sim/Não/Talvez, um dado clássico de 1 a 6 ou crie um dado com duas a seis opções de texto ou emoji e pesos ajustáveis. Jogue pelo app, widget, configurações rápidas ou resposta flutuante. No widget horizontal de 1×2, toque no cartão de resposta, que ocupa toda a largura, para jogar. Ative a opção de agitar nas configurações e escolha a sensibilidade.
+Escolha Sim/Não, Sim/Não/Talvez ou o dado clássico de 1 a 6. Crie também um dado com duas a seis opções de texto ou emojis e ajuste a chance de cada uma sair. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.
 
-Toque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas de lançamentos aleatórios, salve favoritos e compartilhe um cartão 3D do último resultado ou do histórico.
+Toque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas dos lançamentos aleatórios, marque resultados como favoritos e compartilhe um cartão 3D na tela do último resultado ou no histórico.
 
-Mantenha a resposta por perto enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em Resposta flutuante para fixar a pergunta e a resposta. Use Nova resposta para jogar outra vez sem voltar à tela inteira.
+Mantenha a resposta à mão enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em Resposta flutuante para exibir a pergunta e a resposta em uma janela flutuante. Use Nova resposta para lançar o dado de novo sem voltar à tela cheia.
 
-O app acompanha o tema claro ou escuro do dispositivo e oferece 18 idiomas. A pergunta e a resposta são preservadas ao girar a tela ou trocar de idioma ou tema.
+O app acompanha o tema claro ou escuro do dispositivo e está disponível em 18 idiomas. A pergunta e a resposta são mantidas ao girar a tela ou trocar de idioma ou de tema.
 
-Jogue offline, sem conta e sem anúncios. Ao mudar de idioma com uma pergunta escrita, o Google Tradutor (https://translate.google.com/) pode traduzi-la no dispositivo. O app pede autorização antes de baixar pacotes de idioma por Wi-Fi.
+Lance o dado offline, sem conta e sem anúncios. Se você trocar de idioma depois de escrever uma pergunta, pode traduzi-la no dispositivo com o Google Tradutor (https://translate.google.com/). O app pede sua autorização antes de baixar os pacotes de idioma por Wi-Fi.
 
-Ideal para escolhas rápidas, desafios entre amigos e dúvidas do dia a dia.
+Use o dado para tomar pequenas decisões ou improvisar um desafio com amigos.

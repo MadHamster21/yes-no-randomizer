@@ -1,15 +1,15 @@
-Pizza ce soir ? Encore un épisode ? Une promenade ? Mettez fin aux petites hésitations avec un dé 3D oui ou non, alternative élégante au pile ou face ou à la roue de décision.
+Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.
 
-Saisissez une question facultative ou laissez le champ vide, puis appuyez sur Décider! pour lancer le dé au hasard selon ses poids, avec une animation 3D fluide. Vous pouvez aussi faire tourner le dé du doigt, l’arrêter en plein mouvement ou l’orienter librement. Choisissez une vitesse rapide, classique ou instantanée et activez un clic sonore discret dans les Paramètres.
+Écris une question ou laisse le champ vide, puis appuie sur Décider! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.
 
-Choisissez Oui/Non, Oui/Non/Peut-être, un dé de 1 à 6 ou créez un dé avec deux à six choix (texte ou emoji) aux poids ajustables. Lancez depuis l’app, le widget, les réglages rapides ou la fenêtre flottante. Dans le widget horizontal 1×2, touchez la carte de réponse qui occupe toute la largeur pour lancer le dé. Activez le lancer en secouant dans les paramètres et choisissez la sensibilité.
+Choisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.
 
-Touchez le compteur coloré pour voir le nombre de résultats par option. Consultez les lancers récents et les statistiques des lancers aléatoires, enregistrez des favoris et partagez une carte de résultat 3D depuis le dernier lancer ou l’historique.
+Touche le décompte par couleur pour savoir combien de fois chaque option est sortie. Retrouve tes derniers lancers, consulte les statistiques des lancers aléatoires et ajoute des résultats à tes favoris. Partage une carte de résultat en 3D depuis le dernier lancer ou l’historique.
 
-Gardez votre réponse sous les yeux pendant que vous faites autre chose. Sur les appareils compatibles image dans l’image, appuyez sur Réponse flottante pour épingler la réponse dans une fenêtre flottante, puis utilisez Nouvelle réponse sans revenir en plein écran.
+Garde la réponse sous les yeux pendant que tu utilises d’autres applications. Si ton appareil prend en charge le mode image dans l’image, appuie sur Réponse flottante pour afficher la question et la réponse dans une fenêtre flottante. Relance le dé avec Nouvelle réponse sans revenir en plein écran.
 
-S’adapte automatiquement aux thèmes clair et sombre de votre appareil et propose 18 langues intégrées. Votre question et votre réponse restent conservées lors de la rotation ou d’un changement de langue ou de thème.
+L’app suit automatiquement le thème clair ou sombre de ton appareil et propose 18 langues. Elle conserve la question et la réponse quand tu fais pivoter l’écran ou que tu changes de langue ou de thème.
 
-Les lancers principaux fonctionnent hors ligne, sans compte et sans publicité. Lors d’un changement de langue avec une question saisie, la traduction facultative sur l’appareil via Google Traduction (https://translate.google.com/) demande votre accord avant de télécharger les packs de langue en Wi-Fi.
+Lance le dé hors connexion, sans compte ni publicité. Si tu changes de langue après avoir écrit une question, tu peux la traduire sur ton appareil grâce à Google Traduction (https://translate.google.com/). L’app te demande ton accord avant de télécharger les packs de langue via le Wi-Fi.
 
-Parfait pour les choix du quotidien, les défis entre amis et les moments d’indécision.
+Sers-t’en pour les petits choix du quotidien ou pour improviser un défi entre amis.

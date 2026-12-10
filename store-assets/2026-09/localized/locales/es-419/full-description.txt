@@ -1,15 +1,15 @@
-¿Pizza esta noche? ¿Un episodio más? ¿Salir a caminar? Supera la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.
+¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de sí o no decida por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.
 
-Escribe una pregunta opcional o deja el campo vacío y toca ¡Decidir! para lanzar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo mientras gira o acomodarlo a mano. Elige velocidad rápida, clásica o instantánea y activa o desactiva el clic de sonido en Configuración.
+Escribe una pregunta o deja el campo vacío. Toca ¡Decidir! para lanzar el dado al azar con una animación 3D fluida. El resultado depende de los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido del clic.
 
-Elige Sí/No, Sí/No/Tal vez, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, la configuración rápida o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para lanzar. Activa la opción de agitar y ajusta la sensibilidad en Configuración.
+Elige Sí/No, Sí/No/Tal vez o el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Lanza el dado desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado con solo agitar el dispositivo, activa la función y ajusta la sensibilidad en Configuración.
 
-Toca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de lanzamientos al azar, guarda favoritos y comparte una tarjeta de resultado 3D desde el último lanzamiento o el historial.
+Toca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de los lanzamientos al azar, marca tus resultados favoritos y comparte una tarjeta 3D desde el último resultado o el historial.
 
-Mantén tu respuesta a la vista mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, toca Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps y usa Nueva respuesta sin volver a pantalla completa.
+Mantén la respuesta a la vista mientras usas otras apps. En dispositivos compatibles con la función de imagen en imagen, toca Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante. Toca Nueva respuesta para volver a lanzar el dado sin regresar a la pantalla completa.
 
-Sigue automáticamente el tema claro u oscuro del dispositivo e incluye 18 idiomas dentro de la app. Tu pregunta y respuesta se mantienen al girar la pantalla o cambiar de idioma o tema.
+La app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o cambiar de idioma o de tema.
 
-Las decisiones principales funcionan sin internet, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con Google Translate (https://translate.google.com/) pide permiso antes de descargar paquetes de idioma por Wi-Fi.
+Lanza el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con Google Translate (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.
 
-Ideal para decisiones diarias, retos con amigos y salir de dudas al instante.
+Úsala para tomar decisiones rápidas, resolver dudas del día a día o proponer retos entre amigos.

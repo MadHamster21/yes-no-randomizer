@@ -1,15 +1,15 @@
-Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne wahania dzięki przejrzystej kostce 3D Tak lub Nie — wygodnej alternatywie dla rzutu monetą czy koła fortuny.
+Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Zostaw wybór kostce 3D. Sprawdzi się przy codziennych dylematach i zabawie ze znajomymi.
 
-Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wykonać losowy rzut z uwzględnieniem wag opcji i płynną animacją 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.
+Możesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „Decydować!”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.
 
-Wybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. W poziomym widżecie 1×2 dotknij karty wyniku, która zajmuje całą szerokość, aby rzucić kostką. W ustawieniach włącz potrząsanie i wybierz jego czułość.
+Wybierz kostkę „Tak / Nie”, „Tak / Nie / Może” albo kostkę z liczbami od 1 do 6. Możesz też utworzyć własną kostkę i dodać do niej od dwóch do sześciu opcji. Każdą oznacz tekstem lub emoji i nadaj jej wagę, by ustawić szansę na jej wylosowanie. Rzucaj w aplikacji, z widżetu ekranu głównego, z szybkich ustawień lub z pływającego okna. W poziomym widżecie 1×2 wystarczy dotknąć karty z wynikiem, która zajmuje całą jego szerokość. W ustawieniach możesz włączyć rzucanie przez potrząśnięcie urządzeniem i dobrać czułość.
 
-Dotknij kolorowego licznika, aby zobaczyć, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty, sprawdzaj statystyki losowych rzutów i zapisuj ulubione. Udostępnij kartę wyniku 3D z ostatniego rzutu lub historii.
+Dotknij kolorowego licznika, aby sprawdzić, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty i statystyki losowań. Rzuty, do których chcesz wrócić, dodaj do ulubionych. Kartę z wynikiem i kostką 3D możesz udostępnić po rzucie lub wybrać ją z historii.
 
-Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij Pływająca odpowiedź, aby przypiąć pytanie i wynik w pływającym oknie, i użyj Nowa odpowiedź bez powrotu do pełnego ekranu.
+Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach obsługujących tryb „obraz w obrazie” dotknij „Pływająca odpowiedź”, aby wyświetlić pytanie i odpowiedź w pływającym oknie. Dotknij „Nowa odpowiedź”, aby wylosować kolejny wynik bez powrotu do pełnego ekranu.
 
-Aplikacja dopasowuje się do jasnego i ciemnego motywu systemu i obsługuje 18 języków. Pytanie i odpowiedź pozostają zachowane po obróceniu ekranu oraz zmianie języka lub motywu.
+Aplikacja automatycznie dopasowuje swój motyw do systemu i obsługuje 18 języków. Zachowuje pytanie i odpowiedź po obróceniu ekranu, zmianie języka lub zmianie motywu.
 
-Podstawowe losowania działają całkowicie offline, bez konta i bez reklam. Jeśli zmienisz język przy wpisanym pytaniu, opcjonalne tłumaczenie na urządzeniu obsługiwane przez Tłumacza Google (https://translate.google.com/) zapyta o zgodę przed pobraniem pakietów językowych przez Wi-Fi.
+Kostką możesz rzucać offline. Aplikacja nie wymaga konta i nie wyświetla reklam. Gdy zmienisz język aplikacji po wpisaniu pytania, możesz je przetłumaczyć na swoim urządzeniu za pomocą Tłumacza Google (https://translate.google.com/). Jeśli potrzebne są pakiety językowe, aplikacja poprosi o zgodę na ich pobranie przez Wi-Fi.
 
-Świetne do szybkich codziennych wyborów, wyzwań ze znajomymi i drobnych dylematów.
+Rzuć kostką, zanim odpowiesz „tak”, „nie” albo „może”.

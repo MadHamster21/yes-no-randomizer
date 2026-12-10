@@ -1,15 +1,15 @@
-Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Atasi kebimbangan sehari-hari dengan pembuat keputusan 3D Ya atau Tidak — alternatif bersih dari lempar koin atau roda putar.
+Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Serahkan pilihan sehari-hari pada dadu 3D Ya atau Tidak.
 
-Tulis pertanyaan opsional atau biarkan kosong, lalu ketuk Memutuskan! untuk lemparan acak sesuai bobot dadu dengan animasi 3D yang mulus. Kamu juga bisa menggeser dadu ke segala arah, menangkapnya saat berputar, atau memutarnya pelan. Pilih kecepatan Cepat, Klasik, atau Instan serta efek suara halus di Setelan.
+Ketik pertanyaan jika perlu, lalu ketuk Memutuskan! untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.
 
-Pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu 1–6, atau buat dadu dengan dua hingga enam opsi teks atau emoji yang bobotnya bisa diatur. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jawaban mengambang. Ketuk kartu jawaban yang memenuhi lebar widget horizontal 1×2 untuk melempar. Aktifkan Goyang untuk melempar di Setelan dan pilih sensitivitasnya.
+Pilih Ya/Tidak, Ya/Tidak/Mungkin, atau dadu angka 1–6. Untuk membuat dadu sendiri, masukkan dua hingga enam pilihan berupa teks atau emoji, lalu atur bobot tiap pilihan. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jendela jawaban mengambang. Di widget 1×2 yang mendatar, ketuk kartu jawaban yang memenuhi lebar widget untuk melempar. Aktifkan “Goyang untuk melempar” di Setelan untuk melempar dengan menggoyangkan perangkat, lalu atur sensitivitasnya.
 
-Ketuk hitungan berwarna untuk melihat berapa kali setiap opsi muncul. Lihat riwayat dan statistik lemparan acak, simpan favorit, dan bagikan kartu hasil 3D dari lemparan terakhir atau riwayat.
+Ketuk rekap lemparan berkode warna untuk melihat berapa kali tiap pilihan muncul. Lihat riwayat dan statistik lemparan acak. Untuk menyimpan hasil ke Favorit, ketuk bintang di sampingnya. Bagikan kartu hasil bergambar dadu 3D langsung dari hasil terbaru atau dari Riwayat.
 
-Biarkan jawaban tetap terlihat saat multitasking. Di perangkat yang mendukung picture-in-picture, ketuk Jawaban mengambang untuk menyematkan pertanyaan dan jawaban di jendela mengambang, lalu pakai Jawaban baru tanpa kembali ke layar penuh.
+Jawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “Jawaban mengambang” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “Jawaban baru” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.
 
-Mengikuti tema terang dan gelap perangkat secara otomatis serta mendukung 18 bahasa di dalam aplikasi. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa dan tema diganti.
+Aplikasi mengikuti tema terang atau gelap perangkat dan mendukung 18 bahasa. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa atau tema diganti.
 
-Keputusan inti bekerja sepenuhnya offline tanpa akun dan tanpa iklan. Jika kamu mengganti bahasa saat ada pertanyaan tertulis, terjemahan opsional di perangkat yang didukung Google Terjemahan (https://translate.google.com/) meminta izin sebelum mengunduh paket bahasa lewat Wi-Fi.
+Lempar dadu secara luring, tanpa akun dan tanpa iklan. Saat mengganti bahasa setelah mengetik pertanyaan, tersedia opsi untuk menerjemahkannya di perangkat dengan Google Terjemahan (https://translate.google.com/). Jika perlu paket bahasa tambahan, aplikasi akan meminta izin sebelum mengunduhnya melalui Wi-Fi.
 
-Cocok untuk pilihan harian, tantangan santai bersama teman, dan memecah keraguan dalam sekejap.
+Gunakan saat memilih menu makan malam atau menentukan tantangan seru bersama teman.

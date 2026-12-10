@@ -1,15 +1,15 @@
-Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Beende kleine Alltagsentscheidungen mit einem klaren 3D-Ja-oder-Nein-Entscheider — eine aufgeräumte Alternative zu Münzwurf oder Glücksrad.
+Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Überlass kleine Alltagsentscheidungen einem 3D-Würfel, der deine Fragen mit Ja oder Nein beantwortet oder zwischen deinen eigenen Optionen auswählt.
 
-Gib optional eine Frage ein oder lass das Feld leer und tippe auf Entscheiden!, um mit flüssiger 3D-Animation entsprechend der eingestellten Gewichte zu würfeln. Oder drehe den Würfel direkt per Wischgeste, fange ihn im Flug und steuere ihn frei. In den Einstellungen wählst du zwischen Schnell, Klassisch und Sofort sowie dezenten Soundeffekten.
+Gib eine Frage ein oder lass das Feld leer. Tippe auf „Entscheiden!“ für einen Zufallswurf, der die eingestellte Gewichtung berücksichtigt. Du kannst den Würfel auch mit dem Finger drehen, mitten in der Bewegung anhalten oder gezielt zu einer Seite lenken. In den Einstellungen wählst du die Wurfgeschwindigkeit (Schnell, Klassisch oder Sofort) und schaltest den Ton beim Landen ein oder aus.
 
-Wähle Ja/Nein, Ja/Nein/Vielleicht oder den klassischen W6. Erstelle eigene Würfel mit zwei bis sechs Text- oder Emoji-Optionen und einstellbaren Gewichten. Würfle in der App, im Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Tippe im flachen 1×2-Widget auf die Antwortkarte, die die ganze Breite einnimmt, um zu würfeln. Aktiviere in den Einstellungen das Würfeln durch Schütteln und wähle die Empfindlichkeit.
+Wähle Ja/Nein, Ja/Nein/Vielleicht oder einen klassischen Würfel mit den Zahlen 1 bis 6. Erstelle einen eigenen Würfel mit zwei bis sechs Optionen aus Text oder Emojis und lege fest, wie wahrscheinlich jede Option ist. Würfle in der App, über das Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Beim waagerechten 1×2-Widget genügt ein Tipp auf das Antwortfeld, das die ganze Breite einnimmt. Aktiviere in den Einstellungen „Zum Würfeln schütteln“ und wähle die Empfindlichkeit.
 
-Tippe auf den farbigen Zähler, um zu sehen, wie oft jede Option gefallen ist. Sieh dir letzte Würfe und Statistiken zu Zufallswürfen an, speichere Favoriten und teile eine 3D-Ergebniskarte vom letzten Wurf oder aus dem Verlauf.
+Tippe auf den farblich codierten Zähler, um zu sehen, wie oft jede Option gefallen ist. Schau dir im Verlauf die letzten Würfe und die Statistik für Zufallswürfe an und speichere Würfe als Favoriten. Teile direkt nach einem Wurf oder aus dem Verlauf eine Ergebniskarte mit dem 3D-Würfel.
 
-Behalte deine Antwort beim Multitasking im Blick. Auf Geräten mit Bild-in-Bild tippst du auf Schwebende Antwort, um Frage und Antwort schwebend über anderen Apps anzuzeigen, und nutzt Neue Antwort ohne zurück zum Vollbild zu wechseln.
+Auf Geräten mit Bild-in-Bild-Funktion bleiben deine Frage und die Antwort über anderen Apps sichtbar, wenn du auf „Schwebende Antwort“ tippst. Tippe auf das schwebende Fenster und wähle „Neue Antwort“, um erneut zu würfeln, ohne ins Vollbild zurückzukehren.
 
-Folgt automatisch dem hellen oder dunklen Systemdesign und bietet 18 Sprachen direkt in der App. Frage und Ergebnis bleiben beim Drehen sowie beim Sprach- oder Designwechsel erhalten.
+Die App übernimmt das helle oder dunkle Design deines Geräts und unterstützt 18 Sprachen. Frage und Ergebnis bleiben erhalten, wenn du den Bildschirm drehst, das Design änderst oder die Sprache wechselst.
 
-Alle Grundfunktionen laufen komplett offline, ohne Konto und ohne Werbung. Wenn du mit eingegebener Frage die Sprache wechselst, kann die optionale lokale Übersetzung mit Google Übersetzer (https://translate.google.com/) nach deiner Zustimmung Sprachpakete über WLAN laden.
+Du kannst offline, ohne Werbung und ohne Konto würfeln. Wenn du die App-Sprache wechselst, kannst du deine Frage mit Google Übersetzer (https://translate.google.com/) direkt auf dem Gerät übersetzen lassen. Vor dem Download benötigter Sprachpakete über WLAN fragt die App nach deiner Zustimmung.
 
-Perfekt für schnelle Alltagsentscheidungen, kleine Challenges unter Freunden und Momente der Unentschlossenheit.
+Wähle dein nächstes Vorhaben oder lass bei einem Unentschieden den Würfel entscheiden.

@@ -1,15 +1,15 @@
-¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Rompe la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.
+¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de sí o no decida por ti. Puedes usarlo para resolver las pequeñas dudas del día a día, igual que al jugar a cara o cruz o girar una ruleta.
 
-Escribe una pregunta opcional o deja el campo en blanco y pulsa ¡Decidir! para tirar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.
+Escribe una pregunta o deja el campo en blanco y pulsa ¡Decidir! para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o silencia el clic.
 
-Elige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para tirar. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.
+Elige entre Sí/No, Sí/No/Quizá y el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa la opción de agitar para tirar y elige la sensibilidad en Ajustes.
 
-Toca el recuento por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de tiradas al azar, guarda favoritos y comparte una tarjeta 3D desde el último resultado o el historial.
+Pulsa el recuento por colores para ver cuántas veces ha salido cada opción. Consulta el historial y las estadísticas de las tiradas al azar, marca resultados como favoritos y comparte una tarjeta 3D desde el último resultado o desde el historial.
 
-Ten tu respuesta a mano mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, pulsa Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps, y usa Nueva respuesta sin volver a pantalla completa.
+Ten la respuesta a mano mientras haces otras cosas. En los dispositivos compatibles con la función de imagen en imagen, pulsa Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante sobre otras apps. Pulsa Nueva respuesta para volver a tirar sin regresar a la pantalla completa.
 
-Sigue automáticamente el tema claro u oscuro de tu dispositivo y ofrece 18 idiomas en la app. Tu pregunta y respuesta se conservan al girar la pantalla o cambiar de idioma o tema.
+La app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o al cambiar de idioma o de tema.
 
-Las tiradas funcionan sin conexión, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con el Traductor de Google (https://translate.google.com/) solicita permiso antes de descargar paquetes de idioma por Wi-Fi.
+Puedes tirar el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con el Traductor de Google (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.
 
-Ideal para decisiones cotidianas, retos con amigos y salir de dudas en segundos.
+Úsala para resolver dudas en segundos o improvisar un reto con amigos.

@@ -1,15 +1,15 @@
-Tối nay ăn pizza nhé? Xem thêm một tập? Đi dạo một chút? Xóa tan do dự hằng ngày với xúc xắc 3D Có hay Không — lựa chọn gọn gàng thay cho tung đồng xu hay vòng quay may rủi.
+Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D Có hay Không.
 
-Nhập câu hỏi tùy chọn hoặc để trống, rồi chạm Quyết định! để gieo ngẫu nhiên theo trọng số đã đặt, với hoạt ảnh xúc xắc 3D mượt mà. Bạn cũng có thể vuốt xoay xúc xắc mọi hướng, bắt giữ khi đang quay, và chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) cùng tiếng nhấp nhẹ trong Cài đặt.
+Bạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “Quyết định!” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) và bật hoặc tắt tiếng nhấp.
 
-Chọn Có/Không, Có/Không/Có thể, xúc xắc 1–6 hoặc tạo xúc xắc với hai đến sáu tùy chọn bằng chữ hay emoji và trọng số điều chỉnh được. Gieo từ ứng dụng, tiện ích màn hình chính, Cài đặt nhanh hoặc câu trả lời nổi. Trên tiện ích ngang 1×2, chạm vào thẻ kết quả chiếm toàn bộ chiều rộng để gieo. Bật Lắc để gieo trong phần cài đặt rồi chọn độ nhạy.
+Chọn Có/Không, Có/Không/Có thể hoặc xúc xắc 1–6. Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc rồi đặt trọng số cho từng lựa chọn. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.
 
-Chạm vào bộ đếm theo màu để xem mỗi tùy chọn xuất hiện bao nhiêu lần. Xem các lượt gieo gần đây và thống kê lượt gieo ngẫu nhiên, lưu mục yêu thích và chia sẻ thẻ kết quả 3D từ lượt gieo mới nhất hoặc trong Lịch sử.
+Chạm vào phần tổng hợp lượt gieo theo màu để xem mỗi lựa chọn đã xuất hiện bao nhiêu lần. Xem lại lịch sử, theo dõi thống kê các lượt gieo ngẫu nhiên và chạm vào biểu tượng ngôi sao để lưu kết quả vào mục Yêu thích. Chia sẻ thẻ kết quả có hình xúc xắc 3D ngay từ kết quả mới nhất hoặc từ Lịch sử.
 
-Giữ câu trả lời ngay trước mắt khi làm việc khác. Trên thiết bị hỗ trợ hình trong hình, chạm Hiển thị câu trả lời nổi để ghim câu hỏi và kết quả trong cửa sổ nổi, rồi dùng Câu trả lời mới mà không cần quay lại toàn màn hình.
+Câu trả lời có sẵn ngay khi mở ứng dụng. Trên thiết bị hỗ trợ chế độ hình trong hình, chạm “Hiển thị câu trả lời nổi” để xem câu hỏi và câu trả lời trong một cửa sổ nhỏ khi dùng ứng dụng khác. Chạm “Câu trả lời mới” trong cửa sổ đó để gieo lại mà không cần quay về toàn màn hình.
 
-Tự động theo giao diện sáng/tối của thiết bị và hỗ trợ 18 ngôn ngữ ngay trong ứng dụng. Câu hỏi và câu trả lời được giữ nguyên khi xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.
+Ứng dụng tự động dùng giao diện sáng hoặc tối theo thiết bị và hỗ trợ 18 ngôn ngữ. Câu hỏi và câu trả lời vẫn được giữ lại khi bạn xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.
 
-Tính năng ra quyết định cốt lõi hoạt động hoàn toàn ngoại tuyến, không tài khoản và không quảng cáo. Khi đổi ngôn ngữ với câu hỏi đã nhập, tính năng dịch tùy chọn trên thiết bị do Google Dịch (https://translate.google.com/) hỗ trợ sẽ hỏi ý kiến trước khi tải gói ngôn ngữ qua Wi-Fi.
+Bạn có thể gieo xúc xắc ngoại tuyến mà không cần tài khoản và không có quảng cáo. Khi đổi ngôn ngữ sau khi đã nhập câu hỏi, bạn có thể chọn dịch câu hỏi ngay trên thiết bị bằng Google Dịch (https://translate.google.com/). Nếu cần thêm gói ngôn ngữ, ứng dụng sẽ xin phép trước khi tải xuống qua Wi-Fi.
 
-Lý tưởng cho các lựa chọn hằng ngày, thử thách vui cùng bạn bè và quyết định nhanh trong vài giây.
+Dùng xúc xắc để chọn nhanh một việc hằng ngày hoặc bày trò vui cùng bạn bè.

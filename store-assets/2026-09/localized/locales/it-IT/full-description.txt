@@ -1,15 +1,15 @@
-Pizza stasera? Un altro episodio? Una passeggiata? Supera l’indecisione quotidiana con un dado 3D sì o no: un’alternativa pulita al lancio della moneta o alla ruota delle decisioni.
+Pizza stasera? Un altro episodio? Una passeggiata? Lascia che sia un dado 3D del sì o no a sciogliere i piccoli dubbi di tutti i giorni, come quando fai testa o croce o giri una ruota per decidere.
 
-Scrivi una domanda facoltativa o lascia il campo vuoto, poi tocca Decidere! per un lancio casuale che tiene conto dei pesi del dado, con un’animazione 3D fluida. Puoi anche trascinare il dado in qualsiasi direzione, fermarlo al volo o ruotarlo dolcemente. Nelle Impostazioni scegli velocità Rapida, Classica o Istantanea e attiva un leggero clic sonoro.
+Scrivi una domanda o lascia il campo vuoto, poi tocca Decidere! per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.
 
-Scegli Sì/No, Sì/No/Forse, un dado da 1 a 6 o crea un dado con due-sei opzioni di testo o emoji e pesi regolabili. Lancia dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Tocca la scheda della risposta, che occupa tutta la larghezza del widget orizzontale 1×2, per lanciare. Attiva Agita per lanciare nelle impostazioni e scegli la sensibilità.
+Scegli tra Sì/No, Sì/No/Forse e il dado classico con i numeri da 1 a 6. Puoi anche creare un dado scegliendo da due a sei opzioni in testo o emoji e regolare la probabilità di ciascuna. Lancia il dado dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Nel widget orizzontale 1×2, tocca la scheda della risposta, che occupa tutta la larghezza. Nelle Impostazioni, attiva «Agita per lanciare» e regola la sensibilità.
 
-Tocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Consulta i lanci recenti e le statistiche dei lanci casuali, salva i preferiti e condividi una scheda 3D dall’ultimo risultato o dalla cronologia.
+Tocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Rivedi i lanci recenti, consulta le statistiche dei lanci casuali, aggiungi i risultati ai preferiti e condividi una scheda del risultato in 3D dall’ultimo lancio o dalla cronologia.
 
-Tieni la risposta a portata di mano mentre fai altro. Sui dispositivi con picture-in-picture, tocca Risposta flottante per fissare domanda e risposta in una finestra mobile sopra altre app e usa Nuova risposta senza tornare a schermo intero.
+Tieni la risposta a portata di mano mentre usi altre app. Sui dispositivi compatibili con il picture-in-picture, tocca Risposta flottante per mostrare domanda e risposta in una finestra flottante. Tocca Nuova risposta per lanciare di nuovo senza tornare a schermo intero.
 
-Segue automaticamente il tema chiaro o scuro del dispositivo e include 18 lingue nell’app. Domanda e risposta restano salvate quando ruoti lo schermo o cambi lingua o tema.
+L’app segue automaticamente il tema chiaro o scuro del dispositivo ed è disponibile in 18 lingue. La domanda e la risposta si conservano quando ruoti lo schermo o cambi lingua o tema.
 
-I lanci principali funzionano completamente offline, senza account e senza pubblicità. Se cambi lingua con una domanda inserita, la traduzione opzionale sul dispositivo con Google Traduttore (https://translate.google.com/) chiede il consenso prima di scaricare i pacchetti lingua via Wi-Fi.
+Puoi lanciare il dado anche offline, senza account e senza pubblicità. Se cambi lingua dopo aver scritto una domanda, puoi tradurla sul dispositivo con Google Traduttore (https://translate.google.com/). L’app ti chiede il consenso prima di scaricare i pacchetti di lingua tramite Wi-Fi.
 
-Perfetto per piccole scelte quotidiane, sfide con gli amici e momenti di indecisione.
+Usalo per le piccole scelte quotidiane o per improvvisare una sfida tra amici.

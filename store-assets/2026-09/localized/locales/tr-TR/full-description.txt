@@ -1,15 +1,15 @@
-Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük kararsızlıkları sade bir 3D Evet/Hayır karar vericiyle aşın — yazı tura veya çark yerine temiz ve hızlı bir alternatif.
+Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük seçimleri 3D zara bırakın.
 
-İsterseniz bir soru yazın ya da alanı boş bırakın. Akıcı 3D animasyonla, zarın ayarlanan ağırlıklarına göre rastgele sonuç almak için Karar vermek! düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.
+İsterseniz bir soru yazın ya da alanı boş bırakın. “Karar vermek!” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir ve hafif tıklama sesini açabilirsiniz.
 
-Evet/Hayır, Evet/Hayır/Belki veya 1–6 zarı seç. Metin ya da emojiden oluşan iki ila altı seçeneğe ayarlanabilir ağırlıklar vererek kendi zarını da oluşturabilirsin. Uygulamadan, widget’tan, Hızlı Ayarlar’dan veya kayan yanıttan zar at. Yatay 1×2 widget’ta tüm genişliği kaplayan sonuç kartına dokunarak zar at. Ayarlardan Sallayarak zar at özelliğini aç ve hassasiyeti seç.
+Evet/Hayır, Evet/Hayır/Belki veya 1’den 6’ya kadar sayıları gösteren zarı seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip her birine ağırlık vererek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.
 
-Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine bakın, favorilerinizi kaydedin ve son atıştan veya geçmişten bir 3D sonuç kartı paylaşın.
+Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine göz atın. Dönüp bakmak istediğiniz atışları favorilere ekleyin. 3D zarın da göründüğü sonuç kartını son tamamlanan atıştan veya geçmişten paylaşabilirsiniz.
 
-Başka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim destekleyen cihazlarda Yanıtı yüzen pencerede göster düğmesiyle sorunuzu ve yanıtınızı yüzen pencerede sabitleyin, tam ekrana dönmeden Yeni cevap ile yeni sonuç alın.
+Başka uygulamaları kullanırken sorunuz ve yanıtınız gözünüzün önünde kalsın. Resim içinde resim özelliğini destekleyen cihazlarda “Yanıtı yüzen pencerede göster” düğmesine dokunarak ikisini de yüzen bir pencereye alın. Tam ekrana dönmeden “Yeni cevap” düğmesiyle zarı yeniden atın.
 
-Cihazınızın açık ve koyu temasını otomatik izler, uygulama içinde 18 dil sunar. Ekranı çevirdiğinizde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.
+Uygulama, cihazınızın açık veya koyu temasına otomatik olarak uyum sağlar ve 18 dili destekler. Ekranı döndürdüğünüzde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.
 
-Temel kararlar hesap olmadan, reklamsız ve tamamen çevrimdışı çalışır. Yazılı bir soru varken dili değiştirirseniz, Google Çeviri (https://translate.google.com/) destekli isteğe bağlı cihaz içi çeviri, Wi-Fi üzerinden dil paketlerini indirmeden önce onayınızı ister.
+İnternet bağlantısı olmadan da zar atabilirsiniz. Uygulama hesap gerektirmez ve reklam içermez. Soru yazdıktan sonra uygulama dilini değiştirirseniz Google Çeviri (https://translate.google.com/) ile sorunuzu cihazınızda çevirebilirsiniz. Dil paketi gerekirse uygulama paketi Wi-Fi üzerinden indirmeden önce onayınızı ister.
 
-Günlük küçük seçimler, arkadaşlarla eğlenceli meydan okumalar ve hızlı karar anları için birebir.
+Günlük seçimler veya arkadaşlarınızla eğlenceli oyunlar için zarı deneyin.

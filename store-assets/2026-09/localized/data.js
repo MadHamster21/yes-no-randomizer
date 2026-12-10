@@ -7,7 +7,7 @@ window.storeLocales = [
     "nativeName": "English (US)",
     "title": "Yes or No: Decision Maker",
     "question": "Pizza tonight?",
-    "short": "3D decision dice, custom options and widgets. Shake, swipe or tap. No ads.",
+    "short": "Tap, swipe or shake a 3D decision die. Custom options, widgets and no ads.",
     "headlines": [
       "Let the dice decide.",
       "Make it your die.",
@@ -32,14 +32,14 @@ window.storeLocales = [
       "Picture-in-picture on supported devices"
     ],
     "paragraphs": [
-      "Pizza tonight? One more episode? Take a walk? Break everyday indecision with a crisp 3D yes or no decision maker—a clean, tactile alternative to a coin flip or spinner.",
-      "Type a question or leave it blank, then tap {decide} for a random roll based on your die’s weights. Watch the die land in a smooth 3D animation. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.",
-      "Choose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Tap the full-width answer card on the short 1×2 widget to roll. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.",
-      "Tap the color-coded tally to see a count for each option. Browse recent rolls, check random-roll stats, and save favorites. Share a 3D result card from the latest completed roll or from History.",
-      "Keep your answer close while you multitask. On devices that support picture-in-picture, tap {float} after a roll to pin your question and answer in a floating window over other apps. Tap the window to use {new} and roll again without returning to full screen.",
-      "Follows your device's light and dark theme automatically and supports 18 languages inside the app. Your question and answer stay preserved across screen rotation, theme changes, and language switches.",
-      "Core decisions work completely offline with zero ads and no account required. If you switch languages with a typed question, optional on-device question translation powered by Google Translate (https://translate.google.com/) can translate your question after asking permission to download language packs over Wi-Fi.",
-      "Great for everyday choices, decision fatigue, friendly challenges, and quick yes-or-no tie-breakers."
+      "Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.",
+      "Enter a question or leave the field blank. Tap “{decide}” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.",
+      "Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.",
+      "Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.",
+      "On devices that support picture-in-picture, tap “{float}” to keep your question and answer visible over other apps. Tap the floating window to use “{new}” and roll again without returning to full screen.",
+      "The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.",
+      "Rolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.",
+      "Use it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck."
     ],
     "ui": {
       "app_name": "Yes/No Randomizer",
@@ -164,7 +164,7 @@ window.storeLocales = [
         "Your language. Choose from 18 app languages."
       ]
     },
-    "full": "Pizza tonight? One more episode? Take a walk? Break everyday indecision with a crisp 3D yes or no decision maker—a clean, tactile alternative to a coin flip or spinner.\n\nType a question or leave it blank, then tap Decide! for a random roll based on your die’s weights. Watch the die land in a smooth 3D animation. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.\n\nChoose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Tap the full-width answer card on the short 1×2 widget to roll. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.\n\nTap the color-coded tally to see a count for each option. Browse recent rolls, check random-roll stats, and save favorites. Share a 3D result card from the latest completed roll or from History.\n\nKeep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to pin your question and answer in a floating window over other apps. Tap the window to use New Answer and roll again without returning to full screen.\n\nFollows your device's light and dark theme automatically and supports 18 languages inside the app. Your question and answer stay preserved across screen rotation, theme changes, and language switches.\n\nCore decisions work completely offline with zero ads and no account required. If you switch languages with a typed question, optional on-device question translation powered by Google Translate (https://translate.google.com/) can translate your question after asking permission to download language packs over Wi-Fi.\n\nGreat for everyday choices, decision fatigue, friendly challenges, and quick yes-or-no tie-breakers."
+    "full": "Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.\n\nEnter a question or leave the field blank. Tap “Decide!” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.\n\nPick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.\n\nTap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.\n\nOn devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New Answer” and roll again without returning to full screen.\n\nThe app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.\n\nRolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.\n\nUse it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck."
   },
   {
     "locale": "es-ES",
@@ -172,7 +172,7 @@ window.storeLocales = [
     "resource": "values-es",
     "label": "🇪🇸 Español",
     "nativeName": "Español (España)",
-    "title": "Sí o No: Tomar Decisiones",
+    "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
@@ -199,14 +199,14 @@ window.storeLocales = [
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
-      "¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Rompe la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.",
-      "Escribe una pregunta opcional o deja el campo en blanco y pulsa {decide} para tirar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.",
-      "Elige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para tirar. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.",
-      "Toca el recuento por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de tiradas al azar, guarda favoritos y comparte una tarjeta 3D desde el último resultado o el historial.",
-      "Ten tu respuesta a mano mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, pulsa {float} para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps, y usa {new} sin volver a pantalla completa.",
-      "Sigue automáticamente el tema claro u oscuro de tu dispositivo y ofrece 18 idiomas en la app. Tu pregunta y respuesta se conservan al girar la pantalla o cambiar de idioma o tema.",
-      "Las tiradas funcionan sin conexión, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con el Traductor de Google (https://translate.google.com/) solicita permiso antes de descargar paquetes de idioma por Wi-Fi.",
-      "Ideal para decisiones cotidianas, retos con amigos y salir de dudas en segundos."
+      "¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de sí o no decida por ti. Puedes usarlo para resolver las pequeñas dudas del día a día, igual que al jugar a cara o cruz o girar una ruleta.",
+      "Escribe una pregunta o deja el campo en blanco y pulsa {decide} para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o silencia el clic.",
+      "Elige entre Sí/No, Sí/No/Quizá y el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa la opción de agitar para tirar y elige la sensibilidad en Ajustes.",
+      "Pulsa el recuento por colores para ver cuántas veces ha salido cada opción. Consulta el historial y las estadísticas de las tiradas al azar, marca resultados como favoritos y comparte una tarjeta 3D desde el último resultado o desde el historial.",
+      "Ten la respuesta a mano mientras haces otras cosas. En los dispositivos compatibles con la función de imagen en imagen, pulsa {float} para mostrar la pregunta y la respuesta en una ventana flotante sobre otras apps. Pulsa {new} para volver a tirar sin regresar a la pantalla completa.",
+      "La app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o al cambiar de idioma o de tema.",
+      "Puedes tirar el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con el Traductor de Google (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.",
+      "Úsala para resolver dudas en segundos o improvisar un reto con amigos."
     ],
     "ui": {
       "app_name": "Aleatorizador Sí/No",
@@ -321,7 +321,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opciones anteriores"
     },
     "alt": {
-      "feature": "Sí o No: Tomar Decisiones. Deja que decida el dado.",
+      "feature": "Sí o no: toma decisiones. Deja que decida el dado.",
       "screenshots": [
         "Deja que decida el dado. Sin anuncios. Toca o desliza el dado 3D.",
         "Crea tu propio dado Ajusta los pesos y revisa tus tiradas.",
@@ -331,7 +331,7 @@ window.storeLocales = [
         "En tu idioma Elige entre 18 idiomas en la app."
       ]
     },
-    "full": "¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Rompe la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.\n\nEscribe una pregunta opcional o deja el campo en blanco y pulsa ¡Decidir! para tirar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo en pleno giro o girarlo suavemente. Ajusta la velocidad (rápida, clásica o instantánea) y activa o silencia el clic de sonido en Ajustes.\n\nElige Sí/No, Sí/No/Quizá, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para tirar. Activa la opción de agitar y ajusta la sensibilidad en Ajustes.\n\nToca el recuento por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de tiradas al azar, guarda favoritos y comparte una tarjeta 3D desde el último resultado o el historial.\n\nTen tu respuesta a mano mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, pulsa Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps, y usa Nueva respuesta sin volver a pantalla completa.\n\nSigue automáticamente el tema claro u oscuro de tu dispositivo y ofrece 18 idiomas en la app. Tu pregunta y respuesta se conservan al girar la pantalla o cambiar de idioma o tema.\n\nLas tiradas funcionan sin conexión, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con el Traductor de Google (https://translate.google.com/) solicita permiso antes de descargar paquetes de idioma por Wi-Fi.\n\nIdeal para decisiones cotidianas, retos con amigos y salir de dudas en segundos."
+    "full": "¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de sí o no decida por ti. Puedes usarlo para resolver las pequeñas dudas del día a día, igual que al jugar a cara o cruz o girar una ruleta.\n\nEscribe una pregunta o deja el campo en blanco y pulsa ¡Decidir! para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o silencia el clic.\n\nElige entre Sí/No, Sí/No/Quizá y el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa la opción de agitar para tirar y elige la sensibilidad en Ajustes.\n\nPulsa el recuento por colores para ver cuántas veces ha salido cada opción. Consulta el historial y las estadísticas de las tiradas al azar, marca resultados como favoritos y comparte una tarjeta 3D desde el último resultado o desde el historial.\n\nTen la respuesta a mano mientras haces otras cosas. En los dispositivos compatibles con la función de imagen en imagen, pulsa Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante sobre otras apps. Pulsa Nueva respuesta para volver a tirar sin regresar a la pantalla completa.\n\nLa app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o al cambiar de idioma o de tema.\n\nPuedes tirar el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con el Traductor de Google (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.\n\nÚsala para resolver dudas en segundos o improvisar un reto con amigos."
   },
   {
     "locale": "fr-FR",
@@ -339,7 +339,7 @@ window.storeLocales = [
     "resource": "values-fr",
     "label": "🇫🇷 Français",
     "nativeName": "Français",
-    "title": "Oui ou Non : Décision rapide",
+    "title": "Oui ou non : décision rapide",
     "question": "Pizza ce soir ?",
     "short": "Dé 3D, choix personnalisés et widget. Hors ligne et sans publicité.",
     "headlines": [
@@ -366,14 +366,14 @@ window.storeLocales = [
       "Image dans l’image sur les appareils compatibles"
     ],
     "paragraphs": [
-      "Pizza ce soir ? Encore un épisode ? Une promenade ? Mettez fin aux petites hésitations avec un dé 3D oui ou non, alternative élégante au pile ou face ou à la roue de décision.",
-      "Saisissez une question facultative ou laissez le champ vide, puis appuyez sur {decide} pour lancer le dé au hasard selon ses poids, avec une animation 3D fluide. Vous pouvez aussi faire tourner le dé du doigt, l’arrêter en plein mouvement ou l’orienter librement. Choisissez une vitesse rapide, classique ou instantanée et activez un clic sonore discret dans les Paramètres.",
-      "Choisissez Oui/Non, Oui/Non/Peut-être, un dé de 1 à 6 ou créez un dé avec deux à six choix (texte ou emoji) aux poids ajustables. Lancez depuis l’app, le widget, les réglages rapides ou la fenêtre flottante. Dans le widget horizontal 1×2, touchez la carte de réponse qui occupe toute la largeur pour lancer le dé. Activez le lancer en secouant dans les paramètres et choisissez la sensibilité.",
-      "Touchez le compteur coloré pour voir le nombre de résultats par option. Consultez les lancers récents et les statistiques des lancers aléatoires, enregistrez des favoris et partagez une carte de résultat 3D depuis le dernier lancer ou l’historique.",
-      "Gardez votre réponse sous les yeux pendant que vous faites autre chose. Sur les appareils compatibles image dans l’image, appuyez sur {float} pour épingler la réponse dans une fenêtre flottante, puis utilisez {new} sans revenir en plein écran.",
-      "S’adapte automatiquement aux thèmes clair et sombre de votre appareil et propose 18 langues intégrées. Votre question et votre réponse restent conservées lors de la rotation ou d’un changement de langue ou de thème.",
-      "Les lancers principaux fonctionnent hors ligne, sans compte et sans publicité. Lors d’un changement de langue avec une question saisie, la traduction facultative sur l’appareil via Google Traduction (https://translate.google.com/) demande votre accord avant de télécharger les packs de langue en Wi-Fi.",
-      "Parfait pour les choix du quotidien, les défis entre amis et les moments d’indécision."
+      "Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.",
+      "Écris une question ou laisse le champ vide, puis appuie sur {decide}. Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.",
+      "Choisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.",
+      "Touche le décompte par couleur pour savoir combien de fois chaque option est sortie. Retrouve tes derniers lancers, consulte les statistiques des lancers aléatoires et ajoute des résultats à tes favoris. Partage une carte de résultat en 3D depuis le dernier lancer ou l’historique.",
+      "Garde la réponse sous les yeux pendant que tu utilises d’autres applications. Si ton appareil prend en charge le mode image dans l’image, appuie sur {float} pour afficher la question et la réponse dans une fenêtre flottante. Relance le dé avec {new} sans revenir en plein écran.",
+      "L’app suit automatiquement le thème clair ou sombre de ton appareil et propose 18 langues. Elle conserve la question et la réponse quand tu fais pivoter l’écran ou que tu changes de langue ou de thème.",
+      "Lance le dé hors connexion, sans compte ni publicité. Si tu changes de langue après avoir écrit une question, tu peux la traduire sur ton appareil grâce à Google Traduction (https://translate.google.com/). L’app te demande ton accord avant de télécharger les packs de langue via le Wi-Fi.",
+      "Sers-t’en pour les petits choix du quotidien ou pour improviser un défi entre amis."
     ],
     "ui": {
       "app_name": "Oui ou Non au hasard",
@@ -488,7 +488,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Options précédentes"
     },
     "alt": {
-      "feature": "Oui ou Non : Décision rapide. Laissez le dé décider.",
+      "feature": "Oui ou non : décision rapide. Laissez le dé décider.",
       "screenshots": [
         "Laissez le dé décider. Sans pub. Touchez ou faites tourner le dé 3D.",
         "Crée ton propre dé Pondère tes choix et retrouve tes lancers.",
@@ -498,7 +498,7 @@ window.storeLocales = [
         "Dans ta langue Choisis parmi 18 langues dans l’app."
       ]
     },
-    "full": "Pizza ce soir ? Encore un épisode ? Une promenade ? Mettez fin aux petites hésitations avec un dé 3D oui ou non, alternative élégante au pile ou face ou à la roue de décision.\n\nSaisissez une question facultative ou laissez le champ vide, puis appuyez sur Décider! pour lancer le dé au hasard selon ses poids, avec une animation 3D fluide. Vous pouvez aussi faire tourner le dé du doigt, l’arrêter en plein mouvement ou l’orienter librement. Choisissez une vitesse rapide, classique ou instantanée et activez un clic sonore discret dans les Paramètres.\n\nChoisissez Oui/Non, Oui/Non/Peut-être, un dé de 1 à 6 ou créez un dé avec deux à six choix (texte ou emoji) aux poids ajustables. Lancez depuis l’app, le widget, les réglages rapides ou la fenêtre flottante. Dans le widget horizontal 1×2, touchez la carte de réponse qui occupe toute la largeur pour lancer le dé. Activez le lancer en secouant dans les paramètres et choisissez la sensibilité.\n\nTouchez le compteur coloré pour voir le nombre de résultats par option. Consultez les lancers récents et les statistiques des lancers aléatoires, enregistrez des favoris et partagez une carte de résultat 3D depuis le dernier lancer ou l’historique.\n\nGardez votre réponse sous les yeux pendant que vous faites autre chose. Sur les appareils compatibles image dans l’image, appuyez sur Réponse flottante pour épingler la réponse dans une fenêtre flottante, puis utilisez Nouvelle réponse sans revenir en plein écran.\n\nS’adapte automatiquement aux thèmes clair et sombre de votre appareil et propose 18 langues intégrées. Votre question et votre réponse restent conservées lors de la rotation ou d’un changement de langue ou de thème.\n\nLes lancers principaux fonctionnent hors ligne, sans compte et sans publicité. Lors d’un changement de langue avec une question saisie, la traduction facultative sur l’appareil via Google Traduction (https://translate.google.com/) demande votre accord avant de télécharger les packs de langue en Wi-Fi.\n\nParfait pour les choix du quotidien, les défis entre amis et les moments d’indécision."
+    "full": "Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.\n\nÉcris une question ou laisse le champ vide, puis appuie sur Décider! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.\n\nChoisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.\n\nTouche le décompte par couleur pour savoir combien de fois chaque option est sortie. Retrouve tes derniers lancers, consulte les statistiques des lancers aléatoires et ajoute des résultats à tes favoris. Partage une carte de résultat en 3D depuis le dernier lancer ou l’historique.\n\nGarde la réponse sous les yeux pendant que tu utilises d’autres applications. Si ton appareil prend en charge le mode image dans l’image, appuie sur Réponse flottante pour afficher la question et la réponse dans une fenêtre flottante. Relance le dé avec Nouvelle réponse sans revenir en plein écran.\n\nL’app suit automatiquement le thème clair ou sombre de ton appareil et propose 18 langues. Elle conserve la question et la réponse quand tu fais pivoter l’écran ou que tu changes de langue ou de thème.\n\nLance le dé hors connexion, sans compte ni publicité. Si tu changes de langue après avoir écrit une question, tu peux la traduire sur ton appareil grâce à Google Traduction (https://translate.google.com/). L’app te demande ton accord avant de télécharger les packs de langue via le Wi-Fi.\n\nSers-t’en pour les petits choix du quotidien ou pour improviser un défi entre amis."
   },
   {
     "locale": "ar",
@@ -509,7 +509,7 @@ window.storeLocales = [
     "dir": "rtl",
     "title": "نعم أم لا: صانع القرار",
     "question": "بيتزا الليلة؟",
-    "short": "نرد قرارات ثلاثي الأبعاد بخيارات مخصصة وأداة للشاشة الرئيسية. بلا إعلانات.",
+    "short": "نرد ثلاثي الأبعاد بخيارات مخصصة وأداة للشاشة الرئيسية. بلا إعلانات.",
     "headlines": [
       "دع النرد يقرر.",
       "نرد من اختيارك",
@@ -534,14 +534,14 @@ window.storeLocales = [
       "صورة داخل صورة على الأجهزة المتوافقة"
     ],
     "paragraphs": [
-      "بيتزا الليلة؟ حلقة أخرى؟ نزهة قصيرة؟ تخلّص من التردد اليومي مع صانع قرار ثلاثي الأبعاد للإجابة بنعم أو لا — بديل أنيق لرمي العملة أو عجلة الحظ.",
-      "اكتب سؤالًا اختياريًا أو اترك الحقل فارغًا، ثم اضغط على «{decide}» لرمي النرد عشوائيًا وفق أوزان خياراته، مع حركة سلسة ثلاثية الأبعاد. يمكنك أيضًا سحب النرد في أي اتجاه أو إيقافه أثناء الدوران أو توجيهه بيدك، واختيار سرعة الرمي (سريع، كلاسيكي، فوري) وتفعيل صوت النقرة الخفيف من الإعدادات.",
-      "اختر نعم/لا أو نعم/لا/ربما أو نرد الأرقام من 1 إلى 6، أو أنشئ نردًا من خيارين إلى ستة خيارات نصية أو رموز تعبيرية بأوزان قابلة للتعديل. ارمِ النرد من التطبيق أو أداة الشاشة الرئيسية أو الإعدادات السريعة أو الإجابة العائمة. اضغط على بطاقة الإجابة التي تملأ عرض أداة الشاشة الرئيسية الأفقية 1×2 لرمي النرد. فعّل الرمي بالهزّ في الإعدادات واختر الحساسية.",
-      "اضغط على العدّاد الملوّن لمعرفة عدد مرات ظهور كل خيار. تصفّح الرميات الأخيرة وإحصاءات الرمي العشوائي واحفظ المفضلة. شارك بطاقة نتيجة ثلاثية الأبعاد من آخر رمية مكتملة أو من السجل.",
-      "احتفظ بإجابتك أمامك أثناء استخدام تطبيقات أخرى. على الأجهزة الداعمة لوضع صورة داخل صورة، اضغط على «{float}» لتثبيت السؤال والإجابة في نافذة عائمة واستخدم «{new}» للحصول على إجابة جديدة فورًا.",
-      "يتبع المظهر الفاتح والداكن لجهازك تلقائيًا ويدعم ١٨ لغة داخل التطبيق مع الحفاظ على سؤالك وإجابتك عند تدوير الشاشة أو تغيير اللغة أو المظهر.",
-      "تعمل القرارات الأساسية دون إنترنت وبدون حساب وبدون إعلانات. وعند تغيير اللغة مع وجود سؤال مكتوب، يمكن للترجمة الاختيارية على الجهاز عبر ترجمة Google (https://translate.google.com/) ترجمة سؤالك بعد موافقتك على تنزيل حزم اللغات عبر Wi-Fi.",
-      "مثالي للقرارات اليومية السريعة والتحديات الودية وكسر الحيرة في لحظة."
+      "بيتزا الليلة؟ حلقة أخرى؟ نزهة قصيرة؟ دع النرد ثلاثي الأبعاد يساعدك على حسم الخيارات اليومية، من اختيار العشاء إلى إنهاء خلاف ودي.",
+      "اكتب سؤالك إن شئت، أو اترك الحقل فارغًا. اضغط على زر «{decide}» لرمي النرد بحركة سلسة ثلاثية الأبعاد والحصول على نتيجة عشوائية تراعي وزن كل خيار. ويمكنك تدوير النرد بإصبعك في أي اتجاه وإيقافه بلمسة وهو يدور. تؤثّر حركة إصبعك عند رفعه في النتيجة. اختر من الإعدادات سرعة الرمي (سريع، كلاسيكي، فوري) وفعّل صوت النقرة الخفيف إن أردت.",
+      "اختر نرد «نعم أو لا» أو «نعم أو لا أو ربما» أو نرد الأرقام من ١ إلى ٦. يمكنك أيضًا إنشاء نرد من خيارين إلى ستة خيارات، وكتابة كل خيار كنص أو رمز تعبيري وتحديد وزنه. ارمِ النرد من التطبيق أو أداة الشاشة الرئيسية أو الإعدادات السريعة أو نافذة الإجابة العائمة. في الأداة الأفقية بمقاس 1×2، يكفي أن تضغط على بطاقة الإجابة التي تمتد بعرض الأداة. ويمكنك تفعيل الرمي بهزّ الجهاز من الإعدادات واختيار مستوى الحساسية.",
+      "اضغط على العدّاد الملوّن لترى كم مرة ظهر كل خيار. راجع الرميات الأخيرة وإحصاءات الرمي العشوائي، واحفظ الرميات التي تعجبك في المفضلة. شارك بطاقة تعرض النتيجة مع النرد ثلاثي الأبعاد من أحدث رمية مكتملة أو من السجل.",
+      "أبقِ سؤالك وإجابتك أمامك أثناء استخدام تطبيقات أخرى. على الأجهزة التي تدعم ميزة «صورة داخل صورة»، اضغط على «{float}» لعرضهما في نافذة عائمة. استخدم «{new}» للحصول على إجابة أخرى من النافذة نفسها.",
+      "يتكيّف التطبيق تلقائيًا مع المظهر الفاتح أو الداكن لجهازك، ويدعم ١٨ لغة. ويحتفظ بسؤالك وإجابتك عند تدوير الشاشة أو تغيير اللغة أو المظهر.",
+      "يمكنك رمي النرد دون اتصال بالإنترنت. التطبيق بلا إعلانات ولا يتطلّب حسابًا. عند تغيير لغة التطبيق بعد كتابة سؤال، يمكنك الاستفادة من ترجمة Google (https://translate.google.com/) لترجمة سؤالك على جهازك. وإذا تطلّبت الترجمة حزم لغات، يطلب التطبيق موافقتك قبل تنزيلها عبر Wi‑Fi.",
+      "لخياراتك اليومية وتحدّياتك مع الأصدقاء، ارمِ النرد ودعه يحسم الاختيار."
     ],
     "ui": {
       "app_name": "اختيار عشوائي: نعم أم لا",
@@ -666,7 +666,7 @@ window.storeLocales = [
         "بلغتك اختر من بين 18 لغة للتطبيق."
       ]
     },
-    "full": "بيتزا الليلة؟ حلقة أخرى؟ نزهة قصيرة؟ تخلّص من التردد اليومي مع صانع قرار ثلاثي الأبعاد للإجابة بنعم أو لا — بديل أنيق لرمي العملة أو عجلة الحظ.\n\nاكتب سؤالًا اختياريًا أو اترك الحقل فارغًا، ثم اضغط على «يقرر!» لرمي النرد عشوائيًا وفق أوزان خياراته، مع حركة سلسة ثلاثية الأبعاد. يمكنك أيضًا سحب النرد في أي اتجاه أو إيقافه أثناء الدوران أو توجيهه بيدك، واختيار سرعة الرمي (سريع، كلاسيكي، فوري) وتفعيل صوت النقرة الخفيف من الإعدادات.\n\nاختر نعم/لا أو نعم/لا/ربما أو نرد الأرقام من 1 إلى 6، أو أنشئ نردًا من خيارين إلى ستة خيارات نصية أو رموز تعبيرية بأوزان قابلة للتعديل. ارمِ النرد من التطبيق أو أداة الشاشة الرئيسية أو الإعدادات السريعة أو الإجابة العائمة. اضغط على بطاقة الإجابة التي تملأ عرض أداة الشاشة الرئيسية الأفقية 1×2 لرمي النرد. فعّل الرمي بالهزّ في الإعدادات واختر الحساسية.\n\nاضغط على العدّاد الملوّن لمعرفة عدد مرات ظهور كل خيار. تصفّح الرميات الأخيرة وإحصاءات الرمي العشوائي واحفظ المفضلة. شارك بطاقة نتيجة ثلاثية الأبعاد من آخر رمية مكتملة أو من السجل.\n\nاحتفظ بإجابتك أمامك أثناء استخدام تطبيقات أخرى. على الأجهزة الداعمة لوضع صورة داخل صورة، اضغط على «إجابة عائمة» لتثبيت السؤال والإجابة في نافذة عائمة واستخدم «إجابة جديدة» للحصول على إجابة جديدة فورًا.\n\nيتبع المظهر الفاتح والداكن لجهازك تلقائيًا ويدعم ١٨ لغة داخل التطبيق مع الحفاظ على سؤالك وإجابتك عند تدوير الشاشة أو تغيير اللغة أو المظهر.\n\nتعمل القرارات الأساسية دون إنترنت وبدون حساب وبدون إعلانات. وعند تغيير اللغة مع وجود سؤال مكتوب، يمكن للترجمة الاختيارية على الجهاز عبر ترجمة Google (https://translate.google.com/) ترجمة سؤالك بعد موافقتك على تنزيل حزم اللغات عبر Wi-Fi.\n\nمثالي للقرارات اليومية السريعة والتحديات الودية وكسر الحيرة في لحظة."
+    "full": "بيتزا الليلة؟ حلقة أخرى؟ نزهة قصيرة؟ دع النرد ثلاثي الأبعاد يساعدك على حسم الخيارات اليومية، من اختيار العشاء إلى إنهاء خلاف ودي.\n\nاكتب سؤالك إن شئت، أو اترك الحقل فارغًا. اضغط على زر «يقرر!» لرمي النرد بحركة سلسة ثلاثية الأبعاد والحصول على نتيجة عشوائية تراعي وزن كل خيار. ويمكنك تدوير النرد بإصبعك في أي اتجاه وإيقافه بلمسة وهو يدور. تؤثّر حركة إصبعك عند رفعه في النتيجة. اختر من الإعدادات سرعة الرمي (سريع، كلاسيكي، فوري) وفعّل صوت النقرة الخفيف إن أردت.\n\nاختر نرد «نعم أو لا» أو «نعم أو لا أو ربما» أو نرد الأرقام من ١ إلى ٦. يمكنك أيضًا إنشاء نرد من خيارين إلى ستة خيارات، وكتابة كل خيار كنص أو رمز تعبيري وتحديد وزنه. ارمِ النرد من التطبيق أو أداة الشاشة الرئيسية أو الإعدادات السريعة أو نافذة الإجابة العائمة. في الأداة الأفقية بمقاس 1×2، يكفي أن تضغط على بطاقة الإجابة التي تمتد بعرض الأداة. ويمكنك تفعيل الرمي بهزّ الجهاز من الإعدادات واختيار مستوى الحساسية.\n\nاضغط على العدّاد الملوّن لترى كم مرة ظهر كل خيار. راجع الرميات الأخيرة وإحصاءات الرمي العشوائي، واحفظ الرميات التي تعجبك في المفضلة. شارك بطاقة تعرض النتيجة مع النرد ثلاثي الأبعاد من أحدث رمية مكتملة أو من السجل.\n\nأبقِ سؤالك وإجابتك أمامك أثناء استخدام تطبيقات أخرى. على الأجهزة التي تدعم ميزة «صورة داخل صورة»، اضغط على «إجابة عائمة» لعرضهما في نافذة عائمة. استخدم «إجابة جديدة» للحصول على إجابة أخرى من النافذة نفسها.\n\nيتكيّف التطبيق تلقائيًا مع المظهر الفاتح أو الداكن لجهازك، ويدعم ١٨ لغة. ويحتفظ بسؤالك وإجابتك عند تدوير الشاشة أو تغيير اللغة أو المظهر.\n\nيمكنك رمي النرد دون اتصال بالإنترنت. التطبيق بلا إعلانات ولا يتطلّب حسابًا. عند تغيير لغة التطبيق بعد كتابة سؤال، يمكنك الاستفادة من ترجمة Google (https://translate.google.com/) لترجمة سؤالك على جهازك. وإذا تطلّبت الترجمة حزم لغات، يطلب التطبيق موافقتك قبل تنزيلها عبر Wi‑Fi.\n\nلخياراتك اليومية وتحدّياتك مع الأصدقاء، ارمِ النرد ودعه يحسم الاختيار."
   },
   {
     "locale": "es-419",
@@ -674,7 +674,7 @@ window.storeLocales = [
     "resource": "values-b+es+419",
     "label": "🇲🇽 Español (Latinoamérica)",
     "nativeName": "Español (Latinoamérica)",
-    "title": "Sí o No: Tomar Decisiones",
+    "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
@@ -701,14 +701,14 @@ window.storeLocales = [
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
-      "¿Pizza esta noche? ¿Un episodio más? ¿Salir a caminar? Supera la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.",
-      "Escribe una pregunta opcional o deja el campo vacío y toca {decide} para lanzar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo mientras gira o acomodarlo a mano. Elige velocidad rápida, clásica o instantánea y activa o desactiva el clic de sonido en Configuración.",
-      "Elige Sí/No, Sí/No/Tal vez, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, la configuración rápida o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para lanzar. Activa la opción de agitar y ajusta la sensibilidad en Configuración.",
-      "Toca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de lanzamientos al azar, guarda favoritos y comparte una tarjeta de resultado 3D desde el último lanzamiento o el historial.",
-      "Mantén tu respuesta a la vista mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, toca {float} para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps y usa {new} sin volver a pantalla completa.",
-      "Sigue automáticamente el tema claro u oscuro del dispositivo e incluye 18 idiomas dentro de la app. Tu pregunta y respuesta se mantienen al girar la pantalla o cambiar de idioma o tema.",
-      "Las decisiones principales funcionan sin internet, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con Google Translate (https://translate.google.com/) pide permiso antes de descargar paquetes de idioma por Wi-Fi.",
-      "Ideal para decisiones diarias, retos con amigos y salir de dudas al instante."
+      "¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de sí o no decida por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.",
+      "Escribe una pregunta o deja el campo vacío. Toca {decide} para lanzar el dado al azar con una animación 3D fluida. El resultado depende de los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido del clic.",
+      "Elige Sí/No, Sí/No/Tal vez o el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Lanza el dado desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado con solo agitar el dispositivo, activa la función y ajusta la sensibilidad en Configuración.",
+      "Toca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de los lanzamientos al azar, marca tus resultados favoritos y comparte una tarjeta 3D desde el último resultado o el historial.",
+      "Mantén la respuesta a la vista mientras usas otras apps. En dispositivos compatibles con la función de imagen en imagen, toca {float} para mostrar la pregunta y la respuesta en una ventana flotante. Toca {new} para volver a lanzar el dado sin regresar a la pantalla completa.",
+      "La app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o cambiar de idioma o de tema.",
+      "Lanza el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con Google Translate (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.",
+      "Úsala para tomar decisiones rápidas, resolver dudas del día a día o proponer retos entre amigos."
     ],
     "ui": {
       "app_name": "Aleatorizador Sí/No",
@@ -823,7 +823,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opciones anteriores"
     },
     "alt": {
-      "feature": "Sí o No: Tomar Decisiones. Deja que el dado decida.",
+      "feature": "Sí o no: toma decisiones. Deja que el dado decida.",
       "screenshots": [
         "Deja que el dado decida. Sin anuncios. Toca o desliza el dado 3D.",
         "Crea tu propio dado Pondera opciones y revisa tus tiradas.",
@@ -833,7 +833,7 @@ window.storeLocales = [
         "En tu idioma Elige entre 18 idiomas en la app."
       ]
     },
-    "full": "¿Pizza esta noche? ¿Un episodio más? ¿Salir a caminar? Supera la indecisión diaria con un dado 3D de sí o no: una alternativa limpia a lanzar una moneda o girar una ruleta.\n\nEscribe una pregunta opcional o deja el campo vacío y toca ¡Decidir! para lanzar al azar según los pesos del dado, con una animación 3D fluida. También puedes deslizar el dado en cualquier dirección, atraparlo mientras gira o acomodarlo a mano. Elige velocidad rápida, clásica o instantánea y activa o desactiva el clic de sonido en Configuración.\n\nElige Sí/No, Sí/No/Tal vez, un dado clásico del 1 al 6 o crea uno con dos a seis opciones de texto o emoji y pesos ajustables. Tira desde la app, el widget, la configuración rápida o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho, para lanzar. Activa la opción de agitar y ajusta la sensibilidad en Configuración.\n\nToca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de lanzamientos al azar, guarda favoritos y comparte una tarjeta de resultado 3D desde el último lanzamiento o el historial.\n\nMantén tu respuesta a la vista mientras haces otras cosas. En dispositivos compatibles con imagen en imagen, toca Respuesta flotante para fijar tu pregunta y respuesta en una ventana flotante sobre otras apps y usa Nueva respuesta sin volver a pantalla completa.\n\nSigue automáticamente el tema claro u oscuro del dispositivo e incluye 18 idiomas dentro de la app. Tu pregunta y respuesta se mantienen al girar la pantalla o cambiar de idioma o tema.\n\nLas decisiones principales funcionan sin internet, sin cuenta y sin anuncios. Si cambias de idioma con una pregunta escrita, la traducción opcional en el dispositivo con Google Translate (https://translate.google.com/) pide permiso antes de descargar paquetes de idioma por Wi-Fi.\n\nIdeal para decisiones diarias, retos con amigos y salir de dudas al instante."
+    "full": "¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de sí o no decida por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.\n\nEscribe una pregunta o deja el campo vacío. Toca ¡Decidir! para lanzar el dado al azar con una animación 3D fluida. El resultado depende de los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido del clic.\n\nElige Sí/No, Sí/No/Tal vez o el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Lanza el dado desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado con solo agitar el dispositivo, activa la función y ajusta la sensibilidad en Configuración.\n\nToca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de los lanzamientos al azar, marca tus resultados favoritos y comparte una tarjeta 3D desde el último resultado o el historial.\n\nMantén la respuesta a la vista mientras usas otras apps. En dispositivos compatibles con la función de imagen en imagen, toca Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante. Toca Nueva respuesta para volver a lanzar el dado sin regresar a la pantalla completa.\n\nLa app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o cambiar de idioma o de tema.\n\nLanza el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con Google Translate (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.\n\nÚsala para tomar decisiones rápidas, resolver dudas del día a día o proponer retos entre amigos."
   },
   {
     "locale": "de-DE",
@@ -868,14 +868,14 @@ window.storeLocales = [
       "Bild-in-Bild auf unterstützten Geräten"
     ],
     "paragraphs": [
-      "Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Beende kleine Alltagsentscheidungen mit einem klaren 3D-Ja-oder-Nein-Entscheider — eine aufgeräumte Alternative zu Münzwurf oder Glücksrad.",
-      "Gib optional eine Frage ein oder lass das Feld leer und tippe auf {decide}, um mit flüssiger 3D-Animation entsprechend der eingestellten Gewichte zu würfeln. Oder drehe den Würfel direkt per Wischgeste, fange ihn im Flug und steuere ihn frei. In den Einstellungen wählst du zwischen Schnell, Klassisch und Sofort sowie dezenten Soundeffekten.",
-      "Wähle Ja/Nein, Ja/Nein/Vielleicht oder den klassischen W6. Erstelle eigene Würfel mit zwei bis sechs Text- oder Emoji-Optionen und einstellbaren Gewichten. Würfle in der App, im Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Tippe im flachen 1×2-Widget auf die Antwortkarte, die die ganze Breite einnimmt, um zu würfeln. Aktiviere in den Einstellungen das Würfeln durch Schütteln und wähle die Empfindlichkeit.",
-      "Tippe auf den farbigen Zähler, um zu sehen, wie oft jede Option gefallen ist. Sieh dir letzte Würfe und Statistiken zu Zufallswürfen an, speichere Favoriten und teile eine 3D-Ergebniskarte vom letzten Wurf oder aus dem Verlauf.",
-      "Behalte deine Antwort beim Multitasking im Blick. Auf Geräten mit Bild-in-Bild tippst du auf {float}, um Frage und Antwort schwebend über anderen Apps anzuzeigen, und nutzt {new} ohne zurück zum Vollbild zu wechseln.",
-      "Folgt automatisch dem hellen oder dunklen Systemdesign und bietet 18 Sprachen direkt in der App. Frage und Ergebnis bleiben beim Drehen sowie beim Sprach- oder Designwechsel erhalten.",
-      "Alle Grundfunktionen laufen komplett offline, ohne Konto und ohne Werbung. Wenn du mit eingegebener Frage die Sprache wechselst, kann die optionale lokale Übersetzung mit Google Übersetzer (https://translate.google.com/) nach deiner Zustimmung Sprachpakete über WLAN laden.",
-      "Perfekt für schnelle Alltagsentscheidungen, kleine Challenges unter Freunden und Momente der Unentschlossenheit."
+      "Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Überlass kleine Alltagsentscheidungen einem 3D-Würfel, der deine Fragen mit Ja oder Nein beantwortet oder zwischen deinen eigenen Optionen auswählt.",
+      "Gib eine Frage ein oder lass das Feld leer. Tippe auf „{decide}“ für einen Zufallswurf, der die eingestellte Gewichtung berücksichtigt. Du kannst den Würfel auch mit dem Finger drehen, mitten in der Bewegung anhalten oder gezielt zu einer Seite lenken. In den Einstellungen wählst du die Wurfgeschwindigkeit (Schnell, Klassisch oder Sofort) und schaltest den Ton beim Landen ein oder aus.",
+      "Wähle Ja/Nein, Ja/Nein/Vielleicht oder einen klassischen Würfel mit den Zahlen 1 bis 6. Erstelle einen eigenen Würfel mit zwei bis sechs Optionen aus Text oder Emojis und lege fest, wie wahrscheinlich jede Option ist. Würfle in der App, über das Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Beim waagerechten 1×2-Widget genügt ein Tipp auf das Antwortfeld, das die ganze Breite einnimmt. Aktiviere in den Einstellungen „Zum Würfeln schütteln“ und wähle die Empfindlichkeit.",
+      "Tippe auf den farblich codierten Zähler, um zu sehen, wie oft jede Option gefallen ist. Schau dir im Verlauf die letzten Würfe und die Statistik für Zufallswürfe an und speichere Würfe als Favoriten. Teile direkt nach einem Wurf oder aus dem Verlauf eine Ergebniskarte mit dem 3D-Würfel.",
+      "Auf Geräten mit Bild-in-Bild-Funktion bleiben deine Frage und die Antwort über anderen Apps sichtbar, wenn du auf „{float}“ tippst. Tippe auf das schwebende Fenster und wähle „{new}“, um erneut zu würfeln, ohne ins Vollbild zurückzukehren.",
+      "Die App übernimmt das helle oder dunkle Design deines Geräts und unterstützt 18 Sprachen. Frage und Ergebnis bleiben erhalten, wenn du den Bildschirm drehst, das Design änderst oder die Sprache wechselst.",
+      "Du kannst offline, ohne Werbung und ohne Konto würfeln. Wenn du die App-Sprache wechselst, kannst du deine Frage mit Google Übersetzer (https://translate.google.com/) direkt auf dem Gerät übersetzen lassen. Vor dem Download benötigter Sprachpakete über WLAN fragt die App nach deiner Zustimmung.",
+      "Wähle dein nächstes Vorhaben oder lass bei einem Unentschieden den Würfel entscheiden."
     ],
     "ui": {
       "app_name": "Ja/Nein-Zufallsgenerator",
@@ -1000,7 +1000,7 @@ window.storeLocales = [
         "In deiner Sprache Wähle aus 18 App-Sprachen."
       ]
     },
-    "full": "Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Beende kleine Alltagsentscheidungen mit einem klaren 3D-Ja-oder-Nein-Entscheider — eine aufgeräumte Alternative zu Münzwurf oder Glücksrad.\n\nGib optional eine Frage ein oder lass das Feld leer und tippe auf Entscheiden!, um mit flüssiger 3D-Animation entsprechend der eingestellten Gewichte zu würfeln. Oder drehe den Würfel direkt per Wischgeste, fange ihn im Flug und steuere ihn frei. In den Einstellungen wählst du zwischen Schnell, Klassisch und Sofort sowie dezenten Soundeffekten.\n\nWähle Ja/Nein, Ja/Nein/Vielleicht oder den klassischen W6. Erstelle eigene Würfel mit zwei bis sechs Text- oder Emoji-Optionen und einstellbaren Gewichten. Würfle in der App, im Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Tippe im flachen 1×2-Widget auf die Antwortkarte, die die ganze Breite einnimmt, um zu würfeln. Aktiviere in den Einstellungen das Würfeln durch Schütteln und wähle die Empfindlichkeit.\n\nTippe auf den farbigen Zähler, um zu sehen, wie oft jede Option gefallen ist. Sieh dir letzte Würfe und Statistiken zu Zufallswürfen an, speichere Favoriten und teile eine 3D-Ergebniskarte vom letzten Wurf oder aus dem Verlauf.\n\nBehalte deine Antwort beim Multitasking im Blick. Auf Geräten mit Bild-in-Bild tippst du auf Schwebende Antwort, um Frage und Antwort schwebend über anderen Apps anzuzeigen, und nutzt Neue Antwort ohne zurück zum Vollbild zu wechseln.\n\nFolgt automatisch dem hellen oder dunklen Systemdesign und bietet 18 Sprachen direkt in der App. Frage und Ergebnis bleiben beim Drehen sowie beim Sprach- oder Designwechsel erhalten.\n\nAlle Grundfunktionen laufen komplett offline, ohne Konto und ohne Werbung. Wenn du mit eingegebener Frage die Sprache wechselst, kann die optionale lokale Übersetzung mit Google Übersetzer (https://translate.google.com/) nach deiner Zustimmung Sprachpakete über WLAN laden.\n\nPerfekt für schnelle Alltagsentscheidungen, kleine Challenges unter Freunden und Momente der Unentschlossenheit."
+    "full": "Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Überlass kleine Alltagsentscheidungen einem 3D-Würfel, der deine Fragen mit Ja oder Nein beantwortet oder zwischen deinen eigenen Optionen auswählt.\n\nGib eine Frage ein oder lass das Feld leer. Tippe auf „Entscheiden!“ für einen Zufallswurf, der die eingestellte Gewichtung berücksichtigt. Du kannst den Würfel auch mit dem Finger drehen, mitten in der Bewegung anhalten oder gezielt zu einer Seite lenken. In den Einstellungen wählst du die Wurfgeschwindigkeit (Schnell, Klassisch oder Sofort) und schaltest den Ton beim Landen ein oder aus.\n\nWähle Ja/Nein, Ja/Nein/Vielleicht oder einen klassischen Würfel mit den Zahlen 1 bis 6. Erstelle einen eigenen Würfel mit zwei bis sechs Optionen aus Text oder Emojis und lege fest, wie wahrscheinlich jede Option ist. Würfle in der App, über das Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Beim waagerechten 1×2-Widget genügt ein Tipp auf das Antwortfeld, das die ganze Breite einnimmt. Aktiviere in den Einstellungen „Zum Würfeln schütteln“ und wähle die Empfindlichkeit.\n\nTippe auf den farblich codierten Zähler, um zu sehen, wie oft jede Option gefallen ist. Schau dir im Verlauf die letzten Würfe und die Statistik für Zufallswürfe an und speichere Würfe als Favoriten. Teile direkt nach einem Wurf oder aus dem Verlauf eine Ergebniskarte mit dem 3D-Würfel.\n\nAuf Geräten mit Bild-in-Bild-Funktion bleiben deine Frage und die Antwort über anderen Apps sichtbar, wenn du auf „Schwebende Antwort“ tippst. Tippe auf das schwebende Fenster und wähle „Neue Antwort“, um erneut zu würfeln, ohne ins Vollbild zurückzukehren.\n\nDie App übernimmt das helle oder dunkle Design deines Geräts und unterstützt 18 Sprachen. Frage und Ergebnis bleiben erhalten, wenn du den Bildschirm drehst, das Design änderst oder die Sprache wechselst.\n\nDu kannst offline, ohne Werbung und ohne Konto würfeln. Wenn du die App-Sprache wechselst, kannst du deine Frage mit Google Übersetzer (https://translate.google.com/) direkt auf dem Gerät übersetzen lassen. Vor dem Download benötigter Sprachpakete über WLAN fragt die App nach deiner Zustimmung.\n\nWähle dein nächstes Vorhaben oder lass bei einem Unentschieden den Würfel entscheiden."
   },
   {
     "locale": "hi-IN",
@@ -1008,9 +1008,9 @@ window.storeLocales = [
     "resource": "values-hi",
     "label": "🇮🇳 हिन्दी",
     "nativeName": "हिन्दी",
-    "title": "हाँ या नहीं: फ़ैसला ऐप",
+    "title": "हाँ या नहीं: फ़ैसला लें",
     "question": "आज रात पिज़्ज़ा?",
-    "short": "3D पासा, अपने विकल्प और विजेट। ऑफ़लाइन और बिना विज्ञापन।",
+    "short": "3D पासा, अपने विकल्प और विजेट। ऑफ़लाइन चलता है, विज्ञापन नहीं हैं।",
     "headlines": [
       "फ़ैसला पासे पर छोड़ दें।",
       "अपना पासा बनाएँ",
@@ -1035,14 +1035,14 @@ window.storeLocales = [
       "समर्थित डिवाइस पर पिक्चर-इन-पिक्चर"
     ],
     "paragraphs": [
-      "आज रात पिज़्ज़ा? एक और एपिसोड? थोड़ी सैर? रोज़मर्रा की दुविधाओं को साफ-सुथरे 3D हाँ या नहीं फ़ैसला ऐप से तुरंत सुलझाएँ — सिक्का उछालने या स्पिन व्हील का सरल विकल्प।",
-      "चाहें तो सवाल लिखें या जगह खाली छोड़ें, फिर {decide} पर टैप करें। पासा सहज 3D ऐनिमेशन में घूमता है और उसके विकल्पों के वज़न के अनुसार रैंडम नतीजा देता है। आप पासे को किसी भी दिशा में स्वाइप कर सकते हैं, घूमते हुए पकड़ सकते हैं या अपनी पसंद के हिसाब से घुमा सकते हैं। सेटिंग्स में तेज़, क्लासिक या तुरंत गति और हल्की क्लिक ध्वनि चुनें।",
-      "हाँ/नहीं, हाँ/नहीं/शायद या 1–6 वाला पासा चुनें। अपने पासे में दो से छह टेक्स्ट या इमोजी विकल्प और उनके वज़न तय करें। ऐप, होम स्क्रीन विजेट, क्विक सेटिंग या फ़्लोटिंग जवाब से पासा फेंकें। छोटे क्षैतिज 1×2 विजेट की पूरी चौड़ाई में दिख रहे जवाब कार्ड पर टैप करके पासा फेंकें। सेटिंग में हिलाकर पासा फेंकना चालू करें और संवेदनशीलता चुनें।",
-      "हर विकल्प कितनी बार आया, यह देखने के लिए रंगीन गिनती पर टैप करें। हाल के रोल और रैंडम रोल के आँकड़े देखें, पसंदीदा सेव करें और आखिरी पूरे हुए रोल या इतिहास से 3D नतीजा कार्ड शेयर करें।",
-      "दूसरे काम करते समय भी जवाब नज़र में रखें। पिक्चर-इन-पिक्चर वाले डिवाइस पर {float} टैप कर जवाब को फ़्लोटिंग विंडो में रखें और पूरी स्क्रीन पर लौटे बिना {new} से नया नतीजा पाएँ।",
-      "यह आपके डिवाइस की हल्की और गहरी थीम का पालन करता है और ऐप में 18 भाषाएँ उपलब्ध हैं। स्क्रीन घुमाने, भाषा या थीम बदलने पर आपका सवाल और जवाब सुरक्षित रहता है।",
-      "मुख्य फ़ैसले बिना खाते, बिना विज्ञापन और बिना इंटरनेट के काम करते हैं। लिखे गए सवाल के साथ भाषा बदलने पर Google Translate (https://translate.google.com/) से संचालित वैकल्पिक ऑन-डिवाइस अनुवाद आपकी अनुमति से Wi-Fi पर भाषा पैक डाउनलोड कर सकता है।",
-      "रोज़मर्रा के छोटे फ़ैसलों, दोस्तों के साथ चुनौतियों और त्वरित निर्णय के लिए बेहतरीन।"
+      "आज रात पिज़्ज़ा? एक और एपिसोड? थोड़ी सैर? रोज़मर्रा के छोटे फ़ैसले 3D पासे पर छोड़ दें।",
+      "चाहें तो सवाल लिखें या जगह खाली छोड़ दें। “{decide}” पर टैप करें। पासा 3D ऐनिमेशन के साथ घूमता है और हर विकल्प के वज़न को ध्यान में रखकर रैंडम नतीजा देता है। आप पासे को उँगली से किसी भी दिशा में घुमा सकते हैं या घूमते हुए रोक सकते हैं। स्वाइप के बाद पासे की चाल तय करती है कि कौन-सा नतीजा आएगा। सेटिंग में पासे की गति (तेज़, क्लासिक या तुरंत) चुनें और चाहें तो क्लिक की हल्की आवाज़ चालू करें।",
+      "हाँ/नहीं, हाँ/नहीं/शायद या 1 से 6 तक की संख्याओं वाला पासा चुनें। अपने पासे में दो से छह विकल्प रखें। हर विकल्प में टेक्स्ट या इमोजी डालें और उसका वज़न तय करें। ऐप, होम स्क्रीन के विजेट, क्विक सेटिंग या फ़्लोटिंग विंडो से पासा फेंकें। छोटे 1×2 विजेट में जवाब पूरी चौड़ाई में दिखता है। पासा फेंकने के लिए उसी पर टैप करें। डिवाइस हिलाकर पासा फेंकने का विकल्प सेटिंग में चालू करें और संवेदनशीलता चुनें।",
+      "कौन-सा विकल्प कितनी बार आया? रंगों वाली गिनती पर टैप करके देखें। हाल के रोल और रैंडम रोल के आँकड़े देखें। जो रोल पसंद हों, उन्हें पसंदीदा में जोड़ें। आखिरी पूरे हुए रोल या इतिहास में से ऐसा कार्ड शेयर करें जिसमें नतीजा और 3D पासा दिखें।",
+      "दूसरे ऐप इस्तेमाल करते समय भी सवाल और जवाब नज़र के सामने रखें। जिन डिवाइस पर पिक्चर-इन-पिक्चर की सुविधा है, वहाँ “{float}” पर टैप करके सवाल और जवाब फ़्लोटिंग विंडो में देखें। वहीं से “{new}” पर टैप करके नया जवाब पाएँ।",
+      "ऐप अपने-आप डिवाइस की लाइट या डार्क थीम अपना लेता है। ऐप में 18 भाषाएँ हैं। स्क्रीन घुमाने, ऐप की भाषा बदलने या थीम बदलने पर भी आपका सवाल और जवाब बने रहते हैं।",
+      "पासा ऑफ़लाइन भी फेंक सकते हैं। इसके लिए खाते की ज़रूरत नहीं है और ऐप में विज्ञापन नहीं हैं। सवाल लिखने के बाद ऐप की भाषा बदलें, तो आप Google Translate (https://translate.google.com/) की मदद से सवाल का अनुवाद अपने डिवाइस पर कर सकते हैं। ज़रूरत पड़ने पर ऐप Wi‑Fi से भाषा पैक डाउनलोड करने से पहले आपकी अनुमति माँगता है।",
+      "रोज़मर्रा की उलझनों और दोस्तों के साथ मज़ेदार चुनौतियों के लिए पासा फेंककर देखें।"
     ],
     "ui": {
       "app_name": "हाँ या नहीं — रैंडम फ़ैसला",
@@ -1157,7 +1157,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "पिछले विकल्प"
     },
     "alt": {
-      "feature": "हाँ या नहीं: फ़ैसला ऐप. फ़ैसला पासे पर छोड़ दें।",
+      "feature": "हाँ या नहीं: फ़ैसला लें. फ़ैसला पासे पर छोड़ दें।",
       "screenshots": [
         "फ़ैसला पासे पर छोड़ दें। बिना विज्ञापन। 3D पासा टैप या स्वाइप करें।",
         "अपना पासा बनाएँ विकल्पों के वज़न बदलें और पुराने रोल देखें।",
@@ -1167,7 +1167,7 @@ window.storeLocales = [
         "आपकी भाषा में ऐप में 18 भाषाओं में से चुनें।"
       ]
     },
-    "full": "आज रात पिज़्ज़ा? एक और एपिसोड? थोड़ी सैर? रोज़मर्रा की दुविधाओं को साफ-सुथरे 3D हाँ या नहीं फ़ैसला ऐप से तुरंत सुलझाएँ — सिक्का उछालने या स्पिन व्हील का सरल विकल्प।\n\nचाहें तो सवाल लिखें या जगह खाली छोड़ें, फिर तय करना! पर टैप करें। पासा सहज 3D ऐनिमेशन में घूमता है और उसके विकल्पों के वज़न के अनुसार रैंडम नतीजा देता है। आप पासे को किसी भी दिशा में स्वाइप कर सकते हैं, घूमते हुए पकड़ सकते हैं या अपनी पसंद के हिसाब से घुमा सकते हैं। सेटिंग्स में तेज़, क्लासिक या तुरंत गति और हल्की क्लिक ध्वनि चुनें।\n\nहाँ/नहीं, हाँ/नहीं/शायद या 1–6 वाला पासा चुनें। अपने पासे में दो से छह टेक्स्ट या इमोजी विकल्प और उनके वज़न तय करें। ऐप, होम स्क्रीन विजेट, क्विक सेटिंग या फ़्लोटिंग जवाब से पासा फेंकें। छोटे क्षैतिज 1×2 विजेट की पूरी चौड़ाई में दिख रहे जवाब कार्ड पर टैप करके पासा फेंकें। सेटिंग में हिलाकर पासा फेंकना चालू करें और संवेदनशीलता चुनें।\n\nहर विकल्प कितनी बार आया, यह देखने के लिए रंगीन गिनती पर टैप करें। हाल के रोल और रैंडम रोल के आँकड़े देखें, पसंदीदा सेव करें और आखिरी पूरे हुए रोल या इतिहास से 3D नतीजा कार्ड शेयर करें।\n\nदूसरे काम करते समय भी जवाब नज़र में रखें। पिक्चर-इन-पिक्चर वाले डिवाइस पर फ़्लोटिंग जवाब टैप कर जवाब को फ़्लोटिंग विंडो में रखें और पूरी स्क्रीन पर लौटे बिना नया जवाब से नया नतीजा पाएँ।\n\nयह आपके डिवाइस की हल्की और गहरी थीम का पालन करता है और ऐप में 18 भाषाएँ उपलब्ध हैं। स्क्रीन घुमाने, भाषा या थीम बदलने पर आपका सवाल और जवाब सुरक्षित रहता है।\n\nमुख्य फ़ैसले बिना खाते, बिना विज्ञापन और बिना इंटरनेट के काम करते हैं। लिखे गए सवाल के साथ भाषा बदलने पर Google Translate (https://translate.google.com/) से संचालित वैकल्पिक ऑन-डिवाइस अनुवाद आपकी अनुमति से Wi-Fi पर भाषा पैक डाउनलोड कर सकता है।\n\nरोज़मर्रा के छोटे फ़ैसलों, दोस्तों के साथ चुनौतियों और त्वरित निर्णय के लिए बेहतरीन।"
+    "full": "आज रात पिज़्ज़ा? एक और एपिसोड? थोड़ी सैर? रोज़मर्रा के छोटे फ़ैसले 3D पासे पर छोड़ दें।\n\nचाहें तो सवाल लिखें या जगह खाली छोड़ दें। “तय करना!” पर टैप करें। पासा 3D ऐनिमेशन के साथ घूमता है और हर विकल्प के वज़न को ध्यान में रखकर रैंडम नतीजा देता है। आप पासे को उँगली से किसी भी दिशा में घुमा सकते हैं या घूमते हुए रोक सकते हैं। स्वाइप के बाद पासे की चाल तय करती है कि कौन-सा नतीजा आएगा। सेटिंग में पासे की गति (तेज़, क्लासिक या तुरंत) चुनें और चाहें तो क्लिक की हल्की आवाज़ चालू करें।\n\nहाँ/नहीं, हाँ/नहीं/शायद या 1 से 6 तक की संख्याओं वाला पासा चुनें। अपने पासे में दो से छह विकल्प रखें। हर विकल्प में टेक्स्ट या इमोजी डालें और उसका वज़न तय करें। ऐप, होम स्क्रीन के विजेट, क्विक सेटिंग या फ़्लोटिंग विंडो से पासा फेंकें। छोटे 1×2 विजेट में जवाब पूरी चौड़ाई में दिखता है। पासा फेंकने के लिए उसी पर टैप करें। डिवाइस हिलाकर पासा फेंकने का विकल्प सेटिंग में चालू करें और संवेदनशीलता चुनें।\n\nकौन-सा विकल्प कितनी बार आया? रंगों वाली गिनती पर टैप करके देखें। हाल के रोल और रैंडम रोल के आँकड़े देखें। जो रोल पसंद हों, उन्हें पसंदीदा में जोड़ें। आखिरी पूरे हुए रोल या इतिहास में से ऐसा कार्ड शेयर करें जिसमें नतीजा और 3D पासा दिखें।\n\nदूसरे ऐप इस्तेमाल करते समय भी सवाल और जवाब नज़र के सामने रखें। जिन डिवाइस पर पिक्चर-इन-पिक्चर की सुविधा है, वहाँ “फ़्लोटिंग जवाब” पर टैप करके सवाल और जवाब फ़्लोटिंग विंडो में देखें। वहीं से “नया जवाब” पर टैप करके नया जवाब पाएँ।\n\nऐप अपने-आप डिवाइस की लाइट या डार्क थीम अपना लेता है। ऐप में 18 भाषाएँ हैं। स्क्रीन घुमाने, ऐप की भाषा बदलने या थीम बदलने पर भी आपका सवाल और जवाब बने रहते हैं।\n\nपासा ऑफ़लाइन भी फेंक सकते हैं। इसके लिए खाते की ज़रूरत नहीं है और ऐप में विज्ञापन नहीं हैं। सवाल लिखने के बाद ऐप की भाषा बदलें, तो आप Google Translate (https://translate.google.com/) की मदद से सवाल का अनुवाद अपने डिवाइस पर कर सकते हैं। ज़रूरत पड़ने पर ऐप Wi‑Fi से भाषा पैक डाउनलोड करने से पहले आपकी अनुमति माँगता है।\n\nरोज़मर्रा की उलझनों और दोस्तों के साथ मज़ेदार चुनौतियों के लिए पासा फेंककर देखें।"
   },
   {
     "locale": "id",
@@ -1175,9 +1175,9 @@ window.storeLocales = [
     "resource": "values-in",
     "label": "🇮🇩 Indonesia",
     "nativeName": "Bahasa Indonesia",
-    "title": "Ya atau Tidak: Keputusan",
+    "title": "Ya atau Tidak: Dadu 3D",
     "question": "Pizza malam ini?",
-    "short": "Dadu keputusan 3D, opsi khusus, dan widget. Luring, tanpa iklan.",
+    "short": "Atur pilihan dadu 3D dan lempar dari widget. Bisa luring, tanpa iklan.",
     "headlines": [
       "Biar dadu yang memutuskan.",
       "Buat dadu sendiri",
@@ -1202,14 +1202,14 @@ window.storeLocales = [
       "Picture-in-picture pada perangkat yang mendukung"
     ],
     "paragraphs": [
-      "Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Atasi kebimbangan sehari-hari dengan pembuat keputusan 3D Ya atau Tidak — alternatif bersih dari lempar koin atau roda putar.",
-      "Tulis pertanyaan opsional atau biarkan kosong, lalu ketuk {decide} untuk lemparan acak sesuai bobot dadu dengan animasi 3D yang mulus. Kamu juga bisa menggeser dadu ke segala arah, menangkapnya saat berputar, atau memutarnya pelan. Pilih kecepatan Cepat, Klasik, atau Instan serta efek suara halus di Setelan.",
-      "Pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu 1–6, atau buat dadu dengan dua hingga enam opsi teks atau emoji yang bobotnya bisa diatur. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jawaban mengambang. Ketuk kartu jawaban yang memenuhi lebar widget horizontal 1×2 untuk melempar. Aktifkan Goyang untuk melempar di Setelan dan pilih sensitivitasnya.",
-      "Ketuk hitungan berwarna untuk melihat berapa kali setiap opsi muncul. Lihat riwayat dan statistik lemparan acak, simpan favorit, dan bagikan kartu hasil 3D dari lemparan terakhir atau riwayat.",
-      "Biarkan jawaban tetap terlihat saat multitasking. Di perangkat yang mendukung picture-in-picture, ketuk {float} untuk menyematkan pertanyaan dan jawaban di jendela mengambang, lalu pakai {new} tanpa kembali ke layar penuh.",
-      "Mengikuti tema terang dan gelap perangkat secara otomatis serta mendukung 18 bahasa di dalam aplikasi. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa dan tema diganti.",
-      "Keputusan inti bekerja sepenuhnya offline tanpa akun dan tanpa iklan. Jika kamu mengganti bahasa saat ada pertanyaan tertulis, terjemahan opsional di perangkat yang didukung Google Terjemahan (https://translate.google.com/) meminta izin sebelum mengunduh paket bahasa lewat Wi-Fi.",
-      "Cocok untuk pilihan harian, tantangan santai bersama teman, dan memecah keraguan dalam sekejap."
+      "Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Serahkan pilihan sehari-hari pada dadu 3D Ya atau Tidak.",
+      "Ketik pertanyaan jika perlu, lalu ketuk {decide} untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.",
+      "Pilih Ya/Tidak, Ya/Tidak/Mungkin, atau dadu angka 1–6. Untuk membuat dadu sendiri, masukkan dua hingga enam pilihan berupa teks atau emoji, lalu atur bobot tiap pilihan. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jendela jawaban mengambang. Di widget 1×2 yang mendatar, ketuk kartu jawaban yang memenuhi lebar widget untuk melempar. Aktifkan “Goyang untuk melempar” di Setelan untuk melempar dengan menggoyangkan perangkat, lalu atur sensitivitasnya.",
+      "Ketuk rekap lemparan berkode warna untuk melihat berapa kali tiap pilihan muncul. Lihat riwayat dan statistik lemparan acak. Untuk menyimpan hasil ke Favorit, ketuk bintang di sampingnya. Bagikan kartu hasil bergambar dadu 3D langsung dari hasil terbaru atau dari Riwayat.",
+      "Jawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “{float}” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “{new}” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.",
+      "Aplikasi mengikuti tema terang atau gelap perangkat dan mendukung 18 bahasa. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa atau tema diganti.",
+      "Lempar dadu secara luring, tanpa akun dan tanpa iklan. Saat mengganti bahasa setelah mengetik pertanyaan, tersedia opsi untuk menerjemahkannya di perangkat dengan Google Terjemahan (https://translate.google.com/). Jika perlu paket bahasa tambahan, aplikasi akan meminta izin sebelum mengunduhnya melalui Wi-Fi.",
+      "Gunakan saat memilih menu makan malam atau menentukan tantangan seru bersama teman."
     ],
     "ui": {
       "app_name": "Pengacak Ya/Tidak",
@@ -1324,7 +1324,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opsi sebelumnya"
     },
     "alt": {
-      "feature": "Ya atau Tidak: Keputusan. Biar dadu yang memutuskan.",
+      "feature": "Ya atau Tidak: Dadu 3D. Biar dadu yang memutuskan.",
       "screenshots": [
         "Biar dadu yang memutuskan. Tanpa iklan. Ketuk atau geser dadu 3D.",
         "Buat dadu sendiri Atur bobot dan lihat lemparan sebelumnya.",
@@ -1334,7 +1334,7 @@ window.storeLocales = [
         "Dalam bahasamu Pilih salah satu dari 18 bahasa aplikasi."
       ]
     },
-    "full": "Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Atasi kebimbangan sehari-hari dengan pembuat keputusan 3D Ya atau Tidak — alternatif bersih dari lempar koin atau roda putar.\n\nTulis pertanyaan opsional atau biarkan kosong, lalu ketuk Memutuskan! untuk lemparan acak sesuai bobot dadu dengan animasi 3D yang mulus. Kamu juga bisa menggeser dadu ke segala arah, menangkapnya saat berputar, atau memutarnya pelan. Pilih kecepatan Cepat, Klasik, atau Instan serta efek suara halus di Setelan.\n\nPilih Ya/Tidak, Ya/Tidak/Mungkin, dadu 1–6, atau buat dadu dengan dua hingga enam opsi teks atau emoji yang bobotnya bisa diatur. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jawaban mengambang. Ketuk kartu jawaban yang memenuhi lebar widget horizontal 1×2 untuk melempar. Aktifkan Goyang untuk melempar di Setelan dan pilih sensitivitasnya.\n\nKetuk hitungan berwarna untuk melihat berapa kali setiap opsi muncul. Lihat riwayat dan statistik lemparan acak, simpan favorit, dan bagikan kartu hasil 3D dari lemparan terakhir atau riwayat.\n\nBiarkan jawaban tetap terlihat saat multitasking. Di perangkat yang mendukung picture-in-picture, ketuk Jawaban mengambang untuk menyematkan pertanyaan dan jawaban di jendela mengambang, lalu pakai Jawaban baru tanpa kembali ke layar penuh.\n\nMengikuti tema terang dan gelap perangkat secara otomatis serta mendukung 18 bahasa di dalam aplikasi. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa dan tema diganti.\n\nKeputusan inti bekerja sepenuhnya offline tanpa akun dan tanpa iklan. Jika kamu mengganti bahasa saat ada pertanyaan tertulis, terjemahan opsional di perangkat yang didukung Google Terjemahan (https://translate.google.com/) meminta izin sebelum mengunduh paket bahasa lewat Wi-Fi.\n\nCocok untuk pilihan harian, tantangan santai bersama teman, dan memecah keraguan dalam sekejap."
+    "full": "Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Serahkan pilihan sehari-hari pada dadu 3D Ya atau Tidak.\n\nKetik pertanyaan jika perlu, lalu ketuk Memutuskan! untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.\n\nPilih Ya/Tidak, Ya/Tidak/Mungkin, atau dadu angka 1–6. Untuk membuat dadu sendiri, masukkan dua hingga enam pilihan berupa teks atau emoji, lalu atur bobot tiap pilihan. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jendela jawaban mengambang. Di widget 1×2 yang mendatar, ketuk kartu jawaban yang memenuhi lebar widget untuk melempar. Aktifkan “Goyang untuk melempar” di Setelan untuk melempar dengan menggoyangkan perangkat, lalu atur sensitivitasnya.\n\nKetuk rekap lemparan berkode warna untuk melihat berapa kali tiap pilihan muncul. Lihat riwayat dan statistik lemparan acak. Untuk menyimpan hasil ke Favorit, ketuk bintang di sampingnya. Bagikan kartu hasil bergambar dadu 3D langsung dari hasil terbaru atau dari Riwayat.\n\nJawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “Jawaban mengambang” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “Jawaban baru” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.\n\nAplikasi mengikuti tema terang atau gelap perangkat dan mendukung 18 bahasa. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa atau tema diganti.\n\nLempar dadu secara luring, tanpa akun dan tanpa iklan. Saat mengganti bahasa setelah mengetik pertanyaan, tersedia opsi untuk menerjemahkannya di perangkat dengan Google Terjemahan (https://translate.google.com/). Jika perlu paket bahasa tambahan, aplikasi akan meminta izin sebelum mengunduhnya melalui Wi-Fi.\n\nGunakan saat memilih menu makan malam atau menentukan tantangan seru bersama teman."
   },
   {
     "locale": "it-IT",
@@ -1342,7 +1342,7 @@ window.storeLocales = [
     "resource": "values-it",
     "label": "🇮🇹 Italiano",
     "nativeName": "Italiano",
-    "title": "Sì o No: Decidi con il Dado",
+    "title": "Sì o no: decidi con il dado",
     "question": "Pizza stasera?",
     "short": "Dado 3D, opzioni personalizzate e widget. Offline e senza pubblicità.",
     "headlines": [
@@ -1369,14 +1369,14 @@ window.storeLocales = [
       "Picture-in-picture sui dispositivi compatibili"
     ],
     "paragraphs": [
-      "Pizza stasera? Un altro episodio? Una passeggiata? Supera l’indecisione quotidiana con un dado 3D sì o no: un’alternativa pulita al lancio della moneta o alla ruota delle decisioni.",
-      "Scrivi una domanda facoltativa o lascia il campo vuoto, poi tocca {decide} per un lancio casuale che tiene conto dei pesi del dado, con un’animazione 3D fluida. Puoi anche trascinare il dado in qualsiasi direzione, fermarlo al volo o ruotarlo dolcemente. Nelle Impostazioni scegli velocità Rapida, Classica o Istantanea e attiva un leggero clic sonoro.",
-      "Scegli Sì/No, Sì/No/Forse, un dado da 1 a 6 o crea un dado con due-sei opzioni di testo o emoji e pesi regolabili. Lancia dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Tocca la scheda della risposta, che occupa tutta la larghezza del widget orizzontale 1×2, per lanciare. Attiva Agita per lanciare nelle impostazioni e scegli la sensibilità.",
-      "Tocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Consulta i lanci recenti e le statistiche dei lanci casuali, salva i preferiti e condividi una scheda 3D dall’ultimo risultato o dalla cronologia.",
-      "Tieni la risposta a portata di mano mentre fai altro. Sui dispositivi con picture-in-picture, tocca {float} per fissare domanda e risposta in una finestra mobile sopra altre app e usa {new} senza tornare a schermo intero.",
-      "Segue automaticamente il tema chiaro o scuro del dispositivo e include 18 lingue nell’app. Domanda e risposta restano salvate quando ruoti lo schermo o cambi lingua o tema.",
-      "I lanci principali funzionano completamente offline, senza account e senza pubblicità. Se cambi lingua con una domanda inserita, la traduzione opzionale sul dispositivo con Google Traduttore (https://translate.google.com/) chiede il consenso prima di scaricare i pacchetti lingua via Wi-Fi.",
-      "Perfetto per piccole scelte quotidiane, sfide con gli amici e momenti di indecisione."
+      "Pizza stasera? Un altro episodio? Una passeggiata? Lascia che sia un dado 3D del sì o no a sciogliere i piccoli dubbi di tutti i giorni, come quando fai testa o croce o giri una ruota per decidere.",
+      "Scrivi una domanda o lascia il campo vuoto, poi tocca {decide} per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.",
+      "Scegli tra Sì/No, Sì/No/Forse e il dado classico con i numeri da 1 a 6. Puoi anche creare un dado scegliendo da due a sei opzioni in testo o emoji e regolare la probabilità di ciascuna. Lancia il dado dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Nel widget orizzontale 1×2, tocca la scheda della risposta, che occupa tutta la larghezza. Nelle Impostazioni, attiva «Agita per lanciare» e regola la sensibilità.",
+      "Tocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Rivedi i lanci recenti, consulta le statistiche dei lanci casuali, aggiungi i risultati ai preferiti e condividi una scheda del risultato in 3D dall’ultimo lancio o dalla cronologia.",
+      "Tieni la risposta a portata di mano mentre usi altre app. Sui dispositivi compatibili con il picture-in-picture, tocca {float} per mostrare domanda e risposta in una finestra flottante. Tocca {new} per lanciare di nuovo senza tornare a schermo intero.",
+      "L’app segue automaticamente il tema chiaro o scuro del dispositivo ed è disponibile in 18 lingue. La domanda e la risposta si conservano quando ruoti lo schermo o cambi lingua o tema.",
+      "Puoi lanciare il dado anche offline, senza account e senza pubblicità. Se cambi lingua dopo aver scritto una domanda, puoi tradurla sul dispositivo con Google Traduttore (https://translate.google.com/). L’app ti chiede il consenso prima di scaricare i pacchetti di lingua tramite Wi-Fi.",
+      "Usalo per le piccole scelte quotidiane o per improvvisare una sfida tra amici."
     ],
     "ui": {
       "app_name": "Sì o No casuale",
@@ -1491,7 +1491,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opzioni precedenti"
     },
     "alt": {
-      "feature": "Sì o No: Decidi con il Dado. Lascia decidere il dado.",
+      "feature": "Sì o no: decidi con il dado. Lascia decidere il dado.",
       "screenshots": [
         "Lascia decidere il dado. Zero pubblicità. Tocca o ruota il dado 3D.",
         "Crea il tuo dado Pesa le opzioni e rivedi i lanci.",
@@ -1501,7 +1501,7 @@ window.storeLocales = [
         "Nella tua lingua Scegli tra 18 lingue nell’app."
       ]
     },
-    "full": "Pizza stasera? Un altro episodio? Una passeggiata? Supera l’indecisione quotidiana con un dado 3D sì o no: un’alternativa pulita al lancio della moneta o alla ruota delle decisioni.\n\nScrivi una domanda facoltativa o lascia il campo vuoto, poi tocca Decidere! per un lancio casuale che tiene conto dei pesi del dado, con un’animazione 3D fluida. Puoi anche trascinare il dado in qualsiasi direzione, fermarlo al volo o ruotarlo dolcemente. Nelle Impostazioni scegli velocità Rapida, Classica o Istantanea e attiva un leggero clic sonoro.\n\nScegli Sì/No, Sì/No/Forse, un dado da 1 a 6 o crea un dado con due-sei opzioni di testo o emoji e pesi regolabili. Lancia dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Tocca la scheda della risposta, che occupa tutta la larghezza del widget orizzontale 1×2, per lanciare. Attiva Agita per lanciare nelle impostazioni e scegli la sensibilità.\n\nTocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Consulta i lanci recenti e le statistiche dei lanci casuali, salva i preferiti e condividi una scheda 3D dall’ultimo risultato o dalla cronologia.\n\nTieni la risposta a portata di mano mentre fai altro. Sui dispositivi con picture-in-picture, tocca Risposta flottante per fissare domanda e risposta in una finestra mobile sopra altre app e usa Nuova risposta senza tornare a schermo intero.\n\nSegue automaticamente il tema chiaro o scuro del dispositivo e include 18 lingue nell’app. Domanda e risposta restano salvate quando ruoti lo schermo o cambi lingua o tema.\n\nI lanci principali funzionano completamente offline, senza account e senza pubblicità. Se cambi lingua con una domanda inserita, la traduzione opzionale sul dispositivo con Google Traduttore (https://translate.google.com/) chiede il consenso prima di scaricare i pacchetti lingua via Wi-Fi.\n\nPerfetto per piccole scelte quotidiane, sfide con gli amici e momenti di indecisione."
+    "full": "Pizza stasera? Un altro episodio? Una passeggiata? Lascia che sia un dado 3D del sì o no a sciogliere i piccoli dubbi di tutti i giorni, come quando fai testa o croce o giri una ruota per decidere.\n\nScrivi una domanda o lascia il campo vuoto, poi tocca Decidere! per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.\n\nScegli tra Sì/No, Sì/No/Forse e il dado classico con i numeri da 1 a 6. Puoi anche creare un dado scegliendo da due a sei opzioni in testo o emoji e regolare la probabilità di ciascuna. Lancia il dado dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Nel widget orizzontale 1×2, tocca la scheda della risposta, che occupa tutta la larghezza. Nelle Impostazioni, attiva «Agita per lanciare» e regola la sensibilità.\n\nTocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Rivedi i lanci recenti, consulta le statistiche dei lanci casuali, aggiungi i risultati ai preferiti e condividi una scheda del risultato in 3D dall’ultimo lancio o dalla cronologia.\n\nTieni la risposta a portata di mano mentre usi altre app. Sui dispositivi compatibili con il picture-in-picture, tocca Risposta flottante per mostrare domanda e risposta in una finestra flottante. Tocca Nuova risposta per lanciare di nuovo senza tornare a schermo intero.\n\nL’app segue automaticamente il tema chiaro o scuro del dispositivo ed è disponibile in 18 lingue. La domanda e la risposta si conservano quando ruoti lo schermo o cambi lingua o tema.\n\nPuoi lanciare il dado anche offline, senza account e senza pubblicità. Se cambi lingua dopo aver scritto una domanda, puoi tradurla sul dispositivo con Google Traduttore (https://translate.google.com/). L’app ti chiede il consenso prima di scaricare i pacchetti di lingua tramite Wi-Fi.\n\nUsalo per le piccole scelte quotidiane o per improvvisare una sfida tra amici."
   },
   {
     "locale": "ja-JP",
@@ -1511,7 +1511,7 @@ window.storeLocales = [
     "nativeName": "日本語",
     "title": "はい・いいえ 意思決定アプリ",
     "question": "今夜はピザにする？",
-    "short": "3Dサイコロで即決。カスタムの選択肢やウィジェットに対応。広告なし、オフラインで使用可能。",
+    "short": "3Dサイコロでサッと決定。選択肢は自由に設定でき、ウィジェットにも対応。広告なし。オフラインでも使えます。",
     "headlines": [
       "サイコロにおまかせ。",
       "自分だけのサイコロ",
@@ -1536,14 +1536,14 @@ window.storeLocales = [
       "対応端末でピクチャーインピクチャーを利用可能"
     ],
     "paragraphs": [
-      "今夜はピザにする？もう1話見る？散歩に行く？毎日のちょっとした迷いを、すっきりとした3Dの「はい・いいえ」サイコロで解決。コイントスやルーレットの手軽な代わりになります。",
-      "質問を入力（省略可）して{decide}をタップすると、選択肢の重みに応じてランダムに結果が決まり、サイコロが滑らかな3Dアニメーションで回ります。サイコロを指で自由に回したり、回転中にキャッチしたりすることも可能。設定からロール速度（速い・標準・即時）や控えめな効果音を切り替えられます。",
-      "はい／いいえ、はい／いいえ／たぶん、1〜6のサイコロから選べます。テキストや絵文字で2〜6個の選択肢を作って、それぞれの重みを調整することもできます。アプリ、ホーム画面ウィジェット、クイック設定、フローティング表示から振れます。横長の1×2ウィジェットでは、幅いっぱいに表示される結果カードをタップして振れます。設定で端末を振る機能を有効にして感度を調整できます。",
-      "色分けした集計をタップすると、選択肢ごとの回数を確認できます。最近の履歴やランダムに振った結果の統計を見たり、お気に入りを保存したりできます。直近の結果や履歴から3D結果カードも共有できます。",
-      "他のアプリを使いながら答えを確認できます。ピクチャーインピクチャー対応端末なら{float}で小窓に表示し、全画面に戻らず{new}で再抽選できます。",
-      "端末のライト・ダークテーマに自動対応し、アプリ内で18言語を選択可能。画面回転や言語・テーマ切替でも質問と結果が保持されます。",
-      "基本の抽選はアカウント不要・広告なし・完全オフラインで動作します。質問入力中に言語を切り替える場合、Google 翻訳（https://translate.google.com/）を利用した任意の端末内翻訳が使え、Wi-Fiでの言語パックダウンロード前に必ず確認を行います。",
-      "日常の小さな選択や友達とのチャレンジ、迷ったときのひと押しに最適です。"
+      "今夜はピザにする？もう1話見る？散歩に行く？毎日のちょっとした迷いには、3Dの「はい・いいえ」サイコロを振ってみましょう。",
+      "質問は空欄でも大丈夫です。「{decide}」をタップすると、3Dサイコロが滑らかに回転し、設定した重みに応じてランダムに結果が決まります。指でサイコロを好きな方向に回し、指を離すときの勢いで出目を変えられます。回転中のサイコロに触れて止めることもできます。設定ではロール速度（速い・標準・即時）と効果音を変更できます。",
+      "「はい / いいえ」「はい / いいえ / たぶん」「1–6 サイコロ」から選べます。文字や絵文字で2〜6個の選択肢を作り、それぞれの重みを設定して、自分だけのサイコロを作ることもできます。アプリ、ホーム画面のウィジェット、クイック設定、フローティング表示から振れます。横長の1×2ウィジェットでは、幅いっぱいに表示される結果カードをタップして振り直せます。設定では、端末を振って出目を決める機能をオンにして、感度も調整できます。",
+      "色分けされた「出目の集計」をタップすると、選択肢ごとに出た回数がわかります。履歴やランダムに振った結果の統計を確認し、残しておきたい結果をお気に入りに追加できます。直近の結果や履歴から、3Dサイコロをあしらった結果カードを共有できます。",
+      "アプリを開くと、すぐに答えが表示されます。ピクチャー イン ピクチャーに対応した端末では、「{float}」をタップすると、他のアプリを使いながら小窓で質問と答えを確認できます。全画面に戻らなくても、小窓の「{new}」からもう一度振れます。",
+      "表示は端末のライトテーマとダークテーマに連動します。アプリ内で18言語から選べます。画面を回転させたり、言語やテーマを切り替えたりしても、質問と答えは引き継がれます。",
+      "サイコロはオフラインで振れます。アカウントは不要で、広告もありません。質問を入力したまま言語を切り替えるときは、Google 翻訳（https://translate.google.com/）を使って端末内で質問を翻訳できます。新しい言語パックが必要な場合は、Wi-Fiでダウンロードする前に確認が表示されます。",
+      "日常のちょっとした決めごとにも、友達との遊びにも。迷ったらサイコロをひと振り。"
     ],
     "ui": {
       "app_name": "はい・いいえ ランダム決定",
@@ -1668,7 +1668,7 @@ window.storeLocales = [
         "使いやすい言語で アプリの表示は18言語から選べます。"
       ]
     },
-    "full": "今夜はピザにする？もう1話見る？散歩に行く？毎日のちょっとした迷いを、すっきりとした3Dの「はい・いいえ」サイコロで解決。コイントスやルーレットの手軽な代わりになります。\n\n質問を入力（省略可）して決める！をタップすると、選択肢の重みに応じてランダムに結果が決まり、サイコロが滑らかな3Dアニメーションで回ります。サイコロを指で自由に回したり、回転中にキャッチしたりすることも可能。設定からロール速度（速い・標準・即時）や控えめな効果音を切り替えられます。\n\nはい／いいえ、はい／いいえ／たぶん、1〜6のサイコロから選べます。テキストや絵文字で2〜6個の選択肢を作って、それぞれの重みを調整することもできます。アプリ、ホーム画面ウィジェット、クイック設定、フローティング表示から振れます。横長の1×2ウィジェットでは、幅いっぱいに表示される結果カードをタップして振れます。設定で端末を振る機能を有効にして感度を調整できます。\n\n色分けした集計をタップすると、選択肢ごとの回数を確認できます。最近の履歴やランダムに振った結果の統計を見たり、お気に入りを保存したりできます。直近の結果や履歴から3D結果カードも共有できます。\n\n他のアプリを使いながら答えを確認できます。ピクチャーインピクチャー対応端末なら回答をフローティング表示で小窓に表示し、全画面に戻らず新しい回答で再抽選できます。\n\n端末のライト・ダークテーマに自動対応し、アプリ内で18言語を選択可能。画面回転や言語・テーマ切替でも質問と結果が保持されます。\n\n基本の抽選はアカウント不要・広告なし・完全オフラインで動作します。質問入力中に言語を切り替える場合、Google 翻訳（https://translate.google.com/）を利用した任意の端末内翻訳が使え、Wi-Fiでの言語パックダウンロード前に必ず確認を行います。\n\n日常の小さな選択や友達とのチャレンジ、迷ったときのひと押しに最適です。"
+    "full": "今夜はピザにする？もう1話見る？散歩に行く？毎日のちょっとした迷いには、3Dの「はい・いいえ」サイコロを振ってみましょう。\n\n質問は空欄でも大丈夫です。「決める！」をタップすると、3Dサイコロが滑らかに回転し、設定した重みに応じてランダムに結果が決まります。指でサイコロを好きな方向に回し、指を離すときの勢いで出目を変えられます。回転中のサイコロに触れて止めることもできます。設定ではロール速度（速い・標準・即時）と効果音を変更できます。\n\n「はい / いいえ」「はい / いいえ / たぶん」「1–6 サイコロ」から選べます。文字や絵文字で2〜6個の選択肢を作り、それぞれの重みを設定して、自分だけのサイコロを作ることもできます。アプリ、ホーム画面のウィジェット、クイック設定、フローティング表示から振れます。横長の1×2ウィジェットでは、幅いっぱいに表示される結果カードをタップして振り直せます。設定では、端末を振って出目を決める機能をオンにして、感度も調整できます。\n\n色分けされた「出目の集計」をタップすると、選択肢ごとに出た回数がわかります。履歴やランダムに振った結果の統計を確認し、残しておきたい結果をお気に入りに追加できます。直近の結果や履歴から、3Dサイコロをあしらった結果カードを共有できます。\n\nアプリを開くと、すぐに答えが表示されます。ピクチャー イン ピクチャーに対応した端末では、「回答をフローティング表示」をタップすると、他のアプリを使いながら小窓で質問と答えを確認できます。全画面に戻らなくても、小窓の「新しい回答」からもう一度振れます。\n\n表示は端末のライトテーマとダークテーマに連動します。アプリ内で18言語から選べます。画面を回転させたり、言語やテーマを切り替えたりしても、質問と答えは引き継がれます。\n\nサイコロはオフラインで振れます。アカウントは不要で、広告もありません。質問を入力したまま言語を切り替えるときは、Google 翻訳（https://translate.google.com/）を使って端末内で質問を翻訳できます。新しい言語パックが必要な場合は、Wi-Fiでダウンロードする前に確認が表示されます。\n\n日常のちょっとした決めごとにも、友達との遊びにも。迷ったらサイコロをひと振り。"
   },
   {
     "locale": "ko-KR",
@@ -1676,9 +1676,9 @@ window.storeLocales = [
     "resource": "values-ko",
     "label": "🇰🇷 한국어",
     "nativeName": "한국어",
-    "title": "예 아니오: 결정 도우미",
+    "title": "예/아니요: 결정 도우미",
     "question": "오늘 저녁은 피자?",
-    "short": "3D 결정 주사위, 맞춤 선택지와 위젯. 광고 없이 오프라인 사용.",
+    "short": "3D 주사위로 결정하세요. 선택지를 직접 만들고 위젯에서 굴려 보세요. 오프라인 사용, 광고 없음.",
     "headlines": [
       "주사위에 맡겨 보세요.",
       "나만의 주사위",
@@ -1703,14 +1703,14 @@ window.storeLocales = [
       "지원 기기에서 PIP 모드 사용 가능"
     ],
     "paragraphs": [
-      "오늘 저녁은 피자? 한 편 더 볼까? 산책할까? 깔끔한 3D 예/아니오 결정 도우미로 일상의 사소한 고민을 빠르게 해결하세요. 동전 던지기나 돌림판의 간편한 대안입니다.",
-      "질문을 입력하거나 비워 둔 채 {decide} 버튼을 누르면, 3D 주사위가 부드럽게 움직이며 설정한 가중치에 따라 무작위로 결과를 고릅니다. 주사위를 원하는 방향으로 스와이프하거나 회전 중에 잡을 수도 있으며, 설정에서 굴리기 속도(빠르게·기본·즉시)와 부드러운 클릭 효과음을 조절할 수 있습니다.",
-      "예/아니오, 예/아니오/아마도, 1~6 주사위를 선택하거나 텍스트와 이모지로 2~6개의 선택지를 만들고 가중치를 조정하세요. 앱, 홈 화면 위젯, 빠른 설정, 플로팅 답변에서 굴릴 수 있습니다. 가로형 1×2 위젯에서 전체 너비를 차지하는 결과 카드를 누르면 주사위를 굴릴 수 있습니다. 설정에서 흔들어서 굴리기를 켜고 감도를 선택할 수 있습니다.",
-      "색으로 구분된 집계를 누르면 각 선택지가 나온 횟수를 볼 수 있습니다. 최근 기록과 무작위 굴림 통계를 확인하고 즐겨찾기에 저장하세요. 마지막 결과나 기록에서 3D 결과 카드를 공유할 수 있습니다.",
-      "다른 앱을 쓰면서도 답을 가까이 두세요. PIP 지원 기기에서는 {float} 버튼으로 질문과 답을 작은 플로팅 창에 띄우고, 전체 화면으로 돌아가지 않고 {new} 기능으로 다시 뽑을 수 있습니다.",
-      "기기 설정에 따라 라이트/다크 테마가 자동 전환되며 앱 내에서 18개 언어를 지원합니다. 화면 회전이나 언어·테마 변경 시에도 질문과 답이 유지됩니다.",
-      "핵심 결정 기능은 계정 없이, 광고 없이, 완전 오프라인으로 작동합니다. 질문을 입력한 상태에서 언어를 바꿀 때는 Google 번역(https://translate.google.com/) 기반의 선택적 온디바이스 번역을 사용할 수 있으며 Wi-Fi 언어 팩 다운로드 전 항상 동의를 구합니다.",
-      "일상의 빠른 선택, 결정 피로 해소, 친구들과의 가벼운 내기에 딱 맞습니다."
+      "오늘 저녁은 피자? 한 편 더 볼까? 산책할까? 일상의 작은 결정이 고민될 때 3D 주사위를 굴려 보세요.",
+      "질문은 입력해도 되고 비워 두어도 됩니다. ‘{decide}’를 누르면 주사위가 부드러운 3D 애니메이션으로 굴러가고, 설정한 가중치에 따라 무작위로 결과가 정해집니다. 손가락으로 주사위를 원하는 방향으로 밀고, 손을 뗄 때의 속도로 어느 면이 나올지 바꿀 수 있습니다. 회전 중인 주사위를 터치해 멈출 수도 있습니다. 굴리기 속도(빠르게·기본·즉시)와 클릭 소리는 설정에서 바꿀 수 있습니다.",
+      "‘예 / 아니요’, ‘예 / 아니요 / 아마도’, ‘1–6 주사위’ 중에서 고르세요. 텍스트나 이모지로 선택지를 2~6개 만들고 각각의 가중치를 정해 나만의 주사위를 만들 수도 있습니다. 앱, 홈 화면 위젯, 빠른 설정, 답변 팝업에서 주사위를 굴릴 수 있습니다. 가로형 1×2 위젯에서는 너비를 가득 채운 결과 카드를 누르면 됩니다. 기기를 흔들어서 굴리려면 설정에서 ‘흔들어서 굴리기’를 켜고 감도를 선택하세요.",
+      "색으로 구분된 굴림 집계를 누르면 선택지별로 몇 번 나왔는지 볼 수 있습니다. 기록과 무작위 굴림 통계를 확인하고, 결과 옆의 별을 눌러 즐겨찾기에 추가할 수 있습니다. 가장 최근 결과나 기록에서 3D 주사위가 담긴 결과 카드를 공유할 수 있습니다.",
+      "앱을 열면 바로 답변이 표시됩니다. PIP 모드를 지원하는 기기에서는 ‘{float}’를 눌러 다른 앱을 쓰면서도 작은 팝업 창에서 질문과 답변을 볼 수 있습니다. 전체 화면으로 돌아가지 않아도 팝업 창의 ‘{new}’를 눌러 다시 굴릴 수 있습니다.",
+      "기기의 라이트 또는 다크 테마를 따릅니다. 앱에서 18개 언어 중 원하는 언어를 고를 수 있으며, 화면을 돌리거나 언어 또는 테마를 바꿔도 질문과 답변이 유지됩니다.",
+      "오프라인에서도 주사위를 굴릴 수 있습니다. 계정이 필요 없고 광고도 없습니다. 질문을 입력한 뒤 언어를 바꾸면 Google 번역(https://translate.google.com/)을 통해 기기에서 질문을 번역할 수 있습니다. 새 언어 팩이 필요할 때는 Wi-Fi로 다운로드하기 전에 동의를 구합니다.",
+      "하루의 작은 선택부터 친구들과의 가벼운 게임까지, 고민될 때 주사위를 굴려 보세요."
     ],
     "ui": {
       "app_name": "예/아니오 랜덤 결정",
@@ -1825,7 +1825,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "이전 선택지"
     },
     "alt": {
-      "feature": "예 아니오: 결정 도우미. 주사위에 맡겨 보세요.",
+      "feature": "예/아니요: 결정 도우미. 주사위에 맡겨 보세요.",
       "screenshots": [
         "주사위에 맡겨 보세요. 광고 없음. 3D 주사위를 탭하거나 스와이프하세요.",
         "나만의 주사위 선택지에 가중치를 주고 기록을 확인하세요.",
@@ -1835,7 +1835,7 @@ window.storeLocales = [
         "원하는 언어로 앱에서 18개 언어를 선택하세요."
       ]
     },
-    "full": "오늘 저녁은 피자? 한 편 더 볼까? 산책할까? 깔끔한 3D 예/아니오 결정 도우미로 일상의 사소한 고민을 빠르게 해결하세요. 동전 던지기나 돌림판의 간편한 대안입니다.\n\n질문을 입력하거나 비워 둔 채 결정하다! 버튼을 누르면, 3D 주사위가 부드럽게 움직이며 설정한 가중치에 따라 무작위로 결과를 고릅니다. 주사위를 원하는 방향으로 스와이프하거나 회전 중에 잡을 수도 있으며, 설정에서 굴리기 속도(빠르게·기본·즉시)와 부드러운 클릭 효과음을 조절할 수 있습니다.\n\n예/아니오, 예/아니오/아마도, 1~6 주사위를 선택하거나 텍스트와 이모지로 2~6개의 선택지를 만들고 가중치를 조정하세요. 앱, 홈 화면 위젯, 빠른 설정, 플로팅 답변에서 굴릴 수 있습니다. 가로형 1×2 위젯에서 전체 너비를 차지하는 결과 카드를 누르면 주사위를 굴릴 수 있습니다. 설정에서 흔들어서 굴리기를 켜고 감도를 선택할 수 있습니다.\n\n색으로 구분된 집계를 누르면 각 선택지가 나온 횟수를 볼 수 있습니다. 최근 기록과 무작위 굴림 통계를 확인하고 즐겨찾기에 저장하세요. 마지막 결과나 기록에서 3D 결과 카드를 공유할 수 있습니다.\n\n다른 앱을 쓰면서도 답을 가까이 두세요. PIP 지원 기기에서는 답변을 팝업으로 표시 버튼으로 질문과 답을 작은 플로팅 창에 띄우고, 전체 화면으로 돌아가지 않고 새 답변 기능으로 다시 뽑을 수 있습니다.\n\n기기 설정에 따라 라이트/다크 테마가 자동 전환되며 앱 내에서 18개 언어를 지원합니다. 화면 회전이나 언어·테마 변경 시에도 질문과 답이 유지됩니다.\n\n핵심 결정 기능은 계정 없이, 광고 없이, 완전 오프라인으로 작동합니다. 질문을 입력한 상태에서 언어를 바꿀 때는 Google 번역(https://translate.google.com/) 기반의 선택적 온디바이스 번역을 사용할 수 있으며 Wi-Fi 언어 팩 다운로드 전 항상 동의를 구합니다.\n\n일상의 빠른 선택, 결정 피로 해소, 친구들과의 가벼운 내기에 딱 맞습니다."
+    "full": "오늘 저녁은 피자? 한 편 더 볼까? 산책할까? 일상의 작은 결정이 고민될 때 3D 주사위를 굴려 보세요.\n\n질문은 입력해도 되고 비워 두어도 됩니다. ‘결정하다!’를 누르면 주사위가 부드러운 3D 애니메이션으로 굴러가고, 설정한 가중치에 따라 무작위로 결과가 정해집니다. 손가락으로 주사위를 원하는 방향으로 밀고, 손을 뗄 때의 속도로 어느 면이 나올지 바꿀 수 있습니다. 회전 중인 주사위를 터치해 멈출 수도 있습니다. 굴리기 속도(빠르게·기본·즉시)와 클릭 소리는 설정에서 바꿀 수 있습니다.\n\n‘예 / 아니요’, ‘예 / 아니요 / 아마도’, ‘1–6 주사위’ 중에서 고르세요. 텍스트나 이모지로 선택지를 2~6개 만들고 각각의 가중치를 정해 나만의 주사위를 만들 수도 있습니다. 앱, 홈 화면 위젯, 빠른 설정, 답변 팝업에서 주사위를 굴릴 수 있습니다. 가로형 1×2 위젯에서는 너비를 가득 채운 결과 카드를 누르면 됩니다. 기기를 흔들어서 굴리려면 설정에서 ‘흔들어서 굴리기’를 켜고 감도를 선택하세요.\n\n색으로 구분된 굴림 집계를 누르면 선택지별로 몇 번 나왔는지 볼 수 있습니다. 기록과 무작위 굴림 통계를 확인하고, 결과 옆의 별을 눌러 즐겨찾기에 추가할 수 있습니다. 가장 최근 결과나 기록에서 3D 주사위가 담긴 결과 카드를 공유할 수 있습니다.\n\n앱을 열면 바로 답변이 표시됩니다. PIP 모드를 지원하는 기기에서는 ‘답변을 팝업으로 표시’를 눌러 다른 앱을 쓰면서도 작은 팝업 창에서 질문과 답변을 볼 수 있습니다. 전체 화면으로 돌아가지 않아도 팝업 창의 ‘새 답변’를 눌러 다시 굴릴 수 있습니다.\n\n기기의 라이트 또는 다크 테마를 따릅니다. 앱에서 18개 언어 중 원하는 언어를 고를 수 있으며, 화면을 돌리거나 언어 또는 테마를 바꿔도 질문과 답변이 유지됩니다.\n\n오프라인에서도 주사위를 굴릴 수 있습니다. 계정이 필요 없고 광고도 없습니다. 질문을 입력한 뒤 언어를 바꾸면 Google 번역(https://translate.google.com/)을 통해 기기에서 질문을 번역할 수 있습니다. 새 언어 팩이 필요할 때는 Wi-Fi로 다운로드하기 전에 동의를 구합니다.\n\n하루의 작은 선택부터 친구들과의 가벼운 게임까지, 고민될 때 주사위를 굴려 보세요."
   },
   {
     "locale": "pl-PL",
@@ -1843,7 +1843,7 @@ window.storeLocales = [
     "resource": "values-pl",
     "label": "🇵🇱 Polski",
     "nativeName": "Polski",
-    "title": "Tak czy Nie: Wybór i Decyzje",
+    "title": "Tak czy nie: wybór i decyzje",
     "question": "Pizza dziś wieczorem?",
     "short": "Kostka 3D, własne opcje i widżet. Działa offline, bez reklam.",
     "headlines": [
@@ -1870,14 +1870,14 @@ window.storeLocales = [
       "Obraz w obrazie na zgodnych urządzeniach"
     ],
     "paragraphs": [
-      "Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne wahania dzięki przejrzystej kostce 3D Tak lub Nie — wygodnej alternatywie dla rzutu monetą czy koła fortuny.",
-      "Wpisz opcjonalne pytanie lub zostaw pole puste i dotknij {decide}, aby wykonać losowy rzut z uwzględnieniem wag opcji i płynną animacją 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.",
-      "Wybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. W poziomym widżecie 1×2 dotknij karty wyniku, która zajmuje całą szerokość, aby rzucić kostką. W ustawieniach włącz potrząsanie i wybierz jego czułość.",
-      "Dotknij kolorowego licznika, aby zobaczyć, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty, sprawdzaj statystyki losowych rzutów i zapisuj ulubione. Udostępnij kartę wyniku 3D z ostatniego rzutu lub historii.",
-      "Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij {float}, aby przypiąć pytanie i wynik w pływającym oknie, i użyj {new} bez powrotu do pełnego ekranu.",
-      "Aplikacja dopasowuje się do jasnego i ciemnego motywu systemu i obsługuje 18 języków. Pytanie i odpowiedź pozostają zachowane po obróceniu ekranu oraz zmianie języka lub motywu.",
-      "Podstawowe losowania działają całkowicie offline, bez konta i bez reklam. Jeśli zmienisz język przy wpisanym pytaniu, opcjonalne tłumaczenie na urządzeniu obsługiwane przez Tłumacza Google (https://translate.google.com/) zapyta o zgodę przed pobraniem pakietów językowych przez Wi-Fi.",
-      "Świetne do szybkich codziennych wyborów, wyzwań ze znajomymi i drobnych dylematów."
+      "Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Zostaw wybór kostce 3D. Sprawdzi się przy codziennych dylematach i zabawie ze znajomymi.",
+      "Możesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „{decide}”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.",
+      "Wybierz kostkę „Tak / Nie”, „Tak / Nie / Może” albo kostkę z liczbami od 1 do 6. Możesz też utworzyć własną kostkę i dodać do niej od dwóch do sześciu opcji. Każdą oznacz tekstem lub emoji i nadaj jej wagę, by ustawić szansę na jej wylosowanie. Rzucaj w aplikacji, z widżetu ekranu głównego, z szybkich ustawień lub z pływającego okna. W poziomym widżecie 1×2 wystarczy dotknąć karty z wynikiem, która zajmuje całą jego szerokość. W ustawieniach możesz włączyć rzucanie przez potrząśnięcie urządzeniem i dobrać czułość.",
+      "Dotknij kolorowego licznika, aby sprawdzić, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty i statystyki losowań. Rzuty, do których chcesz wrócić, dodaj do ulubionych. Kartę z wynikiem i kostką 3D możesz udostępnić po rzucie lub wybrać ją z historii.",
+      "Miej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach obsługujących tryb „obraz w obrazie” dotknij „{float}”, aby wyświetlić pytanie i odpowiedź w pływającym oknie. Dotknij „{new}”, aby wylosować kolejny wynik bez powrotu do pełnego ekranu.",
+      "Aplikacja automatycznie dopasowuje swój motyw do systemu i obsługuje 18 języków. Zachowuje pytanie i odpowiedź po obróceniu ekranu, zmianie języka lub zmianie motywu.",
+      "Kostką możesz rzucać offline. Aplikacja nie wymaga konta i nie wyświetla reklam. Gdy zmienisz język aplikacji po wpisaniu pytania, możesz je przetłumaczyć na swoim urządzeniu za pomocą Tłumacza Google (https://translate.google.com/). Jeśli potrzebne są pakiety językowe, aplikacja poprosi o zgodę na ich pobranie przez Wi-Fi.",
+      "Rzuć kostką, zanim odpowiesz „tak”, „nie” albo „może”."
     ],
     "ui": {
       "app_name": "Losowanie Tak/Nie",
@@ -1992,7 +1992,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Wcześniejsze opcje"
     },
     "alt": {
-      "feature": "Tak czy Nie: Wybór i Decyzje. Niech zdecyduje kostka.",
+      "feature": "Tak czy nie: wybór i decyzje. Niech zdecyduje kostka.",
       "screenshots": [
         "Niech zdecyduje kostka. Bez reklam. Dotknij lub obróć kostkę 3D.",
         "Stwórz własną kostkę Ustaw wagi i wróć do wcześniejszych rzutów.",
@@ -2002,7 +2002,7 @@ window.storeLocales = [
         "W Twoim języku Do wyboru jest 18 języków aplikacji."
       ]
     },
-    "full": "Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Przełam codzienne wahania dzięki przejrzystej kostce 3D Tak lub Nie — wygodnej alternatywie dla rzutu monetą czy koła fortuny.\n\nWpisz opcjonalne pytanie lub zostaw pole puste i dotknij Decydować!, aby wykonać losowy rzut z uwzględnieniem wag opcji i płynną animacją 3D. Możesz też obracać kostkę palcem w dowolnym kierunku lub złapać ją w locie. W Ustawieniach wybierzesz szybkość rzutu (szybka, klasyczna, natychmiastowa) oraz subtelne efekty dźwiękowe.\n\nWybierz Tak/Nie, Tak/Nie/Może, kostkę od 1 do 6 lub stwórz własną z od dwóch do sześciu opcji tekstowych lub emoji o regulowanych wagach. Rzucaj w aplikacji, z widżetu, szybkich ustawień lub pływającego wyniku. W poziomym widżecie 1×2 dotknij karty wyniku, która zajmuje całą szerokość, aby rzucić kostką. W ustawieniach włącz potrząsanie i wybierz jego czułość.\n\nDotknij kolorowego licznika, aby zobaczyć, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty, sprawdzaj statystyki losowych rzutów i zapisuj ulubione. Udostępnij kartę wyniku 3D z ostatniego rzutu lub historii.\n\nMiej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach z trybem obraz w obrazie dotknij Pływająca odpowiedź, aby przypiąć pytanie i wynik w pływającym oknie, i użyj Nowa odpowiedź bez powrotu do pełnego ekranu.\n\nAplikacja dopasowuje się do jasnego i ciemnego motywu systemu i obsługuje 18 języków. Pytanie i odpowiedź pozostają zachowane po obróceniu ekranu oraz zmianie języka lub motywu.\n\nPodstawowe losowania działają całkowicie offline, bez konta i bez reklam. Jeśli zmienisz język przy wpisanym pytaniu, opcjonalne tłumaczenie na urządzeniu obsługiwane przez Tłumacza Google (https://translate.google.com/) zapyta o zgodę przed pobraniem pakietów językowych przez Wi-Fi.\n\nŚwietne do szybkich codziennych wyborów, wyzwań ze znajomymi i drobnych dylematów."
+    "full": "Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Zostaw wybór kostce 3D. Sprawdzi się przy codziennych dylematach i zabawie ze znajomymi.\n\nMożesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „Decydować!”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.\n\nWybierz kostkę „Tak / Nie”, „Tak / Nie / Może” albo kostkę z liczbami od 1 do 6. Możesz też utworzyć własną kostkę i dodać do niej od dwóch do sześciu opcji. Każdą oznacz tekstem lub emoji i nadaj jej wagę, by ustawić szansę na jej wylosowanie. Rzucaj w aplikacji, z widżetu ekranu głównego, z szybkich ustawień lub z pływającego okna. W poziomym widżecie 1×2 wystarczy dotknąć karty z wynikiem, która zajmuje całą jego szerokość. W ustawieniach możesz włączyć rzucanie przez potrząśnięcie urządzeniem i dobrać czułość.\n\nDotknij kolorowego licznika, aby sprawdzić, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty i statystyki losowań. Rzuty, do których chcesz wrócić, dodaj do ulubionych. Kartę z wynikiem i kostką 3D możesz udostępnić po rzucie lub wybrać ją z historii.\n\nMiej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach obsługujących tryb „obraz w obrazie” dotknij „Pływająca odpowiedź”, aby wyświetlić pytanie i odpowiedź w pływającym oknie. Dotknij „Nowa odpowiedź”, aby wylosować kolejny wynik bez powrotu do pełnego ekranu.\n\nAplikacja automatycznie dopasowuje swój motyw do systemu i obsługuje 18 języków. Zachowuje pytanie i odpowiedź po obróceniu ekranu, zmianie języka lub zmianie motywu.\n\nKostką możesz rzucać offline. Aplikacja nie wymaga konta i nie wyświetla reklam. Gdy zmienisz język aplikacji po wpisaniu pytania, możesz je przetłumaczyć na swoim urządzeniu za pomocą Tłumacza Google (https://translate.google.com/). Jeśli potrzebne są pakiety językowe, aplikacja poprosi o zgodę na ich pobranie przez Wi-Fi.\n\nRzuć kostką, zanim odpowiesz „tak”, „nie” albo „może”."
   },
   {
     "locale": "pt-BR",
@@ -2010,9 +2010,9 @@ window.storeLocales = [
     "resource": "values-pt",
     "label": "🇵🇹 Português",
     "nativeName": "Português (Brasil)",
-    "title": "Sim ou Não: Tome Decisões",
+    "title": "Sim ou não: tome decisões",
     "question": "Pizza hoje à noite?",
-    "short": "Dado 3D de sim ou não, dados personalizados e widget. Offline e sem anúncios.",
+    "short": "Dado 3D de sim ou não, opções personalizadas e widget. Offline e sem anúncios.",
     "headlines": [
       "Deixe o dado decidir.",
       "Crie seu próprio dado",
@@ -2037,14 +2037,14 @@ window.storeLocales = [
       "Picture-in-picture em dispositivos compatíveis"
     ],
     "paragraphs": [
-      "Pizza hoje à noite? Mais um episódio? Sair para caminhar? Resolva a indecisão do dia a dia com um dado 3D de sim ou não, uma alternativa a jogar uma moeda ou girar uma roleta.",
-      "Escreva uma pergunta ou deixe o campo em branco e toque em {decide} para lançar o dado com uma animação 3D fluida. Os pesos do dado definem a chance de cada resultado. Você também pode deslizar o dado em qualquer direção e segurá-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.",
-      "Escolha Sim/Não, Sim/Não/Talvez, um dado clássico de 1 a 6 ou crie um dado com duas a seis opções de texto ou emoji e pesos ajustáveis. Jogue pelo app, widget, configurações rápidas ou resposta flutuante. No widget horizontal de 1×2, toque no cartão de resposta, que ocupa toda a largura, para jogar. Ative a opção de agitar nas configurações e escolha a sensibilidade.",
-      "Toque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas de lançamentos aleatórios, salve favoritos e compartilhe um cartão 3D do último resultado ou do histórico.",
-      "Mantenha a resposta por perto enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em {float} para fixar a pergunta e a resposta. Use {new} para jogar outra vez sem voltar à tela inteira.",
-      "O app acompanha o tema claro ou escuro do dispositivo e oferece 18 idiomas. A pergunta e a resposta são preservadas ao girar a tela ou trocar de idioma ou tema.",
-      "Jogue offline, sem conta e sem anúncios. Ao mudar de idioma com uma pergunta escrita, o Google Tradutor (https://translate.google.com/) pode traduzi-la no dispositivo. O app pede autorização antes de baixar pacotes de idioma por Wi-Fi.",
-      "Ideal para escolhas rápidas, desafios entre amigos e dúvidas do dia a dia."
+      "Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de sim ou não ajudar você a resolver as dúvidas do dia a dia. É como tirar cara ou coroa ou girar uma roleta para decidir.",
+      "Escreva uma pergunta ou deixe o campo em branco e toque em {decide} para lançar o dado com uma animação 3D fluida. O resultado é aleatório e o peso de cada opção define a chance de ela sair. Você também pode girar o dado com o dedo em qualquer direção ou pará-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.",
+      "Escolha Sim/Não, Sim/Não/Talvez ou o dado clássico de 1 a 6. Crie também um dado com duas a seis opções de texto ou emojis e ajuste a chance de cada uma sair. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.",
+      "Toque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas dos lançamentos aleatórios, marque resultados como favoritos e compartilhe um cartão 3D na tela do último resultado ou no histórico.",
+      "Mantenha a resposta à mão enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em {float} para exibir a pergunta e a resposta em uma janela flutuante. Use {new} para lançar o dado de novo sem voltar à tela cheia.",
+      "O app acompanha o tema claro ou escuro do dispositivo e está disponível em 18 idiomas. A pergunta e a resposta são mantidas ao girar a tela ou trocar de idioma ou de tema.",
+      "Lance o dado offline, sem conta e sem anúncios. Se você trocar de idioma depois de escrever uma pergunta, pode traduzi-la no dispositivo com o Google Tradutor (https://translate.google.com/). O app pede sua autorização antes de baixar os pacotes de idioma por Wi-Fi.",
+      "Use o dado para tomar pequenas decisões ou improvisar um desafio com amigos."
     ],
     "ui": {
       "app_name": "Sim ou Não Aleatório",
@@ -2159,7 +2159,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opções anteriores"
     },
     "alt": {
-      "feature": "Sim ou Não: Tome Decisões. Deixe o dado decidir.",
+      "feature": "Sim ou não: tome decisões. Deixe o dado decidir.",
       "screenshots": [
         "Deixe o dado decidir. Sem anúncios. Toque ou deslize o dado 3D.",
         "Crie seu próprio dado Ajuste os pesos e reveja seus lançamentos.",
@@ -2169,7 +2169,7 @@ window.storeLocales = [
         "No seu idioma Escolha um dos 18 idiomas do app."
       ]
     },
-    "full": "Pizza hoje à noite? Mais um episódio? Sair para caminhar? Resolva a indecisão do dia a dia com um dado 3D de sim ou não, uma alternativa a jogar uma moeda ou girar uma roleta.\n\nEscreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. Os pesos do dado definem a chance de cada resultado. Você também pode deslizar o dado em qualquer direção e segurá-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.\n\nEscolha Sim/Não, Sim/Não/Talvez, um dado clássico de 1 a 6 ou crie um dado com duas a seis opções de texto ou emoji e pesos ajustáveis. Jogue pelo app, widget, configurações rápidas ou resposta flutuante. No widget horizontal de 1×2, toque no cartão de resposta, que ocupa toda a largura, para jogar. Ative a opção de agitar nas configurações e escolha a sensibilidade.\n\nToque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas de lançamentos aleatórios, salve favoritos e compartilhe um cartão 3D do último resultado ou do histórico.\n\nMantenha a resposta por perto enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em Resposta flutuante para fixar a pergunta e a resposta. Use Nova resposta para jogar outra vez sem voltar à tela inteira.\n\nO app acompanha o tema claro ou escuro do dispositivo e oferece 18 idiomas. A pergunta e a resposta são preservadas ao girar a tela ou trocar de idioma ou tema.\n\nJogue offline, sem conta e sem anúncios. Ao mudar de idioma com uma pergunta escrita, o Google Tradutor (https://translate.google.com/) pode traduzi-la no dispositivo. O app pede autorização antes de baixar pacotes de idioma por Wi-Fi.\n\nIdeal para escolhas rápidas, desafios entre amigos e dúvidas do dia a dia."
+    "full": "Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de sim ou não ajudar você a resolver as dúvidas do dia a dia. É como tirar cara ou coroa ou girar uma roleta para decidir.\n\nEscreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. O resultado é aleatório e o peso de cada opção define a chance de ela sair. Você também pode girar o dado com o dedo em qualquer direção ou pará-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.\n\nEscolha Sim/Não, Sim/Não/Talvez ou o dado clássico de 1 a 6. Crie também um dado com duas a seis opções de texto ou emojis e ajuste a chance de cada uma sair. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.\n\nToque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas dos lançamentos aleatórios, marque resultados como favoritos e compartilhe um cartão 3D na tela do último resultado ou no histórico.\n\nMantenha a resposta à mão enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em Resposta flutuante para exibir a pergunta e a resposta em uma janela flutuante. Use Nova resposta para lançar o dado de novo sem voltar à tela cheia.\n\nO app acompanha o tema claro ou escuro do dispositivo e está disponível em 18 idiomas. A pergunta e a resposta são mantidas ao girar a tela ou trocar de idioma ou de tema.\n\nLance o dado offline, sem conta e sem anúncios. Se você trocar de idioma depois de escrever uma pergunta, pode traduzi-la no dispositivo com o Google Tradutor (https://translate.google.com/). O app pede sua autorização antes de baixar os pacotes de idioma por Wi-Fi.\n\nUse o dado para tomar pequenas decisões ou improvisar um desafio com amigos."
   },
   {
     "locale": "ru-RU",
@@ -2179,7 +2179,7 @@ window.storeLocales = [
     "nativeName": "Русский",
     "title": "Да или Нет: Выбор решения",
     "question": "Пицца сегодня вечером?",
-    "short": "Кубик решений 3D, свои варианты и виджет. Офлайн и без рекламы.",
+    "short": "3D-кубик для решений, свои варианты и виджеты. Офлайн и без рекламы.",
     "headlines": [
       "Пусть решит кубик.",
       "Создайте свой кубик",
@@ -2204,14 +2204,14 @@ window.storeLocales = [
       "Картинка в картинке на совместимых устройствах"
     ],
     "paragraphs": [
-      "Пицца сегодня вечером? Ещё одна серия? Пойти погулять? Справиться с повседневными сомнениями поможет аккуратный 3D-кубик «Да или Нет» — удобная альтернатива монетке или колесу выбора.",
-      "Введите вопрос или оставьте поле пустым, затем нажмите «{decide}». Кубик плавно вращается в 3D и случайно выбирает ответ с учётом заданных весов. Кубик можно свободно крутить пальцем, ловить в движении или аккуратно повернуть нужной стороной. В Настройках доступны скорость броска (быстро, классика, мгновенно) и тихий щелчок при остановке.",
-      "Выберите «Да/Нет», «Да/Нет/Может быть», кубик от 1 до 6 или создайте свой с двумя–шестью вариантами из текста или эмодзи и настраиваемыми весами. Бросайте в приложении, через виджет, быстрые настройки или плавающий ответ. В горизонтальном виджете 1×2 нажмите на карточку ответа во всю ширину, чтобы бросить кубик. В настройках включите бросок встряхиванием и выберите чувствительность.",
-      "Нажмите на цветной счётчик, чтобы узнать, сколько раз выпал каждый вариант. Просматривайте последние броски и статистику случайных бросков, сохраняйте избранное и делитесь 3D-карточкой последнего результата или результата из истории.",
-      "Держите ответ на виду, пока пользуетесь другими приложениями. На устройствах с поддержкой «Картинка в картинке» нажмите «{float}», чтобы закрепить вопрос и ответ в плавающем окне, и выбирайте «{new}» без возврата в полноэкранный режим.",
-      "Приложение автоматически следует светлой и тёмной теме устройства и поддерживает 18 языков. Вопрос и результат сохраняются при повороте экрана, смене темы и переключении языка.",
-      "Основные броски работают полностью офлайн — без аккаунта и без рекламы. Если переключить язык при введённом вопросе, встроенный перевод на устройстве на базе Google Переводчика (https://translate.google.com/) переведёт вопрос после вашего согласия на загрузку языковых пакетов по Wi-Fi.",
-      "Отлично подходит для быстрых бытовых решений, дружеских споров и борьбы с нерешительностью."
+      "Заказать пиццу? Посмотреть ещё одну серию? Пойти погулять? Доверьте мелкие повседневные решения 3D-кубику. Он ответит «да» или «нет» или выберет один из ваших вариантов.",
+      "Введите вопрос или оставьте поле пустым, затем нажмите «{decide}». Кубик плавно вращается и случайно выбирает ответ с учётом заданных весов. Крутите кубик пальцем в любую сторону, останавливайте его на ходу или плавно поворачивайте к нужной грани. В настройках можно выбрать скорость броска («Быстро», «Классика» или «Мгновенно») и включить или выключить звук при остановке.",
+      "Выберите «Да/Нет», «Да/Нет/Может быть» или обычный кубик с числами от 1 до 6. Можно создать свой кубик с двумя–шестью вариантами из текста или эмодзи и настроить вероятность каждого. Бросайте кубик из приложения, виджета на главном экране, быстрых настроек или плавающего окна с ответом. В горизонтальном виджете 1×2 нажмите на ответ, который занимает всю ширину. В настройках можно включить «Встряхнуть для броска» и выбрать чувствительность.",
+      "Нажмите на цветной счётчик, чтобы узнать, сколько раз выпал каждый вариант. В истории можно посмотреть недавние броски и статистику случайных бросков, а также сохранить бросок в избранное. Поделитесь карточкой с изображением 3D-кубика сразу после броска или из истории.",
+      "На устройствах с режимом «Картинка в картинке» нажмите «{float}», чтобы вопрос и ответ оставались видны поверх других приложений. Нажмите на плавающее окно и выберите «{new}», чтобы бросить кубик снова без возврата в полноэкранный режим.",
+      "Приложение подстраивается под светлую или тёмную тему устройства и поддерживает 18 языков. Вопрос и ответ сохраняются при повороте экрана, смене темы и переключении языка.",
+      "Бросать кубик можно офлайн, без рекламы и без аккаунта. При смене языка приложения вопрос можно перевести прямо на устройстве с помощью Google Переводчика (https://translate.google.com/). Если нужны языковые пакеты, приложение спросит разрешение перед их загрузкой по Wi-Fi.",
+      "Кубик поможет разрешить дружеский спор, выбрать занятие или принять небольшое решение, если вы сомневаетесь."
     ],
     "ui": {
       "app_name": "Случайный ответ Да/Нет",
@@ -2336,7 +2336,7 @@ window.storeLocales = [
         "На вашем языке Выберите один из 18 языков приложения."
       ]
     },
-    "full": "Пицца сегодня вечером? Ещё одна серия? Пойти погулять? Справиться с повседневными сомнениями поможет аккуратный 3D-кубик «Да или Нет» — удобная альтернатива монетке или колесу выбора.\n\nВведите вопрос или оставьте поле пустым, затем нажмите «Решить!». Кубик плавно вращается в 3D и случайно выбирает ответ с учётом заданных весов. Кубик можно свободно крутить пальцем, ловить в движении или аккуратно повернуть нужной стороной. В Настройках доступны скорость броска (быстро, классика, мгновенно) и тихий щелчок при остановке.\n\nВыберите «Да/Нет», «Да/Нет/Может быть», кубик от 1 до 6 или создайте свой с двумя–шестью вариантами из текста или эмодзи и настраиваемыми весами. Бросайте в приложении, через виджет, быстрые настройки или плавающий ответ. В горизонтальном виджете 1×2 нажмите на карточку ответа во всю ширину, чтобы бросить кубик. В настройках включите бросок встряхиванием и выберите чувствительность.\n\nНажмите на цветной счётчик, чтобы узнать, сколько раз выпал каждый вариант. Просматривайте последние броски и статистику случайных бросков, сохраняйте избранное и делитесь 3D-карточкой последнего результата или результата из истории.\n\nДержите ответ на виду, пока пользуетесь другими приложениями. На устройствах с поддержкой «Картинка в картинке» нажмите «Плавающий ответ», чтобы закрепить вопрос и ответ в плавающем окне, и выбирайте «Новый ответ» без возврата в полноэкранный режим.\n\nПриложение автоматически следует светлой и тёмной теме устройства и поддерживает 18 языков. Вопрос и результат сохраняются при повороте экрана, смене темы и переключении языка.\n\nОсновные броски работают полностью офлайн — без аккаунта и без рекламы. Если переключить язык при введённом вопросе, встроенный перевод на устройстве на базе Google Переводчика (https://translate.google.com/) переведёт вопрос после вашего согласия на загрузку языковых пакетов по Wi-Fi.\n\nОтлично подходит для быстрых бытовых решений, дружеских споров и борьбы с нерешительностью."
+    "full": "Заказать пиццу? Посмотреть ещё одну серию? Пойти погулять? Доверьте мелкие повседневные решения 3D-кубику. Он ответит «да» или «нет» или выберет один из ваших вариантов.\n\nВведите вопрос или оставьте поле пустым, затем нажмите «Решить!». Кубик плавно вращается и случайно выбирает ответ с учётом заданных весов. Крутите кубик пальцем в любую сторону, останавливайте его на ходу или плавно поворачивайте к нужной грани. В настройках можно выбрать скорость броска («Быстро», «Классика» или «Мгновенно») и включить или выключить звук при остановке.\n\nВыберите «Да/Нет», «Да/Нет/Может быть» или обычный кубик с числами от 1 до 6. Можно создать свой кубик с двумя–шестью вариантами из текста или эмодзи и настроить вероятность каждого. Бросайте кубик из приложения, виджета на главном экране, быстрых настроек или плавающего окна с ответом. В горизонтальном виджете 1×2 нажмите на ответ, который занимает всю ширину. В настройках можно включить «Встряхнуть для броска» и выбрать чувствительность.\n\nНажмите на цветной счётчик, чтобы узнать, сколько раз выпал каждый вариант. В истории можно посмотреть недавние броски и статистику случайных бросков, а также сохранить бросок в избранное. Поделитесь карточкой с изображением 3D-кубика сразу после броска или из истории.\n\nНа устройствах с режимом «Картинка в картинке» нажмите «Плавающий ответ», чтобы вопрос и ответ оставались видны поверх других приложений. Нажмите на плавающее окно и выберите «Новый ответ», чтобы бросить кубик снова без возврата в полноэкранный режим.\n\nПриложение подстраивается под светлую или тёмную тему устройства и поддерживает 18 языков. Вопрос и ответ сохраняются при повороте экрана, смене темы и переключении языка.\n\nБросать кубик можно офлайн, без рекламы и без аккаунта. При смене языка приложения вопрос можно перевести прямо на устройстве с помощью Google Переводчика (https://translate.google.com/). Если нужны языковые пакеты, приложение спросит разрешение перед их загрузкой по Wi-Fi.\n\nКубик поможет разрешить дружеский спор, выбрать занятие или принять небольшое решение, если вы сомневаетесь."
   },
   {
     "locale": "th",
@@ -2371,14 +2371,14 @@ window.storeLocales = [
       "ภาพซ้อนภาพบนอุปกรณ์ที่รองรับ"
     ],
     "paragraphs": [
-      "คืนนี้กินพิซซ่าไหม? ดูอีกตอนดีไหม? ออกไปเดินเล่นดีไหม? หมดปัญหาลังเลในชีวิตประจำวันด้วยลูกเต๋า 3 มิติ ใช่หรือไม่ ตัวเลือกที่สะอาดตาแทนการโยนเหรียญหรือวงล้อสุ่ม",
-      "จะพิมพ์คำถามหรือเว้นว่างไว้ก็ได้ แตะ {decide} เพื่อทอยลูกเต๋าแบบสุ่มตามน้ำหนักของตัวเลือก พร้อมภาพเคลื่อนไหว 3 มิติที่ลื่นไหล คุณยังปัดหมุนลูกเต๋าได้ทุกทิศทาง จับหยุดกลางอากาศ และปรับความเร็วในการทอย (เร็ว ปกติ ทันที) กับเสียงคลิกเบา ๆ ได้ในการตั้งค่า",
-      "เลือกใช่/ไม่ใช่ ใช่/ไม่ใช่/อาจจะ หรือลูกเต๋า 1–6 หรือสร้างเองด้วยข้อความหรืออีโมจิ 2–6 ตัวเลือกที่ปรับน้ำหนักได้ ทอยจากแอป วิดเจ็ตหน้าจอหลัก การตั้งค่าด่วน หรือคำตอบแบบลอย แตะการ์ดผลลัพธ์ที่แสดงเต็มความกว้างของวิดเจ็ตแนวนอน 1×2 เพื่อทอย เปิดเขย่าเพื่อทอยในการตั้งค่าแล้วเลือกความไว",
-      "แตะตัวนับสีเพื่อดูว่าแต่ละตัวเลือกออกกี่ครั้ง ดูประวัติการทอยล่าสุดและสถิติการทอยแบบสุ่ม บันทึกรายการโปรด และแชร์การ์ดผลลัพธ์ 3 มิติจากการทอยครั้งล่าสุดหรือจากประวัติ",
-      "ดูคำตอบไว้ใกล้ตัวขณะใช้แอปอื่น บนอุปกรณ์ที่รองรับภาพซ้อนภาพ ให้แตะ {float} เพื่อปักหมุดคำถามและคำตอบในหน้าต่างลอย แล้วแตะ {new} เพื่อสุ่มใหม่ได้ทันทีโดยไม่ต้องกลับเต็มจอ",
-      "ปรับตามธีมสว่างและมืดของอุปกรณ์โดยอัตโนมัติ รองรับ 18 ภาษาในแอป พร้อมคงคำถามและคำตอบไว้เมื่อหมุนจอ เปลี่ยนภาษา หรือเปลี่ยนธีม",
-      "การทอยหลักทำงานแบบออฟไลน์ทั้งหมด ไม่มีโฆษณา และไม่ต้องมีบัญชี หากเปลี่ยนภาษาขณะมีคำถามที่พิมพ์ไว้ การแปลบนอุปกรณ์แบบเลือกได้ด้วย Google แปลภาษา (https://translate.google.com/) จะขออนุญาตก่อนดาวน์โหลดชุดภาษาผ่าน Wi-Fi",
-      "เหมาะสำหรับการตัดสินใจเล็ก ๆ ประจำวัน เกมท้าทายกับเพื่อน และช่วยให้ตัดสินใจได้ไวขึ้น"
+      "คืนนี้กินพิซซ่าดีไหม? ดูอีกตอนดีไหม? ออกไปเดินเล่นดีไหม? ถ้ายังเลือกไม่ถูก ลองทอยลูกเต๋า 3 มิติให้ช่วยตัดสินใจ",
+      "พิมพ์คำถามหรือเว้นว่างไว้ก็ได้ แตะ “{decide}” เพื่อทอยลูกเต๋า ลูกเต๋าจะหมุนด้วยภาพเคลื่อนไหว 3 มิติแล้วสุ่มคำตอบตามน้ำหนักของแต่ละตัวเลือก ปัดลูกเต๋าไปทางไหนก็ได้เพื่อหมุน แรงส่งตอนปล่อยนิ้วมีผลต่อลูกเต๋าว่าจะหยุดที่หน้าไหน ถ้ากำลังหมุนอยู่ แตะลูกเต๋าให้หยุดได้ ตั้งความเร็วในการทอย (เร็ว ปกติ ทันที) และเปิดหรือปิดเสียงคลิกได้ในการตั้งค่า",
+      "เลือก “ใช่ / ไม่” “ใช่ / ไม่ / อาจจะ” หรือ “ลูกเต๋า 1–6” หรือสร้างลูกเต๋าของคุณเองด้วยข้อความหรืออีโมจิ 2–6 ตัวเลือก แล้วกำหนดน้ำหนักเพื่อปรับโอกาสออกของแต่ละตัวเลือก ทอยได้จากแอป วิดเจ็ตหน้าจอหลัก การตั้งค่าด่วน หรือหน้าต่างคำตอบแบบลอย สำหรับวิดเจ็ตแนวนอน 1×2 ให้แตะการ์ดคำตอบที่แสดงเต็มความกว้างเพื่อทอย เปิด “เขย่าเพื่อทอย” ในการตั้งค่า แล้วปรับความไวต่อการเขย่าได้ตามต้องการ",
+      "แตะสรุปการทอยที่แยกตามสีเพื่อดูว่าแต่ละตัวเลือกออกกี่ครั้ง ดูประวัติและสถิติการทอยแบบสุ่ม แล้วแตะดาวเพื่อบันทึกผลที่ต้องการเก็บไว้ในรายการโปรด แชร์การ์ดผลการทอยพร้อมภาพลูกเต๋า 3 มิติได้ทั้งจากผลล่าสุดและจากประวัติ",
+      "เปิดแอปแล้วเห็นคำตอบได้ทันที บนอุปกรณ์ที่รองรับการแสดงภาพซ้อนภาพ ให้แตะ “{float}” เพื่อดูคำถามและคำตอบในหน้าต่างลอยระหว่างใช้แอปอื่น แตะ “{new}” ในหน้าต่างนั้นเพื่อทอยอีกครั้งได้เลย",
+      "แอปปรับตามธีมสว่างหรือมืดของอุปกรณ์โดยอัตโนมัติ เลือกภาษาในแอปได้ 18 ภาษา และยังมีคำถามกับคำตอบเดิมเมื่อหมุนหน้าจอ เปลี่ยนภาษา หรือเปลี่ยนธีม",
+      "ทอยลูกเต๋าได้แบบออฟไลน์โดยไม่ต้องมีบัญชีและไม่มีโฆษณา หากเปลี่ยนภาษาหลังจากพิมพ์คำถามไว้ คุณเลือกใช้ Google แปลภาษา (https://translate.google.com/) เพื่อแปลคำถามบนอุปกรณ์ได้ หากต้องใช้ชุดภาษาเพิ่ม แอปจะขออนุญาตก่อนดาวน์โหลดผ่าน Wi-Fi",
+      "ใช้ช่วยเลือกเรื่องเล็ก ๆ ในแต่ละวัน หรือทอยเล่นกับเพื่อน ๆ ก็ได้"
     ],
     "ui": {
       "app_name": "สุ่มใช่หรือไม่",
@@ -2503,7 +2503,7 @@ window.storeLocales = [
         "ในภาษาของคุณ เลือกได้จาก 18 ภาษาของแอป"
       ]
     },
-    "full": "คืนนี้กินพิซซ่าไหม? ดูอีกตอนดีไหม? ออกไปเดินเล่นดีไหม? หมดปัญหาลังเลในชีวิตประจำวันด้วยลูกเต๋า 3 มิติ ใช่หรือไม่ ตัวเลือกที่สะอาดตาแทนการโยนเหรียญหรือวงล้อสุ่ม\n\nจะพิมพ์คำถามหรือเว้นว่างไว้ก็ได้ แตะ ตัดสินใจ! เพื่อทอยลูกเต๋าแบบสุ่มตามน้ำหนักของตัวเลือก พร้อมภาพเคลื่อนไหว 3 มิติที่ลื่นไหล คุณยังปัดหมุนลูกเต๋าได้ทุกทิศทาง จับหยุดกลางอากาศ และปรับความเร็วในการทอย (เร็ว ปกติ ทันที) กับเสียงคลิกเบา ๆ ได้ในการตั้งค่า\n\nเลือกใช่/ไม่ใช่ ใช่/ไม่ใช่/อาจจะ หรือลูกเต๋า 1–6 หรือสร้างเองด้วยข้อความหรืออีโมจิ 2–6 ตัวเลือกที่ปรับน้ำหนักได้ ทอยจากแอป วิดเจ็ตหน้าจอหลัก การตั้งค่าด่วน หรือคำตอบแบบลอย แตะการ์ดผลลัพธ์ที่แสดงเต็มความกว้างของวิดเจ็ตแนวนอน 1×2 เพื่อทอย เปิดเขย่าเพื่อทอยในการตั้งค่าแล้วเลือกความไว\n\nแตะตัวนับสีเพื่อดูว่าแต่ละตัวเลือกออกกี่ครั้ง ดูประวัติการทอยล่าสุดและสถิติการทอยแบบสุ่ม บันทึกรายการโปรด และแชร์การ์ดผลลัพธ์ 3 มิติจากการทอยครั้งล่าสุดหรือจากประวัติ\n\nดูคำตอบไว้ใกล้ตัวขณะใช้แอปอื่น บนอุปกรณ์ที่รองรับภาพซ้อนภาพ ให้แตะ แสดงคำตอบแบบลอย เพื่อปักหมุดคำถามและคำตอบในหน้าต่างลอย แล้วแตะ คำตอบใหม่ เพื่อสุ่มใหม่ได้ทันทีโดยไม่ต้องกลับเต็มจอ\n\nปรับตามธีมสว่างและมืดของอุปกรณ์โดยอัตโนมัติ รองรับ 18 ภาษาในแอป พร้อมคงคำถามและคำตอบไว้เมื่อหมุนจอ เปลี่ยนภาษา หรือเปลี่ยนธีม\n\nการทอยหลักทำงานแบบออฟไลน์ทั้งหมด ไม่มีโฆษณา และไม่ต้องมีบัญชี หากเปลี่ยนภาษาขณะมีคำถามที่พิมพ์ไว้ การแปลบนอุปกรณ์แบบเลือกได้ด้วย Google แปลภาษา (https://translate.google.com/) จะขออนุญาตก่อนดาวน์โหลดชุดภาษาผ่าน Wi-Fi\n\nเหมาะสำหรับการตัดสินใจเล็ก ๆ ประจำวัน เกมท้าทายกับเพื่อน และช่วยให้ตัดสินใจได้ไวขึ้น"
+    "full": "คืนนี้กินพิซซ่าดีไหม? ดูอีกตอนดีไหม? ออกไปเดินเล่นดีไหม? ถ้ายังเลือกไม่ถูก ลองทอยลูกเต๋า 3 มิติให้ช่วยตัดสินใจ\n\nพิมพ์คำถามหรือเว้นว่างไว้ก็ได้ แตะ “ตัดสินใจ!” เพื่อทอยลูกเต๋า ลูกเต๋าจะหมุนด้วยภาพเคลื่อนไหว 3 มิติแล้วสุ่มคำตอบตามน้ำหนักของแต่ละตัวเลือก ปัดลูกเต๋าไปทางไหนก็ได้เพื่อหมุน แรงส่งตอนปล่อยนิ้วมีผลต่อลูกเต๋าว่าจะหยุดที่หน้าไหน ถ้ากำลังหมุนอยู่ แตะลูกเต๋าให้หยุดได้ ตั้งความเร็วในการทอย (เร็ว ปกติ ทันที) และเปิดหรือปิดเสียงคลิกได้ในการตั้งค่า\n\nเลือก “ใช่ / ไม่” “ใช่ / ไม่ / อาจจะ” หรือ “ลูกเต๋า 1–6” หรือสร้างลูกเต๋าของคุณเองด้วยข้อความหรืออีโมจิ 2–6 ตัวเลือก แล้วกำหนดน้ำหนักเพื่อปรับโอกาสออกของแต่ละตัวเลือก ทอยได้จากแอป วิดเจ็ตหน้าจอหลัก การตั้งค่าด่วน หรือหน้าต่างคำตอบแบบลอย สำหรับวิดเจ็ตแนวนอน 1×2 ให้แตะการ์ดคำตอบที่แสดงเต็มความกว้างเพื่อทอย เปิด “เขย่าเพื่อทอย” ในการตั้งค่า แล้วปรับความไวต่อการเขย่าได้ตามต้องการ\n\nแตะสรุปการทอยที่แยกตามสีเพื่อดูว่าแต่ละตัวเลือกออกกี่ครั้ง ดูประวัติและสถิติการทอยแบบสุ่ม แล้วแตะดาวเพื่อบันทึกผลที่ต้องการเก็บไว้ในรายการโปรด แชร์การ์ดผลการทอยพร้อมภาพลูกเต๋า 3 มิติได้ทั้งจากผลล่าสุดและจากประวัติ\n\nเปิดแอปแล้วเห็นคำตอบได้ทันที บนอุปกรณ์ที่รองรับการแสดงภาพซ้อนภาพ ให้แตะ “แสดงคำตอบแบบลอย” เพื่อดูคำถามและคำตอบในหน้าต่างลอยระหว่างใช้แอปอื่น แตะ “คำตอบใหม่” ในหน้าต่างนั้นเพื่อทอยอีกครั้งได้เลย\n\nแอปปรับตามธีมสว่างหรือมืดของอุปกรณ์โดยอัตโนมัติ เลือกภาษาในแอปได้ 18 ภาษา และยังมีคำถามกับคำตอบเดิมเมื่อหมุนหน้าจอ เปลี่ยนภาษา หรือเปลี่ยนธีม\n\nทอยลูกเต๋าได้แบบออฟไลน์โดยไม่ต้องมีบัญชีและไม่มีโฆษณา หากเปลี่ยนภาษาหลังจากพิมพ์คำถามไว้ คุณเลือกใช้ Google แปลภาษา (https://translate.google.com/) เพื่อแปลคำถามบนอุปกรณ์ได้ หากต้องใช้ชุดภาษาเพิ่ม แอปจะขออนุญาตก่อนดาวน์โหลดผ่าน Wi-Fi\n\nใช้ช่วยเลือกเรื่องเล็ก ๆ ในแต่ละวัน หรือทอยเล่นกับเพื่อน ๆ ก็ได้"
   },
   {
     "locale": "tr-TR",
@@ -2511,9 +2511,9 @@ window.storeLocales = [
     "resource": "values-tr",
     "label": "🇹🇷 Türkçe",
     "nativeName": "Türkçe",
-    "title": "Evet Hayır: Karar Verici",
+    "title": "Evet mi, Hayır mı? Karar Zarı",
     "question": "Bu akşam pizza mı?",
-    "short": "3D karar zarı, özel seçenekler ve widget. Çevrimdışı ve reklamsız.",
+    "short": "3D karar zarı, özel seçenekler ve widget. Çevrimdışı çalışır, reklam içermez.",
     "headlines": [
       "Bırakın zar karar versin.",
       "Kendi zarını oluştur",
@@ -2538,14 +2538,14 @@ window.storeLocales = [
       "Desteklenen cihazlarda resim içinde resim"
     ],
     "paragraphs": [
-      "Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük kararsızlıkları sade bir 3D Evet/Hayır karar vericiyle aşın — yazı tura veya çark yerine temiz ve hızlı bir alternatif.",
-      "İsterseniz bir soru yazın ya da alanı boş bırakın. Akıcı 3D animasyonla, zarın ayarlanan ağırlıklarına göre rastgele sonuç almak için {decide} düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.",
-      "Evet/Hayır, Evet/Hayır/Belki veya 1–6 zarı seç. Metin ya da emojiden oluşan iki ila altı seçeneğe ayarlanabilir ağırlıklar vererek kendi zarını da oluşturabilirsin. Uygulamadan, widget’tan, Hızlı Ayarlar’dan veya kayan yanıttan zar at. Yatay 1×2 widget’ta tüm genişliği kaplayan sonuç kartına dokunarak zar at. Ayarlardan Sallayarak zar at özelliğini aç ve hassasiyeti seç.",
-      "Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine bakın, favorilerinizi kaydedin ve son atıştan veya geçmişten bir 3D sonuç kartı paylaşın.",
-      "Başka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim destekleyen cihazlarda {float} düğmesiyle sorunuzu ve yanıtınızı yüzen pencerede sabitleyin, tam ekrana dönmeden {new} ile yeni sonuç alın.",
-      "Cihazınızın açık ve koyu temasını otomatik izler, uygulama içinde 18 dil sunar. Ekranı çevirdiğinizde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.",
-      "Temel kararlar hesap olmadan, reklamsız ve tamamen çevrimdışı çalışır. Yazılı bir soru varken dili değiştirirseniz, Google Çeviri (https://translate.google.com/) destekli isteğe bağlı cihaz içi çeviri, Wi-Fi üzerinden dil paketlerini indirmeden önce onayınızı ister.",
-      "Günlük küçük seçimler, arkadaşlarla eğlenceli meydan okumalar ve hızlı karar anları için birebir."
+      "Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük seçimleri 3D zara bırakın.",
+      "İsterseniz bir soru yazın ya da alanı boş bırakın. “{decide}” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir ve hafif tıklama sesini açabilirsiniz.",
+      "Evet/Hayır, Evet/Hayır/Belki veya 1’den 6’ya kadar sayıları gösteren zarı seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip her birine ağırlık vererek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.",
+      "Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine göz atın. Dönüp bakmak istediğiniz atışları favorilere ekleyin. 3D zarın da göründüğü sonuç kartını son tamamlanan atıştan veya geçmişten paylaşabilirsiniz.",
+      "Başka uygulamaları kullanırken sorunuz ve yanıtınız gözünüzün önünde kalsın. Resim içinde resim özelliğini destekleyen cihazlarda “{float}” düğmesine dokunarak ikisini de yüzen bir pencereye alın. Tam ekrana dönmeden “{new}” düğmesiyle zarı yeniden atın.",
+      "Uygulama, cihazınızın açık veya koyu temasına otomatik olarak uyum sağlar ve 18 dili destekler. Ekranı döndürdüğünüzde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.",
+      "İnternet bağlantısı olmadan da zar atabilirsiniz. Uygulama hesap gerektirmez ve reklam içermez. Soru yazdıktan sonra uygulama dilini değiştirirseniz Google Çeviri (https://translate.google.com/) ile sorunuzu cihazınızda çevirebilirsiniz. Dil paketi gerekirse uygulama paketi Wi-Fi üzerinden indirmeden önce onayınızı ister.",
+      "Günlük seçimler veya arkadaşlarınızla eğlenceli oyunlar için zarı deneyin."
     ],
     "ui": {
       "app_name": "Rastgele Evet/Hayır",
@@ -2660,7 +2660,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Önceki seçenekler"
     },
     "alt": {
-      "feature": "Evet Hayır: Karar Verici. Bırakın zar karar versin.",
+      "feature": "Evet mi, Hayır mı? Karar Zarı. Bırakın zar karar versin.",
       "screenshots": [
         "Bırakın zar karar versin. Reklamsız. 3D zara dokunun veya kaydırın.",
         "Kendi zarını oluştur Ağırlıkları ayarla ve eski atışlara bak.",
@@ -2670,7 +2670,7 @@ window.storeLocales = [
         "Kendi dilinde 18 uygulama dilinden birini seç."
       ]
     },
-    "full": "Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük kararsızlıkları sade bir 3D Evet/Hayır karar vericiyle aşın — yazı tura veya çark yerine temiz ve hızlı bir alternatif.\n\nİsterseniz bir soru yazın ya da alanı boş bırakın. Akıcı 3D animasyonla, zarın ayarlanan ağırlıklarına göre rastgele sonuç almak için Karar vermek! düğmesine dokunun. Zarı parmağınızla her yöne kaydırabilir, dönerken yakalayabilir ve Ayarlar’dan atış hızını (Hızlı, Klasik, Anında) veya hafif tıklama sesini seçebilirsiniz.\n\nEvet/Hayır, Evet/Hayır/Belki veya 1–6 zarı seç. Metin ya da emojiden oluşan iki ila altı seçeneğe ayarlanabilir ağırlıklar vererek kendi zarını da oluşturabilirsin. Uygulamadan, widget’tan, Hızlı Ayarlar’dan veya kayan yanıttan zar at. Yatay 1×2 widget’ta tüm genişliği kaplayan sonuç kartına dokunarak zar at. Ayarlardan Sallayarak zar at özelliğini aç ve hassasiyeti seç.\n\nHer seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine bakın, favorilerinizi kaydedin ve son atıştan veya geçmişten bir 3D sonuç kartı paylaşın.\n\nBaşka işler yaparken yanıtınız gözünüzün önünde kalsın. Resim içinde resim destekleyen cihazlarda Yanıtı yüzen pencerede göster düğmesiyle sorunuzu ve yanıtınızı yüzen pencerede sabitleyin, tam ekrana dönmeden Yeni cevap ile yeni sonuç alın.\n\nCihazınızın açık ve koyu temasını otomatik izler, uygulama içinde 18 dil sunar. Ekranı çevirdiğinizde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.\n\nTemel kararlar hesap olmadan, reklamsız ve tamamen çevrimdışı çalışır. Yazılı bir soru varken dili değiştirirseniz, Google Çeviri (https://translate.google.com/) destekli isteğe bağlı cihaz içi çeviri, Wi-Fi üzerinden dil paketlerini indirmeden önce onayınızı ister.\n\nGünlük küçük seçimler, arkadaşlarla eğlenceli meydan okumalar ve hızlı karar anları için birebir."
+    "full": "Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük seçimleri 3D zara bırakın.\n\nİsterseniz bir soru yazın ya da alanı boş bırakın. “Karar vermek!” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir ve hafif tıklama sesini açabilirsiniz.\n\nEvet/Hayır, Evet/Hayır/Belki veya 1’den 6’ya kadar sayıları gösteren zarı seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip her birine ağırlık vererek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.\n\nHer seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine göz atın. Dönüp bakmak istediğiniz atışları favorilere ekleyin. 3D zarın da göründüğü sonuç kartını son tamamlanan atıştan veya geçmişten paylaşabilirsiniz.\n\nBaşka uygulamaları kullanırken sorunuz ve yanıtınız gözünüzün önünde kalsın. Resim içinde resim özelliğini destekleyen cihazlarda “Yanıtı yüzen pencerede göster” düğmesine dokunarak ikisini de yüzen bir pencereye alın. Tam ekrana dönmeden “Yeni cevap” düğmesiyle zarı yeniden atın.\n\nUygulama, cihazınızın açık veya koyu temasına otomatik olarak uyum sağlar ve 18 dili destekler. Ekranı döndürdüğünüzde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.\n\nİnternet bağlantısı olmadan da zar atabilirsiniz. Uygulama hesap gerektirmez ve reklam içermez. Soru yazdıktan sonra uygulama dilini değiştirirseniz Google Çeviri (https://translate.google.com/) ile sorunuzu cihazınızda çevirebilirsiniz. Dil paketi gerekirse uygulama paketi Wi-Fi üzerinden indirmeden önce onayınızı ister.\n\nGünlük seçimler veya arkadaşlarınızla eğlenceli oyunlar için zarı deneyin."
   },
   {
     "locale": "vi",
@@ -2678,9 +2678,9 @@ window.storeLocales = [
     "resource": "values-vi",
     "label": "🇻🇳 Tiếng Việt",
     "nativeName": "Tiếng Việt",
-    "title": "Có hay Không: Ra Quyết Định",
+    "title": "Có hay không: Ra quyết định",
     "question": "Tối nay ăn pizza nhé?",
-    "short": "Xúc xắc 3D, tùy chọn riêng và tiện ích. Ngoại tuyến, không quảng cáo.",
+    "short": "Tùy chỉnh xúc xắc 3D. Có tiện ích, dùng ngoại tuyến, không quảng cáo.",
     "headlines": [
       "Để xúc xắc quyết định.",
       "Tạo xúc xắc của bạn",
@@ -2705,14 +2705,14 @@ window.storeLocales = [
       "Hình trong hình trên thiết bị hỗ trợ"
     ],
     "paragraphs": [
-      "Tối nay ăn pizza nhé? Xem thêm một tập? Đi dạo một chút? Xóa tan do dự hằng ngày với xúc xắc 3D Có hay Không — lựa chọn gọn gàng thay cho tung đồng xu hay vòng quay may rủi.",
-      "Nhập câu hỏi tùy chọn hoặc để trống, rồi chạm {decide} để gieo ngẫu nhiên theo trọng số đã đặt, với hoạt ảnh xúc xắc 3D mượt mà. Bạn cũng có thể vuốt xoay xúc xắc mọi hướng, bắt giữ khi đang quay, và chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) cùng tiếng nhấp nhẹ trong Cài đặt.",
-      "Chọn Có/Không, Có/Không/Có thể, xúc xắc 1–6 hoặc tạo xúc xắc với hai đến sáu tùy chọn bằng chữ hay emoji và trọng số điều chỉnh được. Gieo từ ứng dụng, tiện ích màn hình chính, Cài đặt nhanh hoặc câu trả lời nổi. Trên tiện ích ngang 1×2, chạm vào thẻ kết quả chiếm toàn bộ chiều rộng để gieo. Bật Lắc để gieo trong phần cài đặt rồi chọn độ nhạy.",
-      "Chạm vào bộ đếm theo màu để xem mỗi tùy chọn xuất hiện bao nhiêu lần. Xem các lượt gieo gần đây và thống kê lượt gieo ngẫu nhiên, lưu mục yêu thích và chia sẻ thẻ kết quả 3D từ lượt gieo mới nhất hoặc trong Lịch sử.",
-      "Giữ câu trả lời ngay trước mắt khi làm việc khác. Trên thiết bị hỗ trợ hình trong hình, chạm {float} để ghim câu hỏi và kết quả trong cửa sổ nổi, rồi dùng {new} mà không cần quay lại toàn màn hình.",
-      "Tự động theo giao diện sáng/tối của thiết bị và hỗ trợ 18 ngôn ngữ ngay trong ứng dụng. Câu hỏi và câu trả lời được giữ nguyên khi xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.",
-      "Tính năng ra quyết định cốt lõi hoạt động hoàn toàn ngoại tuyến, không tài khoản và không quảng cáo. Khi đổi ngôn ngữ với câu hỏi đã nhập, tính năng dịch tùy chọn trên thiết bị do Google Dịch (https://translate.google.com/) hỗ trợ sẽ hỏi ý kiến trước khi tải gói ngôn ngữ qua Wi-Fi.",
-      "Lý tưởng cho các lựa chọn hằng ngày, thử thách vui cùng bạn bè và quyết định nhanh trong vài giây."
+      "Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D Có hay Không.",
+      "Bạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “{decide}” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) và bật hoặc tắt tiếng nhấp.",
+      "Chọn Có/Không, Có/Không/Có thể hoặc xúc xắc 1–6. Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc rồi đặt trọng số cho từng lựa chọn. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.",
+      "Chạm vào phần tổng hợp lượt gieo theo màu để xem mỗi lựa chọn đã xuất hiện bao nhiêu lần. Xem lại lịch sử, theo dõi thống kê các lượt gieo ngẫu nhiên và chạm vào biểu tượng ngôi sao để lưu kết quả vào mục Yêu thích. Chia sẻ thẻ kết quả có hình xúc xắc 3D ngay từ kết quả mới nhất hoặc từ Lịch sử.",
+      "Câu trả lời có sẵn ngay khi mở ứng dụng. Trên thiết bị hỗ trợ chế độ hình trong hình, chạm “{float}” để xem câu hỏi và câu trả lời trong một cửa sổ nhỏ khi dùng ứng dụng khác. Chạm “{new}” trong cửa sổ đó để gieo lại mà không cần quay về toàn màn hình.",
+      "Ứng dụng tự động dùng giao diện sáng hoặc tối theo thiết bị và hỗ trợ 18 ngôn ngữ. Câu hỏi và câu trả lời vẫn được giữ lại khi bạn xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.",
+      "Bạn có thể gieo xúc xắc ngoại tuyến mà không cần tài khoản và không có quảng cáo. Khi đổi ngôn ngữ sau khi đã nhập câu hỏi, bạn có thể chọn dịch câu hỏi ngay trên thiết bị bằng Google Dịch (https://translate.google.com/). Nếu cần thêm gói ngôn ngữ, ứng dụng sẽ xin phép trước khi tải xuống qua Wi-Fi.",
+      "Dùng xúc xắc để chọn nhanh một việc hằng ngày hoặc bày trò vui cùng bạn bè."
     ],
     "ui": {
       "app_name": "Ngẫu nhiên Có/Không",
@@ -2827,7 +2827,7 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Các lựa chọn trước"
     },
     "alt": {
-      "feature": "Có hay Không: Ra Quyết Định. Để xúc xắc quyết định.",
+      "feature": "Có hay không: Ra quyết định. Để xúc xắc quyết định.",
       "screenshots": [
         "Để xúc xắc quyết định. Không quảng cáo. Chạm hoặc vuốt xúc xắc 3D.",
         "Tạo xúc xắc của bạn Chỉnh trọng số và xem lại các lượt gieo.",
@@ -2837,7 +2837,7 @@ window.storeLocales = [
         "Bằng ngôn ngữ của bạn Chọn một trong 18 ngôn ngữ của ứng dụng."
       ]
     },
-    "full": "Tối nay ăn pizza nhé? Xem thêm một tập? Đi dạo một chút? Xóa tan do dự hằng ngày với xúc xắc 3D Có hay Không — lựa chọn gọn gàng thay cho tung đồng xu hay vòng quay may rủi.\n\nNhập câu hỏi tùy chọn hoặc để trống, rồi chạm Quyết định! để gieo ngẫu nhiên theo trọng số đã đặt, với hoạt ảnh xúc xắc 3D mượt mà. Bạn cũng có thể vuốt xoay xúc xắc mọi hướng, bắt giữ khi đang quay, và chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) cùng tiếng nhấp nhẹ trong Cài đặt.\n\nChọn Có/Không, Có/Không/Có thể, xúc xắc 1–6 hoặc tạo xúc xắc với hai đến sáu tùy chọn bằng chữ hay emoji và trọng số điều chỉnh được. Gieo từ ứng dụng, tiện ích màn hình chính, Cài đặt nhanh hoặc câu trả lời nổi. Trên tiện ích ngang 1×2, chạm vào thẻ kết quả chiếm toàn bộ chiều rộng để gieo. Bật Lắc để gieo trong phần cài đặt rồi chọn độ nhạy.\n\nChạm vào bộ đếm theo màu để xem mỗi tùy chọn xuất hiện bao nhiêu lần. Xem các lượt gieo gần đây và thống kê lượt gieo ngẫu nhiên, lưu mục yêu thích và chia sẻ thẻ kết quả 3D từ lượt gieo mới nhất hoặc trong Lịch sử.\n\nGiữ câu trả lời ngay trước mắt khi làm việc khác. Trên thiết bị hỗ trợ hình trong hình, chạm Hiển thị câu trả lời nổi để ghim câu hỏi và kết quả trong cửa sổ nổi, rồi dùng Câu trả lời mới mà không cần quay lại toàn màn hình.\n\nTự động theo giao diện sáng/tối của thiết bị và hỗ trợ 18 ngôn ngữ ngay trong ứng dụng. Câu hỏi và câu trả lời được giữ nguyên khi xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.\n\nTính năng ra quyết định cốt lõi hoạt động hoàn toàn ngoại tuyến, không tài khoản và không quảng cáo. Khi đổi ngôn ngữ với câu hỏi đã nhập, tính năng dịch tùy chọn trên thiết bị do Google Dịch (https://translate.google.com/) hỗ trợ sẽ hỏi ý kiến trước khi tải gói ngôn ngữ qua Wi-Fi.\n\nLý tưởng cho các lựa chọn hằng ngày, thử thách vui cùng bạn bè và quyết định nhanh trong vài giây."
+    "full": "Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D Có hay Không.\n\nBạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “Quyết định!” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) và bật hoặc tắt tiếng nhấp.\n\nChọn Có/Không, Có/Không/Có thể hoặc xúc xắc 1–6. Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc rồi đặt trọng số cho từng lựa chọn. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.\n\nChạm vào phần tổng hợp lượt gieo theo màu để xem mỗi lựa chọn đã xuất hiện bao nhiêu lần. Xem lại lịch sử, theo dõi thống kê các lượt gieo ngẫu nhiên và chạm vào biểu tượng ngôi sao để lưu kết quả vào mục Yêu thích. Chia sẻ thẻ kết quả có hình xúc xắc 3D ngay từ kết quả mới nhất hoặc từ Lịch sử.\n\nCâu trả lời có sẵn ngay khi mở ứng dụng. Trên thiết bị hỗ trợ chế độ hình trong hình, chạm “Hiển thị câu trả lời nổi” để xem câu hỏi và câu trả lời trong một cửa sổ nhỏ khi dùng ứng dụng khác. Chạm “Câu trả lời mới” trong cửa sổ đó để gieo lại mà không cần quay về toàn màn hình.\n\nỨng dụng tự động dùng giao diện sáng hoặc tối theo thiết bị và hỗ trợ 18 ngôn ngữ. Câu hỏi và câu trả lời vẫn được giữ lại khi bạn xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.\n\nBạn có thể gieo xúc xắc ngoại tuyến mà không cần tài khoản và không có quảng cáo. Khi đổi ngôn ngữ sau khi đã nhập câu hỏi, bạn có thể chọn dịch câu hỏi ngay trên thiết bị bằng Google Dịch (https://translate.google.com/). Nếu cần thêm gói ngôn ngữ, ứng dụng sẽ xin phép trước khi tải xuống qua Wi-Fi.\n\nDùng xúc xắc để chọn nhanh một việc hằng ngày hoặc bày trò vui cùng bạn bè."
   },
   {
     "locale": "zh-CN",
@@ -2847,7 +2847,7 @@ window.storeLocales = [
     "nativeName": "简体中文",
     "title": "是或否：随机决策骰子",
     "question": "今晚吃披萨吗？",
-    "short": "3D 决策骰子，可自定义选项并使用桌面小组件。离线可用，无广告。",
+    "short": "3D 决策骰子。可自定义选项，支持桌面小组件。离线可用，无广告。",
     "headlines": [
       "让骰子来决定。",
       "制作专属骰子",
@@ -2872,14 +2872,14 @@ window.storeLocales = [
       "支持的设备可使用画中画功能"
     ],
     "paragraphs": [
-      "今晚吃披萨吗？再看一集吗？出去散步吗？用清爽的 3D“是或否”随机决策骰子化解日常纠结——比抛硬币或大转盘更简洁顺手。",
-      "输入可选问题或直接留空，轻点“{decide}”，骰子会以流畅的 3D 动画滚动，并按设定的权重随机给出结果。也可以用手指任意方向滑动、半途接住或轻轻转到想要的这一面，并在设置中切换掷骰速度（快速、经典、即时）和轻柔点击音效。",
-      "选择是／否、是／否／也许或经典的 1–6 骰子，也可以添加 2–6 个文字或表情选项并调整权重。可从应用、桌面小组件、快捷设置或悬浮答案掷骰。点击横向 1×2 小组件中铺满宽度的结果卡片即可掷骰。在设置中启用摇一摇掷骰，还能选择灵敏度。",
-      "点击彩色计数，查看每个选项出现的次数。浏览最近的掷骰记录和随机掷骰统计，收藏结果，并从最近一次掷骰或历史记录分享 3D 结果卡片。",
-      "处理其他任务时，也能把答案留在眼前。在支持画中画的设备上点击“{float}”，即可将问题和答案固定在其他应用上方的悬浮小窗中，点按“{new}”无需返回全屏即可再掷一次。",
-      "自动跟随设备的浅色和深色主题，内置 18 种语言。旋转屏幕、切换语言或更改主题时，问题和结果都会完整保留。",
-      "核心掷骰功能完全离线运行，无需账号且无广告。如果在输入问题后切换语言，可选择使用由 Google 翻译（https://translate.google.com/）提供支持的本地端侧翻译，在通过 Wi-Fi 下载语言包前会征求您的同意。",
-      "适合日常小选择、缓解选择困难、朋友间趣味挑战以及快速做决定。"
+      "今晚吃披萨吗？再看一集吗？要不要出去散步？拿不定主意时，就掷一次 3D“是或否”骰子。",
+      "问题可以填写，也可以留空。点按“{decide}”，骰子会流畅地转动，再按设定的权重随机给出结果。用手指朝任意方向滑动，也能转动骰子。松手时的速度会影响骰子最后停在哪一面，轻触还在转动的骰子则能让它停下来。可在设置中选择掷骰速度（快速、经典、即时），以及开启或关闭轻微的点击音效。",
+      "可选“是 / 否”“是 / 否 / 也许”或“1–6 骰子”，也可以用文字或表情符号添加 2–6 个选项，调整每个选项的权重，做一颗自己的骰子。在应用、桌面小组件、快捷设置或悬浮小窗里都能掷骰。横向 1×2 小组件的结果卡片占满整个宽度，点按卡片即可掷骰。在设置中开启“摇一摇掷骰子”后，还可以调整摇动灵敏度。",
+      "计数按颜色区分。点按后即可查看每个选项出现的次数。查看历史记录和随机掷骰统计，点按星标收藏结果，或从最新结果和历史记录中分享带有 3D 骰子图案的结果卡片。",
+      "打开应用即可看到答案。在支持画中画的设备上，点按“{float}”即可将问题和答案显示在悬浮小窗中，方便一边使用其他应用一边查看。直接点按小窗里的“{new}”就能再掷一次。",
+      "应用会自动跟随设备的浅色或深色主题，并支持 18 种语言。旋转屏幕、切换语言或更改主题时，问题和答案都会保留。",
+      "掷骰功能可离线使用，无需账号，也没有广告。输入问题后切换语言时，可选择通过 Google 翻译（https://translate.google.com/）在设备上翻译问题。如果需要下载新的语言包，应用会先征得同意，再通过 Wi-Fi 下载。",
+      "拿不定主意时掷一次，和朋友玩小游戏时也可以用。"
     ],
     "ui": {
       "app_name": "随机选择：是或否",
@@ -3004,6 +3004,6 @@ window.storeLocales = [
         "使用你的语言 应用支持 18 种界面语言。"
       ]
     },
-    "full": "今晚吃披萨吗？再看一集吗？出去散步吗？用清爽的 3D“是或否”随机决策骰子化解日常纠结——比抛硬币或大转盘更简洁顺手。\n\n输入可选问题或直接留空，轻点“决定！”，骰子会以流畅的 3D 动画滚动，并按设定的权重随机给出结果。也可以用手指任意方向滑动、半途接住或轻轻转到想要的这一面，并在设置中切换掷骰速度（快速、经典、即时）和轻柔点击音效。\n\n选择是／否、是／否／也许或经典的 1–6 骰子，也可以添加 2–6 个文字或表情选项并调整权重。可从应用、桌面小组件、快捷设置或悬浮答案掷骰。点击横向 1×2 小组件中铺满宽度的结果卡片即可掷骰。在设置中启用摇一摇掷骰，还能选择灵敏度。\n\n点击彩色计数，查看每个选项出现的次数。浏览最近的掷骰记录和随机掷骰统计，收藏结果，并从最近一次掷骰或历史记录分享 3D 结果卡片。\n\n处理其他任务时，也能把答案留在眼前。在支持画中画的设备上点击“悬浮显示答案”，即可将问题和答案固定在其他应用上方的悬浮小窗中，点按“新答案”无需返回全屏即可再掷一次。\n\n自动跟随设备的浅色和深色主题，内置 18 种语言。旋转屏幕、切换语言或更改主题时，问题和结果都会完整保留。\n\n核心掷骰功能完全离线运行，无需账号且无广告。如果在输入问题后切换语言，可选择使用由 Google 翻译（https://translate.google.com/）提供支持的本地端侧翻译，在通过 Wi-Fi 下载语言包前会征求您的同意。\n\n适合日常小选择、缓解选择困难、朋友间趣味挑战以及快速做决定。"
+    "full": "今晚吃披萨吗？再看一集吗？要不要出去散步？拿不定主意时，就掷一次 3D“是或否”骰子。\n\n问题可以填写，也可以留空。点按“决定！”，骰子会流畅地转动，再按设定的权重随机给出结果。用手指朝任意方向滑动，也能转动骰子。松手时的速度会影响骰子最后停在哪一面，轻触还在转动的骰子则能让它停下来。可在设置中选择掷骰速度（快速、经典、即时），以及开启或关闭轻微的点击音效。\n\n可选“是 / 否”“是 / 否 / 也许”或“1–6 骰子”，也可以用文字或表情符号添加 2–6 个选项，调整每个选项的权重，做一颗自己的骰子。在应用、桌面小组件、快捷设置或悬浮小窗里都能掷骰。横向 1×2 小组件的结果卡片占满整个宽度，点按卡片即可掷骰。在设置中开启“摇一摇掷骰子”后，还可以调整摇动灵敏度。\n\n计数按颜色区分。点按后即可查看每个选项出现的次数。查看历史记录和随机掷骰统计，点按星标收藏结果，或从最新结果和历史记录中分享带有 3D 骰子图案的结果卡片。\n\n打开应用即可看到答案。在支持画中画的设备上，点按“悬浮显示答案”即可将问题和答案显示在悬浮小窗中，方便一边使用其他应用一边查看。直接点按小窗里的“新答案”就能再掷一次。\n\n应用会自动跟随设备的浅色或深色主题，并支持 18 种语言。旋转屏幕、切换语言或更改主题时，问题和答案都会保留。\n\n掷骰功能可离线使用，无需账号，也没有广告。输入问题后切换语言时，可选择通过 Google 翻译（https://translate.google.com/）在设备上翻译问题。如果需要下载新的语言包，应用会先征得同意，再通过 Wi-Fi 下载。\n\n拿不定主意时掷一次，和朋友玩小游戏时也可以用。"
   }
 ];

@@ -1,15 +1,15 @@
-Pizza tonight? One more episode? Take a walk? Break everyday indecision with a crisp 3D yes or no decision maker—a clean, tactile alternative to a coin flip or spinner.
+Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.
 
-Type a question or leave it blank, then tap Decide! for a random roll based on your die’s weights. Watch the die land in a smooth 3D animation. Prefer hands-on control? Swipe the cube in any direction, catch it mid-spin, or steer it gently to your favorite side. Pick Quick, Classic, or Instant roll speed and toggle subtle landing sound effects in Settings.
+Enter a question or leave the field blank. Tap “Decide!” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.
 
-Choose Yes/No, Yes/No/Maybe, a classic 1–6 die, or create a die with two to six text or emoji options and adjustable weights. Roll from the app, home screen widget, Quick Settings tile, or floating answer. Tap the full-width answer card on the short 1×2 widget to roll. Turn on Shake to roll in Settings and choose Low, Medium, or High sensitivity.
+Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.
 
-Tap the color-coded tally to see a count for each option. Browse recent rolls, check random-roll stats, and save favorites. Share a 3D result card from the latest completed roll or from History.
+Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.
 
-Keep your answer close while you multitask. On devices that support picture-in-picture, tap Float answer after a roll to pin your question and answer in a floating window over other apps. Tap the window to use New Answer and roll again without returning to full screen.
+On devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New Answer” and roll again without returning to full screen.
 
-Follows your device's light and dark theme automatically and supports 18 languages inside the app. Your question and answer stay preserved across screen rotation, theme changes, and language switches.
+The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.
 
-Core decisions work completely offline with zero ads and no account required. If you switch languages with a typed question, optional on-device question translation powered by Google Translate (https://translate.google.com/) can translate your question after asking permission to download language packs over Wi-Fi.
+Rolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.
 
-Great for everyday choices, decision fatigue, friendly challenges, and quick yes-or-no tie-breakers.
+Use it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck.

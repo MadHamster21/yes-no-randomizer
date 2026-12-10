@@ -15,7 +15,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1966,
+          "characters": 1874,
           "limit": 4000
         }
       },
@@ -130,7 +130,7 @@
       "locale": "es-ES",
       "copy": {
         "title": {
-          "characters": 25,
+          "characters": 24,
           "limit": 30
         },
         "short-description": {
@@ -138,7 +138,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1906,
+          "characters": 2087,
           "limit": 4000
         }
       },
@@ -261,7 +261,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2071,
+          "characters": 2199,
           "limit": 4000
         }
       },
@@ -380,11 +380,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 74,
+          "characters": 67,
           "limit": 80
         },
         "full-description": {
-          "characters": 1616,
+          "characters": 1776,
           "limit": 4000
         }
       },
@@ -499,7 +499,7 @@
       "locale": "es-419",
       "copy": {
         "title": {
-          "characters": 25,
+          "characters": 24,
           "limit": 30
         },
         "short-description": {
@@ -507,7 +507,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1946,
+          "characters": 2130,
           "limit": 4000
         }
       },
@@ -630,7 +630,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2035,
+          "characters": 2255,
           "limit": 4000
         }
       },
@@ -745,15 +745,15 @@
       "locale": "hi-IN",
       "copy": {
         "title": {
-          "characters": 22,
+          "characters": 23,
           "limit": 30
         },
         "short-description": {
-          "characters": 56,
+          "characters": 66,
           "limit": 80
         },
         "full-description": {
-          "characters": 1698,
+          "characters": 1910,
           "limit": 4000
         }
       },
@@ -868,15 +868,15 @@
       "locale": "id",
       "copy": {
         "title": {
-          "characters": 24,
+          "characters": 22,
           "limit": 30
         },
         "short-description": {
-          "characters": 64,
+          "characters": 70,
           "limit": 80
         },
         "full-description": {
-          "characters": 1869,
+          "characters": 2154,
           "limit": 4000
         }
       },
@@ -999,7 +999,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1928,
+          "characters": 2107,
           "limit": 4000
         }
       },
@@ -1118,11 +1118,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 45,
+          "characters": 53,
           "limit": 80
         },
         "full-description": {
-          "characters": 833,
+          "characters": 968,
           "limit": 4000
         }
       },
@@ -1241,11 +1241,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 37,
+          "characters": 55,
           "limit": 80
         },
         "full-description": {
-          "characters": 979,
+          "characters": 1111,
           "limit": 4000
         }
       },
@@ -1368,7 +1368,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1882,
+          "characters": 2156,
           "limit": 4000
         }
       },
@@ -1487,11 +1487,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 77,
+          "characters": 78,
           "limit": 80
         },
         "full-description": {
-          "characters": 1796,
+          "characters": 1990,
           "limit": 4000
         }
       },
@@ -1610,11 +1610,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 63,
+          "characters": 68,
           "limit": 80
         },
         "full-description": {
-          "characters": 1956,
+          "characters": 2072,
           "limit": 4000
         }
       },
@@ -1737,7 +1737,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1478,
+          "characters": 1686,
           "limit": 4000
         }
       },
@@ -1852,15 +1852,15 @@
       "locale": "tr-TR",
       "copy": {
         "title": {
-          "characters": 24,
+          "characters": 29,
           "limit": 30
         },
         "short-description": {
-          "characters": 66,
+          "characters": 77,
           "limit": 80
         },
         "full-description": {
-          "characters": 1869,
+          "characters": 2108,
           "limit": 4000
         }
       },
@@ -1983,7 +1983,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1810,
+          "characters": 2105,
           "limit": 4000
         }
       },
@@ -2106,7 +2106,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 648,
+          "characters": 708,
           "limit": 4000
         }
       },
