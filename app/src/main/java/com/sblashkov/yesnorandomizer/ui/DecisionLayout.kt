@@ -73,10 +73,15 @@ internal fun DecisionLayout(
     ) {
       val wide = maxWidth >= 600.dp && maxWidth > maxHeight
       val compact = maxWidth < 400.dp || maxHeight < 560.dp
+      val shortLandscape = wide && maxHeight < 300.dp
+      val landscapePadding = if (shortLandscape) 4.dp else 16.dp
       val titleStyle = if (compact) MaterialTheme.typography.headlineMedium
       else MaterialTheme.typography.displaySmall
       val diceSize = if (wide) {
-        minOf(maxHeight - 132.dp, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(128.dp)
+        // Reserve two rows for the tally and result actions plus the outer padding.
+        val resultHeight = maxHeight - 100.dp - landscapePadding * 2
+        val minimumDiceSize = if (shortLandscape) 112.dp else 128.dp
+        minOf(resultHeight, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(minimumDiceSize)
       } else {
         // Include the reserved translation toolbar and tally row when fitting a compact screen.
         minOf(maxHeight - 380.dp, maxWidth - 48.dp, 300.dp).coerceAtLeast(128.dp)
@@ -105,7 +110,7 @@ internal fun DecisionLayout(
               stepSize = 0.5.sp
             )
           )
-          Spacer(Modifier.height(20.dp))
+          Spacer(Modifier.height(if (shortLandscape) 12.dp else 20.dp))
           TextField(
             value = question,
             onValueChange = onQuestionChange,
@@ -184,7 +189,7 @@ internal fun DecisionLayout(
             .fillMaxWidth()
             .verticalScroll(scrollState)
             .heightIn(min = maxHeight)
-            .padding(24.dp, 16.dp)
+            .padding(horizontal = 24.dp, vertical = landscapePadding)
             .testTag("wide-decision-layout"),
           horizontalArrangement = Arrangement.spacedBy(32.dp),
           verticalAlignment = Alignment.CenterVertically

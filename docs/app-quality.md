@@ -246,7 +246,8 @@ terracotta No faces. The rounded rectangle tightens on press and has a die
 icon beside the 18 sp Nunito ExtraBold label. Nunito also appears in headings.
 Body text keeps Android's system font, and Android supplies fallback glyphs
 for scripts outside Nunito. The button keeps a 56 dp minimum and grows with
-its label. Contrast is 6.25:1 in light mode and 7.70:1 in dark mode.
+its label. Short landscape windows use less vertical spacing and a smaller
+die to fit the controls. Contrast is 6.25:1 in light mode and 7.70:1 in dark mode.
 
 Widget actions use the matching teal and a 48 dp button. The short row uses
 the die icon with a localized accessibility label. Larger widgets use a bold
