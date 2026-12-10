@@ -13,7 +13,7 @@ import android.os.Looper
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
-import androidx.core.content.ContextCompat
+import androidx.annotation.ColorRes
 import androidx.core.net.toUri
 import com.sblashkov.yesnorandomizer.MainActivity
 import com.sblashkov.yesnorandomizer.R
@@ -231,9 +231,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       )
 
       views.setTextViewText(activeSlotId, activeText)
-      views.setTextColor(activeSlotId, resolveTextColor(localizedContext, state.accent))
+      views.setThemedTextColor(activeSlotId, resolveTextColor(state.accent))
       views.setTextViewText(outgoingSlotId, outgoingText)
-      views.setTextColor(outgoingSlotId, resolveTextColor(localizedContext, state.previousAccent))
+      views.setThemedTextColor(outgoingSlotId, resolveTextColor(state.previousAccent))
       views.setDisplayedChild(R.id.widget_answer_flipper, activeSlot)
 
       val heroBg = resolveHeroBackground(state.accent, compact = tier == SizeTier.COMPACT)
@@ -281,12 +281,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_mode_title,
             if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
           )
-          views.setTextColor(
+          views.setThemedTextColor(
             R.id.widget_mode_title,
-            ContextCompat.getColor(
-              localizedContext,
-              if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
-            )
+            if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
           )
           views.setOnClickPendingIntent(
             R.id.widget_mode_title,
@@ -333,12 +330,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_question_hint,
             if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
           )
-          views.setTextColor(
+          views.setThemedTextColor(
             R.id.widget_question_hint,
-            ContextCompat.getColor(
-              localizedContext,
-              if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
-            )
+            if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
           )
           views.setOnClickPendingIntent(
             R.id.widget_question_hint,
@@ -409,8 +403,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           if (compact) R.drawable.widget_compact_neutral_bg else R.drawable.widget_hero_neutral_bg
       }
 
-    private fun resolveTextColor(context: Context, accent: DecisionAccent): Int {
-      val colorRes = when (accent) {
+    @ColorRes
+    private fun resolveTextColor(accent: DecisionAccent): Int =
+      when (accent) {
         DecisionAccent.PRIMARY -> R.color.widget_yes_text
         DecisionAccent.TERTIARY -> R.color.widget_no_text
         DecisionAccent.SECONDARY -> R.color.widget_secondary_text
@@ -419,7 +414,13 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         DecisionAccent.AMBER -> R.color.widget_amber_text
         DecisionAccent.NEUTRAL -> R.color.widget_neutral_text
       }
-      return ContextCompat.getColor(context, colorRes)
+
+    private fun RemoteViews.setThemedTextColor(viewId: Int, @ColorRes colorRes: Int) {
+      // Resolve the resource in the launcher when it reapplies the widget after a theme change.
+      // Older hosts use the theme-aware default in the layout.
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        setColor(viewId, "setTextColor", colorRes)
+      }
     }
 
     private fun broadcastPendingIntent(

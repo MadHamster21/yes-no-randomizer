@@ -4,6 +4,7 @@ import android.app.LocaleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import android.util.TypedValue
@@ -176,6 +177,51 @@ class DecisionWidgetTest {
             .reapply(localized, root)
           assertEquals(View.GONE, reset.visibility)
           assertEquals("?", root.findViewById<TextView>(R.id.widget_answer_slot_1).text.toString())
+        }
+      }
+    }
+  }
+
+  @Test
+  fun cachedWidgetViewsUseTheHostThemeWhenInflated() {
+    fun themedContext(nightMode: Int): Context = appContext.createConfigurationContext(
+      Configuration(appContext.resources.configuration).apply {
+        uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or nightMode
+      }
+    )
+
+    val light = themedContext(Configuration.UI_MODE_NIGHT_NO)
+    val dark = themedContext(Configuration.UI_MODE_NIGHT_YES)
+    val first = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
+    val state = QuickDecisionEngine.rollNext(first) { false }
+    val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      for (tier in SizeTier.entries) {
+        val views = DecisionAppWidgetProvider.buildTierViews(light, 101, state, tier, "Try again?")
+        for (host in listOf(light, dark)) {
+          val root = views.apply(host, FrameLayout(host))
+          val answer = root.findViewById<TextView>(R.id.widget_answer_slot_0)
+          val previous = root.findViewById<TextView>(R.id.widget_answer_slot_1)
+          val answerColor = if (modern) R.color.widget_no_text else R.color.widget_neutral_text
+          val previousColor = if (modern) R.color.widget_yes_text else R.color.widget_neutral_text
+          assertEquals("$tier answer", host.getColor(answerColor), answer.currentTextColor)
+          assertEquals(
+            "$tier previous answer",
+            host.getColor(previousColor),
+            previous.currentTextColor
+          )
+          val questionId = when (tier) {
+            SizeTier.MEDIUM -> R.id.widget_mode_title
+            SizeTier.WIDE -> R.id.widget_question_hint
+            else -> continue
+          }
+          val questionColor =
+            if (modern) R.color.widget_on_surface else R.color.widget_on_surface_variant
+          assertEquals(
+            "$tier question",
+            host.getColor(questionColor),
+            root.findViewById<TextView>(questionId).currentTextColor
+          )
         }
       }
     }

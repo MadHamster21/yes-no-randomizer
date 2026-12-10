@@ -44,7 +44,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/yes_value"
-            android:textColor="@color/widget_yes_text"
+            android:textColor="@color/widget_neutral_text"
             android:textSize="22sp"
             android:textStyle="bold"
             tools:targetApi="26" />
@@ -62,7 +62,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/no_value"
-            android:textColor="@color/widget_no_text"
+            android:textColor="@color/widget_neutral_text"
             android:textSize="22sp"
             android:textStyle="bold"
             tools:targetApi="26" />
