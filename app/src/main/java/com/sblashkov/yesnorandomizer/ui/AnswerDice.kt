@@ -214,23 +214,12 @@ data class DiceLabels(
       colorScheme: ColorScheme
     ): DiceLabels {
       val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
-      val isDark = colorScheme.background.luminance() < 0.5f
-      val primaryArgb = colorScheme.primary.toArgb()
-      val onPrimaryArgb = colorScheme.onPrimary.toArgb()
-      val tertiaryArgb = colorScheme.tertiary.toArgb()
-      val onTertiaryArgb = colorScheme.onTertiary.toArgb()
       val specs = DieMechanics.allocateSixFaces(preset).map { option ->
-        val [bgColor, textColor] = option.paletteSlot.cubeFaceColors(
-          isDark = isDark,
-          primaryArgb = primaryArgb,
-          onPrimaryArgb = onPrimaryArgb,
-          tertiaryArgb = tertiaryArgb,
-          onTertiaryArgb = onTertiaryArgb
-        )
+        val [bgColor, textColor] = option.paletteSlot.faceColors(colorScheme)
         DiceFaceSpec(
           label = option.cubeDisplayLabel(locale),
-          backgroundColor = bgColor,
-          textColor = textColor
+          backgroundColor = bgColor.toArgb(),
+          textColor = textColor.toArgb()
         )
       }
       return DiceLabels(

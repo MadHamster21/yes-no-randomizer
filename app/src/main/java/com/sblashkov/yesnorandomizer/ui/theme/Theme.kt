@@ -9,6 +9,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
   primary = md_theme_light_primary,
@@ -30,6 +31,11 @@ private val LightColorScheme = lightColorScheme(
   background = md_theme_light_background,
   onBackground = md_theme_light_onBackground,
   surface = md_theme_light_surface,
+  surfaceContainerLowest = Color(0xFFFFFFFF),
+  surfaceContainerLow = Color(0xFFF6F1E9),
+  surfaceContainer = Color(0xFFF0EAE2),
+  surfaceContainerHigh = Color(0xFFEBE4DA),
+  surfaceContainerHighest = Color(0xFFE5DED4),
   onSurface = md_theme_light_onSurface,
   surfaceVariant = md_theme_light_surfaceVariant,
   onSurfaceVariant = md_theme_light_onSurfaceVariant,
@@ -59,6 +65,11 @@ private val DarkColorScheme = darkColorScheme(
   background = md_theme_dark_background,
   onBackground = md_theme_dark_onBackground,
   surface = md_theme_dark_surface,
+  surfaceContainerLowest = Color(0xFF0F1726),
+  surfaceContainerLow = Color(0xFF192235),
+  surfaceContainer = Color(0xFF222D40),
+  surfaceContainerHigh = Color(0xFF28354A),
+  surfaceContainerHighest = Color(0xFF303D54),
   onSurface = md_theme_dark_onSurface,
   surfaceVariant = md_theme_dark_surfaceVariant,
   onSurfaceVariant = md_theme_dark_onSurfaceVariant,
@@ -67,6 +78,9 @@ private val DarkColorScheme = darkColorScheme(
   inverseSurface = md_theme_dark_inverseSurface,
   inversePrimary = md_theme_dark_inversePrimary,
 )
+
+internal fun appColorScheme(darkTheme: Boolean) =
+  if (darkTheme) DarkColorScheme else LightColorScheme
 
 @Composable
 fun YesnorandomizerTheme(
@@ -82,8 +96,7 @@ fun YesnorandomizerTheme(
       if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     }
 
-    darkTheme -> DarkColorScheme
-    else -> LightColorScheme
+    else -> appColorScheme(darkTheme)
   }
 
   MaterialTheme(

@@ -47,7 +47,6 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -194,7 +193,6 @@ private fun DiePresetRow(
   onDelete: (() -> Unit)?
 ) {
   val colorScheme = MaterialTheme.colorScheme
-  val isDark = colorScheme.background.luminance() < 0.5f
   val summary = remember(preset) {
     preset.options.joinToString(" · ") { opt ->
       if (opt.clampedWeight > 1) "${opt.label} (${opt.clampedWeight}×)" else opt.label
@@ -233,11 +231,7 @@ private fun DiePresetRow(
               .size(8.dp)
               .clip(CircleShape)
               .background(
-                option.paletteSlot.swatchColor(
-                  isDark = isDark,
-                  primary = colorScheme.primary,
-                  tertiary = colorScheme.tertiary
-                )
+                option.paletteSlot.swatchColor(colorScheme)
               )
           )
         }
@@ -309,7 +303,6 @@ internal fun DieEditorScreen(
   BackHandler(enabled = dirty, onBack = ::requestBack)
 
   val colorScheme = MaterialTheme.colorScheme
-  val isDark = colorScheme.background.luminance() < 0.5f
   val canSave = isBuiltIn || draftOptions.count { it.label.isNotBlank() } >= MIN_DIE_OPTIONS
 
   Subpage(
@@ -359,11 +352,7 @@ internal fun DieEditorScreen(
         color = colorScheme.onSurfaceVariant
       )
       draftOptions.forEachIndexed { index, draft ->
-        val swatchColor = DiePaletteSlot.fromIndex(index).swatchColor(
-          isDark = isDark,
-          primary = colorScheme.primary,
-          tertiary = colorScheme.tertiary
-        )
+        val swatchColor = DiePaletteSlot.fromIndex(index).swatchColor(colorScheme)
         Column(
           modifier = Modifier.fillMaxWidth(),
           verticalArrangement = Arrangement.spacedBy(4.dp)

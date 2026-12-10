@@ -84,7 +84,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -624,14 +623,13 @@ class MainActivity : ComponentActivity() {
     }
     if (showPictureInPicture && !isInPreview) {
       val colorScheme = MaterialTheme.colorScheme
-      val isDark = colorScheme.background.luminance() < 0.5f
       val currentOption = diceState.activeOption
       val slot = currentOption?.paletteSlot
         ?: if (diceState.answer == R.string.yes_value) DiePaletteSlot.SLOT_0 else DiePaletteSlot.SLOT_1
       PinnedAnswer(
         question = question,
         answerLabel = currentOption?.label ?: stringResource(diceState.answer),
-        answerColor = slot.swatchColor(isDark, colorScheme.primary, colorScheme.tertiary),
+        answerColor = slot.swatchColor(colorScheme),
         translatedQuestion = questionState?.question?.translated == true,
         animationKey = diceState.answerGeneration,
         modifier = Modifier.fillMaxSize()

@@ -17,7 +17,7 @@ import android.text.TextPaint
 import android.text.TextDirectionHeuristics
 import android.text.TextUtils
 import androidx.compose.material3.ColorScheme
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
@@ -31,6 +31,8 @@ import com.sblashkov.yesnorandomizer.ui.DiceFace
 import com.sblashkov.yesnorandomizer.ui.DiceFaceSpec
 import com.sblashkov.yesnorandomizer.ui.DiceLabels
 import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
+import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
+import com.sblashkov.yesnorandomizer.ui.theme.md_theme_dark_background
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import java.io.File
@@ -55,7 +57,7 @@ internal object ResultCard {
   ): DiceSnapshot {
     val colors = DiceColors.fromScheme(scheme)
     val archivedLabel = entry.outcome.customLabel
-    val archivedPalette = DiePaletteSlot.entries.firstOrNull { it.accent == entry.accent }
+    val archivedPalette = DiePaletteSlot.forAccent(entry.accent)
     if (preset != null) {
       val faceIndex = DieMechanics.allocateSixFaces(preset)
         .indexOfFirst { it.key == entry.outcome.key }
@@ -73,13 +75,11 @@ internal object ResultCard {
     }
 
     // For a deleted preset or option the archived result still identifies the face.
-    val [background, text] = (archivedPalette ?: DiePaletteSlot.SLOT_0).cubeFaceColors(
-      scheme.background.luminance() < 0.5f,
-      colors.yesColor, colors.onYesColor, colors.noColor, colors.onNoColor
-    )
+    val [background, text] = (archivedPalette ?: DiePaletteSlot.SLOT_0).faceColors(scheme)
     val faces = DiceFace.entries.map {
-      if (it == DiceFace.BACK) DiceFaceSpec(entry.outcome.displayLabel(context), background, text)
-      else DiceFaceSpec("", colors.bodyColor, colors.bodyColor)
+      if (it == DiceFace.BACK) {
+        DiceFaceSpec(entry.outcome.displayLabel(context), background.toArgb(), text.toArgb())
+      } else DiceFaceSpec("", colors.bodyColor, colors.bodyColor)
     }
     return DiceSnapshot(colors, DiceLabels("", "", faces), DiceFace.BACK.orientation)
   }
@@ -149,16 +149,10 @@ internal object ResultCard {
     decisionAccent: DecisionAccent,
     die: Bitmap?
   ) {
-    val accent = when (decisionAccent) {
-      DecisionAccent.PRIMARY -> 0xFF1D4ED8
-      DecisionAccent.TERTIARY -> 0xFFBE123C
-      DecisionAccent.SECONDARY -> 0xFF155E75
-      DecisionAccent.VIOLET -> 0xFF6D28D9
-      DecisionAccent.EMERALD -> 0xFF065F46
-      DecisionAccent.AMBER -> 0xFF92400E
-      DecisionAccent.NEUTRAL -> 0xFF475569
-    }.toInt()
-    val navy = 0xFF101B38.toInt()
+    val palette = appColorScheme(darkTheme = false)
+    val accent = (DiePaletteSlot.forAccent(decisionAccent)?.swatchColor(palette)
+      ?: palette.onSurfaceVariant).toArgb()
+    val navy = md_theme_dark_background.toArgb()
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = LinearGradient(
       0f, 0f, SIZE.toFloat(), SIZE.toFloat(),
@@ -190,7 +184,7 @@ internal object ResultCard {
     }
 
     if (hasQuestion) {
-      paint.color = 0xFFF8FAFF.toInt()
+      paint.color = palette.surface.toArgb()
       canvas.drawRoundRect(72f, 694f, 1008f, 938f, 36f, 36f, paint)
       drawText(canvas, question, 120f, 815f, 840, 50f, navy, maxLines = 3)
     }

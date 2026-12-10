@@ -1,7 +1,9 @@
 package com.sblashkov.yesnorandomizer.mode
 
 import android.content.Context
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
@@ -29,43 +31,29 @@ internal enum class DiePaletteSlot(val accent: DecisionAccent) {
   SLOT_4(DecisionAccent.EMERALD),
   SLOT_5(DecisionAccent.AMBER);
 
-  fun cubeFaceColors(
-    isDark: Boolean,
-    primaryArgb: Int,
-    onPrimaryArgb: Int,
-    tertiaryArgb: Int,
-    onTertiaryArgb: Int
-  ): Pair<Int, Int> = when (this) {
-    SLOT_0 -> primaryArgb to onPrimaryArgb
-    SLOT_1 -> tertiaryArgb to onTertiaryArgb
-    SLOT_2 ->
-      if (isDark) 0xFF22D3EE.toInt() to 0xFF083344.toInt()
-      else 0xFF0891B2.toInt() to 0xFFFFFFFF.toInt()
+  fun faceColors(scheme: ColorScheme): Pair<Color, Color> {
+    val isDark = scheme.background.luminance() < 0.5f
+    return when (this) {
+      SLOT_0 -> scheme.primary to scheme.onPrimary
+      SLOT_1 -> scheme.tertiary to scheme.onTertiary
+      SLOT_2 -> scheme.secondary to scheme.onSecondary
+      SLOT_3 -> if (isDark) Color(0xFFD7BDF6) to Color(0xFF352151)
+      else Color(0xFF634A88) to Color.White
 
-    SLOT_3 ->
-      if (isDark) 0xFFC084FC.toInt() to 0xFF2E1065.toInt()
-      else 0xFF7C3AED.toInt() to 0xFFFFFFFF.toInt()
+      SLOT_4 -> if (isDark) Color(0xFFA4D3AA) to Color(0xFF183C28)
+      else Color(0xFF24664C) to Color.White
 
-    SLOT_4 ->
-      if (isDark) 0xFF34D399.toInt() to 0xFF022C22.toInt()
-      else 0xFF059669.toInt() to 0xFFFFFFFF.toInt()
-
-    SLOT_5 ->
-      if (isDark) 0xFFFBBF24.toInt() to 0xFF451A03.toInt()
-      else 0xFFD97706.toInt() to 0xFFFFFFFF.toInt()
+      SLOT_5 -> if (isDark) Color(0xFFF5CE82) to Color(0xFF482D12)
+      else Color(0xFF805016) to Color.White
+    }
   }
 
-  fun swatchColor(isDark: Boolean, primary: Color, tertiary: Color): Color = when (this) {
-    SLOT_0 -> primary
-    SLOT_1 -> tertiary
-    SLOT_2 -> if (isDark) Color(0xFF22D3EE) else Color(0xFF0891B2)
-    SLOT_3 -> if (isDark) Color(0xFFC084FC) else Color(0xFF7C3AED)
-    SLOT_4 -> if (isDark) Color(0xFF34D399) else Color(0xFF059669)
-    SLOT_5 -> if (isDark) Color(0xFFFBBF24) else Color(0xFFD97706)
-  }
+  fun swatchColor(scheme: ColorScheme): Color = faceColors(scheme).first
 
   companion object {
     fun fromIndex(index: Int): DiePaletteSlot = entries[index.mod(entries.size)]
+    fun forAccent(accent: DecisionAccent): DiePaletteSlot? =
+      entries.firstOrNull { it.accent == accent }
   }
 }
 
