@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -209,7 +210,6 @@ internal fun DecisionLayout(
 
 @Composable
 private fun DecideButton(enabled: Boolean, onClick: () -> Unit) {
-  val colors = MaterialTheme.colorScheme
   // The die plays the roll feedback when it settles.
   SoundEffectOnInteraction(enabled = false) {
     Button(
@@ -220,8 +220,8 @@ private fun DecideButton(enabled: Boolean, onClick: () -> Unit) {
         pressedShape = RoundedCornerShape(12.dp)
       ),
       colors = ButtonDefaults.buttonColors(
-        containerColor = colors.secondary,
-        contentColor = colors.onSecondary
+        containerColor = colorResource(R.color.decide_button_container),
+        contentColor = colorResource(R.color.decide_button_content)
       ),
       contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
       modifier = Modifier

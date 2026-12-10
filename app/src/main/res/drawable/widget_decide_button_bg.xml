@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/widget_button_ripple">
+    android:color="@color/decide_button_ripple">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/widget_button_bg" />
+            <solid android:color="@color/decide_button_container" />
             <corners android:radius="14dp" />
         </shape>
     </item>

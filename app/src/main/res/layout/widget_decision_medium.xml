@@ -85,7 +85,7 @@
         android:stateListAnimator="@null"
         android:text="@string/decide_button_text"
         android:textAllCaps="false"
-        android:textColor="@color/widget_button_text"
+        android:textColor="@color/decide_button_content"
         android:textSize="15sp"
         tools:targetApi="26" />
 

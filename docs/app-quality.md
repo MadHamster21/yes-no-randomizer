@@ -247,15 +247,15 @@ Screenshots are in the ignored `build/ux-palette-review/` directory.
 
 #### Decide button and widget themes
 
-**Decide!** uses teal to distinguish the action from the cobalt Yes and
-terracotta No faces. The rounded rectangle tightens on press and has a die
+**Decide!** uses a separate berry accent, `#8A2C62` in light mode and
+`#F89ECB` in dark mode. The rounded rectangle tightens on press and has a die
 icon beside the 18 sp Nunito ExtraBold label. Nunito also appears in headings.
 Body text keeps Android's system font, and Android supplies fallback glyphs
 for scripts outside Nunito. The button keeps a 56 dp minimum and grows with
 its label. Short landscape windows use less vertical spacing and a smaller
-die to fit the controls. Contrast is 6.25:1 in light mode and 7.70:1 in dark mode.
+die to fit the controls. Contrast is 8.02:1 in light mode and 7.90:1 in dark mode.
 
-Widget actions use the matching teal and a 48 dp button. The short row uses
+Widget actions use the same color resources and a 48 dp button. The short row uses
 the die icon with a localized accessibility label. Larger widgets use a bold
 system label and the wide title can wrap to two lines. The launcher resolves
 the widget's light and dark resources when applying cached `RemoteViews`.

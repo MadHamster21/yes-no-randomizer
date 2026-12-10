@@ -79,7 +79,7 @@
         android:padding="12dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_qs_dice"
-        android:tint="@color/widget_button_text"
+        android:tint="@color/decide_button_content"
         tools:ignore="UseAppTint" />
 
     <!-- Open App Button (48dp touch target, 18dp visual icon) -->

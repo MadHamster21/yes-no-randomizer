@@ -27,8 +27,8 @@
     <color name="widget_emerald_text">#FFA4D3AA</color>
     <color name="widget_amber_text">#FFF5CE82</color>
     <color name="widget_neutral_text">#FFBBC6DA</color>
-    <color name="widget_button_bg">#FF83DBD4</color>
-    <color name="widget_button_text">#FF103A3D</color>
-    <color name="widget_button_ripple">#29103A3D</color>
+    <color name="decide_button_container">#FFF89ECB</color>
+    <color name="decide_button_content">#FF42122F</color>
+    <color name="decide_button_ripple">#2942122F</color>
     <color name="widget_prompt_bg">#FF222D40</color>
 </resources>

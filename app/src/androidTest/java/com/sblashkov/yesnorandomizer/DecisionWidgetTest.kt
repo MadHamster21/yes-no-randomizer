@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.ViewFlipper
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -25,11 +26,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.core.graphics.ColorUtils
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
+import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
+import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
@@ -200,6 +204,15 @@ class DecisionWidgetTest {
 
     val light = themedContext(Configuration.UI_MODE_NIGHT_NO)
     val dark = themedContext(Configuration.UI_MODE_NIGHT_YES)
+    for ((darkTheme, host) in listOf(false to light, true to dark)) {
+      val container = host.getColor(R.color.decide_button_container)
+      val content = host.getColor(R.color.decide_button_content)
+      val scheme = appColorScheme(darkTheme)
+      assertTrue("Decide label contrast", ColorUtils.calculateContrast(content, container) >= 4.5)
+      assertTrue("Decide uses a dedicated accent", DiePaletteSlot.entries.none {
+        it.swatchColor(scheme).toArgb() == container
+      })
+    }
     val first = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
     val state = QuickDecisionEngine.rollNext(first) { false }
     val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -229,6 +242,11 @@ class DecisionWidgetTest {
             "$tier question",
             host.getColor(questionColor),
             root.findViewById<TextView>(questionId).currentTextColor
+          )
+          assertEquals(
+            "$tier Decide label",
+            host.getColor(R.color.decide_button_content),
+            root.findViewById<TextView>(R.id.widget_decide_button).currentTextColor
           )
         }
       }
