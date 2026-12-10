@@ -195,9 +195,10 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       views.setThemedTextColor(outgoingSlotId, resolveTextColor(state.previousAccent))
       views.setDisplayedChild(R.id.widget_answer_flipper, activeSlot)
 
-      val heroBg = resolveHeroBackground(state.accent, compact = tier == SizeTier.COMPACT)
+      val fullWidget = tier == SizeTier.COMPACT || tier == SizeTier.ROW
+      val heroBg = resolveHeroBackground(state.accent, fullWidget)
       val heroTargetId =
-        if (tier == SizeTier.COMPACT) android.R.id.background else R.id.widget_answer_flipper
+        if (fullWidget) android.R.id.background else R.id.widget_answer_flipper
       views.setInt(heroTargetId, "setBackgroundResource", heroBg)
 
       val rollPendingIntent = broadcastPendingIntent(
@@ -218,21 +219,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           }
         }
 
-        SizeTier.ROW -> {
-          views.setContentDescription(
-            R.id.widget_open_app,
-            localizedContext.getString(R.string.widget_open_app_label)
-          )
-          views.setOnClickPendingIntent(
-            R.id.widget_open_app,
-            openAppPendingIntent(localizedContext, appWidgetId)
-          )
-          views.setContentDescription(
-            R.id.widget_decide_button,
-            localizedContext.getString(R.string.decide_button_text)
-          )
-          views.setOnClickPendingIntent(R.id.widget_decide_button, rollPendingIntent)
-        }
+        SizeTier.ROW -> Unit
 
         SizeTier.MEDIUM -> {
           val hasQuestion = sharedQuestion.isNotBlank()

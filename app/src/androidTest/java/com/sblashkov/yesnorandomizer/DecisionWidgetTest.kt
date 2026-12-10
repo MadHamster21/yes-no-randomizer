@@ -33,6 +33,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
+import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
+import com.sblashkov.yesnorandomizer.mode.OUTCOME_MAYBE
 import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider.SizeTier
@@ -51,6 +53,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
@@ -115,14 +118,14 @@ class DecisionWidgetTest {
     val provider = ComponentName(appContext, DecisionAppWidgetProvider::class.java)
     assertFalse(appContext.packageManager.getReceiverInfo(provider, 0).exported)
     val store = QuickDecisionStore(appContext)
-    fun clickWidget(id: Int) {
+    fun clickWidget(id: Int, tier: SizeTier = SizeTier.WIDE) {
       InstrumentationRegistry.getInstrumentation().runOnMainSync {
         val context = appContext.localizedAppContext()
         val widget = DecisionAppWidgetProvider.buildTierViews(
           context,
           331,
           store.readActiveState(),
-          SizeTier.WIDE
+          tier
         )
           .apply(context, FrameLayout(context))
         assertTrue(widget.findViewById<View>(id).performClick())
@@ -144,6 +147,8 @@ class DecisionWidgetTest {
       compose.waitUntil(5000) { store.readActiveState().rollCount == 0 }
       assertEquals(listOf(recorded), DecisionHistoryStore(appContext).read().recent)
       compose.onNodeWithTag("roll-tally-close").performClick()
+      clickWidget(android.R.id.background, SizeTier.ROW)
+      compose.waitUntil(5000) { store.readActiveState().rollCount == 1 }
     }
   }
 
@@ -305,14 +310,21 @@ class DecisionWidgetTest {
   @Test
   fun singleRow1x2AndVertical1x2WidgetsGiveAnswerLabelGenerousUnsquashedBounds() {
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
-      val localized = appContext.localizedAppContext()
-      val state = QuickDecisionEngine.rollNext(QuickDecisionState()) { true }
+      val localized = appContext.createConfigurationContext(
+        Configuration(appContext.resources.configuration).apply { setLocale(Locale.GERMAN) }
+      )
+      val state = QuickDecisionEngine.recordOutcome(
+        QuickDecisionState(modeId = MODE_YES_NO_MAYBE), OUTCOME_MAYBE, MODE_YES_NO_MAYBE
+      )
+      val expectedAnswer =
+        QuickDecisionEngine.resolveOutcomeText(localized, state.outcomeKey, state.customLabel)
       val metrics = localized.resources.displayMetrics
       fun dp(value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), metrics)
           .roundToInt()
 
       val cases = listOf(
+        Triple(130, 48, SizeTier.ROW),     // Minimum short horizontal widget
         Triple(180, 108, SizeTier.ROW),     // 1-row x 2-col horizontal ("1x2")
         Triple(80, 210, SizeTier.COMPACT),  // 1-col x 2-row vertical ("1x2")
         Triple(180, 190, SizeTier.MEDIUM)   // 2x2 standard card
@@ -332,7 +344,7 @@ class DecisionWidgetTest {
         root.layout(0, 0, dp(widthDp), dp(heightDp))
 
         val answerView = root.findViewById<TextView>(R.id.widget_answer_slot_1)
-        assertEquals("YES", answerView.text.toString())
+        assertEquals(expectedAnswer, answerView.text.toString())
         assertTrue(
           "Answer width too narrow (${answerView.width}px) in $resolved (${widthDp}x${heightDp}dp)",
           answerView.width >= dp(48)
@@ -341,6 +353,12 @@ class DecisionWidgetTest {
           "Answer height squashed (${answerView.height}px) in $resolved (${widthDp}x${heightDp}dp)",
           answerView.height >= dp(40)
         )
+        if (resolved == SizeTier.ROW) {
+          assertTrue("The row answer gets the full card width", answerView.width >= dp(widthDp - 8))
+          assertEquals(0, answerView.layout.getEllipsisCount(0))
+          assertNull(root.findViewById<View>(R.id.widget_decide_button))
+          assertNull(root.findViewById<View>(R.id.widget_open_app))
+        }
       }
     }
   }

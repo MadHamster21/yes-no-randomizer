@@ -1,35 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_surface_bg"
-    android:baselineAligned="false"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="8dp"
-    android:paddingTop="3dp"
-    android:paddingEnd="2dp"
-    android:paddingBottom="3dp"
+    android:background="@drawable/widget_compact_yes_bg"
+    android:padding="4dp"
     tools:layout_height="108dp"
     tools:layout_marginStart="16dp"
     tools:layout_marginTop="64dp"
     tools:layout_width="240dp">
 
-    <!-- Animated Hero Answer Card: takes full row height so YES/NO is never squashed -->
     <ViewFlipper
         android:id="@+id/widget_answer_flipper"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginEnd="8dp"
-        android:layout_weight="1.15"
-        android:background="@drawable/widget_hero_yes_bg"
         android:clipChildren="true"
         android:clipToPadding="true"
         android:inAnimation="@anim/widget_answer_in"
-        android:outAnimation="@anim/widget_answer_out"
-        android:padding="4dp">
+        android:outAnimation="@anim/widget_answer_out">
 
         <TextView
             android:id="@+id/widget_answer_slot_0"
@@ -68,28 +57,4 @@
             tools:targetApi="26" />
     </ViewFlipper>
 
-    <!-- The launcher inflates this framework ImageButton and reads android:tint. -->
-    <ImageButton
-        android:id="@+id/widget_decide_button"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="4dp"
-        android:background="@drawable/widget_decide_button_bg"
-        android:contentDescription="@string/decide_button_text"
-        android:padding="12dp"
-        android:scaleType="centerInside"
-        android:src="@drawable/ic_qs_dice"
-        android:tint="@color/decide_button_content"
-        tools:ignore="UseAppTint" />
-
-    <!-- Open App Button (48dp touch target, 18dp visual icon) -->
-    <ImageButton
-        android:id="@+id/widget_open_app"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/widget_open_app_label"
-        android:padding="15dp"
-        android:scaleType="centerInside"
-        android:src="@drawable/ic_open_in_new" />
-</LinearLayout>
+</FrameLayout>

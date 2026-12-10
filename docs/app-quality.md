@@ -256,9 +256,9 @@ for scripts outside Nunito. The button keeps a 56 dp minimum and grows with
 its label. Short landscape windows use less vertical spacing and a smaller
 die to fit the controls. Contrast is 8.02:1 in light mode and 7.90:1 in dark mode.
 
-Widget actions use the same color resources and a 48 dp button. The short row uses
-the die icon with a localized accessibility label. Larger widgets use a bold
-system label and the wide title can wrap to two lines. The launcher resolves
+Larger widgets use the same color resources and a 48 dp button with a bold
+system label. The short row is a full-width answer card that rolls when tapped.
+The wide title can wrap to two lines. The launcher resolves
 the widget's light and dark resources when applying cached `RemoteViews`.
 Android 12 and higher also resolve accent-specific answer text this way, and
 older versions use theme-aware neutral text on the same tinted answer cards.
