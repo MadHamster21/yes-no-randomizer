@@ -33,3 +33,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+
+# Play Console API automation secrets & local virtual environment
+play-api-key.json
+tools/*service-account*.json
+tools/*api-key*.json
+tools/.venv-play/
+*.p12
+
+# Reproducible localized promo video exports (generated locally by video-tools/)
+store-assets/2026-09/localized/video/locales/
