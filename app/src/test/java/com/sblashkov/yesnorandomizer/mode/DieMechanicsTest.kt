@@ -23,7 +23,7 @@ class DieMechanicsTest {
 
     val classicD6 = DiePreset(
       id = MODE_CLASSIC_D6,
-      title = "1–6 Die",
+      title = "Classic die",
       options = (1..6).map { pip ->
         DieOption(
           key = "$OUTCOME_D6_PREFIX$pip",

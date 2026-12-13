@@ -53,7 +53,7 @@
     <string name="die_mode_label">Mode dadu</string>
     <string name="die_preset_yes_no">Ya / Tidak</string>
     <string name="die_preset_yes_no_maybe">Ya / Tidak / Mungkin</string>
-    <string name="die_preset_classic_d6">Dadu 1–6</string>
+    <string name="die_preset_classic_d6">Dadu klasik</string>
     <string name="die_builtin_section">Dadu bawaan</string>
     <string name="die_custom_section">Dadu kustom</string>
     <string name="die_new_custom">Dadu kustom baru</string>

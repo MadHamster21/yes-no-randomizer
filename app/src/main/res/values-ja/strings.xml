@@ -53,7 +53,7 @@
     <string name="die_mode_label">サイコロを選ぶ</string>
     <string name="die_preset_yes_no">はい / いいえ</string>
     <string name="die_preset_yes_no_maybe">はい / いいえ / たぶん</string>
-    <string name="die_preset_classic_d6">1–6 サイコロ</string>
+    <string name="die_preset_classic_d6">標準サイコロ</string>
     <string name="die_builtin_section">標準サイコロ</string>
     <string name="die_custom_section">カスタムサイコロ</string>
     <string name="die_new_custom">新しいカスタムサイコロ</string>

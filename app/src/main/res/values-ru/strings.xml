@@ -53,7 +53,7 @@
     <string name="die_mode_label">Режим кубика</string>
     <string name="die_preset_yes_no">Да / Нет</string>
     <string name="die_preset_yes_no_maybe">Да / Нет / Может быть</string>
-    <string name="die_preset_classic_d6">Кубик 1–6</string>
+    <string name="die_preset_classic_d6">Классический кубик</string>
     <string name="die_builtin_section">Стандартные кубики</string>
     <string name="die_custom_section">Свои кубики</string>
     <string name="die_new_custom">Создать свой кубик</string>

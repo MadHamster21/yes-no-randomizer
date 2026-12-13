@@ -53,7 +53,7 @@
     <string name="die_mode_label">نوع النرد</string>
     <string name="die_preset_yes_no">نعم / لا</string>
     <string name="die_preset_yes_no_maybe">نعم / لا / ربما</string>
-    <string name="die_preset_classic_d6">نرد الأرقام من ١ إلى ٦</string>
+    <string name="die_preset_classic_d6">نرد كلاسيكي</string>
     <string name="die_builtin_section">نرد جاهز</string>
     <string name="die_custom_section">نرد مخصص</string>
     <string name="die_new_custom">نرد مخصص جديد</string>

@@ -53,7 +53,7 @@
     <string name="die_mode_label">पासा चुनें</string>
     <string name="die_preset_yes_no">हाँ / नहीं</string>
     <string name="die_preset_yes_no_maybe">हाँ / नहीं / शायद</string>
-    <string name="die_preset_classic_d6">1 से 6 तक का पासा</string>
+    <string name="die_preset_classic_d6">क्लासिक पासा</string>
     <string name="die_builtin_section">तैयार पासे</string>
     <string name="die_custom_section">कस्टम पासे</string>
     <string name="die_new_custom">नया कस्टम पासा</string>

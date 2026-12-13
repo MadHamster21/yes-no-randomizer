@@ -53,7 +53,7 @@
     <string name="die_mode_label">เลือกลูกเต๋า</string>
     <string name="die_preset_yes_no">ใช่ / ไม่</string>
     <string name="die_preset_yes_no_maybe">ใช่ / ไม่ / อาจจะ</string>
-    <string name="die_preset_classic_d6">ลูกเต๋า 1–6</string>
+    <string name="die_preset_classic_d6">ลูกเต๋าคลาสสิก</string>
     <string name="die_builtin_section">ลูกเต๋ามาตรฐาน</string>
     <string name="die_custom_section">ลูกเต๋ากำหนดเอง</string>
     <string name="die_new_custom">สร้างลูกเต๋าใหม่</string>

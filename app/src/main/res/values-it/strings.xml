@@ -53,7 +53,7 @@
     <string name="die_mode_label">Tipo di dado</string>
     <string name="die_preset_yes_no">Sì / No</string>
     <string name="die_preset_yes_no_maybe">Sì / No / Forse</string>
-    <string name="die_preset_classic_d6">Dado da 1 a 6</string>
+    <string name="die_preset_classic_d6">Dado classico</string>
     <string name="die_builtin_section">Dadi predefiniti</string>
     <string name="die_custom_section">Dadi personalizzati</string>
     <string name="die_new_custom">Nuovo dado personalizzato</string>

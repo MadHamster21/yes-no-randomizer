@@ -53,7 +53,7 @@
     <string name="die_mode_label">选择骰子</string>
     <string name="die_preset_yes_no">是 / 否</string>
     <string name="die_preset_yes_no_maybe">是 / 否 / 也许</string>
-    <string name="die_preset_classic_d6">1–6 骰子</string>
+    <string name="die_preset_classic_d6">经典骰子</string>
     <string name="die_builtin_section">内置骰子</string>
     <string name="die_custom_section">自定义骰子</string>
     <string name="die_new_custom">新建自定义骰子</string>

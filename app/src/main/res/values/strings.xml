@@ -53,7 +53,7 @@
     <string name="die_mode_label">Die mode</string>
     <string name="die_preset_yes_no">Yes / No</string>
     <string name="die_preset_yes_no_maybe">Yes / No / Maybe</string>
-    <string name="die_preset_classic_d6">1–6 Die</string>
+    <string name="die_preset_classic_d6">Classic die</string>
     <string name="die_builtin_section">Built-in dice</string>
     <string name="die_custom_section">Custom dice</string>
     <string name="die_new_custom">New custom die</string>
