@@ -118,4 +118,7 @@
         <item quantity="many">%d lanci</item>
         <item quantity="other">%d lanci</item>
     </plurals>
+    <string name="question_clear_label">Cancella domanda</string>
+    <string name="share_button_text">Condividi</string>
+    <string name="die_delete_confirm_message">Eliminare “%1$s” e azzerare il suo conteggio salvato?</string>
 </resources>

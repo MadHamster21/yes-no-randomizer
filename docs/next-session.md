@@ -1,6 +1,6 @@
 # Next session
 
-Originally saved October 23, 2026. Updated December 10 for Phase 2 and release 3.8 (29).
+Originally saved October 23, 2026. Updated December 13 for Phase 2, the 3.8 UI/UX redesign pass, and release 3.8 (29).
 
 ## Phase 2 implemented in 3.8 (29)
 
@@ -12,7 +12,7 @@ All four Phase 2 milestones are implemented on `main` for **3.8 (29)**.
   - The app, floating answer, widget, and tile share the question, active die, recorded result, and per-die counts. The app shows color-coded counts. The full tally lists every option and asks for confirmation before resetting the active die.
   - **Add home screen widget** button in Settings (`AppWidgetManager.requestPinAppWidget` with fallback toast) across all 18 locales, and updated [app/privacy_policy.txt](../app/privacy_policy.txt) to match `HEAD`.
 - **Completed — Phase 2.2 (Custom 6-Face 3D Die):**
-  - The preset picker sits at the start of the main toolbar, with **Settings** at the end. Settings, the die editor, and History are separate screens. **App language** is under Settings.
+  - The tonal **Die mode** switcher sits at the start of the main toolbar, with **History** and **Settings** icon buttons at the end. Die mode opens in a Material 3 `ModalBottomSheet` (with delete confirmation for custom dice); Settings (grouped tonal cards), the die editor (card-wrapped options with option-colored weight chips), and History (color-coded outcome badges and die-colored Roll Stats progress bars) are separate screens. **App language** is under Settings.
   - Built-in presets (**Yes / No**, **Yes / No / Maybe**, right-handed **1–6 Die** where opposite faces sum to 7) plus user-created **Custom Dice** (`2–6` text/emoji options, create/edit/select/delete, pure-Kotlin local persistence with zero added SDK dependencies).
   - Exact `1×–5×` per-option weights for rolls across App, Floating PiP, Home Screen Widgets, and Quick Settings Tile, paired with proportional 6-face 3D OpenGL cube mapping (guaranteeing every option appears on at least 1 physical cube face, opposite-face pairing to minimize same-color edge adjacency, 6-slot Light/Dark WCAG AA palette, and balanced 1-or-2-line face text fitting).
   - Isolated per-preset tallies and global active-mode sync across the 3D cube, Floating PiP, all 4 Home Screen Widget tiers, and `1×1`/`1×2` Quick Settings Tiles.
@@ -23,7 +23,7 @@ All four Phase 2 milestones are implemented on `main` for **3.8 (29)**.
 
 The [3.8 release handoff](release-3.8.md) links to the final Play Console notes. The existing store screenshots capture an earlier 3.8 build. Phase 3 remains in the [growth roadmap](competitive-analysis-and-growth-plan.md#6-recommended-solo-dev-roadmap-30--1000-active-devices).
 
-## Earlier release — 3.7 (28) (tagged `v3.7`)
+## Earlier release — 3.7 (28) (tagged `v3.7`, live at 100% production)
 
 Phase 1 from the [growth roadmap](competitive-analysis-and-growth-plan.md) is in the **3.7 (28)** source tag, building on **3.6 (27)**. See [release-3.7.md](release-3.7.md) for the changelog, verification summary, and Play Console checklist.
 

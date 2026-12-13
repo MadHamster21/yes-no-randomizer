@@ -117,4 +117,7 @@
         <item quantity="one">%d रोल</item>
         <item quantity="other">%d रोल</item>
     </plurals>
+    <string name="question_clear_label">सवाल साफ़ करें</string>
+    <string name="share_button_text">शेयर करें</string>
+    <string name="die_delete_confirm_message">क्या “%1$s” को हटाएँ और इसकी सहेजी गई गिनती साफ़ करें?</string>
 </resources>

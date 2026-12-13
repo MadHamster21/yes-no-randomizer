@@ -1,14 +1,18 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -18,7 +22,9 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -27,6 +33,7 @@ import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,28 +43,37 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.history.DecisionHistory
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryEntry
+import com.sblashkov.yesnorandomizer.history.HistoryOutcome
 import com.sblashkov.yesnorandomizer.history.RECENT_ROLL_LIMIT
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.history.RollStats
 import com.sblashkov.yesnorandomizer.history.displayLabel
+import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
 import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
+import com.sblashkov.yesnorandomizer.mode.OUTCOME_D6_PREFIX
+import com.sblashkov.yesnorandomizer.mode.OUTCOME_MAYBE
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
+import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import java.text.DateFormat
+import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
 
@@ -99,7 +115,10 @@ internal fun DecisionHistoryScreen(
       }
     }
   ) {
-    PrimaryTabRow(selectedTabIndex = if (showFavorites) 1 else 0) {
+    PrimaryTabRow(
+      selectedTabIndex = if (showFavorites) 1 else 0,
+      containerColor = MaterialTheme.colorScheme.background
+    ) {
       Tab(
         selected = !showFavorites,
         onClick = { showFavorites = false },
@@ -120,7 +139,7 @@ internal fun DecisionHistoryScreen(
         .fillMaxWidth()
         .padding(top = 8.dp)
         .testTag("history-entries"),
-      verticalArrangement = Arrangement.spacedBy(6.dp)
+      verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
       if (!showFavorites && entries.isNotEmpty()) {
         item(key = "stats") {
@@ -135,7 +154,8 @@ internal fun DecisionHistoryScreen(
               if (showFavorites) R.string.history_empty_favorites else R.string.history_empty
             ),
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(vertical = 12.dp)
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(vertical = 16.dp)
           )
         }
       }
@@ -159,7 +179,7 @@ internal fun DecisionHistoryScreen(
       text = { Text(stringResource(R.string.history_clear_description)) },
       dismissButton = {
         TextButton(onClick = { confirmClear = false }) {
-          Text(stringResource(R.string.close_label))
+          Text(stringResource(android.R.string.cancel))
         }
       },
       confirmButton = {
@@ -168,6 +188,7 @@ internal fun DecisionHistoryScreen(
             onClear()
             confirmClear = false
           },
+          colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
           modifier = Modifier.testTag("history-confirm-clear")
         ) {
           Text(stringResource(R.string.history_clear))
@@ -185,6 +206,10 @@ private fun RollStatsPanel(
   onToggle: () -> Unit
 ) {
   val context = LocalContext.current
+  val colors = MaterialTheme.colorScheme
+  val locale = LocalConfiguration.current.locales[0] ?: Locale.ROOT
+  val percentFormat = remember(locale) { NumberFormat.getPercentInstance(locale) }
+
   Column(Modifier.fillMaxWidth()) {
     TextButton(
       onClick = onToggle,
@@ -197,42 +222,95 @@ private fun RollStatsPanel(
       )
     }
     if (expanded) {
-      Column(
-        Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 8.dp)
-          .testTag("history-stats"),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+      Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.2f)),
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(bottom = 4.dp)
+          .testTag("history-stats")
       ) {
-        Text(
-          stringResource(R.string.history_stats_summary, preset.title, stats.total),
-          style = MaterialTheme.typography.titleSmall
-        )
-        if (stats.total > 0) {
-          stats.counts.forEach { (outcome, count) ->
-            val label = outcome.displayLabel(context)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text(stringResource(R.string.history_stats_count, label, count))
-              LinearProgressIndicator(
-                progress = { count.toFloat() / stats.total },
-                modifier = Modifier.fillMaxWidth()
+        Column(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+          Text(
+            stringResource(R.string.history_stats_summary, preset.title, stats.total),
+            style = MaterialTheme.typography.titleSmall
+          )
+          if (stats.total > 0) {
+            stats.counts.forEach { (outcome, count) ->
+              val label = outcome.displayLabel(context)
+              val fraction = count.toFloat() / stats.total
+              val barColor = paletteSlotForOutcome(preset, outcome).swatchColor(colors)
+              Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically
+                ) {
+                  Text(
+                    stringResource(R.string.history_stats_count, label, count),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                  )
+                  Text(
+                    percentFormat.format(fraction.toDouble()),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant
+                  )
+                }
+                LinearProgressIndicator(
+                  progress = { fraction },
+                  color = barColor,
+                  trackColor = colors.surfaceContainerHighest,
+                  strokeCap = StrokeCap.Round,
+                  drawStopIndicator = {},
+                  modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+                )
+              }
+            }
+            if (stats.streakOutcome != null) {
+              Text(
+                stringResource(
+                  R.string.history_stats_streak,
+                  stats.streakOutcome.displayLabel(context),
+                  stats.streakCount
+                ),
+                style = MaterialTheme.typography.bodyMedium
               )
             }
           }
-          if (stats.streakOutcome != null) {
-            Text(
-              stringResource(
-                R.string.history_stats_streak,
-                stats.streakOutcome.displayLabel(context),
-                stats.streakCount
-              )
-            )
-          }
+          Text(
+            stringResource(R.string.history_stats_window, RECENT_ROLL_LIMIT),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant
+          )
         }
-        Text(
-          stringResource(R.string.history_stats_window, RECENT_ROLL_LIMIT),
-          style = MaterialTheme.typography.bodySmall
-        )
       }
     }
+  }
+}
+
+private fun paletteSlotForOutcome(preset: DiePreset, outcome: HistoryOutcome): DiePaletteSlot {
+  preset.options.firstOrNull { it.key == outcome.key }?.let { return it.paletteSlot }
+  return when {
+    outcome.key == OUTCOME_YES -> DiePaletteSlot.SLOT_0
+    outcome.key == OUTCOME_NO -> DiePaletteSlot.SLOT_1
+    outcome.key == OUTCOME_MAYBE -> DiePaletteSlot.SLOT_2
+    outcome.key.startsWith(OUTCOME_D6_PREFIX) -> {
+      val pip = outcome.key.removePrefix(OUTCOME_D6_PREFIX).toIntOrNull() ?: 1
+      DiePaletteSlot.fromIndex((pip - 1).coerceAtLeast(0))
+    }
+
+    else -> DiePaletteSlot.SLOT_0
   }
 }
 
@@ -246,6 +324,7 @@ private fun HistoryEntryCard(
   onShare: () -> Unit
 ) {
   val context = LocalContext.current
+  val colors = MaterialTheme.colorScheme
   val locale = LocalConfiguration.current.locales[0] ?: Locale.ROOT
   val timestamp = remember(entry.timeMillis, locale) {
     DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
@@ -265,9 +344,23 @@ private fun HistoryEntryCard(
       RollMethod.SHAKE -> R.string.history_shake
     }
   )
-  Card(Modifier.fillMaxWidth().testTag("history-entry")) {
-    Row(Modifier.fillMaxWidth().padding(end = 2.dp)) {
-      val colors = MaterialTheme.colorScheme
+  val [badgeBg, badgeFg] = (DiePaletteSlot.forAccent(entry.accent) ?: DiePaletteSlot.SLOT_0)
+    .faceColors(colors)
+
+  Card(
+    shape = RoundedCornerShape(16.dp),
+    colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow),
+    border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.18f)),
+    modifier = Modifier
+      .fillMaxWidth()
+      .testTag("history-entry")
+  ) {
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(start = 2.dp, top = 4.dp, end = 2.dp, bottom = 4.dp),
+      verticalAlignment = Alignment.Top
+    ) {
       IconToggleButton(
         checked = isFavorite,
         onCheckedChange = { onFavorite() },
@@ -289,16 +382,24 @@ private fun HistoryEntryCard(
         }
       }
       Column(
-        modifier = Modifier.weight(1f).padding(start = 2.dp, top = 8.dp, bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        modifier = Modifier
+          .weight(1f)
+          .padding(start = 2.dp, top = 8.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
       ) {
-        Text(
-          entry.outcome.displayLabel(context),
-          style = MaterialTheme.typography.titleMedium,
-          color = colors.primary,
-          maxLines = 3,
-          overflow = TextOverflow.Ellipsis
-        )
+        Box(
+          modifier = Modifier
+            .background(badgeBg, RoundedCornerShape(10.dp))
+            .padding(horizontal = 10.dp, vertical = 3.dp)
+        ) {
+          Text(
+            text = entry.outcome.displayLabel(context),
+            style = MaterialTheme.typography.labelLarge,
+            color = badgeFg,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
         if (entry.question.isNotBlank()) {
           Text(
             entry.question,
@@ -310,7 +411,7 @@ private fun HistoryEntryCard(
         Text(
           stringResource(R.string.history_entry_metadata, title, timestamp, method),
           style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant
+          color = colors.onSurfaceVariant
         )
       }
       var menuOpen by remember { mutableStateOf(false) }

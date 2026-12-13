@@ -22,12 +22,16 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.core.content.IntentCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -62,9 +66,25 @@ class DecisionHistoryUiTest {
   val compose = createAndroidComposeRule<MainActivity>()
 
   private fun openHistory() {
-    compose.onNodeWithTag("decision-history").performScrollTo().performClick()
+    compose.onNodeWithTag("decision-history").performClick()
     compose.onNodeWithTag("decision-history-screen").assertIsDisplayed()
     compose.onNodeWithTag("decide-button").assertDoesNotExist()
+  }
+
+  private fun replaceQuestionAndDismissIme(text: String) {
+    val field = compose.onNode(hasSetTextAction())
+    field.performTextReplacement(text)
+    field.performImeAction()
+    compose.runOnIdle {
+      val window = compose.activity.window
+      WindowCompat.getInsetsController(window, window.decorView)
+        .hide(WindowInsetsCompat.Type.ime())
+    }
+    compose.waitUntil(5000) {
+      ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
+        ?.isVisible(WindowInsetsCompat.Type.ime()) != true
+    }
+    compose.waitForIdle()
   }
 
   @Test
@@ -78,8 +98,7 @@ class DecisionHistoryUiTest {
     compose.onNodeWithTag("history-close").performClick()
     assertTrue(history.read().recent.isEmpty())
 
-    compose.onNode(hasSetTextAction()).performTextReplacement(question)
-    compose.waitForIdle()
+    replaceQuestionAndDismissIme(question)
     compose.mainClock.autoAdvance = false
     try {
       compose.onNodeWithTag("decide-button").performScrollTo().performClick()
@@ -172,12 +191,11 @@ class DecisionHistoryUiTest {
     try {
       val share = compose.onNodeWithTag("share-answer")
       share.assertIsNotEnabled()
-      val questionField = compose.onNode(hasSetTextAction())
       val original = "Coffee today?"
-      questionField.performTextReplacement(original)
+      replaceQuestionAndDismissIme(original)
       compose.onNodeWithTag("decide-button").performScrollTo().performClick()
       compose.waitForIdle()
-      questionField.performTextReplacement("Tea instead?")
+      replaceQuestionAndDismissIme("Tea instead?")
       share.performScrollTo().performClick()
       compose.waitUntil(5000) { chooser.get() != null }
 

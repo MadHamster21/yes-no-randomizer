@@ -89,7 +89,7 @@ class QuestionTranslationLayoutTest {
         }
       }
     }
-    val tags = listOf("app-title", "question-field", "decide-button", "answer-dice", "pin-answer")
+    val tags = listOf("question-field", "decide-button", "answer-dice", "pin-answer")
     // Start with a typed question: an empty field moves its floating label as
     // text is entered, independently of the translation controls under test.
     val states = QuestionTranslationStatus.entries.map { QuestionUiState(question, it) } +

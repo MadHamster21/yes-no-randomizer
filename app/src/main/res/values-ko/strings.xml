@@ -116,4 +116,7 @@
     <plurals name="roll_tally_total">
         <item quantity="other">%d회</item>
     </plurals>
+    <string name="question_clear_label">질문 지우기</string>
+    <string name="share_button_text">공유</string>
+    <string name="die_delete_confirm_message">‘%1$s’ 주사위를 삭제하고 저장된 집계를 지울까요?</string>
 </resources>

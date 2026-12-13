@@ -117,4 +117,7 @@
         <item quantity="one">%d atış</item>
         <item quantity="other">%d atış</item>
     </plurals>
+    <string name="question_clear_label">Soruyu temizle</string>
+    <string name="share_button_text">Paylaş</string>
+    <string name="die_delete_confirm_message">“%1$s” silinsin ve kayıtlı sayacı temizlensin mi?</string>
 </resources>

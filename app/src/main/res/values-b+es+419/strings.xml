@@ -118,4 +118,7 @@
         <item quantity="many">%d lanzamientos</item>
         <item quantity="other">%d lanzamientos</item>
     </plurals>
+    <string name="question_clear_label">Borrar pregunta</string>
+    <string name="share_button_text">Compartir</string>
+    <string name="die_delete_confirm_message">¿Eliminar “%1$s” y borrar su conteo guardado?</string>
 </resources>

@@ -19,7 +19,7 @@ internal val SUPPORTED_LANGUAGES = mapOf(
   "en" to "🇺🇸 English (US)",
   "es" to "🇪🇸 Español",
   "fr" to "🇫🇷 Français",
-  "ar" to "🇸🇦العربية ",
+  "ar" to "🇸🇦 العربية",
   "es-419" to "🇲🇽 Español (Latinoamérica)",
   "de" to "🇩🇪 Deutsch",
   "hi" to "🇮🇳 हिन्दी",

@@ -116,4 +116,7 @@
     <plurals name="roll_tally_total">
         <item quantity="other">%d lượt gieo</item>
     </plurals>
+    <string name="question_clear_label">Xóa câu hỏi</string>
+    <string name="share_button_text">Chia sẻ</string>
+    <string name="die_delete_confirm_message">Xóa “%1$s” và xóa số lượt đã lưu của xúc xắc này?</string>
 </resources>

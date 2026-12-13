@@ -107,7 +107,7 @@ browser are separate services governed by their own settings and policies.
 Retention and deletion
 
 You can clear the current question in the app or widget editor, edit or delete
-custom dice in the die-mode dialog, and reset the roll tally separately. Clear
+custom dice in the die editor or die-mode sheet, and reset the roll tally separately. Clear
 history removes recent rolls and favorites. Android
 can retain a snapshot of the active interaction
 to restore the task after the app process stops. Downloaded models and settings

@@ -116,4 +116,7 @@
     <plurals name="roll_tally_total">
         <item quantity="other">%d 次</item>
     </plurals>
+    <string name="question_clear_label">清除问题</string>
+    <string name="share_button_text">分享</string>
+    <string name="die_delete_confirm_message">删除“%1$s”并清除其已保存的计数？</string>
 </resources>

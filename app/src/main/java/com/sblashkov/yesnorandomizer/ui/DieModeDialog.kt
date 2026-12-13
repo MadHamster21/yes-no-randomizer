@@ -1,6 +1,7 @@
 package com.sblashkov.yesnorandomizer.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,6 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -26,15 +30,24 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,12 +60,20 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
@@ -69,33 +90,46 @@ internal fun DieModeButton(
   onClick: () -> Unit,
   modifier: Modifier = Modifier
 ) {
-  TextButton(
+  val colors = MaterialTheme.colorScheme
+  OutlinedButton(
     onClick = onClick,
-    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-    modifier = modifier.testTag("die-mode-button")
+    shape = CircleShape,
+    colors = ButtonDefaults.outlinedButtonColors(
+      containerColor = colors.surfaceContainerLow,
+      contentColor = colors.onSurface
+    ),
+    border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.28f)),
+    contentPadding = PaddingValues(start = 12.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+    modifier = modifier
+      .heightIn(min = 40.dp)
+      .testTag("die-mode-button")
   ) {
     Icon(
       painter = painterResource(R.drawable.ic_qs_dice),
       contentDescription = stringResource(R.string.die_mode_label),
+      tint = colors.primary,
       modifier = Modifier.size(18.dp)
     )
-    Spacer(Modifier.width(6.dp))
+    Spacer(Modifier.width(8.dp))
     Text(
       text = activePreset.title,
+      style = MaterialTheme.typography.labelLarge,
       maxLines = 1,
       softWrap = false,
       overflow = TextOverflow.Ellipsis,
       modifier = Modifier.weight(1f, fill = false)
     )
+    Spacer(Modifier.width(2.dp))
     Icon(
       imageVector = Icons.Default.ArrowDropDown,
       contentDescription = null,
+      tint = colors.onSurfaceVariant,
       modifier = Modifier.size(18.dp)
     )
   }
-
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DieModePickerDialog(
   activePresetId: String,
@@ -108,82 +142,129 @@ internal fun DieModePickerDialog(
 ) {
   val builtIns = remember(allPresets) { allPresets.filter { it.isBuiltIn } }
   val customs = remember(allPresets) { allPresets.filterNot { it.isBuiltIn } }
+  var pendingDelete by remember { mutableStateOf<DiePreset?>(null) }
 
-  AlertDialog(
+  ModalBottomSheet(
     onDismissRequest = onDismiss,
-    modifier = Modifier.testTag("die-mode-dialog"),
-    title = { Text(stringResource(R.string.die_mode_label)) },
-    text = {
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+    sheetState = rememberBottomSheetState(
+      initialValue = SheetValue.Hidden,
+      enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    ),
+    sheetMaxWidth = 520.dp
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .testTag("die-mode-dialog")
+        .verticalScroll(rememberScrollState())
+        .padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
       ) {
         Text(
-          text = stringResource(R.string.die_builtin_section),
-          style = MaterialTheme.typography.titleSmall,
-          color = MaterialTheme.colorScheme.primary
+          text = stringResource(R.string.die_mode_label),
+          style = MaterialTheme.typography.headlineSmall,
+          modifier = Modifier.semantics { heading() }
         )
-        Column(modifier = Modifier.selectableGroup()) {
-          for (preset in builtIns) {
+        TextButton(
+          onClick = onDismiss,
+          modifier = Modifier.testTag("die-mode-close")
+        ) {
+          Text(stringResource(R.string.close_label))
+        }
+      }
+      Text(
+        text = stringResource(R.string.die_builtin_section),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary
+      )
+      Column(
+        modifier = Modifier.selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+      ) {
+        for (preset in builtIns) {
+          DiePresetRow(
+            preset = preset,
+            selected = preset.id == activePresetId,
+            onSelect = { onSelectPreset(preset.id) },
+            onEdit = { onEditPreset(preset.id) },
+            onDelete = null
+          )
+        }
+      }
+      HorizontalDivider(Modifier.padding(vertical = 4.dp))
+      Text(
+        text = stringResource(R.string.die_custom_section),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary
+      )
+      if (customs.isNotEmpty()) {
+        Column(
+          modifier = Modifier.selectableGroup(),
+          verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          for (preset in customs) {
             DiePresetRow(
               preset = preset,
               selected = preset.id == activePresetId,
               onSelect = { onSelectPreset(preset.id) },
               onEdit = { onEditPreset(preset.id) },
-              onDelete = null
+              onDelete = { pendingDelete = preset }
             )
           }
         }
-        HorizontalDivider()
-        Text(
-          text = stringResource(R.string.die_custom_section),
-          style = MaterialTheme.typography.titleSmall,
-          color = MaterialTheme.colorScheme.primary
-        )
-        if (customs.isNotEmpty()) {
-          Column(modifier = Modifier.selectableGroup()) {
-            for (preset in customs) {
-              DiePresetRow(
-                preset = preset,
-                selected = preset.id == activePresetId,
-                onSelect = { onSelectPreset(preset.id) },
-                onEdit = { onEditPreset(preset.id) },
-                onDelete = { onDeleteCustomPreset(preset.id) }
-              )
-            }
-          }
-        }
-        TextButton(
-          onClick = onNewCustomPreset,
-          modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .testTag("new-custom-die-button")
-        ) {
-          Icon(
-            imageVector = Icons.Default.Add,
-            contentDescription = null,
-            modifier = Modifier.size(18.dp)
-          )
-          Spacer(Modifier.width(8.dp))
-          Text(
-            text = stringResource(R.string.die_new_custom),
-            modifier = Modifier.fillMaxWidth()
-          )
-        }
       }
-    },
-    confirmButton = {
-      TextButton(
-        onClick = onDismiss,
-        modifier = Modifier.testTag("die-mode-close")
+      OutlinedButton(
+        onClick = onNewCustomPreset,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = 48.dp)
+          .padding(top = 4.dp)
+          .testTag("new-custom-die-button")
       ) {
-        Text(stringResource(R.string.close_label))
+        Icon(
+          imageVector = Icons.Default.Add,
+          contentDescription = null,
+          modifier = Modifier.size(18.dp)
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(text = stringResource(R.string.die_new_custom))
       }
     }
-  )
+
+    pendingDelete?.let { target ->
+      AlertDialog(
+        onDismissRequest = { pendingDelete = null },
+        title = { Text(stringResource(R.string.die_delete_label)) },
+        text = { Text(stringResource(R.string.die_delete_confirm_message, target.title)) },
+        dismissButton = {
+          TextButton(
+            onClick = { pendingDelete = null },
+            modifier = Modifier.testTag("delete-die-cancel")
+          ) {
+            Text(stringResource(android.R.string.cancel))
+          }
+        },
+        confirmButton = {
+          TextButton(
+            onClick = {
+              pendingDelete = null
+              onDeleteCustomPreset(target.id)
+            },
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            modifier = Modifier.testTag("delete-die-confirm")
+          ) {
+            Text(stringResource(R.string.die_delete_label))
+          }
+        }
+      )
+    }
+  }
 }
 
 @Composable
@@ -200,17 +281,25 @@ private fun DiePresetRow(
       if (opt.clampedWeight > 1) "${opt.label} (${opt.clampedWeight}×)" else opt.label
     }
   }
+  val rowShape = RoundedCornerShape(14.dp)
+  val containerColor = if (selected) {
+    colorScheme.primaryContainer.copy(alpha = 0.45f)
+  } else {
+    Color.Transparent
+  }
 
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = 48.dp)
+      .clip(rowShape)
+      .background(containerColor)
+      .heightIn(min = 52.dp)
       .selectable(
         selected = selected,
         role = Role.RadioButton,
         onClick = onSelect
       )
-      .padding(vertical = 4.dp)
+      .padding(start = 10.dp, top = 6.dp, end = 4.dp, bottom = 6.dp)
       .testTag("select-die-${preset.id}"),
     verticalAlignment = Alignment.CenterVertically
   ) {
@@ -232,16 +321,14 @@ private fun DiePresetRow(
             modifier = Modifier
               .size(8.dp)
               .clip(CircleShape)
-              .background(
-                option.paletteSlot.swatchColor(colorScheme)
-              )
+              .background(option.paletteSlot.swatchColor(colorScheme))
           )
         }
         Spacer(Modifier.width(2.dp))
         Text(
           text = summary,
           style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          color = colorScheme.onSurfaceVariant,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis
         )
@@ -305,6 +392,8 @@ internal fun DieEditorScreen(
   BackHandler(enabled = dirty, onBack = ::requestBack)
 
   val colorScheme = MaterialTheme.colorScheme
+  val focusManager = LocalFocusManager.current
+  val keyboardController = LocalSoftwareKeyboardController.current
   val canSave = isBuiltIn || draftOptions.count { it.label.isNotBlank() } >= MIN_DIE_OPTIONS
 
   Subpage(
@@ -342,6 +431,18 @@ internal fun DieEditorScreen(
           onValueChange = { draftTitle = it },
           label = { Text(stringResource(R.string.die_name_hint)) },
           singleLine = true,
+          shape = RoundedCornerShape(14.dp),
+          colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = colorScheme.surfaceContainerLowest,
+            unfocusedContainerColor = colorScheme.surfaceContainerLowest
+          ),
+          keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.Next
+          ),
+          keyboardActions = KeyboardActions(
+            onNext = { focusManager.moveFocus(FocusDirection.Down) }
+          ),
           modifier = Modifier
             .fillMaxWidth()
             .testTag("die-name-input")
@@ -354,93 +455,124 @@ internal fun DieEditorScreen(
         color = colorScheme.onSurfaceVariant
       )
       draftOptions.forEachIndexed { index, draft ->
-        val swatchColor = DiePaletteSlot.fromIndex(index).swatchColor(colorScheme)
+        val slot = DiePaletteSlot.fromIndex(index)
+        val [faceBg, faceFg] = slot.faceColors(colorScheme)
         val optionName = draft.label.trim().ifEmpty {
           stringResource(R.string.die_option_hint, index + 1)
         }
-        Column(
-          modifier = Modifier.fillMaxWidth(),
-          verticalArrangement = Arrangement.spacedBy(4.dp)
+        val isLastOption = index == draftOptions.lastIndex
+        Surface(
+          shape = RoundedCornerShape(16.dp),
+          color = colorScheme.surfaceContainerLow,
+          modifier = Modifier.fillMaxWidth()
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+          Column(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
           ) {
-            Box(
-              modifier = Modifier
-                .size(12.dp)
-                .clip(CircleShape)
-                .background(swatchColor)
-            )
-            if (isBuiltIn) {
-              Text(
-                text = initialOptions[index].label,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f)
-              )
-            } else {
-              OutlinedTextField(
-                value = draft.label,
-                onValueChange = { updated ->
-                  draftOptions[index] = draft.copy(label = updated)
-                },
-                label = { Text(stringResource(R.string.die_option_hint, index + 1)) },
-                singleLine = true,
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+              Box(
                 modifier = Modifier
-                  .weight(1f)
-                  .testTag("die-option-input-$index")
+                  .size(14.dp)
+                  .clip(CircleShape)
+                  .background(faceBg)
               )
-              if (draftOptions.size > MIN_DIE_OPTIONS) {
-                IconButton(
-                  onClick = { draftOptions.removeAt(index) },
-                  modifier = Modifier.testTag("die-remove-option-$index")
-                ) {
-                  Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = stringResource(
-                      R.string.die_remove_option_accessibility,
-                      optionName
+              if (isBuiltIn) {
+                Text(
+                  text = initialOptions[index].label,
+                  style = MaterialTheme.typography.titleMedium,
+                  modifier = Modifier.weight(1f)
+                )
+              } else {
+                OutlinedTextField(
+                  value = draft.label,
+                  onValueChange = { updated ->
+                    draftOptions[index] = draft.copy(label = updated)
+                  },
+                  label = { Text(stringResource(R.string.die_option_hint, index + 1)) },
+                  singleLine = true,
+                  shape = RoundedCornerShape(12.dp),
+                  colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colorScheme.surfaceContainerLowest,
+                    unfocusedContainerColor = colorScheme.surfaceContainerLowest
+                  ),
+                  keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = if (isLastOption) ImeAction.Done else ImeAction.Next
+                  ),
+                  keyboardActions = KeyboardActions(
+                    onNext = { focusManager.moveFocus(FocusDirection.Down) },
+                    onDone = {
+                      focusManager.clearFocus()
+                      keyboardController?.hide()
+                    }
+                  ),
+                  modifier = Modifier
+                    .weight(1f)
+                    .testTag("die-option-input-$index")
+                )
+                if (draftOptions.size > MIN_DIE_OPTIONS) {
+                  IconButton(
+                    onClick = { draftOptions.removeAt(index) },
+                    modifier = Modifier.testTag("die-remove-option-$index")
+                  ) {
+                    Icon(
+                      imageVector = Icons.Default.Close,
+                      contentDescription = stringResource(
+                        R.string.die_remove_option_accessibility,
+                        optionName
+                      )
                     )
-                  )
+                  }
                 }
               }
             }
-          }
 
-          FlowRow(
-            modifier = Modifier
-              .fillMaxWidth()
-              .padding(start = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-          ) {
-            for (weight in MIN_OPTION_WEIGHT..MAX_OPTION_WEIGHT) {
-              FilterChip(
-                selected = draft.weight == weight,
-                onClick = { draftOptions[index] = draft.copy(weight = weight) },
-                label = {
-                  val weightDescription = stringResource(
-                    R.string.die_option_weight_accessibility, optionName, weight
-                  )
-                  Text(
-                    text = stringResource(R.string.die_weight_format, weight),
-                    style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1,
-                    modifier = Modifier.clearAndSetSemantics {
-                      contentDescription = weightDescription
-                    }
-                  )
-                },
-                modifier = Modifier.testTag("die-weight-$index-$weight")
-              )
+            FlowRow(
+              modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp),
+              horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+              for (weight in MIN_OPTION_WEIGHT..MAX_OPTION_WEIGHT) {
+                FilterChip(
+                  selected = draft.weight == weight,
+                  onClick = { draftOptions[index] = draft.copy(weight = weight) },
+                  colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = faceBg,
+                    selectedLabelColor = faceFg
+                  ),
+                  label = {
+                    val weightDescription = stringResource(
+                      R.string.die_option_weight_accessibility, optionName, weight
+                    )
+                    Text(
+                      text = stringResource(R.string.die_weight_format, weight),
+                      style = MaterialTheme.typography.labelMedium,
+                      maxLines = 1,
+                      modifier = Modifier.clearAndSetSemantics {
+                        contentDescription = weightDescription
+                      }
+                    )
+                  },
+                  modifier = Modifier.testTag("die-weight-$index-$weight")
+                )
+              }
             }
           }
         }
       }
 
       if (!isBuiltIn && draftOptions.size < MAX_DIE_OPTIONS) {
-        TextButton(
+        OutlinedButton(
           onClick = { draftOptions.add(DraftDieOption("", 1)) },
+          shape = RoundedCornerShape(14.dp),
           modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
@@ -467,7 +599,11 @@ internal fun DieEditorScreen(
         }
       },
       confirmButton = {
-        TextButton(onClick = onCancel, modifier = Modifier.testTag("die-discard-confirm")) {
+        TextButton(
+          onClick = onCancel,
+          colors = ButtonDefaults.textButtonColors(contentColor = colorScheme.error),
+          modifier = Modifier.testTag("die-discard-confirm")
+        ) {
           Text(stringResource(R.string.die_discard_action))
         }
       }

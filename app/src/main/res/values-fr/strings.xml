@@ -118,4 +118,7 @@
         <item quantity="many">%d lancers</item>
         <item quantity="other">%d lancers</item>
     </plurals>
+    <string name="question_clear_label">Effacer la question</string>
+    <string name="share_button_text">Partager</string>
+    <string name="die_delete_confirm_message">Supprimer « %1$s » et effacer son décompte enregistré ?</string>
 </resources>

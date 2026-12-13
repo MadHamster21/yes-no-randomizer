@@ -121,4 +121,7 @@
         <item quantity="many">%d رمية</item>
         <item quantity="other">%d رمية</item>
     </plurals>
+    <string name="question_clear_label">مسح السؤال</string>
+    <string name="share_button_text">مشاركة</string>
+    <string name="die_delete_confirm_message">هل تريد حذف «%1$s» ومسح عدّاد رمياته المحفوظ؟</string>
 </resources>

@@ -119,4 +119,7 @@
         <item quantity="many">%d бросков</item>
         <item quantity="other">%d броска</item>
     </plurals>
+    <string name="question_clear_label">Очистить вопрос</string>
+    <string name="share_button_text">Поделиться</string>
+    <string name="die_delete_confirm_message">Удалить «%1$s» и сбросить сохранённый счётчик?</string>
 </resources>

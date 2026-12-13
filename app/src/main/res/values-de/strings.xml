@@ -117,4 +117,7 @@
         <item quantity="one">%d Wurf</item>
         <item quantity="other">%d Würfe</item>
     </plurals>
+    <string name="question_clear_label">Frage löschen</string>
+    <string name="share_button_text">Teilen</string>
+    <string name="die_delete_confirm_message">„%1$s“ löschen und den gespeicherten Zähler zurücksetzen?</string>
 </resources>

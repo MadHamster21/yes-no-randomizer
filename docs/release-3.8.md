@@ -17,8 +17,12 @@ Version 3.8 (29) on `main` includes all four Phase 2 milestones.
   stays on the device.
 - Enable Shake to roll in Settings and choose Low, Medium, or High sensitivity.
 - Settings, the die editor, and History have their own screens. The refreshed
-  interface includes a berry Decide button, updated typography, and better fit
-  for large text and compact landscape windows.
+  die-first interface puts a rounded question input with quick clear at the top,
+  centers the 3D die and compact tally, docks the berry Decide button with
+  Float answer and Share in the thumb zone, moves History into the top bar next
+  to Settings, presents Die mode as a bottom sheet with delete confirmation,
+  color-codes History badges and Roll Stats bars, groups Settings into Material
+  3 cards, and adapts cleanly to large text and compact landscape windows.
 - **App language** is under Settings. The picker and Android app language
   settings use the same selection on Android 13 and later. The app honors the
   ordered system language preferences

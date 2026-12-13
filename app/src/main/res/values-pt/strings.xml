@@ -118,4 +118,7 @@
         <item quantity="many">%d lançamentos</item>
         <item quantity="other">%d lançamentos</item>
     </plurals>
+    <string name="question_clear_label">Limpar pergunta</string>
+    <string name="share_button_text">Compartilhar</string>
+    <string name="die_delete_confirm_message">Excluir “%1$s” e limpar a contagem salva?</string>
 </resources>

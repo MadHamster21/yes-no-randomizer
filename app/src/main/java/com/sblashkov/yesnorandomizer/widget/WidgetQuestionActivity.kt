@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
@@ -113,7 +115,6 @@ internal fun WidgetQuestionOverlay(
   val focusRequester = remember { FocusRequester() }
   val keyboardController = LocalSoftwareKeyboardController.current
   val backdropInteraction = remember { MutableInteractionSource() }
-  val cardInteraction = remember { MutableInteractionSource() }
 
   LaunchedEffect(Unit) {
     val _ = runCatching {
@@ -144,11 +145,7 @@ internal fun WidgetQuestionOverlay(
         .widthIn(max = 420.dp)
         .fillMaxWidth()
         .padding(horizontal = 20.dp)
-        .clickable(
-          interactionSource = cardInteraction,
-          indication = null,
-          onClick = {}
-        )
+        .pointerInput(Unit) { detectTapGestures {} }
         .testTag("widget-question-dialog")
     ) {
       Column(modifier = Modifier.padding(20.dp)) {
@@ -171,7 +168,7 @@ internal fun WidgetQuestionOverlay(
               ) {
                 Icon(
                   imageVector = Icons.Default.Clear,
-                  contentDescription = stringResource(R.string.widget_reset_label)
+                  contentDescription = stringResource(R.string.question_clear_label)
                 )
               }
             }

@@ -117,4 +117,7 @@
         <item quantity="one">%d roll</item>
         <item quantity="other">%d rolls</item>
     </plurals>
+    <string name="question_clear_label">Clear question</string>
+    <string name="share_button_text">Share</string>
+    <string name="die_delete_confirm_message">Delete “%1$s” and clear its saved roll tally?</string>
 </resources>

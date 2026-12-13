@@ -116,4 +116,7 @@
     <plurals name="roll_tally_total">
         <item quantity="other">ทอย %d ครั้ง</item>
     </plurals>
+    <string name="question_clear_label">ล้างคำถาม</string>
+    <string name="share_button_text">แชร์</string>
+    <string name="die_delete_confirm_message">ลบ “%1$s” และล้างสรุปการทอยที่บันทึกไว้หรือไม่</string>
 </resources>

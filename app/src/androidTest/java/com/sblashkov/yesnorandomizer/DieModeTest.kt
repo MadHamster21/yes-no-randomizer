@@ -77,14 +77,16 @@ class DieModeTest {
   @Test
   fun presetIsStartAlignedBesideSettingsAndBuiltInDiceKeepSeparateTallies() {
     compose.waitForIdle()
+    val historyBounds = compose.onNodeWithTag("decision-history").assertIsDisplayed().getUnclippedBoundsInRoot()
     val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
     val modeBounds =
       compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
     compose.onNodeWithTag("language-picker").assertDoesNotExist()
 
     assertTrue(
-      "Mode chip must not overlap Settings button ($settingsBounds vs $modeBounds)",
-      modeBounds.right <= settingsBounds.left + 1.dpValue
+      "Mode chip must not overlap History or Settings ($modeBounds vs $historyBounds vs $settingsBounds)",
+      modeBounds.right <= historyBounds.left + 1.dpValue &&
+          historyBounds.right <= settingsBounds.left + 1.dpValue
     )
 
     // Roll once in default Yes / No mode -> tally #1
@@ -202,9 +204,10 @@ class DieModeTest {
     )
     assertEquals(1, store.readActiveState(id).rollCount)
 
-    // Delete the custom die -> falls back cleanly to Yes / No
+    // Delete the custom die (with confirmation) -> falls back cleanly to Yes / No
     compose.onNodeWithTag("die-mode-button").performClick()
     compose.onNodeWithTag("delete-die-$id").performScrollTo().performClick()
+    compose.onNodeWithTag("delete-die-confirm").assertIsDisplayed().performClick()
     compose.onNodeWithTag("die-mode-close").performClick()
     compose.waitForIdle()
 

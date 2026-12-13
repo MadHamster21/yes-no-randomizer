@@ -513,7 +513,7 @@ window.storeLocales = [
     "locale": "ar",
     "appLocale": "ar",
     "resource": "values-ar",
-    "label": "🇸🇦العربية ",
+    "label": "🇸🇦 العربية",
     "nativeName": "العربية",
     "dir": "rtl",
     "title": "نعم أم لا: صانع القرار",

@@ -50,6 +50,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
@@ -98,7 +100,10 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -689,6 +694,21 @@ class MainActivity : ComponentActivity() {
                   }
                 )
               }
+              if (!isInPreview) {
+                IconButton(
+                  onClick = {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    navController.navigate(HISTORY_ROUTE) { launchSingleTop = true }
+                  },
+                  modifier = Modifier.testTag("decision-history")
+                ) {
+                  Icon(
+                    painter = painterResource(R.drawable.ic_history),
+                    contentDescription = stringResource(R.string.history_title)
+                  )
+                }
+              }
               SettingsButton {
                 if (!isInPreview) {
                   focusManager.clearFocus()
@@ -775,20 +795,10 @@ class MainActivity : ComponentActivity() {
               if (!isInPreview) {
                 FlowRow(
                   horizontalArrangement = Arrangement.spacedBy(
-                    4.dp,
+                    8.dp,
                     Alignment.CenterHorizontally
                   )
                 ) {
-                  TextButton(
-                    onClick = {
-                      focusManager.clearFocus()
-                      keyboardController?.hide()
-                      navController.navigate(HISTORY_ROUTE) { launchSingleTop = true }
-                    },
-                    modifier = Modifier.testTag("decision-history")
-                  ) {
-                    Text(stringResource(R.string.history_title))
-                  }
                   // Keep this control in the layout during every roll to avoid recentering.
                   if (supportsPictureInPicture()) {
                     TextButton(
@@ -799,11 +809,18 @@ class MainActivity : ComponentActivity() {
                       },
                       modifier = Modifier.testTag("pin-answer")
                     ) {
+                      Icon(
+                        painter = painterResource(R.drawable.ic_pip),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                      )
+                      Spacer(Modifier.width(6.dp))
                       Text(stringResource(R.string.pip_button_text))
                     }
                   }
                   val outcomeKey = tallyState.outcomeKey
-                  IconButton(
+                  val shareDescription = stringResource(R.string.history_share)
+                  TextButton(
                     enabled = !preparingCard && !diceState.isRolling && outcomeKey != null &&
                         tallyState.modeId == activePreset.id && diceState.activeOption?.key == outcomeKey,
                     onClick = {
@@ -829,9 +846,17 @@ class MainActivity : ComponentActivity() {
                         }
                       }
                     },
-                    modifier = Modifier.testTag("share-answer")
+                    modifier = Modifier
+                      .semantics { contentDescription = shareDescription }
+                      .testTag("share-answer")
                   ) {
-                    Icon(Icons.Default.Share, stringResource(R.string.history_share))
+                    Icon(
+                      imageVector = Icons.Default.Share,
+                      contentDescription = null,
+                      modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.share_button_text))
                   }
                 }
               }

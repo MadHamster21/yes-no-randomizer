@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
@@ -67,30 +69,20 @@ internal fun RollTallySummary(
   val title = stringResource(R.string.roll_tally_title)
   val totalText = pluralStringResource(R.plurals.roll_tally_total, total, total)
   val numbers = rememberTallyNumberFormat()
-  val shape = RoundedCornerShape(16.dp)
-  FlowRow(
-    modifier = Modifier
-      .clip(shape)
-      .background(colors.surfaceContainerLow)
-      .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
-      .heightIn(min = 48.dp)
-      .padding(horizontal = 10.dp, vertical = 6.dp)
-      .semantics { contentDescription = "$title, $totalText" }
-      .testTag("decision-tally-text"),
-    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-    itemVerticalAlignment = Alignment.CenterVertically
-  ) {
+  val shape = RoundedCornerShape(18.dp)
+
+  val header: @Composable () -> Unit = {
     Row(
-      modifier = if (showLabels) Modifier.clearAndSetSemantics {} else Modifier
-        .fillMaxWidth()
-        .clearAndSetSemantics {},
+      modifier = Modifier.clearAndSetSemantics {},
       horizontalArrangement = Arrangement.Center,
       verticalAlignment = Alignment.CenterVertically
     ) {
       Text(totalText, style = MaterialTheme.typography.labelLarge)
       Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(18.dp))
     }
+  }
+
+  val chips: @Composable () -> Unit = {
     FlowRow(
       modifier = Modifier.clearAndSetSemantics {},
       maxItemsInEachRow = if (showLabels) entries.size else 3,
@@ -99,9 +91,10 @@ internal fun RollTallySummary(
       itemVerticalAlignment = Alignment.CenterVertically
     ) {
       entries.forEachIndexed { index, entry ->
-        val (bg, fg) = entry.option.paletteSlot.faceColors(colors)
+        val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
         Row(
-          modifier = Modifier.background(bg, CircleShape)
+          modifier = Modifier
+            .background(bg, CircleShape)
             .padding(horizontal = 8.dp, vertical = 3.dp),
           horizontalArrangement = Arrangement.spacedBy(5.dp),
           verticalAlignment = Alignment.CenterVertically
@@ -113,6 +106,39 @@ internal fun RollTallySummary(
           }
           Text(numbers.format(entry.count), color = fg, style = MaterialTheme.typography.labelLarge)
         }
+      }
+    }
+  }
+
+  Surface(
+    shape = shape,
+    color = colors.surfaceContainerLow,
+    border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.2f)),
+    modifier = Modifier
+      .clip(shape)
+      .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+      .heightIn(min = 48.dp)
+      .semantics { contentDescription = "$title, $totalText" }
+      .testTag("decision-tally-text")
+  ) {
+    if (showLabels) {
+      FlowRow(
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        itemVerticalAlignment = Alignment.CenterVertically
+      ) {
+        header()
+        chips()
+      }
+    } else {
+      Column(
+        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+      ) {
+        header()
+        chips()
       }
     }
   }
@@ -147,7 +173,7 @@ internal fun RollTallySheet(
         .fillMaxWidth()
         .testTag("roll-tally-sheet")
         .verticalScroll(rememberScrollState())
-        .padding(start = 24.dp, end = 24.dp, bottom = 12.dp)
+        .padding(start = 24.dp, end = 24.dp, bottom = 16.dp)
     ) {
       FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -169,14 +195,26 @@ internal fun RollTallySheet(
         pluralStringResource(R.plurals.roll_tally_total, state.rollCount, state.rollCount),
         color = colors.onSurfaceVariant,
         style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.padding(top = 2.dp, bottom = 12.dp).testTag("roll-tally-total")
+        modifier = Modifier
+          .padding(top = 2.dp, bottom = 12.dp)
+          .testTag("roll-tally-total")
       )
       entries.forEachIndexed { index, entry ->
-        val (bg, fg) = entry.option.paletteSlot.faceColors(colors)
+        val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
         HorizontalDivider()
         TallyDetailRow(entry.option.label, numbers.format(entry.count)) {
-          Box(Modifier.background(bg, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp)) {
-            TallyIndex(numbers.format(index + 1), fg)
+          Box(
+            modifier = Modifier
+              .size(28.dp)
+              .background(bg, CircleShape),
+            contentAlignment = Alignment.Center
+          ) {
+            Text(
+              text = numbers.format(index + 1),
+              color = fg,
+              style = MaterialTheme.typography.labelMedium,
+              modifier = Modifier.clearAndSetSemantics {}
+            )
           }
         }
       }
@@ -188,12 +226,15 @@ internal fun RollTallySheet(
         )
       }
       Row(
-        Modifier.fillMaxWidth().padding(top = 8.dp),
+        Modifier
+          .fillMaxWidth()
+          .padding(top = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween
       ) {
         TextButton(
           onClick = { confirmReset = true },
           enabled = resetEnabled,
+          colors = ButtonDefaults.textButtonColors(contentColor = colors.error),
           modifier = Modifier.testTag("decision-tally-reset")
         ) {
           Text(stringResource(R.string.roll_tally_reset))
@@ -237,8 +278,11 @@ internal fun RollTallySheet(
 @Composable
 private fun TallyDetailRow(label: String, count: String, marker: (@Composable () -> Unit)? = null) {
   Row(
-    modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 8.dp),
-    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    modifier = Modifier
+      .fillMaxWidth()
+      .heightIn(min = 48.dp)
+      .padding(vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     marker?.invoke()
@@ -255,8 +299,10 @@ private fun TallyDetailRow(label: String, count: String, marker: (@Composable ()
 private fun TallyIndex(index: String, color: Color) {
   Text(
     index,
-    modifier = Modifier.border(1.dp, color.copy(alpha = 0.65f), CircleShape)
-      .padding(horizontal = 4.dp).clearAndSetSemantics {},
+    modifier = Modifier
+      .border(1.dp, color.copy(alpha = 0.65f), CircleShape)
+      .padding(horizontal = 4.dp)
+      .clearAndSetSemantics {},
     color = color,
     style = MaterialTheme.typography.labelSmall
   )

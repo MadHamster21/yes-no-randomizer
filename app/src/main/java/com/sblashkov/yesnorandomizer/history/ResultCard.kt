@@ -19,6 +19,7 @@ import android.text.TextUtils
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
@@ -99,6 +100,9 @@ internal object ResultCard {
     }
 
     val resultLabel = outcome.displayLabel(context)
+    val displayTypeface = runCatching {
+      ResourcesCompat.getFont(context, R.font.nunito_extra_bold)
+    }.getOrNull()
     val file = File.createTempFile("decision-", ".png", cache)
     val bitmap = createBitmap(SIZE, SIZE)
     try {
@@ -110,7 +114,8 @@ internal object ResultCard {
           resultLabel,
           question,
           accent,
-          renderedDie
+          renderedDie,
+          displayTypeface
         )
       } finally {
         renderedDie?.recycle()
@@ -147,7 +152,8 @@ internal object ResultCard {
     outcome: String,
     question: String,
     decisionAccent: DecisionAccent,
-    die: Bitmap?
+    die: Bitmap?,
+    displayTypeface: Typeface? = null
   ) {
     val palette = appColorScheme(darkTheme = false)
     val accent = (DiePaletteSlot.forAccent(decisionAccent)?.swatchColor(palette)
@@ -161,7 +167,18 @@ internal object ResultCard {
     canvas.drawPaint(paint)
     paint.shader = null
 
-    drawText(canvas, title, 72f, 115f, 936, 48f, Color.WHITE, maxLines = 1, bold = true)
+    drawText(
+      canvas,
+      title,
+      72f,
+      115f,
+      936,
+      48f,
+      Color.WHITE,
+      maxLines = 1,
+      bold = true,
+      customTypeface = displayTypeface
+    )
 
     val hasQuestion = question.isNotBlank()
     val centerY = if (hasQuestion) 442f else 541f
@@ -180,7 +197,18 @@ internal object ResultCard {
     } else {
       paint.color = accent
       canvas.drawRoundRect(272f, centerY - 124f, 808f, centerY + 124f, 40f, 40f, paint)
-      drawText(canvas, outcome, 316f, centerY, 448, 70f, Color.WHITE, maxLines = 2, bold = true)
+      drawText(
+        canvas,
+        outcome,
+        316f,
+        centerY,
+        448,
+        70f,
+        Color.WHITE,
+        maxLines = 2,
+        bold = true,
+        customTypeface = displayTypeface
+      )
     }
 
     if (hasQuestion) {
@@ -200,12 +228,14 @@ internal object ResultCard {
     textSize: Float,
     color: Int,
     maxLines: Int,
-    bold: Boolean = false
+    bold: Boolean = false,
+    customTypeface: Typeface? = null
   ) {
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
       this.textSize = textSize
       this.color = color
-      typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
+      typeface = customTypeface
+        ?: Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
     }
     val clipped = text.take(1200)
     val layout = StaticLayout.Builder.obtain(clipped, 0, clipped.length, paint, width)

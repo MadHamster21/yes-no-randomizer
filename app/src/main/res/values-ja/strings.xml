@@ -116,4 +116,7 @@
     <plurals name="roll_tally_total">
         <item quantity="other">%d 回</item>
     </plurals>
+    <string name="question_clear_label">質問を消去</string>
+    <string name="share_button_text">共有</string>
+    <string name="die_delete_confirm_message">「%1$s」を削除して保存された集計も消去しますか？</string>
 </resources>

@@ -119,4 +119,7 @@
         <item quantity="many">%d rzutów</item>
         <item quantity="other">%d rzutu</item>
     </plurals>
+    <string name="question_clear_label">Wyczyść pytanie</string>
+    <string name="share_button_text">Udostępnij</string>
+    <string name="die_delete_confirm_message">Usunąć kostkę „%1$s” i wyzerować jej zapisany licznik?</string>
 </resources>
