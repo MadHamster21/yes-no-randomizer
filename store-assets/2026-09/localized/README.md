@@ -11,12 +11,15 @@ The workspace and freshly generated download bundles include this file.
 
 Additional shared storefront assets:
 
-- **Promo video (16:9 Play Store / YouTube, 22.4s, music + real dice SFX, no voiceover):**
-  [video/promo-16x9-1920x1080.mp4](video/promo-16x9-1920x1080.mp4)
-- **Vertical video (9:16 Shorts / social, 22.4s):**
-  [video/promo-9x16-1080x1920.mp4](video/promo-9x16-1080x1920.mp4)
-- **Editorial 3D app icon challenger (512 × 512 RGB PNG, for adoption or Play Console A/B test):**
+- **English promo videos (22.4s, music + real dice SFX, no voiceover):**
+  [video/promo-16x9-1920x1080.mp4](video/promo-16x9-1920x1080.mp4) (16:9 Play Store / YouTube) ·
+  [video/promo-9x16-1080x1920.mp4](video/promo-9x16-1080x1920.mp4) (9:16 Shorts / social)
+- **All 18 localized promo videos (`16:9` & `9:16`):** generated locally into
+  `video/locales/<locale>/` via [video-tools/](video-tools/) (gitignored to keep repository size small;
+  each language in [index.html](index.html) links straight to its local 16:9 and 9:16 cuts).
+- **Editorial 3D app icon (`512 × 512` RGB PNG, matching the built app launcher icon):**
   [play-store-icon-editorial-512.png](../../2026-10/app-icon-options/play-store-icon-editorial-512.png)
+- **Automated Play Console bulk uploader:** see [PLAY_CONSOLE_API_GUIDE.md](../../../tools/PLAY_CONSOLE_API_GUIDE.md) and [video-urls.json](video-urls.json).
 
 Use **Copy folder path**, then paste the path into the Windows file picker's
 address bar in Play Console. Select the eight numbered locale-specific files together. The **Open

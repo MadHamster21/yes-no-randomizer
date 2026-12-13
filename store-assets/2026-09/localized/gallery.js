@@ -13,8 +13,6 @@ const select = document.getElementById('locale');
 select.innerHTML = window.storeLocales.map(item => `<option value="${item.locale}">${esc(item.nativeName)} · ${item.locale}</option>`).join('');
 document.getElementById('all-bundles').href = url('all-locales.zip');
 document.getElementById('release-notes').href = url('release-notes-3.8.xml');
-document.getElementById('promo-16x9').href = url('video/promo-16x9-1920x1080.mp4');
-document.getElementById('promo-9x16').href = url('video/promo-9x16-1080x1920.mp4');
 if (window.storeStandalone) {
   document.getElementById('all-bundles').hidden = true;
   document.getElementById('bundle').hidden = true;
@@ -30,6 +28,8 @@ function show(locale) {
   document.title = `${item.nativeName} — Play Store upload workspace`;
   document.getElementById('locale-page').href = url(`${base}/index.html`);
   document.getElementById('bundle').href = url(`bundles/${item.locale}.zip`);
+  document.getElementById('promo-16x9').href = url(`video/locales/${item.locale}/promo-${item.locale}-16x9-1920x1080.mp4`);
+  document.getElementById('promo-9x16').href = url(`video/locales/${item.locale}/promo-${item.locale}-9x16-1080x1920.mp4`);
   const folder = (name, relative) => `<div class="actions"><a href="${url(relative + '/')}" target="_blank" rel="noopener">Open ${name} folder</a><button data-path="${relative}/">Copy folder path</button></div><p class="path">${esc(filePath(relative + '/'))}</p>`;
   const asset = (name, relative, alt, id) => `<article class="asset"><a href="${url(relative)}" target="_blank" rel="noopener"><img src="${url(relative)}" alt="${esc(alt)}"></a><strong>${name}</strong><code class="filename">${relative.split('/').at(-1)}</code><div class="actions"><a href="${url(relative)}" target="_blank" rel="noopener">Open image</a><a href="${url(relative)}" download>Save image</a><button data-path="${relative}">Copy file path</button></div><label for="${id}">Alt text</label><textarea id="${id}" dir="${dir}" readonly rows="2">${esc(alt)}</textarea><button data-copy="${id}">Copy alt text</button></article>`;
   document.getElementById('listing').innerHTML = `<h2>${esc(item.nativeName)} · ${item.locale}</h2>
