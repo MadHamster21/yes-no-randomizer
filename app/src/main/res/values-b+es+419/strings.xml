@@ -70,7 +70,6 @@
     <string name="history_favorites">Favoritos</string>
     <string name="history_empty">Tus lanzamientos aparecerán aquí.</string>
     <string name="history_empty_favorites">Toca la estrella de un lanzamiento para guardarlo aquí.</string>
-    <string name="history_entry_actions">Acciones del lanzamiento</string>
     <string name="history_stats">Estadísticas</string>
     <string name="history_stats_summary">%1$s · Lanzamientos al azar: %2$d</string>
     <string name="history_stats_count">%1$s: %2$d</string>

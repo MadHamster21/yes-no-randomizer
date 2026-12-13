@@ -157,9 +157,12 @@ internal fun WidgetQuestionOverlay(
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
           value = value,
-          onValueChange = { value = it },
+          onValueChange = { updated ->
+            value = updated.copy(text = updated.text.replace('\r', ' ').replace('\n', ' '))
+          },
           label = { Text(stringResource(R.string.question_text_hint)) },
-          singleLine = true,
+          minLines = 1,
+          maxLines = 3,
           trailingIcon = if (value.text.isNotEmpty()) {
             {
               IconButton(

@@ -112,13 +112,18 @@ internal fun DecisionLayout(
         ) {
           OutlinedTextField(
             value = question,
-            onValueChange = onQuestionChange,
+            onValueChange = { onQuestionChange(it.replace('\r', ' ').replace('\n', ' ')) },
             label = { Text(stringResource(R.string.question_text_hint)) },
             modifier = questionModifier
               .fillMaxWidth()
               .testTag("question-field"),
             textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
-            singleLine = true,
+            minLines = 1,
+            maxLines = when {
+              shortLandscape -> 1
+              wide -> 2
+              else -> 3
+            },
             shape = RoundedCornerShape(16.dp),
             colors = OutlinedTextFieldDefaults.colors(
               focusedContainerColor = colors.surfaceContainerLowest,

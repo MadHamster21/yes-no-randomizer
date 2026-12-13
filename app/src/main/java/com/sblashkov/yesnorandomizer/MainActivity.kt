@@ -85,6 +85,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -423,11 +424,19 @@ class MainActivity : ComponentActivity() {
     ) {
       if (preparingCard) return
       val origin = navController.currentBackStackEntry
+      val darkTheme = diceScheme.background.luminance() < 0.5f
       preparingCard = true
       shareScope.launch {
         try {
           val send = withContext(Dispatchers.IO) {
-            ResultCard.createShareIntent(this@MainActivity, question(), outcome, accent, snapshot)
+            ResultCard.createShareIntent(
+              this@MainActivity,
+              question(),
+              outcome,
+              accent,
+              snapshot,
+              darkTheme = darkTheme
+            )
           }
           if (navController.currentBackStackEntry === origin &&
             lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&

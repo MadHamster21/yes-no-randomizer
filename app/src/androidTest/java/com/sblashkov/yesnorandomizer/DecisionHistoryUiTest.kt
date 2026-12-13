@@ -4,10 +4,15 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.core.graphics.ColorUtils
+import androidx.core.net.toUri
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -50,6 +55,7 @@ import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -131,9 +137,8 @@ class DecisionHistoryUiTest {
     compose.onNodeWithTag("history-favorites-tab").assertIsSelected()
     compose.onNodeWithText(question).assertIsDisplayed()
     compose.onNodeWithTag("history-favorite-action").assertIsOn()
-    compose.onNodeWithTag("history-entry-menu").performClick()
-    compose.onNodeWithText(compose.activity.getString(R.string.history_share)).assertIsDisplayed()
-    compose.onNodeWithTag("history-reroll-action").performClick()
+    compose.onNodeWithTag("history-share-action").assertIsDisplayed()
+    compose.onNodeWithTag("history-reroll-action").assertIsDisplayed().performClick()
     compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }
     assertEquals(question, decisions.readSharedQuestion())
@@ -307,7 +312,7 @@ class DecisionHistoryUiTest {
     openHistory()
     compose.onNodeWithText("Weekend 🗓", substring = true).assertIsDisplayed()
     compose.onNodeWithText("Park").assertIsDisplayed()
-    compose.onNodeWithTag("history-entry-menu").performClick()
+    compose.onNodeWithTag("history-share-action").assertIsDisplayed()
     compose.onNodeWithTag("history-reroll-action").performClick()
     compose.waitForIdle()
     compose.waitUntil(5000) { history.read().recent.size == 2 }
@@ -315,5 +320,58 @@ class DecisionHistoryUiTest {
     assertEquals(custom.id, history.read().recent.first().modeId)
     assertEquals("New title", history.read().recent.first().customModeTitle)
     assertEquals(question, history.read().recent.first().question)
+  }
+
+  @Test
+  fun resultCardMatchesLightAndDarkThemesAndAppLinkExcludesPrivacyPage() {
+    val context = compose.activity
+    val store = QuickDecisionStore(context)
+    val history = DecisionHistoryStore(context)
+    compose.runOnIdle {
+      store.writeSharedQuestion("Should we watch a movie tonight or read a book instead?")
+      store.rollActivePreset { 0 }
+    }
+    val recorded = history.read().recent.single()
+    val preset = store.readActivePreset()
+
+    fun renderLuminances(darkTheme: Boolean): Pair<Double, Double> {
+      val scheme = if (darkTheme) darkColorScheme() else lightColorScheme()
+      val snapshot = ResultCard.historySnapshot(context, recorded, preset, scheme)
+      val intent = ResultCard.createShareIntent(
+        context, recorded.question, recorded.outcome, recorded.accent, snapshot, darkTheme
+      )
+      val uri =
+        checkNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+      val bitmap = checkNotNull(context.contentResolver.openInputStream(uri))
+        .use { checkNotNull(BitmapFactory.decodeStream(it)) }
+      return try {
+        val bg = ColorUtils.calculateLuminance(bitmap.getPixel(15, 15))
+        val card = ColorUtils.calculateLuminance(bitmap.getPixel(540, 720))
+        bg to card
+      } finally {
+        bitmap.recycle()
+      }
+    }
+
+    val [lightBg, lightCard] = renderLuminances(darkTheme = false)
+    val [darkBg, darkCard] = renderLuminances(darkTheme = true)
+    assertTrue("Light share card background should be light ($lightBg)", lightBg > 0.7)
+    assertTrue("Light share question card should be light ($lightCard)", lightCard > 0.85)
+    assertTrue("Dark share card background should be dark ($darkBg)", darkBg < 0.1)
+    assertTrue("Dark share question card should be dark ($darkCard)", darkCard < 0.15)
+
+    fun resolvesToMainActivity(url: String): Boolean {
+      val intent = Intent(Intent.ACTION_VIEW, url.toUri()).setPackage(context.packageName)
+      val activities = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        context.packageManager.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
+      } else {
+        @Suppress("DEPRECATION")
+        context.packageManager.queryIntentActivities(intent, 0)
+      }
+      return activities.any { it.activityInfo.name == MainActivity::class.java.name }
+    }
+
+    assertTrue(resolvesToMainActivity("https://yesno.apps.marserlabs.com/"))
+    assertFalse(resolvesToMainActivity("https://yesno.apps.marserlabs.com/privacy"))
   }
 }

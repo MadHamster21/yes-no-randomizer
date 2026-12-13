@@ -70,7 +70,6 @@
     <string name="history_favorites">お気に入り</string>
     <string name="history_empty">サイコロを振った結果がここに表示されます。</string>
     <string name="history_empty_favorites">残しておきたい結果の星アイコンをタップすると、ここに表示されます。</string>
-    <string name="history_entry_actions">この結果の操作</string>
     <string name="history_stats">出目の統計</string>
     <string name="history_stats_summary">%1$s · ランダムに振った回数：%2$d回</string>
     <string name="history_stats_count">%1$s：%2$d回</string>

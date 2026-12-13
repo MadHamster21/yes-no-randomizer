@@ -70,7 +70,6 @@
     <string name="history_favorites">즐겨찾기</string>
     <string name="history_empty">주사위를 굴린 결과가 여기에 표시됩니다.</string>
     <string name="history_empty_favorites">결과 옆의 별 아이콘을 누르면 여기에 저장됩니다.</string>
-    <string name="history_entry_actions">이 결과에 대한 옵션</string>
     <string name="history_stats">굴림 통계</string>
     <string name="history_stats_summary">%1$s · 무작위로 굴린 횟수 %2$d회</string>
     <string name="history_stats_count">%1$s, %2$d회</string>

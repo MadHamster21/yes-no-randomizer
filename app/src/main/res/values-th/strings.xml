@@ -70,7 +70,6 @@
     <string name="history_favorites">รายการโปรด</string>
     <string name="history_empty">ผลการทอยจะแสดงที่นี่</string>
     <string name="history_empty_favorites">แตะดาวข้างผลการทอยเพื่อบันทึกไว้ที่นี่</string>
-    <string name="history_entry_actions">ตัวเลือกสำหรับผลการทอยนี้</string>
     <string name="history_stats">สถิติการทอย</string>
     <string name="history_stats_summary">%1$s · การทอยแบบสุ่ม: %2$d ครั้ง</string>
     <string name="history_stats_count">%1$s %2$d ครั้ง</string>

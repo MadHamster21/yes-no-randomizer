@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
@@ -25,8 +24,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -355,56 +352,90 @@ private fun HistoryEntryCard(
       .fillMaxWidth()
       .testTag("history-entry")
   ) {
-    Row(
+    Column(
       modifier = Modifier
         .fillMaxWidth()
-        .padding(start = 2.dp, top = 4.dp, end = 2.dp, bottom = 4.dp),
-      verticalAlignment = Alignment.Top
+        .padding(bottom = 12.dp)
     ) {
-      IconToggleButton(
-        checked = isFavorite,
-        onCheckedChange = { onFavorite() },
-        modifier = Modifier.testTag("history-favorite-action")
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(start = 2.dp, top = 2.dp, end = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
       ) {
-        val gold =
-          if (colors.background.luminance() < 0.5f) Color(0xFFFFCF63) else Color(0xFF8A6100)
-        val description = stringResource(
-          if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
-        )
-        if (isFavorite) {
-          Icon(Icons.Filled.Star, description, tint = gold)
-        } else {
+        IconToggleButton(
+          checked = isFavorite,
+          onCheckedChange = { onFavorite() },
+          modifier = Modifier.testTag("history-favorite-action")
+        ) {
+          val gold =
+            if (colors.background.luminance() < 0.5f) Color(0xFFFFCF63) else Color(0xFF8A6100)
+          val description = stringResource(
+            if (isFavorite) R.string.history_remove_favorite else R.string.history_add_favorite
+          )
+          if (isFavorite) {
+            Icon(Icons.Filled.Star, description, tint = gold)
+          } else {
+            Icon(
+              painterResource(R.drawable.ic_star_outline),
+              description,
+              tint = colors.onSurfaceVariant
+            )
+          }
+        }
+        Box(
+          modifier = Modifier
+            .weight(1f)
+            .padding(end = 4.dp),
+          contentAlignment = Alignment.CenterStart
+        ) {
+          Box(
+            modifier = Modifier
+              .background(badgeBg, RoundedCornerShape(10.dp))
+              .padding(horizontal = 10.dp, vertical = 3.dp)
+          ) {
+            Text(
+              text = entry.outcome.displayLabel(context),
+              style = MaterialTheme.typography.labelLarge,
+              color = badgeFg,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis
+            )
+          }
+        }
+        IconButton(
+          onClick = onReroll,
+          enabled = canRoll,
+          modifier = Modifier.testTag("history-reroll-action")
+        ) {
           Icon(
-            painterResource(R.drawable.ic_star_outline),
-            description,
+            Icons.Default.Refresh,
+            contentDescription = stringResource(R.string.history_reroll),
+            tint = colors.onSurfaceVariant.copy(alpha = if (canRoll) 1f else 0.38f)
+          )
+        }
+        IconButton(
+          onClick = onShare,
+          modifier = Modifier.testTag("history-share-action")
+        ) {
+          Icon(
+            Icons.Default.Share,
+            contentDescription = stringResource(R.string.history_share),
             tint = colors.onSurfaceVariant
           )
         }
       }
       Column(
         modifier = Modifier
-          .weight(1f)
-          .padding(start = 2.dp, top = 8.dp, bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+          .fillMaxWidth()
+          .padding(horizontal = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
       ) {
-        Box(
-          modifier = Modifier
-            .background(badgeBg, RoundedCornerShape(10.dp))
-            .padding(horizontal = 10.dp, vertical = 3.dp)
-        ) {
-          Text(
-            text = entry.outcome.displayLabel(context),
-            style = MaterialTheme.typography.labelLarge,
-            color = badgeFg,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-          )
-        }
         if (entry.question.isNotBlank()) {
           Text(
             entry.question,
             style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
-            maxLines = 2,
+            maxLines = 3,
             overflow = TextOverflow.Ellipsis
           )
         }
@@ -413,36 +444,6 @@ private fun HistoryEntryCard(
           style = MaterialTheme.typography.bodySmall,
           color = colors.onSurfaceVariant
         )
-      }
-      var menuOpen by remember { mutableStateOf(false) }
-      Box {
-        IconButton(
-          onClick = { menuOpen = true },
-          modifier = Modifier.testTag("history-entry-menu")
-        ) {
-          Icon(Icons.Default.MoreVert, stringResource(R.string.history_entry_actions))
-        }
-        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-          DropdownMenuItem(
-            text = { Text(stringResource(R.string.history_reroll)) },
-            onClick = {
-              menuOpen = false
-              onReroll()
-            },
-            leadingIcon = { Icon(Icons.Default.Refresh, contentDescription = null) },
-            enabled = canRoll,
-            modifier = Modifier.testTag("history-reroll-action")
-          )
-          DropdownMenuItem(
-            text = { Text(stringResource(R.string.history_share)) },
-            onClick = {
-              menuOpen = false
-              onShare()
-            },
-            leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
-            modifier = Modifier.testTag("history-share-action")
-          )
-        }
       }
     }
   }

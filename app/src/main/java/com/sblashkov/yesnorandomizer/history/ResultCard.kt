@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
@@ -33,7 +32,6 @@ import com.sblashkov.yesnorandomizer.ui.DiceFaceSpec
 import com.sblashkov.yesnorandomizer.ui.DiceLabels
 import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
 import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
-import com.sblashkov.yesnorandomizer.ui.theme.md_theme_dark_background
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import java.io.File
@@ -90,7 +88,8 @@ internal object ResultCard {
     question: String,
     outcome: HistoryOutcome,
     accent: DecisionAccent,
-    die: DiceSnapshot
+    die: DiceSnapshot,
+    darkTheme: Boolean = false
   ): Intent {
     val cache = File(context.cacheDir, FOLDER)
     val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
@@ -115,6 +114,7 @@ internal object ResultCard {
           question,
           accent,
           renderedDie,
+          darkTheme,
           displayTypeface
         )
       } finally {
@@ -137,7 +137,7 @@ internal object ResultCard {
       type = "image/png"
       putExtra(Intent.EXTRA_STREAM, uri)
       putExtra(
-        Intent.EXTRA_TEXT, listOf(question, resultLabel, "https://$FOOTER")
+        Intent.EXTRA_TEXT, listOf(question, resultLabel, "https://$FOOTER/")
           .filter { it.isNotBlank() }
           .joinToString("\n")
           .take(4000))
@@ -153,16 +153,18 @@ internal object ResultCard {
     question: String,
     decisionAccent: DecisionAccent,
     die: Bitmap?,
+    darkTheme: Boolean,
     displayTypeface: Typeface? = null
   ) {
-    val palette = appColorScheme(darkTheme = false)
-    val accent = (DiePaletteSlot.forAccent(decisionAccent)?.swatchColor(palette)
-      ?: palette.onSurfaceVariant).toArgb()
-    val navy = md_theme_dark_background.toArgb()
+    val palette = appColorScheme(darkTheme = darkTheme)
+    val slot = DiePaletteSlot.forAccent(decisionAccent)
+    val accent = (slot?.swatchColor(palette) ?: palette.onSurfaceVariant).toArgb()
+    val baseBackground = palette.background.toArgb()
+    val accentRatio = if (darkTheme) 0.24f else 0.14f
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = LinearGradient(
       0f, 0f, SIZE.toFloat(), SIZE.toFloat(),
-      navy, ColorUtils.blendARGB(navy, accent, 0.33f), Shader.TileMode.CLAMP
+      baseBackground, ColorUtils.blendARGB(baseBackground, accent, accentRatio), Shader.TileMode.CLAMP
     )
     canvas.drawPaint(paint)
     paint.shader = null
@@ -174,7 +176,7 @@ internal object ResultCard {
       115f,
       936,
       48f,
-      Color.WHITE,
+      palette.onBackground.toArgb(),
       maxLines = 1,
       bold = true,
       customTypeface = displayTypeface
@@ -195,7 +197,8 @@ internal object ResultCard {
         paint
       )
     } else {
-      paint.color = accent
+      val [pillBg, pillFg] = slot?.faceColors(palette) ?: (palette.primary to palette.onPrimary)
+      paint.color = pillBg.toArgb()
       canvas.drawRoundRect(272f, centerY - 124f, 808f, centerY + 124f, 40f, 40f, paint)
       drawText(
         canvas,
@@ -204,7 +207,7 @@ internal object ResultCard {
         centerY,
         448,
         70f,
-        Color.WHITE,
+        pillFg.toArgb(),
         maxLines = 2,
         bold = true,
         customTypeface = displayTypeface
@@ -212,11 +215,20 @@ internal object ResultCard {
     }
 
     if (hasQuestion) {
-      paint.color = palette.surface.toArgb()
-      canvas.drawRoundRect(72f, 694f, 1008f, 938f, 36f, 36f, paint)
-      drawText(canvas, question, 120f, 815f, 840, 50f, navy, maxLines = 3)
+      val cardRect = RectF(72f, 694f, 1008f, 938f)
+      paint.style = Paint.Style.FILL
+      paint.color =
+        if (darkTheme) palette.surfaceVariant.toArgb() else palette.surfaceContainerLowest.toArgb()
+      canvas.drawRoundRect(cardRect, 36f, 36f, paint)
+      paint.style = Paint.Style.STROKE
+      paint.strokeWidth = 3f
+      paint.color =
+        ColorUtils.setAlphaComponent(palette.outline.toArgb(), if (darkTheme) 76 else 56)
+      canvas.drawRoundRect(cardRect, 36f, 36f, paint)
+      paint.style = Paint.Style.FILL
+      drawText(canvas, question, 120f, 815f, 840, 50f, palette.onSurface.toArgb(), maxLines = 3)
     }
-    drawText(canvas, FOOTER, 72f, 1007f, 936, 32f, 0xFFDCE6FC.toInt(), maxLines = 1)
+    drawText(canvas, FOOTER, 72f, 1007f, 936, 32f, palette.onSurfaceVariant.toArgb(), maxLines = 1)
   }
 
   private fun drawText(

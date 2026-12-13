@@ -70,7 +70,6 @@
     <string name="history_favorites">收藏</string>
     <string name="history_empty">掷骰结果会显示在这里。</string>
     <string name="history_empty_favorites">点按记录上的星标，即可将其收藏到这里。</string>
-    <string name="history_entry_actions">此结果的操作</string>
     <string name="history_stats">掷骰统计</string>
     <string name="history_stats_summary">%1$s · 随机掷骰：%2$d 次</string>
     <string name="history_stats_count">%1$s，%2$d 次</string>
