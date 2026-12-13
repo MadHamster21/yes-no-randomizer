@@ -13,8 +13,8 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
-import android.text.TextPaint
 import android.text.TextDirectionHeuristics
+import android.text.TextPaint
 import android.text.TextUtils
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.toArgb

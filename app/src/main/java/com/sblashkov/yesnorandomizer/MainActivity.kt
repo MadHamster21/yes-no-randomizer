@@ -16,7 +16,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
-import android.graphics.drawable.Icon as AndroidIcon
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.net.Uri
@@ -134,26 +133,26 @@ import com.sblashkov.yesnorandomizer.translation.QuestionTranslationDownloadDial
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationStatus
 import com.sblashkov.yesnorandomizer.translation.QuestionTranslationSupport
 import com.sblashkov.yesnorandomizer.translation.QuestionViewModel
-import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.AppNavigation
+import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DECISION_ROUTE
 import com.sblashkov.yesnorandomizer.ui.DecisionHistoryScreen
-import com.sblashkov.yesnorandomizer.ui.HISTORY_ROUTE
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
-import com.sblashkov.yesnorandomizer.ui.DieModeButton
-import com.sblashkov.yesnorandomizer.ui.DieModePickerDialog
 import com.sblashkov.yesnorandomizer.ui.DiceColors
 import com.sblashkov.yesnorandomizer.ui.DiceLabels
 import com.sblashkov.yesnorandomizer.ui.DiceSnapshot
 import com.sblashkov.yesnorandomizer.ui.DieEditorScreen
+import com.sblashkov.yesnorandomizer.ui.DieModeButton
+import com.sblashkov.yesnorandomizer.ui.DieModePickerDialog
 import com.sblashkov.yesnorandomizer.ui.FEEDBACK_EMAIL
+import com.sblashkov.yesnorandomizer.ui.HISTORY_ROUTE
 import com.sblashkov.yesnorandomizer.ui.LanguagePicker
 import com.sblashkov.yesnorandomizer.ui.MORE_APPS_URL
 import com.sblashkov.yesnorandomizer.ui.PRIVACY_POLICY_URL
 import com.sblashkov.yesnorandomizer.ui.RollTallySheet
+import com.sblashkov.yesnorandomizer.ui.SETTINGS_ROUTE
 import com.sblashkov.yesnorandomizer.ui.SettingsButton
 import com.sblashkov.yesnorandomizer.ui.SettingsScreen
-import com.sblashkov.yesnorandomizer.ui.SETTINGS_ROUTE
 import com.sblashkov.yesnorandomizer.ui.ShakeToRollEffect
 import com.sblashkov.yesnorandomizer.ui.openDieEditor
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
@@ -164,8 +163,8 @@ import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
 import com.sblashkov.yesnorandomizer.ui.writeShakeSensitivity
 import com.sblashkov.yesnorandomizer.ui.writeSoundEnabled
-import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionAccent
+import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.EXTRA_FOCUS_QUESTION
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
@@ -174,6 +173,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import android.graphics.drawable.Icon as AndroidIcon
 
 class MainActivity : ComponentActivity() {
   private var showPictureInPicture by mutableStateOf(false)
@@ -680,7 +680,9 @@ class MainActivity : ComponentActivity() {
               )
             }
             Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+              modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
               verticalAlignment = Alignment.CenterVertically
             ) {
               Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -778,7 +780,8 @@ class MainActivity : ComponentActivity() {
               questionModifier = Modifier.focusRequester(questionFocusRequester),
               diceModifier = Modifier
                 .then(
-                  if (legacyFocus) Modifier.focusRequester(resultFocusRequester)
+                  if (legacyFocus) Modifier
+                    .focusRequester(resultFocusRequester)
                     .focusable() else Modifier
                 )
                 .testTag("answer-dice")

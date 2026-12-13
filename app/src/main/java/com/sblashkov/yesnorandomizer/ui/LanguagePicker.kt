@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AlertDialog
@@ -44,8 +44,11 @@ internal fun LanguagePicker(
   var open by rememberSaveable { mutableStateOf(false) }
   val systemDefault = stringResource(R.string.app_language_system_default)
   Row(
-    modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
-      .clickable(role = Role.Button) { open = true }.padding(vertical = 8.dp)
+    modifier = modifier
+      .fillMaxWidth()
+      .heightIn(min = 48.dp)
+      .clickable(role = Role.Button) { open = true }
+      .padding(vertical = 8.dp)
       .testTag("language-picker"),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -98,7 +101,9 @@ internal fun LanguagePicker(
 @Composable
 private fun LanguageOption(name: String, selected: Boolean, tag: String, onClick: () -> Unit) {
   Row(
-    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+    Modifier
+      .fillMaxWidth()
+      .heightIn(min = 48.dp)
       .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
       .padding(vertical = 8.dp)
       .testTag(tag),

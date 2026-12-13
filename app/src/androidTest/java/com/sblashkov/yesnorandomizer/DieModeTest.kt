@@ -77,7 +77,8 @@ class DieModeTest {
   @Test
   fun presetIsStartAlignedBesideSettingsAndBuiltInDiceKeepSeparateTallies() {
     compose.waitForIdle()
-    val historyBounds = compose.onNodeWithTag("decision-history").assertIsDisplayed().getUnclippedBoundsInRoot()
+    val historyBounds =
+      compose.onNodeWithTag("decision-history").assertIsDisplayed().getUnclippedBoundsInRoot()
     val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
     val modeBounds =
       compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()

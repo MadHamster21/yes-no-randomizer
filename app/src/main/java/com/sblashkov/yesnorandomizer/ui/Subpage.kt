@@ -10,11 +10,11 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -49,13 +49,17 @@ internal fun Subpage(
     topBar = {
       val largeText = LocalDensity.current.fontScale >= 1.3f
       Box(
-        Modifier.fillMaxWidth().windowInsetsPadding(
-          WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
-        ),
+        Modifier
+          .fillMaxWidth()
+          .windowInsetsPadding(
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+          ),
         contentAlignment = Alignment.TopCenter
       ) {
         TopAppBar(
-          modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
+          modifier = Modifier
+            .widthIn(max = 560.dp)
+            .fillMaxWidth(),
           expandedHeight = if (largeText) 88.dp else 64.dp,
           windowInsets = WindowInsets(0, 0, 0, 0),
           title = {
@@ -76,13 +80,20 @@ internal fun Subpage(
     }
   ) { padding ->
     Box(
-      Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
+      Modifier
+        .fillMaxSize()
+        .padding(padding)
+        .consumeWindowInsets(padding)
+        .imePadding(),
       contentAlignment = Alignment.TopCenter
     ) {
       val scrolling =
         if (scrollContent) Modifier.verticalScroll(rememberScrollState()) else Modifier
       Column(
-        Modifier.widthIn(max = 560.dp).fillMaxWidth().then(scrolling)
+        Modifier
+          .widthIn(max = 560.dp)
+          .fillMaxWidth()
+          .then(scrolling)
           .padding(horizontal = 20.dp, vertical = 12.dp),
         content = content
       )

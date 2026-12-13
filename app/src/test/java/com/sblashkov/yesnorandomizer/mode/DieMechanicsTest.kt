@@ -1,6 +1,5 @@
 package com.sblashkov.yesnorandomizer.mode
 
-import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
