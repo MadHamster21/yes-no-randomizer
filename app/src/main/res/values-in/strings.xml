@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Dadu bawaan</string>
     <string name="die_custom_section">Dadu kustom</string>
     <string name="die_new_custom">Dadu kustom baru</string>
+    <string name="die_custom_limit_reached">Maksimal %1$d dadu kustom. Hapus satu untuk menambah yang baru.</string>
     <string name="die_edit_label">Edit</string>
     <string name="die_delete_label">Hapus</string>
     <string name="die_name_hint">Nama dadu</string>

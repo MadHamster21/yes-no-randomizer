@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Стандартные кубики</string>
     <string name="die_custom_section">Свои кубики</string>
     <string name="die_new_custom">Создать свой кубик</string>
+    <string name="die_custom_limit_reached">До %1$d своих кубиков. Удалите один, чтобы добавить новый.</string>
     <string name="die_edit_label">Изменить</string>
     <string name="die_delete_label">Удалить</string>
     <string name="die_name_hint">Название кубика</string>

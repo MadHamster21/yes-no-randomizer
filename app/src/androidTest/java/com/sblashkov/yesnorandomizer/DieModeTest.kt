@@ -8,8 +8,11 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -18,6 +21,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.sblashkov.yesnorandomizer.mode.MAX_CUSTOM_DICE
 import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
 import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
 import com.sblashkov.yesnorandomizer.ui.DiceLabels
@@ -28,6 +32,8 @@ import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -237,6 +243,59 @@ class DieModeTest {
     compose.onNodeWithTag("die-discard-confirm").assertIsDisplayed().performClick()
     compose.onNodeWithTag("die-mode-dialog").assertIsDisplayed()
     assertEquals(MODE_YES_NO, QuickDecisionStore(compose.activity).activeModeId())
+  }
+
+  @Test
+  fun customDiceCapEnforcesLimitShowsCounterAndReEnablesAfterDelete() {
+    compose.waitForIdle()
+    val store = QuickDecisionStore(compose.activity)
+
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("custom-dice-count").performScrollTo().assertTextEquals("0/$MAX_CUSTOM_DICE")
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().assertIsEnabled()
+    compose.onNodeWithTag("custom-dice-limit-note").assertDoesNotExist()
+    compose.onNodeWithTag("die-mode-close").performClick()
+
+    // Seed up to the cap; 4th new die is rejected while editing an existing die still succeeds.
+    val created = (1..MAX_CUSTOM_DICE).map { index ->
+      val preset = store.saveCustomPreset(
+        existingId = null,
+        rawTitle = "Custom $index",
+        rawOptions = listOf("A" to 1, "B" to 1)
+      )
+      assertNotNull(preset)
+      preset!!
+    }
+    assertNull(
+      store.saveCustomPreset(
+        existingId = null,
+        rawTitle = "Overflow",
+        rawOptions = listOf("A" to 1, "B" to 1)
+      )
+    )
+    assertNotNull(
+      store.saveCustomPreset(
+        existingId = created.first().id,
+        rawTitle = "Custom 1 Edited",
+        rawOptions = listOf("A" to 2, "B" to 1)
+      )
+    )
+
+    compose.activityRule.scenario.recreate()
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("custom-dice-count").performScrollTo()
+      .assertTextEquals("$MAX_CUSTOM_DICE/$MAX_CUSTOM_DICE")
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().assertIsNotEnabled()
+    compose.onNodeWithTag("custom-dice-limit-note").performScrollTo().assertIsDisplayed()
+
+    // Deleting one custom die frees a slot and hides the limit explainer.
+    compose.onNodeWithTag("delete-die-${created.last().id}").performScrollTo().performClick()
+    compose.onNodeWithTag("delete-die-confirm").assertIsDisplayed().performClick()
+    compose.waitForIdle()
+    compose.onNodeWithTag("custom-dice-count").performScrollTo()
+      .assertTextEquals("${MAX_CUSTOM_DICE - 1}/$MAX_CUSTOM_DICE")
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().assertIsEnabled()
+    compose.onNodeWithTag("custom-dice-limit-note").assertDoesNotExist()
   }
 
   private val Int.dpValue

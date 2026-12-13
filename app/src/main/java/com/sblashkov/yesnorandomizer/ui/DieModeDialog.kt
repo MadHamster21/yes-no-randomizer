@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.MAX_CUSTOM_DICE
 import com.sblashkov.yesnorandomizer.mode.MAX_DIE_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MAX_OPTION_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.MIN_DIE_OPTIONS
@@ -197,11 +198,24 @@ internal fun DieModePickerDialog(
         }
       }
       HorizontalDivider(Modifier.padding(vertical = 4.dp))
-      Text(
-        text = stringResource(R.string.die_custom_section),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary
-      )
+      val canAddCustom = customs.size < MAX_CUSTOM_DICE
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = stringResource(R.string.die_custom_section),
+          style = MaterialTheme.typography.titleSmall,
+          color = MaterialTheme.colorScheme.primary
+        )
+        Text(
+          text = stringResource(R.string.die_custom_count_ratio, customs.size, MAX_CUSTOM_DICE),
+          style = MaterialTheme.typography.labelMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.testTag("custom-dice-count")
+        )
+      }
       if (customs.isNotEmpty()) {
         Column(
           modifier = Modifier.selectableGroup(),
@@ -220,6 +234,7 @@ internal fun DieModePickerDialog(
       }
       OutlinedButton(
         onClick = onNewCustomPreset,
+        enabled = canAddCustom,
         shape = RoundedCornerShape(14.dp),
         modifier = Modifier
           .fillMaxWidth()
@@ -234,6 +249,16 @@ internal fun DieModePickerDialog(
         )
         Spacer(Modifier.width(8.dp))
         Text(text = stringResource(R.string.die_new_custom))
+      }
+      if (!canAddCustom) {
+        Text(
+          text = stringResource(R.string.die_custom_limit_reached, MAX_CUSTOM_DICE),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier
+            .padding(top = 2.dp)
+            .testTag("custom-dice-limit-note")
+        )
       }
     }
 

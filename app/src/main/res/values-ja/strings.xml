@@ -57,6 +57,7 @@
     <string name="die_builtin_section">標準サイコロ</string>
     <string name="die_custom_section">カスタムサイコロ</string>
     <string name="die_new_custom">新しいカスタムサイコロ</string>
+    <string name="die_custom_limit_reached">カスタムサイコロは%1$d個まで作成できます。新しく追加するには1つ削除してください。</string>
     <string name="die_edit_label">編集</string>
     <string name="die_delete_label">削除</string>
     <string name="die_name_hint">サイコロ名</string>

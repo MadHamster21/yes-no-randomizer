@@ -57,6 +57,7 @@
     <string name="die_builtin_section">기본 주사위</string>
     <string name="die_custom_section">맞춤 주사위</string>
     <string name="die_new_custom">새 맞춤 주사위</string>
+    <string name="die_custom_limit_reached">맞춤 주사위는 최대 %1$d개까지 만들 수 있습니다. 새로 추가하려면 하나를 삭제하세요.</string>
     <string name="die_edit_label">편집</string>
     <string name="die_delete_label">삭제</string>
     <string name="die_name_hint">주사위 이름</string>

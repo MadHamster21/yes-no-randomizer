@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Standardwürfel</string>
     <string name="die_custom_section">Eigene Würfel</string>
     <string name="die_new_custom">Neuer eigener Würfel</string>
+    <string name="die_custom_limit_reached">Maximal %1$d eigene Würfel. Lösche einen, um einen neuen zu erstellen.</string>
     <string name="die_edit_label">Bearbeiten</string>
     <string name="die_delete_label">Löschen</string>
     <string name="die_name_hint">Würfelname</string>

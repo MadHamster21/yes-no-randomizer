@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Xúc xắc có sẵn</string>
     <string name="die_custom_section">Xúc xắc tùy chỉnh</string>
     <string name="die_new_custom">Xúc xắc tùy chỉnh mới</string>
+    <string name="die_custom_limit_reached">Tối đa %1$d xúc xắc tùy chỉnh. Hãy xóa bớt một để thêm mới.</string>
     <string name="die_edit_label">Sửa</string>
     <string name="die_delete_label">Xóa</string>
     <string name="die_name_hint">Tên xúc xắc</string>

@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Gotowe kostki</string>
     <string name="die_custom_section">Własne kostki</string>
     <string name="die_new_custom">Utwórz własną kostkę</string>
+    <string name="die_custom_limit_reached">Maksymalnie %1$d własne kostki. Usuń jedną, aby dodać kolejną.</string>
     <string name="die_edit_label">Edytuj</string>
     <string name="die_delete_label">Usuń</string>
     <string name="die_name_hint">Nazwa kostki</string>

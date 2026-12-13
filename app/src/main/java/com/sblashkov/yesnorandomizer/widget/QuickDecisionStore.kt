@@ -13,6 +13,7 @@ import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.MAX_CUSTOM_DICE
 import com.sblashkov.yesnorandomizer.mode.MAX_DIE_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MAX_OPTION_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.MIN_DIE_OPTIONS
@@ -271,6 +272,7 @@ internal class QuickDecisionStore(context: Context) {
 
     val currentRecords = readCustomPresetRecords().toMutableList()
     val existingIndex = existingId?.let { id -> currentRecords.indexOfFirst { it.id == id } } ?: -1
+    if (existingIndex < 0 && currentRecords.size >= MAX_CUSTOM_DICE) return null
     val existingRecord = currentRecords.getOrNull(existingIndex)
 
     val id = existingRecord?.id ?: nextCustomPresetId()

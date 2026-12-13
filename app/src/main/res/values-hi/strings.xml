@@ -57,6 +57,7 @@
     <string name="die_builtin_section">तैयार पासे</string>
     <string name="die_custom_section">कस्टम पासे</string>
     <string name="die_new_custom">नया कस्टम पासा</string>
+    <string name="die_custom_limit_reached">अधिकतम %1$d कस्टम पासे। नया जोड़ने के लिए एक हटाएँ।</string>
     <string name="die_edit_label">बदलाव करें</string>
     <string name="die_delete_label">हटाएँ</string>
     <string name="die_name_hint">पासे का नाम</string>

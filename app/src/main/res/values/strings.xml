@@ -57,6 +57,8 @@
     <string name="die_builtin_section">Built-in dice</string>
     <string name="die_custom_section">Custom dice</string>
     <string name="die_new_custom">New custom die</string>
+    <string name="die_custom_count_ratio" translatable="false">%1$d/%2$d</string>
+    <string name="die_custom_limit_reached">Up to %1$d custom dice. Delete one to add another.</string>
     <string name="die_edit_label">Edit</string>
     <string name="die_delete_label">Delete</string>
     <string name="die_name_hint">Die name</string>

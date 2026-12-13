@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Dés prédéfinis</string>
     <string name="die_custom_section">Dés personnalisés</string>
     <string name="die_new_custom">Nouveau dé personnalisé</string>
+    <string name="die_custom_limit_reached">Jusqu’à %1$d dés personnalisés. Supprimez-en un pour en ajouter un autre.</string>
     <string name="die_edit_label">Modifier</string>
     <string name="die_delete_label">Supprimer</string>
     <string name="die_name_hint">Nom du dé</string>

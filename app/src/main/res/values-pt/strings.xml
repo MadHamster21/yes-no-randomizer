@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Dados incluídos</string>
     <string name="die_custom_section">Dados personalizados</string>
     <string name="die_new_custom">Novo dado personalizado</string>
+    <string name="die_custom_limit_reached">Até %1$d dados personalizados. Exclua um para adicionar outro.</string>
     <string name="die_edit_label">Editar</string>
     <string name="die_delete_label">Eliminar</string>
     <string name="die_name_hint">Nome do dado</string>

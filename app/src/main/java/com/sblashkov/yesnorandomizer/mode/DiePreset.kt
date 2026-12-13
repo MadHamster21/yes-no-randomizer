@@ -17,6 +17,7 @@ internal const val MIN_DIE_OPTIONS = 2
 internal const val MAX_DIE_OPTIONS = 6
 internal const val MIN_OPTION_WEIGHT = 1
 internal const val MAX_OPTION_WEIGHT = 5
+internal const val MAX_CUSTOM_DICE = 3
 
 internal const val MODE_YES_NO_MAYBE = "yes_no_maybe"
 internal const val MODE_CLASSIC_D6 = "classic_d6"

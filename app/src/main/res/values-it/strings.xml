@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Dadi predefiniti</string>
     <string name="die_custom_section">Dadi personalizzati</string>
     <string name="die_new_custom">Nuovo dado personalizzato</string>
+    <string name="die_custom_limit_reached">Fino a %1$d dadi personalizzati. Eliminane uno per aggiungerne un altro.</string>
     <string name="die_edit_label">Modifica</string>
     <string name="die_delete_label">Elimina</string>
     <string name="die_name_hint">Nome del dado</string>

@@ -57,6 +57,7 @@
     <string name="die_builtin_section">نرد جاهز</string>
     <string name="die_custom_section">نرد مخصص</string>
     <string name="die_new_custom">نرد مخصص جديد</string>
+    <string name="die_custom_limit_reached">الحد الأقصى %1$d نردات مخصصة. احذف أحدها لإضافة نرد جديد.</string>
     <string name="die_edit_label">تعديل</string>
     <string name="die_delete_label">حذف</string>
     <string name="die_name_hint">اسم النرد</string>

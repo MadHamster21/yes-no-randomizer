@@ -57,6 +57,7 @@
     <string name="die_builtin_section">Hazır zarlar</string>
     <string name="die_custom_section">Özel zarlar</string>
     <string name="die_new_custom">Yeni özel zar</string>
+    <string name="die_custom_limit_reached">En fazla %1$d özel zar. Yenisini eklemek için birini silin.</string>
     <string name="die_edit_label">Düzenle</string>
     <string name="die_delete_label">Sil</string>
     <string name="die_name_hint">Zar adı</string>

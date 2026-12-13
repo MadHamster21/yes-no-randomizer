@@ -57,6 +57,7 @@
     <string name="die_builtin_section">内置骰子</string>
     <string name="die_custom_section">自定义骰子</string>
     <string name="die_new_custom">新建自定义骰子</string>
+    <string name="die_custom_limit_reached">最多可创建 %1$d 个自定义骰子。请先删除一个再添加。</string>
     <string name="die_edit_label">编辑</string>
     <string name="die_delete_label">删除</string>
     <string name="die_name_hint">骰子名称</string>
