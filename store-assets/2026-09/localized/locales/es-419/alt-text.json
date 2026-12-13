@@ -1,11 +1,13 @@
 {
-  "feature": "Sí o no: toma decisiones. Deja que el dado decida.",
+  "feature": "Sí o no: toma decisiones. Decide con un toque.",
   "screenshots": [
-    "Deja que el dado decida. Sin anuncios. Toca o desliza el dado 3D.",
-    "Crea tu propio dado Pondera opciones y revisa tus tiradas.",
-    "Tu respuesta siempre a mano. Una ventana flotante mientras haces otras cosas.",
-    "Agita para tirar Activa la función y elige la sensibilidad.",
-    "Decide desde el inicio Tira desde el widget o la configuración rápida.",
-    "En tu idioma Elige entre 18 idiomas en la app."
+    "Decide con un toque. Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+    "Crea tu propio dado. Agrega de 2 a 6 opciones con emojis y define sus pesos.",
+    "Lanza desde cualquier lugar. Widgets en la pantalla de inicio y configuración rápida.",
+    "Desliza, frena o agita. Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+    "Historial y tarjetas 3D. Revisa estadísticas, favoritos y comparte tarjetas 3D.",
+    "Flota sobre otras apps. Mantén la respuesta a la vista mientras haces otra cosa.",
+    "Sí/No, Tal vez o 1–6. Cambia de dado rápido y consulta el conteo de tiros.",
+    "En tu idioma. 18 idiomas en la app con traducción opcional."
   ]
 }

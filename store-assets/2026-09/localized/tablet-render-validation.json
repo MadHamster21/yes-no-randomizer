@@ -5,7 +5,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "en-US",
@@ -13,7 +13,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "en-US",
@@ -21,19 +21,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "en-US",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "en-US",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -41,7 +33,31 @@
   },
   {
     "locale": "en-US",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -53,7 +69,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "es-ES",
@@ -61,7 +77,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "es-ES",
@@ -69,19 +85,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "es-ES",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "es-ES",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -89,7 +97,31 @@
   },
   {
     "locale": "es-ES",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -101,7 +133,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "fr-FR",
@@ -109,7 +141,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "fr-FR",
@@ -117,19 +149,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "fr-FR",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "fr-FR",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -137,7 +161,31 @@
   },
   {
     "locale": "fr-FR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -149,7 +197,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "ar",
@@ -157,7 +205,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "ar",
@@ -165,19 +213,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "ar",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "ar",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -185,7 +225,31 @@
   },
   {
     "locale": "ar",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -197,7 +261,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "es-419",
@@ -205,7 +269,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "es-419",
@@ -213,19 +277,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "es-419",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "es-419",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -233,7 +289,31 @@
   },
   {
     "locale": "es-419",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -245,7 +325,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "de-DE",
@@ -253,7 +333,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "de-DE",
@@ -261,19 +341,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "de-DE",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "de-DE",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -281,7 +353,31 @@
   },
   {
     "locale": "de-DE",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -293,7 +389,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "hi-IN",
@@ -301,7 +397,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "hi-IN",
@@ -309,19 +405,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "hi-IN",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "hi-IN",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -329,7 +417,31 @@
   },
   {
     "locale": "hi-IN",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -341,7 +453,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "id",
@@ -349,7 +461,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "id",
@@ -357,19 +469,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "id",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "id",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -377,7 +481,31 @@
   },
   {
     "locale": "id",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -389,7 +517,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "it-IT",
@@ -397,7 +525,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "it-IT",
@@ -405,19 +533,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "it-IT",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "it-IT",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -425,7 +545,31 @@
   },
   {
     "locale": "it-IT",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -437,7 +581,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "ja-JP",
@@ -445,7 +589,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "ja-JP",
@@ -453,19 +597,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "ja-JP",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "ja-JP",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -473,7 +609,31 @@
   },
   {
     "locale": "ja-JP",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -485,7 +645,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "ko-KR",
@@ -493,7 +653,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "ko-KR",
@@ -501,19 +661,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "ko-KR",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "ko-KR",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -521,7 +673,31 @@
   },
   {
     "locale": "ko-KR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -533,7 +709,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "pl-PL",
@@ -541,7 +717,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "pl-PL",
@@ -549,19 +725,11 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "pl-PL",
     "card": "tablet-04",
-    "width": 1920,
-    "height": 1080,
-    "textFits": true,
-    "imagesLoaded": 2
-  },
-  {
-    "locale": "pl-PL",
-    "card": "tablet-05",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -569,7 +737,31 @@
   },
   {
     "locale": "pl-PL",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -581,7 +773,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 2
+    "imagesLoaded": 1
   },
   {
     "locale": "pt-BR",
@@ -589,7 +781,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "pt-BR",
@@ -597,7 +789,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "pt-BR",
@@ -624,8 +816,16 @@
     "imagesLoaded": 2
   },
   {
-    "locale": "ru-RU",
-    "card": "tablet-01",
+    "locale": "pt-BR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -633,11 +833,19 @@
   },
   {
     "locale": "ru-RU",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "ru-RU",
     "card": "tablet-02",
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "ru-RU",
@@ -645,7 +853,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "ru-RU",
@@ -672,8 +880,16 @@
     "imagesLoaded": 2
   },
   {
-    "locale": "th",
-    "card": "tablet-01",
+    "locale": "ru-RU",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -681,11 +897,19 @@
   },
   {
     "locale": "th",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "th",
     "card": "tablet-02",
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "th",
@@ -693,7 +917,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "th",
@@ -720,8 +944,16 @@
     "imagesLoaded": 2
   },
   {
-    "locale": "tr-TR",
-    "card": "tablet-01",
+    "locale": "th",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -729,11 +961,19 @@
   },
   {
     "locale": "tr-TR",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "tr-TR",
     "card": "tablet-02",
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "tr-TR",
@@ -741,7 +981,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "tr-TR",
@@ -768,8 +1008,16 @@
     "imagesLoaded": 2
   },
   {
-    "locale": "vi",
-    "card": "tablet-01",
+    "locale": "tr-TR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -777,11 +1025,19 @@
   },
   {
     "locale": "vi",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "vi",
     "card": "tablet-02",
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "vi",
@@ -789,7 +1045,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "vi",
@@ -816,8 +1072,16 @@
     "imagesLoaded": 2
   },
   {
-    "locale": "zh-CN",
-    "card": "tablet-01",
+    "locale": "vi",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,
@@ -825,11 +1089,19 @@
   },
   {
     "locale": "zh-CN",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "zh-CN",
     "card": "tablet-02",
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 2
   },
   {
     "locale": "zh-CN",
@@ -837,7 +1109,7 @@
     "width": 1920,
     "height": 1080,
     "textFits": true,
-    "imagesLoaded": 3
+    "imagesLoaded": 5
   },
   {
     "locale": "zh-CN",
@@ -858,6 +1130,22 @@
   {
     "locale": "zh-CN",
     "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-08",
     "width": 1920,
     "height": 1080,
     "textFits": true,

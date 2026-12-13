@@ -3,137 +3,589 @@
 <meta charset="utf-8">
 <title>Localized Play Store artwork</title>
 <style>
-    * { box-sizing: border-box }
-    html, body { margin: 0; background: white; overflow: hidden }
-    body { font-family: 'Segoe UI', 'Yu Gothic', 'Microsoft YaHei', 'Malgun Gothic', 'Nirmala UI', 'Leelawadee UI', sans-serif; color: #0f172a }
-    html:lang(ja) body { font-family: 'Yu Gothic', sans-serif }
-    html:lang(zh) body { font-family: 'Microsoft YaHei', sans-serif }
-    html:lang(ko) body { font-family: 'Malgun Gothic', sans-serif }
-    html:lang(hi) body { font-family: 'Nirmala UI', sans-serif }
-    html:lang(th) body { font-family: 'Leelawadee UI', sans-serif }
-    #art { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f4f7fe }
-    header { position: absolute; left: 70px; right: 70px; top: 65px; z-index: 2 }
-    h1 { font-size: 100px; font-weight: 800; line-height: 1.13; letter-spacing: -2px; margin: 0; max-height: 230px; max-width: 850px }
-    .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-    [dir=rtl] h1 { margin-inline-end: 0; margin-inline-start: auto }
-    .subtitle { font-size: 34px; line-height: 1.4; margin: 25px 0 0; max-height: 110px; color: #526079 }
-    .orb { position: absolute; border-radius: 100%; background: #86b7ff }
-    .one { width: 420px; height: 420px; right: -240px; top: -210px }
-    .two { width: 410px; height: 410px; left: -265px; bottom: 40px; background: #ff6a82 }
-    .three { width: 700px; height: 700px; right: -430px; bottom: -200px; opacity: .55 }
-    .panel { position: absolute; border-radius: 28px; overflow: hidden; box-shadow: 0 22px 55px #0f24462b; border: 1px solid #9aaac62a }
-    .panel img { width: 100%; display: block }
-    .label { position: absolute; font-size: 28px; font-weight: 600; line-height: 1.3; color: #62718c; max-height: 80px }
-    .hero { background: radial-gradient(circle at 90% 0, #479aff, #246ef1 65%) !important; color: white }
-    .hero .subtitle { color: #e8f1ff }
-    .pip { background: #111a2d !important; color: white }
-    .pip .subtitle, .pip .label { color: #c8d3e6 }
-    .pip .orb { background: #294676 }
-    .pip .two { background: #344a73 }
-    .languages .two { background: #dce7ff }
-    .languages .one { background: #ffe0e8 }
-    #art.feature { width: 1024px; height: 500px; background: #f1f8fc }
-    .feature .master { position: absolute; inset: 0; width: 100%; height: 100% }
-    .feature header { top: 135px; left: 52px; right: auto; width: 420px }
-    .feature .brand { font-size: 25px; font-weight: 750; margin: 0 0 18px; max-height: 65px }
-    .feature h1 { color: #176cf0; font-size: 68px; line-height: 1.07; letter-spacing: -1.8px; max-height: 190px }
-    .face { position: absolute; display: flex; align-items: center; justify-content: center; color: white; font-size: 76px; font-weight: 800; line-height: 1.2; text-shadow: 0 3px 3px #0002; white-space: nowrap }
-    .yes { left: 542px; top: 201px; width: 184px; height: 85px; transform: rotate(-17deg) skewX(-3deg) }
-    .no { left: 785px; top: 274px; width: 150px; height: 78px; transform: rotate(22deg) skewX(-4deg) }
-    [dir=rtl] h1, [dir=rtl] .subtitle, [dir=rtl] .label, [dir=rtl] .brand { letter-spacing: 0; text-align: right }
-    [dir=rtl] .feature .master { transform: scaleX(-1) }
-    [dir=rtl] .feature header { left: auto; right: 52px }
-    [dir=rtl] .yes { left: 298px; transform: rotate(17deg) skewX(3deg) }
-    [dir=rtl] .no { left: 89px; transform: rotate(-22deg) skewX(4deg) }
-    #art.tablet { width: 1920px; height: 1080px }
-    .tablet header { left: 80px; top: 95px; right: auto; width: 450px }
-    .tablet h1 { font-size: 78px; max-height: 370px; letter-spacing: -1.5px }
-    .tablet .subtitle { font-size: 32px; max-height: 240px }
-    .tablet .backdrop { object-fit: cover }
+  @font-face {
+    font-family: 'AppDisplay';
+    src: url('../../../../app/src/main/res/font/nunito_extra_bold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    background: #141c2d;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Yu Gothic', 'Microsoft YaHei', 'Malgun Gothic', 'Nirmala UI', 'Leelawadee UI', sans-serif;
+    color: #141c2d;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html:lang(ja) body { font-family: 'Yu Gothic', sans-serif; }
+  html:lang(zh) body { font-family: 'Microsoft YaHei', sans-serif; }
+  html:lang(ko) body { font-family: 'Malgun Gothic', sans-serif; }
+  html:lang(hi) body { font-family: 'Nirmala UI', sans-serif; }
+  html:lang(th) body { font-family: 'Leelawadee UI', sans-serif; }
+
+  h1, .brand, .qs-title {
+    font-family: 'AppDisplay', 'Segoe UI', 'Yu Gothic', 'Microsoft YaHei', 'Malgun Gothic', 'Nirmala UI', 'Leelawadee UI', sans-serif;
+  }
+
+  html:lang(ja) h1, html:lang(ja) .brand { font-family: 'Yu Gothic', sans-serif; }
+  html:lang(zh) h1, html:lang(zh) .brand { font-family: 'Microsoft YaHei', sans-serif; }
+  html:lang(ko) h1, html:lang(ko) .brand { font-family: 'Malgun Gothic', sans-serif; }
+  html:lang(hi) h1, html:lang(hi) .brand { font-family: 'Nirmala UI', sans-serif; }
+  html:lang(th) h1, html:lang(th) .brand { font-family: 'Leelawadee UI', sans-serif; }
+
+  #art {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+
+  /* Tactile Editorial canvas themes */
+  .theme-ink {
+    background:
+      radial-gradient(900px 760px at 88% 8%, rgba(35, 75, 155, 0.44), transparent 64%),
+      radial-gradient(760px 720px at 10% 88%, rgba(140, 36, 91, 0.30), transparent 64%),
+      radial-gradient(640px 560px at 94% 90%, rgba(166, 64, 43, 0.22), transparent 66%),
+      linear-gradient(168deg, #162035 0%, #111827 56%, #0d1320 100%);
+    color: #fbf8f2;
+  }
+
+  .theme-paper {
+    background:
+      radial-gradient(880px 720px at 92% 12%, rgba(35, 75, 155, 0.11), transparent 62%),
+      radial-gradient(780px 700px at 6% 86%, rgba(166, 64, 43, 0.10), transparent 62%),
+      radial-gradient(600px 520px at 90% 92%, rgba(11, 107, 114, 0.08), transparent 64%),
+      linear-gradient(165deg, #fbf8f2 0%, #f5efe6 58%, #eee6da 100%);
+    color: #141c2d;
+  }
+
+  /* Subtle editorial architectural grid lines */
+  .grid-accent {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1.5px, transparent 1.5px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 60%, black 20%, transparent 100%);
+  }
+
+  .theme-paper .grid-accent {
+    background-image: radial-gradient(rgba(20, 28, 45, 0.05) 1.5px, transparent 1.5px);
+  }
+
+  header {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    top: 76px;
+    z-index: 4;
+  }
+
+  h1 {
+    font-size: 94px;
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -2px;
+    margin: 0;
+    max-height: 215px;
+    max-width: 936px;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.36;
+    margin: 22px 0 0;
+    max-height: 112px;
+    color: #49576d;
+    text-wrap: balance;
+  }
+
+  :lang(ko) h1, :lang(ko) .subtitle {
+    word-break: keep-all;
+  }
+
+  :lang(ja) h1, :lang(ja) .subtitle {
+    word-break: auto-phrase;
+  }
+
+  .theme-ink .subtitle {
+    color: #c5d1e8;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 20px;
+    background: rgba(237, 142, 185, 0.16);
+    color: #f4b6d2;
+    border: 1px solid rgba(237, 142, 185, 0.32);
+  }
+
+  .theme-paper .kicker {
+    background: rgba(35, 75, 155, 0.09);
+    color: #234b9b;
+    border: 1px solid rgba(35, 75, 155, 0.20);
+  }
+
+  .panel {
+    position: absolute;
+    direction: ltr;
+    border-radius: 34px;
+    overflow: hidden;
+    box-shadow: 0 32px 76px rgba(4, 9, 20, 0.48), 0 8px 22px rgba(4, 9, 20, 0.26);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: #fbf8f2;
+    z-index: 2;
+  }
+
+  .theme-paper .panel {
+    box-shadow: 0 28px 64px rgba(20, 28, 45, 0.18), 0 6px 18px rgba(20, 28, 45, 0.08);
+    border: 1.5px solid rgba(20, 28, 45, 0.10);
+  }
+
+  .panel.dark-ui {
+    background: #141c2d;
+  }
+
+  .panel.sheet {
+    border-radius: 32px;
+    box-shadow: 0 36px 86px rgba(4, 9, 20, 0.38), 0 10px 24px rgba(4, 9, 20, 0.18);
+  }
+
+  .panel.widget-card {
+    border-radius: 38px;
+    background: transparent;
+    border: none;
+    box-shadow: 0 28px 66px rgba(4, 9, 20, 0.48);
+  }
+
+  .panel.share-float {
+    border-radius: 36px;
+    transform: rotate(-3deg);
+    box-shadow: 0 38px 90px rgba(4, 9, 20, 0.56), 0 10px 24px rgba(4, 9, 20, 0.30);
+    border: 2px solid rgba(255, 255, 255, 0.26);
+    z-index: 3;
+  }
+
+  .panel.pip-card {
+    border-radius: 34px;
+    background: #141c2d;
+    border: 2px solid rgba(20, 28, 45, 0.18);
+    box-shadow: 0 30px 70px rgba(20, 28, 45, 0.30);
+    z-index: 3;
+  }
+
+  .panel img {
+    width: 100%;
+    display: block;
+  }
+
+  /* Quick Settings tile visual mockup matching Android 15/16 Material You */
+  .qs-tile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 30px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #dce6fd 0%, #cddcfa 100%);
+    color: #162b5c;
+    box-shadow: 0 24px 56px rgba(4, 9, 20, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    z-index: 3;
+  }
+
+  .qs-icon {
+    width: 50px;
+    height: 50px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qs-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .qs-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .qs-sub {
+    font-size: 24px;
+    font-weight: 600;
+    color: #36508a;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .label {
+    position: absolute;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #49576d;
+    max-height: 76px;
+    z-index: 4;
+  }
+
+  .theme-ink .label {
+    color: #b7c6e4;
+  }
+
+  .pill-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(20, 28, 45, 0.08);
+    color: #141c2d;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .theme-ink .pill-tag {
+    background: rgba(255, 255, 255, 0.12);
+    color: #e9effa;
+  }
+
+  /* Feature Graphic 1024 x 500 */
+  #art.feature {
+    width: 1024px;
+    height: 500px;
+    background: #141c2d;
+    color: #fbf8f2;
+  }
+
+  .feature .master {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature header {
+    top: 88px;
+    left: 56px;
+    right: auto;
+    width: 468px;
+  }
+
+  .feature .brand-pill {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(237, 142, 185, 0.16);
+    border: 1px solid rgba(237, 142, 185, 0.34);
+    color: #f6bed7;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    max-width: 468px;
+    max-height: 46px;
+  }
+
+  .feature h1 {
+    color: #fbf8f2;
+    font-size: 64px;
+    line-height: 1.06;
+    letter-spacing: -1.6px;
+    max-height: 155px;
+    max-width: 468px;
+  }
+
+  .feature .subtitle {
+    color: #c5d1e8;
+    font-size: 24px;
+    line-height: 1.35;
+    margin-top: 18px;
+    max-height: 76px;
+    max-width: 468px;
+  }
+
+  /* RTL support */
+  [dir=rtl] h1, [dir=rtl] .subtitle, [dir=rtl] .label, [dir=rtl] .brand-pill {
+    letter-spacing: 0;
+    text-align: right;
+  }
+
+  [dir=rtl] .feature .master {
+    transform: scaleX(-1);
+  }
+
+  [dir=rtl] .feature header {
+    left: auto;
+    right: 56px;
+  }
+
+  /* Tablet 10-inch Landscape 1920 x 1080 */
+  #art.tablet {
+    width: 1920px;
+    height: 1080px;
+  }
+
+  .tablet header {
+    left: 72px;
+    top: 104px;
+    right: auto;
+    width: 472px;
+  }
+
+  .tablet h1 {
+    font-size: 76px;
+    line-height: 1.07;
+    max-height: 320px;
+    max-width: 472px;
+    letter-spacing: -1.6px;
+  }
+
+  .tablet .subtitle {
+    font-size: 31px;
+    line-height: 1.38;
+    max-height: 210px;
+    margin-top: 24px;
+  }
+
+  .tablet .panel {
+    border-radius: 28px;
+  }
+
+  .tablet .panel.widget-card {
+    border-radius: 32px;
+  }
+
+  .tablet .panel.share-float {
+    border-radius: 30px;
+  }
 </style>
 <main id="art"></main>
 <script src="../data.js"></script>
 <script>
-    const params = new URLSearchParams(location.search);
-    const locale = params.get('locale') || 'en-US';
-    const card = params.get('card') || '01';
-    const item = window.storeLocales.find(row => row.locale === locale);
-    if (!item) throw Error('Unknown locale: ' + locale);
-    document.documentElement.lang = item.locale;
-    document.documentElement.dir = item.dir || 'ltr';
-    const art = document.getElementById('art');
-    const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-    const panel = (name, x, y, width) => `<div class="panel" style="left:${x}px;top:${y}px;width:${width}px"><img src="../raw/${locale}/${name}.png" alt="${esc(item.title)}"></div>`;
-    const label = (text, x, y, width = 420) => `<div class="label fit" style="left:${x}px;top:${y}px;width:${width}px">${esc(text)}</div>`;
-    if (card.startsWith('tablet-')) {
-      const number = Number(card.slice(-2));
-      const i = number - 1;
-      const dark = [2, 3, 5].includes(number);
-      const background = number === 1 ? 'blue' : dark ? 'dark' : 'light';
-      art.className = 'tablet ' + (number === 1 ? 'hero' : dark ? 'pip' : 'languages');
-      const tabletPanel = (name, x, y, width) => `<div class="panel" style="left:${x}px;top:${y}px;width:${width}px"><img src="../raw-tablet/${locale}/${name}.png" alt="${esc(item.title)}"></div>`;
-      art.innerHTML = `<img class="backdrop" src="${background}-background.png" alt=""><header><h1 class="fit">${esc(item.headlines[i])}</h1><p class="subtitle fit">${esc(item.subtitles[i])}</p></header>`;
-      const capture = {1: 'light', 2: 'modes', 3: 'dark', 4: 'shake', 5: 'widget', 6: 'languages'}[number];
-      art.innerHTML += tabletPanel(capture, 590, number === 5 ? 295 : number === 3 ? 95 : 175, 1250);
-      if (number === 2) {
-        art.innerHTML += tabletPanel('history', 1330, 696, 492);
-      }
-      if (number === 3) {
-        art.innerHTML += tabletPanel('floating', 1410, 720, 290) + label(item.labels[2], 950, 880, 420)
-          + label(item.labels[4], 80, 910, 440)
-          + '<svg style="position:absolute;left:1240px;top:800px" width="150" height="80"><path d="M5 70 Q85 75 130 20 M110 22 L135 15 L130 40" fill="none" stroke="#9babec" stroke-width="6" stroke-linecap="round"/></svg>';
-      }
-    } else if (card === 'feature') {
-      art.className = 'feature';
-      art.innerHTML = `<img class="master" src="feature-background.png" alt=""><header><p class="brand fit">${esc(item.title)}</p><h1 class="fit">${esc(item.headlines[0])}</h1></header><div class="face yes fit">${esc(item.ui.yes_value.toLocaleUpperCase(item.locale))}</div><div class="face no fit">${esc(item.ui.no_value.toLocaleUpperCase(item.locale))}</div>`;
+  const params = new URLSearchParams(location.search);
+  const locale = params.get('locale') || 'en-US';
+  const card = params.get('card') || '01';
+  const item = window.storeLocales.find(row => row.locale === locale);
+  if (!item) throw Error('Unknown locale: ' + locale);
+  document.documentElement.lang = item.locale;
+  document.documentElement.dir = item.dir || 'ltr';
+  const art = document.getElementById('art');
+  const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+  const escHeadline = text => esc(text).replace(/(\d+[–-]\d+[.,!?]?)/g, '<span style="white-space:nowrap">$1</span>');
+
+  const rawDir = isTablet => isTablet ? `../raw-tablet/${locale}` : `../raw/${locale}`;
+
+  const panel = (name, x, y, width, {height, cls = '', tablet = false, z} = {}) => {
+    const style = [`left:${x}px`, `top:${y}px`, `width:${width}px`];
+    if (height) style.push(`height:${height}px`);
+    if (z) style.push(`z-index:${z}`);
+    return `<div class="panel ${cls}" style="${style.join(';')}"><img src="${rawDir(tablet)}/${name}.png" alt="${esc(item.title)}"></div>`;
+  };
+
+  // Crop cleanly into a sheet or dialog inside a full raw screenshot (removes gray modal scrim).
+  const croppedPanel = (name, x, y, width, height, {cropX, cropY, cropW, natRatio, cls = 'sheet', tablet = false, z} = {}) => {
+    const imgWidthPct = (100 / cropW).toFixed(4);
+    const marginLeftPct = (-(cropX / cropW) * 100).toFixed(4);
+    const marginTopPx = Math.round(-(cropY / cropW) * width * natRatio);
+    const style = [`left:${x}px`, `top:${y}px`, `width:${width}px`, `height:${height}px`];
+    if (z) style.push(`z-index:${z}`);
+    return `<div class="panel ${cls}" style="${style.join(';')}"><img src="${rawDir(tablet)}/${name}.png" alt="${esc(item.title)}" style="width:${imgWidthPct}%;max-width:none;margin-left:${marginLeftPct}%;margin-top:${marginTopPx}px"></div>`;
+  };
+
+  const label = (text, x, y, width = 420, cls = '') =>
+    `<div class="label fit ${cls}" style="left:${x}px;top:${y}px;width:${width}px">${esc(text)}</div>`;
+
+  if (card === 'feature') {
+    art.className = 'feature';
+    art.innerHTML = `<img class="master" src="feature-editorial-master.png" alt="">
+      <header>
+        <p class="brand-pill fit">${esc(item.title)}</p>
+        <h1 class="fit">${escHeadline(item.headlines[0])}</h1>
+        <p class="subtitle fit">${esc(item.subtitles[0])}</p>
+      </header>`;
+  } else if (card.startsWith('tablet-')) {
+    const number = Number(card.slice(-2));
+    const i = number - 1;
+    const isInk = number % 2 === 1;
+    art.className = `tablet ${isInk ? 'theme-ink' : 'theme-paper'}`;
+    art.innerHTML = `<div class="grid-accent"></div>
+      <header>
+        <h1 class="fit">${escHeadline(item.headlines[i])}</h1>
+        <p class="subtitle fit">${esc(item.subtitles[i])}</p>
+      </header>`;
+
+    const tabRatio = 1432 / 2560; // 0.559375
+
+    if (number === 1) {
+      // Hero Hook: commanding full landscape 3.8 Light UI
+      art.innerHTML += panel('light', 596, 178, 1252, {tablet: true});
+    } else if (number === 2) {
+      // Custom Weighted Dice: Die Editor + cropped Die Mode sheet
+      art.innerHTML += panel('editor', 596, 118, 1060, {tablet: true});
+      art.innerHTML += croppedPanel('modes', 1324, 496, 524, 508, {
+        cropX: 0.298, cropY: 0.300, cropW: 0.404, natRatio: tabRatio, tablet: true, z: 3
+      });
+    } else if (number === 3) {
+      // Widgets & Quick Settings: Light + Dark Wide Widgets, 1x2 Light & Dark Widgets, and REAL Quick Settings tile!
+      art.innerHTML += panel('widget', 600, 96, 740, {cls: 'widget-card', tablet: true, z: 3});
+      art.innerHTML += panel('widget-dark', 600, 560, 740, {cls: 'widget-card', tablet: true, z: 3});
+      art.innerHTML += panel('widget-compact', 1380, 148, 464, {cls: 'widget-card', tablet: true, z: 3});
+      art.innerHTML += panel('qs-tile', 1380, 390, 464, {cls: 'widget-card', tablet: true, z: 3});
+      art.innerHTML += panel('widget-compact-dark', 1380, 654, 464, {cls: 'widget-card', tablet: true, z: 3});
+      art.innerHTML += label(item.labels[0], 1396, 314, 432)
+        + label(item.labels[1], 1396, 558, 432);
+    } else if (number === 4) {
+      // Dark Mode, Physics & Shake: Dark landscape UI + cropped Shake Settings column + swipe arc
+      art.innerHTML += panel('dark', 596, 98, 1060, {cls: 'dark-ui', tablet: true});
+      art.innerHTML += '<svg style="position:absolute;left:1232px;top:248px;z-index:4;pointer-events:none" width="184" height="54" viewBox="0 0 184 54"><path d="M14 40 C58 8 122 8 164 34" fill="none" stroke="#ed8eb9" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M146 37 L168 36 L158 17" fill="none" stroke="#ed8eb9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></svg>';
+      art.innerHTML += croppedPanel('shake', 1310, 488, 538, 520, {
+        cropX: 0.225, cropY: 0.0, cropW: 0.550, natRatio: tabRatio, cls: 'dark-ui sheet', tablet: true, z: 3
+      });
+    } else if (number === 5) {
+      // History, Roll Stats & 3D Share Card: History + floating angled 1080x1080 Result Card
+      art.innerHTML += panel('history', 596, 106, 1060, {tablet: true});
+      art.innerHTML += panel('sharecard', 1412, 578, 424, {cls: 'share-float', tablet: true, z: 3});
+    } else if (number === 6) {
+      // Floating Multitasking (PiP): Dark landscape UI + real PiP floating window + connector
+      art.innerHTML += panel('dark', 596, 106, 1120, {cls: 'dark-ui', tablet: true});
+      art.innerHTML += panel('floating', 1528, 676, 316, {cls: 'pip-card', tablet: true, z: 3});
+      art.innerHTML += label(item.labels[2], 1168, 868, 336)
+        + label(item.labels[4], 72, 920, 472);
+      art.innerHTML += '<svg style="position:absolute;left:1340px;top:736px;z-index:4" width="180" height="100" viewBox="0 0 180 100"><path d="M10 82 Q92 86 164 26 M140 28 L167 22 L159 50" fill="none" stroke="#234b9b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    } else if (number === 7) {
+      // Built-in Presets & Tally: 1-6 Die landscape (keeping full 6-chip tally clear!) + cropped Roll Tally sheet
+      art.innerHTML += panel('d6', 580, 76, 1040, {tablet: true});
+      art.innerHTML += croppedPanel('tally', 1378, 578, 474, 436, {
+        cropX: 0.298, cropY: 0.335, cropW: 0.404, natRatio: tabRatio, tablet: true, z: 3
+      });
+    } else if (number === 8) {
+      // 18 Languages & Settings: Grouped Settings + cleanly cropped Language picker dialog
+      art.innerHTML += panel('settings', 596, 116, 1060, {tablet: true});
+      art.innerHTML += croppedPanel('languages', 1364, 502, 484, 500, {
+        cropX: 0.285, cropY: 0.100, cropW: 0.430, natRatio: tabRatio, tablet: true, z: 3
+      });
     } else {
-      const i = Number(card) - 1;
-      const background = card === '01' ? 'blue' : ['03', '05'].includes(card) ? 'dark' : 'light';
-      art.innerHTML = `<img class="backdrop" src="${background}-background.png" alt=""><header><h1 class="fit">${esc(item.headlines[i])}</h1><p class="subtitle fit">${esc(item.subtitles[i])}</p></header>`;
-      if (card === '01') {
-        art.className = 'hero';
-        art.innerHTML += panel('light', 115, 465, 850);
-      } else if (card === '02') {
-        art.innerHTML += panel('modes', 45, 535, 478) + panel('history', 557, 815, 478)
-          + label(item.ui.die_mode_label, 65, 1350) + label(item.ui.history_title, 577, 735);
-      } else if (card === '03') {
-        art.className = 'pip';
-        art.innerHTML += panel('dark', 50, 485, 580) + panel('floating', 675, 1110, 340)
-          + label(item.labels[2], 675, 990, 340) + label(item.labels[4], 65, 1710, 950)
-          + '<svg style="position:absolute;left:450px;top:1260px" width="230" height="180" viewBox="0 0 230 180"><path d="M10 120 C100 140 140 95 208 35 M181 38 L211 31 L204 63" fill="none" stroke="#9babec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      } else if (card === '04') {
-        art.className = 'languages';
-        art.innerHTML += panel('shake', 45, 535, 478) + panel('dark', 557, 815, 478)
-          + label(item.ui.settings_label, 65, 1350);
-      } else if (card === '05') {
-        art.className = 'pip';
-        art.innerHTML += panel('light', 272, 960, 536) + panel('widget', 80, 505, 920);
-      } else if (card === '06') {
-        art.className = 'languages';
-        art.innerHTML += panel('languages', 45, 535, 478) + panel('light', 557, 815, 478);
-      } else throw Error('Unknown card');
+      throw Error('Unknown tablet card: ' + card);
     }
-    window.artworkReady = (async () => {
-      await document.fonts.ready;
-      await Promise.all([...document.images].map(img => img.decode()));
-      if (card.startsWith('tablet-') && [...document.querySelectorAll('.panel img')].some(img => !img.src.endsWith('/floating.png') && img.naturalWidth <= img.naturalHeight)) throw Error('Tablet capture is not landscape');
-      const issues = [];
-      for (const element of document.querySelectorAll('.fit')) {
-        let size = parseFloat(getComputedStyle(element).fontSize);
-        const minimum = element.classList.contains('face') ? 22 : element.tagName === 'H1' ? 35 : 18;
-        const maxHeight = parseFloat(getComputedStyle(element).maxHeight) || element.clientHeight;
-        while ((element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > maxHeight + 1) && size > minimum) {
-          element.style.fontSize = --size + 'px';
-        }
-        if (element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > maxHeight + 1) issues.push(element.textContent);
+  } else {
+    // Phone 1080 x 1920
+    const number = Number(card);
+    const i = number - 1;
+    const isInk = number % 2 === 1;
+    art.className = isInk ? 'theme-ink' : 'theme-paper';
+    art.innerHTML = `<div class="grid-accent"></div>
+      <header>
+        <h1 class="fit">${escHeadline(item.headlines[i])}</h1>
+        <p class="subtitle fit">${esc(item.subtitles[i])}</p>
+      </header>`;
+
+    const phoneRatio = 1730 / 1080; // 1.60185
+
+    if (number === 1) {
+      // Slide 1: Hero Hook — full crisp 3.8 Light UI on Deep Ink
+      art.innerHTML += panel('light', 130, 456, 820);
+    } else if (number === 2) {
+      // Slide 2: Custom Weighted Dice — Die Editor + cropped Die Mode sheet (zero gray scrim!)
+      art.innerHTML += panel('editor', 54, 444, 624);
+      art.innerHTML += croppedPanel('modes', 474, 1164, 552, 640, {
+        cropX: 0, cropY: 0.275, cropW: 1, natRatio: phoneRatio, z: 3
+      });
+    } else if (number === 3) {
+      // Slide 3: Light & Dark Home Screen Widgets + Compact 1x2 + REAL Quick Settings Tile (zero chopped app screen!)
+      art.innerHTML += panel('widget', 76, 444, 928, {cls: 'widget-card', z: 3});
+      art.innerHTML += panel('widget-compact', 76, 1004, 444, {cls: 'widget-card', z: 3});
+      art.innerHTML += panel('qs-tile', 560, 1004, 444, {cls: 'widget-card', z: 3});
+      art.innerHTML += label(item.labels[0], 90, 1166, 420)
+        + label(item.labels[1], 574, 1166, 420);
+      art.innerHTML += panel('widget-dark', 76, 1268, 928, {cls: 'widget-card', z: 3});
+    } else if (number === 4) {
+      // Slide 4: Dark Mode, Swipe Physics & Shake to Roll
+      art.innerHTML += panel('dark', 54, 448, 616, {cls: 'dark-ui'});
+      art.innerHTML += panel('shake', 494, 920, 532, {cls: 'dark-ui sheet', z: 3});
+      // Delicate orbital swipe cue near the 3D dark cube
+      art.innerHTML += '<svg style="position:absolute;left:188px;top:676px;z-index:4;pointer-events:none" width="350" height="84" viewBox="0 0 350 84"><path d="M24 58 C110 10 240 10 320 52" fill="none" stroke="#ed8eb9" stroke-width="6" stroke-linecap="round" opacity="0.88"/><path d="M294 56 L324 54 L310 26" fill="none" stroke="#ed8eb9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/></svg>';
+    } else if (number === 5) {
+      // Slide 5: History, Roll Stats & 3D Shareable Result Card
+      art.innerHTML += panel('history', 54, 444, 646);
+      art.innerHTML += panel('sharecard', 506, 1304, 502, {cls: 'share-float', z: 3});
+    } else if (number === 6) {
+      // Slide 6: Floating Answer / Picture-in-Picture — arrow sweeps cleanly from below Float answer to PiP
+      art.innerHTML += panel('dark', 54, 456, 598, {cls: 'dark-ui'});
+      art.innerHTML += panel('floating', 674, 1086, 352, {cls: 'pip-card', z: 3});
+      art.innerHTML += label(item.labels[2], 674, 1018, 352)
+        + label(item.labels[4], 72, 1748, 936);
+      art.innerHTML += '<svg style="position:absolute;left:226px;top:1416px;z-index:4;pointer-events:none" width="520" height="190" viewBox="0 0 520 190"><path d="M28 10 C70 156 385 162 478 36 M452 46 L481 31 L483 64" fill="none" stroke="#234b9b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    } else if (number === 7) {
+      // Slide 7: Multi-Preset Modes & Roll Tally (1-6 Die + wingless tally + Roll tally sheet)
+      art.innerHTML += panel('d6', 54, 444, 616);
+      art.innerHTML += croppedPanel('tally', 488, 1218, 538, 592, {
+        cropX: 0, cropY: 0.312, cropW: 1, natRatio: phoneRatio, z: 3
+      });
+    } else if (number === 8) {
+      // Slide 8: 18 Languages & On-Device Translation (zero corner scrim slivers!)
+      art.innerHTML += panel('settings', 54, 448, 608);
+      art.innerHTML += croppedPanel('languages', 524, 906, 502, 896, {
+        cropX: 0.136, cropY: 0.089, cropW: 0.728, natRatio: phoneRatio, z: 3
+      });
+    } else {
+      throw Error('Unknown phone card: ' + card);
+    }
+  }
+
+  window.artworkReady = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(img => img.decode()));
+    if (card.startsWith('tablet-') && [...document.querySelectorAll('.panel img')].some(
+      img => !img.src.endsWith('/floating.png') && !img.src.endsWith('/sharecard.png') && img.naturalWidth <= img.naturalHeight
+    )) {
+      throw Error('Tablet capture is not landscape');
+    }
+    const issues = [];
+    for (const element of document.querySelectorAll('.fit')) {
+      let size = parseFloat(getComputedStyle(element).fontSize);
+      const minimum = element.tagName === 'H1' ? 34 : 16;
+      const maxHeight = parseFloat(getComputedStyle(element).maxHeight) || element.clientHeight;
+      while ((element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > maxHeight + 1) && size > minimum) {
+        element.style.fontSize = --size + 'px';
       }
-      const bounds = art.getBoundingClientRect();
-      for (const element of document.querySelectorAll('header,.panel,.label')) {
-        const r = element.getBoundingClientRect();
-        if (r.left < 0 || r.top < 0 || r.right > bounds.right + 1 || r.bottom > bounds.bottom + 1) issues.push('Out of bounds: ' + element.className);
+      if (element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > maxHeight + 1) {
+        issues.push(element.textContent);
       }
-      if (issues.length) throw Error(issues.join('; '));
-      return {locale, card, width: bounds.width, height: bounds.height, textFits: true, imagesLoaded: document.images.length};
-    })();
+    }
+    const bounds = art.getBoundingClientRect();
+    for (const element of document.querySelectorAll('header,.panel,.label,.qs-tile')) {
+      const r = element.getBoundingClientRect();
+      if (r.left < -1 || r.top < -1 || r.right > bounds.right + 1 || r.bottom > bounds.bottom + 1) {
+        issues.push('Out of bounds: ' + element.className + ` (${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)})`);
+      }
+    }
+    if (issues.length) throw Error(issues.join('; '));
+    return {locale, card, width: bounds.width, height: bounds.height, textFits: true, imagesLoaded: document.images.length};
+  })();
 </script>
 </html>

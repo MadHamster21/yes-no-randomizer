@@ -5,41 +5,46 @@ window.storeLocales = [
     "resource": "values",
     "label": "🇺🇸 English (US)",
     "nativeName": "English (US)",
-    "title": "Yes or No: Decision Maker",
+    "title": "Yes or No: Decision Picker",
     "question": "Pizza tonight?",
-    "short": "Tap, swipe or shake a 3D decision die. Custom options, widgets and no ads.",
+    "d6Question": "Pick a player (1–6)",
+    "short": "3D Yes/No die and custom decision picker. Widgets, roll stats, and no ads.",
     "headlines": [
-      "Let the dice decide.",
-      "Make it your die.",
-      "Float your answer.",
-      "Roll with a shake.",
-      "Decide from Home.",
-      "Your language."
+      "Decide in a tap.",
+      "Build your own die.",
+      "Roll from anywhere.",
+      "Swipe, catch, or shake.",
+      "Track and share rolls.",
+      "Float over any app.",
+      "Yes/No, Maybe, or 1–6.",
+      "In your language."
     ],
     "subtitles": [
-      "Zero ads. Tap or swipe the 3D die.",
-      "Build weighted dice and revisit past rolls.",
-      "Keep it close while you multitask.",
-      "Enable Shake to roll and pick a sensitivity.",
-      "Roll from your home screen or Quick Settings.",
-      "Choose from 18 app languages."
+      "Roll a 3D Yes/No die. Ad-free and offline.",
+      "Add 2 to 6 emoji options and set their odds.",
+      "Home screen widgets and a Quick Settings tile.",
+      "Spin by hand, pick a speed, or roll in Dark mode.",
+      "See roll stats, save favorites, and share 3D cards.",
+      "Keep your answer pinned while multitasking.",
+      "Switch dice fast and see every roll count.",
+      "18 app languages with optional question translation."
     ],
     "labels": [
-      "Light",
-      "Dark",
+      "1×2 widget",
+      "Quick Settings",
       "Floating answer",
-      "Choose a language",
+      "3D result card",
       "Picture-in-picture on supported devices"
     ],
     "paragraphs": [
-      "Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.",
-      "Enter a question or leave the field blank. Tap “{decide}” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.",
-      "Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.",
-      "Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.",
-      "On devices that support picture-in-picture, tap “{float}” to keep your question and answer visible over other apps. Tap the floating window to use “{new}” and roll again without returning to full screen.",
-      "The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.",
-      "Rolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.",
-      "Use it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck."
+      "Pizza tonight? One more episode? Take a walk? Roll a 3D decision die to settle everyday yes-or-no questions, break a tie, or pick from your own options.",
+      "Type a question (with room for up to three lines) or leave it blank. Tap “{decide}” for a weighted random roll, or swipe the 3D die in any direction, catch it mid-spin, and steer it to a face. In Settings, pick Instant, Quick, or Classic speed and turn sound or haptics on or off.",
+      "Switch between Yes/No, Yes/No/Maybe, and a 1–6 die, or make custom dice with two to six text or emoji choices and 1× to 5× odds. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.",
+      "Tap the color-coded tally to see every option count. Open History to check your last 20 rolls, view random-roll stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed 3D result card.",
+      "On supported devices, tap “{float}” to keep your question and answer visible over other apps, then tap “{new}” right inside the floating window without leaving what you’re doing.",
+      "Works in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Your question, active die, and tally stay put when you rotate, switch themes, or change languages.",
+      "Core rolling works offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading any language packs over Wi-Fi.",
+      "A simple, calm way to settle small choices, group debates, or game-night turns."
     ],
     "ui": {
       "app_name": "Yes/No Randomizer",
@@ -112,7 +117,6 @@ window.storeLocales = [
       "history_favorites": "Favorites",
       "history_empty": "Your completed rolls will appear here.",
       "history_empty_favorites": "Tap the star on a roll to save it here.",
-      "history_entry_actions": "Roll actions",
       "history_stats": "Roll stats",
       "history_stats_summary": "%1$s · Random rolls: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -154,20 +158,25 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Earlier options",
       "dice_result_accessibility": "Result",
       "die_option_weight_accessibility": "%1$s, weight %2$d",
-      "die_remove_option_accessibility": "Remove %1$s"
+      "die_remove_option_accessibility": "Remove %1$s",
+      "question_clear_label": "Clear question",
+      "share_button_text": "Share",
+      "die_delete_confirm_message": "Delete “%1$s” and clear its saved roll tally?"
     },
     "alt": {
-      "feature": "Yes or No: Decision Maker. Let the dice decide.",
+      "feature": "Yes or No: Decision Picker. Decide in a tap.",
       "screenshots": [
-        "Let the dice decide. Zero ads. Tap or swipe the 3D die.",
-        "Make it your die. Build weighted dice and revisit past rolls.",
-        "Float your answer. Keep it close while you multitask.",
-        "Roll with a shake. Enable Shake to roll and pick a sensitivity.",
-        "Decide from Home. Roll from your home screen or Quick Settings.",
-        "Your language. Choose from 18 app languages."
+        "Decide in a tap. Roll a 3D Yes/No die. Ad-free and offline.",
+        "Build your own die. Add 2 to 6 emoji options and set their odds.",
+        "Roll from anywhere. Home screen widgets and a Quick Settings tile.",
+        "Swipe, catch, or shake. Spin by hand, pick a speed, or roll in Dark mode.",
+        "Track and share rolls. See roll stats, save favorites, and share 3D cards.",
+        "Float over any app. Keep your answer pinned while multitasking.",
+        "Yes/No, Maybe, or 1–6. Switch dice fast and see every roll count.",
+        "In your language. 18 app languages with optional question translation."
       ]
     },
-    "full": "Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.\n\nEnter a question or leave the field blank. Tap “Decide!” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.\n\nPick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.\n\nTap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.\n\nOn devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New answer” and roll again without returning to full screen.\n\nThe app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.\n\nRolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.\n\nUse it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck."
+    "full": "Pizza tonight? One more episode? Take a walk? Roll a 3D decision die to settle everyday yes-or-no questions, break a tie, or pick from your own options.\n\nType a question (with room for up to three lines) or leave it blank. Tap “Decide!” for a weighted random roll, or swipe the 3D die in any direction, catch it mid-spin, and steer it to a face. In Settings, pick Instant, Quick, or Classic speed and turn sound or haptics on or off.\n\nSwitch between Yes/No, Yes/No/Maybe, and a 1–6 die, or make custom dice with two to six text or emoji choices and 1× to 5× odds. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.\n\nTap the color-coded tally to see every option count. Open History to check your last 20 rolls, view random-roll stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed 3D result card.\n\nOn supported devices, tap “Float answer” to keep your question and answer visible over other apps, then tap “New answer” right inside the floating window without leaving what you’re doing.\n\nWorks in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Your question, active die, and tally stay put when you rotate, switch themes, or change languages.\n\nCore rolling works offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading any language packs over Wi-Fi.\n\nA simple, calm way to settle small choices, group debates, or game-night turns."
   },
   {
     "locale": "es-ES",
@@ -177,28 +186,33 @@ window.storeLocales = [
     "nativeName": "Español (España)",
     "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
-      "Deja que decida el dado.",
-      "Crea tu propio dado",
-      "Tu respuesta, a mano.",
-      "Agita para tirar",
-      "Decide desde el inicio",
-      "En tu idioma"
+      "Decide con un toque.",
+      "Crea tu propio dado.",
+      "Tira desde cualquier sitio.",
+      "Desliza, frena o agita.",
+      "Historial y tarjetas 3D.",
+      "Flota sobre otras apps.",
+      "Sí/No, Quizá o 1–6.",
+      "En tu idioma."
     ],
     "subtitles": [
-      "Sin anuncios. Toca o desliza el dado 3D.",
-      "Ajusta los pesos y revisa tus tiradas.",
-      "Una ventana flotante mientras haces otras cosas.",
-      "Activa la función y elige la sensibilidad.",
-      "Tira desde el widget o los ajustes rápidos.",
-      "Elige entre 18 idiomas en la app."
+      "Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+      "Añade de 2 a 6 opciones con emojis y ajusta sus pesos.",
+      "Widgets en la pantalla de inicio y ajustes rápidos.",
+      "Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+      "Consulta estadísticas, favoritos y comparte tarjetas 3D.",
+      "Mantén la respuesta visible mientras haces otra cosa.",
+      "Cambia de dado al instante y consulta el recuento.",
+      "18 idiomas en la app con traducción opcional."
     ],
     "labels": [
-      "Claro",
-      "Oscuro",
+      "Widget 1×2",
+      "Ajustes rápidos",
       "Respuesta flotante",
-      "Elige un idioma",
+      "Tarjeta 3D",
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
@@ -282,7 +296,6 @@ window.storeLocales = [
       "history_favorites": "Favoritos",
       "history_empty": "Tus tiradas aparecerán aquí.",
       "history_empty_favorites": "Pulsa la estrella de una tirada para guardarla aquí.",
-      "history_entry_actions": "Acciones de la tirada",
       "history_stats": "Estadísticas",
       "history_stats_summary": "%1$s · Tiradas al azar: %2$d",
       "history_stats_count": "%1$s: %2$d",
@@ -324,17 +337,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opciones anteriores",
       "dice_result_accessibility": "Resultado",
       "die_option_weight_accessibility": "%1$s, peso %2$d",
-      "die_remove_option_accessibility": "Quitar %1$s"
+      "die_remove_option_accessibility": "Quitar %1$s",
+      "question_clear_label": "Borrar pregunta",
+      "share_button_text": "Compartir",
+      "die_delete_confirm_message": "¿Eliminar «%1$s» y borrar su recuento guardado?"
     },
     "alt": {
-      "feature": "Sí o no: toma decisiones. Deja que decida el dado.",
+      "feature": "Sí o no: toma decisiones. Decide con un toque.",
       "screenshots": [
-        "Deja que decida el dado. Sin anuncios. Toca o desliza el dado 3D.",
-        "Crea tu propio dado Ajusta los pesos y revisa tus tiradas.",
-        "Tu respuesta, a mano. Una ventana flotante mientras haces otras cosas.",
-        "Agita para tirar Activa la función y elige la sensibilidad.",
-        "Decide desde el inicio Tira desde el widget o los ajustes rápidos.",
-        "En tu idioma Elige entre 18 idiomas en la app."
+        "Decide con un toque. Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+        "Crea tu propio dado. Añade de 2 a 6 opciones con emojis y ajusta sus pesos.",
+        "Tira desde cualquier sitio. Widgets en la pantalla de inicio y ajustes rápidos.",
+        "Desliza, frena o agita. Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+        "Historial y tarjetas 3D. Consulta estadísticas, favoritos y comparte tarjetas 3D.",
+        "Flota sobre otras apps. Mantén la respuesta visible mientras haces otra cosa.",
+        "Sí/No, Quizá o 1–6. Cambia de dado al instante y consulta el recuento.",
+        "En tu idioma. 18 idiomas en la app con traducción opcional."
       ]
     },
     "full": "¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de sí o no decida por ti. Puedes usarlo para resolver las pequeñas dudas del día a día, igual que al jugar a cara o cruz o girar una ruleta.\n\nEscribe una pregunta o deja el campo en blanco y pulsa ¡Decidir! para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o silencia el clic.\n\nElige entre Sí/No, Sí/No/Quizá y el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa la opción de agitar para tirar y elige la sensibilidad en Ajustes.\n\nPulsa el recuento por colores para ver cuántas veces ha salido cada opción. Consulta el historial y las estadísticas de las tiradas al azar, marca resultados como favoritos y comparte una tarjeta 3D desde el último resultado o desde el historial.\n\nTen la respuesta a mano mientras haces otras cosas. En los dispositivos compatibles con la función de imagen en imagen, pulsa Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante sobre otras apps. Pulsa Nueva respuesta para volver a tirar sin regresar a la pantalla completa.\n\nLa app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o al cambiar de idioma o de tema.\n\nPuedes tirar el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con el Traductor de Google (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.\n\nÚsala para resolver dudas en segundos o improvisar un reto con amigos."
@@ -347,28 +365,33 @@ window.storeLocales = [
     "nativeName": "Français",
     "title": "Oui ou non : décision rapide",
     "question": "Pizza ce soir ?",
+    "d6Question": "Choisir un joueur (1–6)",
     "short": "Dé 3D, choix personnalisés et widget. Hors ligne et sans publicité.",
     "headlines": [
-      "Laissez le dé décider.",
-      "Crée ton propre dé",
-      "Gardez la réponse à portée.",
-      "Secoue pour lancer",
-      "Décide depuis l’accueil",
-      "Dans ta langue"
+      "Décide en un geste.",
+      "Crée ton propre dé.",
+      "Lance-le depuis partout.",
+      "Glisse, arrête ou secoue.",
+      "Suivi et cartes 3D.",
+      "Flotte sur tes apps.",
+      "Oui/Non, Peut-être ou 1–6.",
+      "Dans ta langue."
     ],
     "subtitles": [
-      "Sans pub. Touchez ou faites tourner le dé 3D.",
-      "Pondère tes choix et retrouve tes lancers.",
-      "Une fenêtre flottante pour faire autre chose.",
-      "Active cette option et choisis la sensibilité.",
-      "Lance le dé depuis le widget ou les réglages rapides.",
-      "Choisis parmi 18 langues dans l’app."
+      "Un dé 3D oui ou non. Hors ligne et sans publicité.",
+      "Ajoute 2 à 6 choix avec émojis et règle leur poids.",
+      "Widgets sur l’écran d’accueil et réglages rapides.",
+      "Tourne au doigt, choisis la vitesse ou le mode sombre.",
+      "Statistiques, favoris et cartes de résultat en 3D.",
+      "Garde ta réponse à l’écran en faisant autre chose.",
+      "Change de dé vite et consulte chaque décompte.",
+      "18 langues avec traduction de question en option."
     ],
     "labels": [
-      "Clair",
-      "Sombre",
+      "Widget 1×2",
+      "Réglages rapides",
       "Réponse flottante",
-      "Choisissez une langue",
+      "Carte 3D",
       "Image dans l’image sur les appareils compatibles"
     ],
     "paragraphs": [
@@ -452,7 +475,6 @@ window.storeLocales = [
       "history_favorites": "Favoris",
       "history_empty": "Tes lancers apparaîtront ici.",
       "history_empty_favorites": "Appuie sur l’étoile d’un lancer pour le retrouver ici.",
-      "history_entry_actions": "Actions du lancer",
       "history_stats": "Statistiques",
       "history_stats_summary": "%1$s · Lancers aléatoires : %2$d",
       "history_stats_count": "%1$s : %2$d",
@@ -494,17 +516,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Options précédentes",
       "dice_result_accessibility": "Résultat",
       "die_option_weight_accessibility": "%1$s, poids %2$d",
-      "die_remove_option_accessibility": "Supprimer %1$s"
+      "die_remove_option_accessibility": "Supprimer %1$s",
+      "question_clear_label": "Effacer la question",
+      "share_button_text": "Partager",
+      "die_delete_confirm_message": "Supprimer « %1$s » et effacer son décompte enregistré ?"
     },
     "alt": {
-      "feature": "Oui ou non : décision rapide. Laissez le dé décider.",
+      "feature": "Oui ou non : décision rapide. Décide en un geste.",
       "screenshots": [
-        "Laissez le dé décider. Sans pub. Touchez ou faites tourner le dé 3D.",
-        "Crée ton propre dé Pondère tes choix et retrouve tes lancers.",
-        "Gardez la réponse à portée. Une fenêtre flottante pour faire autre chose.",
-        "Secoue pour lancer Active cette option et choisis la sensibilité.",
-        "Décide depuis l’accueil Lance le dé depuis le widget ou les réglages rapides.",
-        "Dans ta langue Choisis parmi 18 langues dans l’app."
+        "Décide en un geste. Un dé 3D oui ou non. Hors ligne et sans publicité.",
+        "Crée ton propre dé. Ajoute 2 à 6 choix avec émojis et règle leur poids.",
+        "Lance-le depuis partout. Widgets sur l’écran d’accueil et réglages rapides.",
+        "Glisse, arrête ou secoue. Tourne au doigt, choisis la vitesse ou le mode sombre.",
+        "Suivi et cartes 3D. Statistiques, favoris et cartes de résultat en 3D.",
+        "Flotte sur tes apps. Garde ta réponse à l’écran en faisant autre chose.",
+        "Oui/Non, Peut-être ou 1–6. Change de dé vite et consulte chaque décompte.",
+        "Dans ta langue. 18 langues avec traduction de question en option."
       ]
     },
     "full": "Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.\n\nÉcris une question ou laisse le champ vide, puis appuie sur Décider&#160;! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.\n\nChoisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.\n\nTouche le décompte par couleur pour savoir combien de fois chaque option est sortie. Retrouve tes derniers lancers, consulte les statistiques des lancers aléatoires et ajoute des résultats à tes favoris. Partage une carte de résultat en 3D depuis le dernier lancer ou l’historique.\n\nGarde la réponse sous les yeux pendant que tu utilises d’autres applications. Si ton appareil prend en charge le mode image dans l’image, appuie sur Réponse flottante pour afficher la question et la réponse dans une fenêtre flottante. Relance le dé avec Nouvelle réponse sans revenir en plein écran.\n\nL’app suit automatiquement le thème clair ou sombre de ton appareil et propose 18 langues. Elle conserve la question et la réponse quand tu fais pivoter l’écran ou que tu changes de langue ou de thème.\n\nLance le dé hors connexion, sans compte ni publicité. Si tu changes de langue après avoir écrit une question, tu peux la traduire sur ton appareil grâce à Google Traduction (https://translate.google.com/). L’app te demande ton accord avant de télécharger les packs de langue via le Wi-Fi.\n\nSers-t’en pour les petits choix du quotidien ou pour improviser un défi entre amis."
@@ -518,28 +545,33 @@ window.storeLocales = [
     "dir": "rtl",
     "title": "نعم أم لا: صانع القرار",
     "question": "بيتزا الليلة؟",
+    "d6Question": "اختر لاعبًا (1–6)",
     "short": "نرد ثلاثي الأبعاد بخيارات مخصصة وأداة للشاشة الرئيسية. بلا إعلانات.",
     "headlines": [
-      "دع النرد يقرر.",
-      "نرد من اختيارك",
-      "إجابتك في نافذة عائمة.",
-      "هزّ وارمِ",
-      "قرّر من الشاشة الرئيسية",
-      "بلغتك"
+      "قرّر بلمسة واحدة.",
+      "صمّم نردك بنفسك.",
+      "ارمِ من أي مكان.",
+      "اسحب أو أوقف أو هزّ.",
+      "السجل وبطاقات 3D.",
+      "عائم فوق التطبيقات.",
+      "نعم/لا أو ربما أو 1–6.",
+      "بلغتك."
     ],
     "subtitles": [
-      "بلا إعلانات. المس أو اسحب النرد ثلاثي الأبعاد.",
-      "خصّص أوزان الخيارات وراجع الرميات السابقة.",
-      "احتفظ بها أمامك أثناء استخدام تطبيق آخر.",
-      "فعّل الرمي بالهزّ واختر مستوى الحساسية.",
-      "ارمِ النرد من أداة الشاشة أو الإعدادات السريعة.",
-      "اختر من بين 18 لغة للتطبيق."
+      "نرد ثلاثي الأبعاد لقراراتك. بلا إعلانات ودون إنترنت.",
+      "أضف ٢ إلى ٦ خيارات بالرموز التعبيرية وحدّد أوزانها.",
+      "أدوات للشاشة الرئيسية وزر في الإعدادات السريعة.",
+      "دوّره بإصبعك أو اختر السرعة أو استخدم الوضع الداكن.",
+      "تابع الإحصاءات والمفضلة وشارك بطاقات نتيجة ثلاثية الأبعاد.",
+      "أبقِ الإجابة أمامك أثناء استخدام تطبيقات أخرى.",
+      "بدّل بين النردات سريعًا وتابع عدّاد كل خيار.",
+      "١٨ لغة للتطبيق مع ترجمة اختيارية للسؤال."
     ],
     "labels": [
-      "فاتح",
-      "داكن",
+      "أداة 1×2",
+      "الإعدادات السريعة",
       "إجابة عائمة",
-      "اختر لغة",
+      "بطاقة 3D",
       "صورة داخل صورة على الأجهزة المتوافقة"
     ],
     "paragraphs": [
@@ -623,7 +655,6 @@ window.storeLocales = [
       "history_favorites": "المفضلة",
       "history_empty": "ستظهر رمياتك المكتملة هنا.",
       "history_empty_favorites": "اضغط على النجمة بجانب الرمية لحفظها هنا.",
-      "history_entry_actions": "إجراءات الرمية",
       "history_stats": "إحصاءات الرمي",
       "history_stats_summary": "%1$s · الرميات العشوائية: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -665,17 +696,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "خيارات سابقة",
       "dice_result_accessibility": "النتيجة",
       "die_option_weight_accessibility": "%1$s، الوزن %2$d",
-      "die_remove_option_accessibility": "إزالة: %1$s"
+      "die_remove_option_accessibility": "إزالة: %1$s",
+      "question_clear_label": "مسح السؤال",
+      "share_button_text": "مشاركة",
+      "die_delete_confirm_message": "هل تريد حذف «%1$s» ومسح عدّاد رمياته المحفوظ؟"
     },
     "alt": {
-      "feature": "نعم أم لا: صانع القرار. دع النرد يقرر.",
+      "feature": "نعم أم لا: صانع القرار. قرّر بلمسة واحدة.",
       "screenshots": [
-        "دع النرد يقرر. بلا إعلانات. المس أو اسحب النرد ثلاثي الأبعاد.",
-        "نرد من اختيارك خصّص أوزان الخيارات وراجع الرميات السابقة.",
-        "إجابتك في نافذة عائمة. احتفظ بها أمامك أثناء استخدام تطبيق آخر.",
-        "هزّ وارمِ فعّل الرمي بالهزّ واختر مستوى الحساسية.",
-        "قرّر من الشاشة الرئيسية ارمِ النرد من أداة الشاشة أو الإعدادات السريعة.",
-        "بلغتك اختر من بين 18 لغة للتطبيق."
+        "قرّر بلمسة واحدة. نرد ثلاثي الأبعاد لقراراتك. بلا إعلانات ودون إنترنت.",
+        "صمّم نردك بنفسك. أضف ٢ إلى ٦ خيارات بالرموز التعبيرية وحدّد أوزانها.",
+        "ارمِ من أي مكان. أدوات للشاشة الرئيسية وزر في الإعدادات السريعة.",
+        "اسحب أو أوقف أو هزّ. دوّره بإصبعك أو اختر السرعة أو استخدم الوضع الداكن.",
+        "السجل وبطاقات 3D. تابع الإحصاءات والمفضلة وشارك بطاقات نتيجة ثلاثية الأبعاد.",
+        "عائم فوق التطبيقات. أبقِ الإجابة أمامك أثناء استخدام تطبيقات أخرى.",
+        "نعم/لا أو ربما أو 1–6. بدّل بين النردات سريعًا وتابع عدّاد كل خيار.",
+        "بلغتك. ١٨ لغة للتطبيق مع ترجمة اختيارية للسؤال."
       ]
     },
     "full": "بيتزا الليلة؟ حلقة أخرى؟ نزهة قصيرة؟ دع النرد ثلاثي الأبعاد يساعدك على حسم الخيارات اليومية، من اختيار العشاء إلى إنهاء خلاف ودي.\n\nاكتب سؤالك إن شئت، أو اترك الحقل فارغًا. اضغط على زر «قرّر!» لرمي النرد بحركة سلسة ثلاثية الأبعاد والحصول على نتيجة عشوائية تراعي وزن كل خيار. ويمكنك تدوير النرد بإصبعك في أي اتجاه وإيقافه بلمسة وهو يدور. تؤثّر حركة إصبعك عند رفعه في النتيجة. اختر من الإعدادات سرعة الرمي (سريع، كلاسيكي، فوري) وفعّل صوت النقرة الخفيف إن أردت.\n\nاختر نرد «نعم أو لا» أو «نعم أو لا أو ربما» أو نرد الأرقام من ١ إلى ٦. يمكنك أيضًا إنشاء نرد من خيارين إلى ستة خيارات، وكتابة كل خيار كنص أو رمز تعبيري وتحديد وزنه. ارمِ النرد من التطبيق أو أداة الشاشة الرئيسية أو الإعدادات السريعة أو نافذة الإجابة العائمة. في الأداة الأفقية بمقاس 1×2، يكفي أن تضغط على بطاقة الإجابة التي تمتد بعرض الأداة. ويمكنك تفعيل الرمي بهزّ الجهاز من الإعدادات واختيار مستوى الحساسية.\n\nاضغط على العدّاد الملوّن لترى كم مرة ظهر كل خيار. راجع الرميات الأخيرة وإحصاءات الرمي العشوائي، واحفظ الرميات التي تعجبك في المفضلة. شارك بطاقة تعرض النتيجة مع النرد ثلاثي الأبعاد من أحدث رمية مكتملة أو من السجل.\n\nأبقِ سؤالك وإجابتك أمامك أثناء استخدام تطبيقات أخرى. على الأجهزة التي تدعم ميزة «صورة داخل صورة»، اضغط على «إجابة عائمة» لعرضهما في نافذة عائمة. استخدم «إجابة جديدة» للحصول على إجابة أخرى من النافذة نفسها.\n\nيتكيّف التطبيق تلقائيًا مع المظهر الفاتح أو الداكن لجهازك، ويدعم ١٨ لغة. ويحتفظ بسؤالك وإجابتك عند تدوير الشاشة أو تغيير اللغة أو المظهر.\n\nيمكنك رمي النرد دون اتصال بالإنترنت. التطبيق بلا إعلانات ولا يتطلّب حسابًا. عند تغيير لغة التطبيق بعد كتابة سؤال، يمكنك الاستفادة من ترجمة Google (https://translate.google.com/) لترجمة سؤالك على جهازك. وإذا تطلّبت الترجمة حزم لغات، يطلب التطبيق موافقتك قبل تنزيلها عبر Wi‑Fi.\n\nلخياراتك اليومية وتحدّياتك مع الأصدقاء، ارمِ النرد ودعه يحسم الاختيار."
@@ -688,28 +724,33 @@ window.storeLocales = [
     "nativeName": "Español (Latinoamérica)",
     "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
-      "Deja que el dado decida.",
-      "Crea tu propio dado",
-      "Tu respuesta siempre a mano.",
-      "Agita para tirar",
-      "Decide desde el inicio",
-      "En tu idioma"
+      "Decide con un toque.",
+      "Crea tu propio dado.",
+      "Lanza desde cualquier lugar.",
+      "Desliza, frena o agita.",
+      "Historial y tarjetas 3D.",
+      "Flota sobre otras apps.",
+      "Sí/No, Tal vez o 1–6.",
+      "En tu idioma."
     ],
     "subtitles": [
-      "Sin anuncios. Toca o desliza el dado 3D.",
-      "Pondera opciones y revisa tus tiradas.",
-      "Una ventana flotante mientras haces otras cosas.",
-      "Activa la función y elige la sensibilidad.",
-      "Tira desde el widget o la configuración rápida.",
-      "Elige entre 18 idiomas en la app."
+      "Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+      "Agrega de 2 a 6 opciones con emojis y define sus pesos.",
+      "Widgets en la pantalla de inicio y configuración rápida.",
+      "Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+      "Revisa estadísticas, favoritos y comparte tarjetas 3D.",
+      "Mantén la respuesta a la vista mientras haces otra cosa.",
+      "Cambia de dado rápido y consulta el conteo de tiros.",
+      "18 idiomas en la app con traducción opcional."
     ],
     "labels": [
-      "Claro",
-      "Oscuro",
+      "Widget 1×2",
+      "Configuración rápida",
       "Respuesta flotante",
-      "Elige un idioma",
+      "Tarjeta 3D",
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
@@ -793,7 +834,6 @@ window.storeLocales = [
       "history_favorites": "Favoritos",
       "history_empty": "Tus lanzamientos aparecerán aquí.",
       "history_empty_favorites": "Toca la estrella de un lanzamiento para guardarlo aquí.",
-      "history_entry_actions": "Acciones del lanzamiento",
       "history_stats": "Estadísticas",
       "history_stats_summary": "%1$s · Lanzamientos al azar: %2$d",
       "history_stats_count": "%1$s: %2$d",
@@ -835,17 +875,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opciones anteriores",
       "dice_result_accessibility": "Resultado",
       "die_option_weight_accessibility": "%1$s, peso %2$d",
-      "die_remove_option_accessibility": "Quitar %1$s"
+      "die_remove_option_accessibility": "Quitar %1$s",
+      "question_clear_label": "Borrar pregunta",
+      "share_button_text": "Compartir",
+      "die_delete_confirm_message": "¿Eliminar “%1$s” y borrar su conteo guardado?"
     },
     "alt": {
-      "feature": "Sí o no: toma decisiones. Deja que el dado decida.",
+      "feature": "Sí o no: toma decisiones. Decide con un toque.",
       "screenshots": [
-        "Deja que el dado decida. Sin anuncios. Toca o desliza el dado 3D.",
-        "Crea tu propio dado Pondera opciones y revisa tus tiradas.",
-        "Tu respuesta siempre a mano. Una ventana flotante mientras haces otras cosas.",
-        "Agita para tirar Activa la función y elige la sensibilidad.",
-        "Decide desde el inicio Tira desde el widget o la configuración rápida.",
-        "En tu idioma Elige entre 18 idiomas en la app."
+        "Decide con un toque. Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+        "Crea tu propio dado. Agrega de 2 a 6 opciones con emojis y define sus pesos.",
+        "Lanza desde cualquier lugar. Widgets en la pantalla de inicio y configuración rápida.",
+        "Desliza, frena o agita. Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+        "Historial y tarjetas 3D. Revisa estadísticas, favoritos y comparte tarjetas 3D.",
+        "Flota sobre otras apps. Mantén la respuesta a la vista mientras haces otra cosa.",
+        "Sí/No, Tal vez o 1–6. Cambia de dado rápido y consulta el conteo de tiros.",
+        "En tu idioma. 18 idiomas en la app con traducción opcional."
       ]
     },
     "full": "¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de sí o no decida por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.\n\nEscribe una pregunta o deja el campo vacío. Toca ¡Decidir! para lanzar el dado al azar con una animación 3D fluida. El resultado depende de los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido del clic.\n\nElige Sí/No, Sí/No/Tal vez o el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Lanza el dado desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado con solo agitar el dispositivo, activa la función y ajusta la sensibilidad en Configuración.\n\nToca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de los lanzamientos al azar, marca tus resultados favoritos y comparte una tarjeta 3D desde el último resultado o el historial.\n\nMantén la respuesta a la vista mientras usas otras apps. En dispositivos compatibles con la función de imagen en imagen, toca Respuesta flotante para mostrar la pregunta y la respuesta en una ventana flotante. Toca Nueva respuesta para volver a lanzar el dado sin regresar a la pantalla completa.\n\nLa app se adapta al tema claro u oscuro de tu dispositivo y está disponible en 18 idiomas. La pregunta y la respuesta se conservan al girar la pantalla o cambiar de idioma o de tema.\n\nLanza el dado sin conexión, sin cuenta y sin anuncios. Si cambias de idioma después de escribir una pregunta, puedes traducirla en el dispositivo con Google Translate (https://translate.google.com/). La app te pide permiso antes de descargar los paquetes de idioma por Wi-Fi.\n\nÚsala para tomar decisiones rápidas, resolver dudas del día a día o proponer retos entre amigos."
@@ -858,28 +903,33 @@ window.storeLocales = [
     "nativeName": "Deutsch",
     "title": "Ja oder Nein: Entscheider",
     "question": "Heute Abend Pizza?",
+    "d6Question": "Spieler wählen (1–6)",
     "short": "3D-Entscheidungswürfel, eigene Optionen und Widgets. Offline, ohne Werbung.",
     "headlines": [
-      "Lass den Würfel entscheiden.",
-      "Dein eigener Würfel",
-      "Deine Antwort bleibt dabei.",
-      "Schütteln und würfeln",
-      "Direkt vom Startbildschirm",
-      "In deiner Sprache"
+      "Mit einem Tipp.",
+      "Dein eigener Würfel.",
+      "Von überall würfeln.",
+      "Drehen, fangen, schütteln.",
+      "Verlauf & 3D-Karten.",
+      "Schwebt über jeder App.",
+      "Ja/Nein, Vielleicht, 1–6.",
+      "In deiner Sprache."
     ],
     "subtitles": [
-      "Werbefrei. Tippe oder drehe den 3D-Würfel.",
-      "Passe Gewichte an und sieh frühere Würfe.",
-      "Ein schwebendes Fenster für nebenbei.",
-      "Aktiviere die Funktion und wähle die Empfindlichkeit.",
-      "Würfle im Widget oder in den Schnelleinstellungen.",
-      "Wähle aus 18 App-Sprachen."
+      "Ein 3D-Ja/Nein-Würfel. Offline und ohne Werbung.",
+      "2 bis 6 Text- oder Emoji-Optionen mit eigenen Gewichten.",
+      "Startbildschirm-Widgets und Schnelleinstellungen.",
+      "Mit dem Finger drehen, Tempo wählen oder im Dunkelmodus.",
+      "Statistiken ansehen, Favoriten merken und 3D-Karten teilen.",
+      "Behalte deine Antwort neben anderen Apps im Blick.",
+      "Schnell Würfel wechseln und jeden Zähler sehen.",
+      "18 App-Sprachen mit optionaler Fragen-Übersetzung."
     ],
     "labels": [
-      "Hell",
-      "Dunkel",
+      "1×2-Widget",
+      "Schnelleinstellungen",
       "Schwebende Antwort",
-      "Sprache wählen",
+      "3D-Ergebniskarte",
       "Bild-in-Bild auf unterstützten Geräten"
     ],
     "paragraphs": [
@@ -963,7 +1013,6 @@ window.storeLocales = [
       "history_favorites": "Favoriten",
       "history_empty": "Deine abgeschlossenen Würfe erscheinen hier.",
       "history_empty_favorites": "Tippe auf den Stern neben einem Wurf, um ihn hier zu speichern.",
-      "history_entry_actions": "Aktionen für diesen Wurf",
       "history_stats": "Wurfstatistik",
       "history_stats_summary": "%1$s · Zufallswürfe: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -1005,17 +1054,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Frühere Optionen",
       "dice_result_accessibility": "Ergebnis",
       "die_option_weight_accessibility": "%1$s, Gewicht %2$d",
-      "die_remove_option_accessibility": "Entfernen: %1$s"
+      "die_remove_option_accessibility": "Entfernen: %1$s",
+      "question_clear_label": "Frage löschen",
+      "share_button_text": "Teilen",
+      "die_delete_confirm_message": "„%1$s“ löschen und den gespeicherten Zähler zurücksetzen?"
     },
     "alt": {
-      "feature": "Ja oder Nein: Entscheider. Lass den Würfel entscheiden.",
+      "feature": "Ja oder Nein: Entscheider. Mit einem Tipp.",
       "screenshots": [
-        "Lass den Würfel entscheiden. Werbefrei. Tippe oder drehe den 3D-Würfel.",
-        "Dein eigener Würfel Passe Gewichte an und sieh frühere Würfe.",
-        "Deine Antwort bleibt dabei. Ein schwebendes Fenster für nebenbei.",
-        "Schütteln und würfeln Aktiviere die Funktion und wähle die Empfindlichkeit.",
-        "Direkt vom Startbildschirm Würfle im Widget oder in den Schnelleinstellungen.",
-        "In deiner Sprache Wähle aus 18 App-Sprachen."
+        "Mit einem Tipp. Ein 3D-Ja/Nein-Würfel. Offline und ohne Werbung.",
+        "Dein eigener Würfel. 2 bis 6 Text- oder Emoji-Optionen mit eigenen Gewichten.",
+        "Von überall würfeln. Startbildschirm-Widgets und Schnelleinstellungen.",
+        "Drehen, fangen, schütteln. Mit dem Finger drehen, Tempo wählen oder im Dunkelmodus.",
+        "Verlauf & 3D-Karten. Statistiken ansehen, Favoriten merken und 3D-Karten teilen.",
+        "Schwebt über jeder App. Behalte deine Antwort neben anderen Apps im Blick.",
+        "Ja/Nein, Vielleicht, 1–6. Schnell Würfel wechseln und jeden Zähler sehen.",
+        "In deiner Sprache. 18 App-Sprachen mit optionaler Fragen-Übersetzung."
       ]
     },
     "full": "Heute Abend Pizza? Noch eine Folge? Kurz spazieren gehen? Überlass kleine Alltagsentscheidungen einem 3D-Würfel, der deine Fragen mit Ja oder Nein beantwortet oder zwischen deinen eigenen Optionen auswählt.\n\nGib eine Frage ein oder lass das Feld leer. Tippe auf „Entscheiden!“ für einen Zufallswurf, der die eingestellte Gewichtung berücksichtigt. Du kannst den Würfel auch mit dem Finger drehen, mitten in der Bewegung anhalten oder gezielt zu einer Seite lenken. In den Einstellungen wählst du die Wurfgeschwindigkeit (Schnell, Klassisch oder Sofort) und schaltest den Ton beim Landen ein oder aus.\n\nWähle Ja/Nein, Ja/Nein/Vielleicht oder einen klassischen Würfel mit den Zahlen 1 bis 6. Erstelle einen eigenen Würfel mit zwei bis sechs Optionen aus Text oder Emojis und lege fest, wie wahrscheinlich jede Option ist. Würfle in der App, über das Startbildschirm-Widget, in den Schnelleinstellungen oder über die schwebende Antwort. Beim waagerechten 1×2-Widget genügt ein Tipp auf das Antwortfeld, das die ganze Breite einnimmt. Aktiviere in den Einstellungen „Zum Würfeln schütteln“ und wähle die Empfindlichkeit.\n\nTippe auf den farblich codierten Zähler, um zu sehen, wie oft jede Option gefallen ist. Schau dir im Verlauf die letzten Würfe und die Statistik für Zufallswürfe an und speichere Würfe als Favoriten. Teile direkt nach einem Wurf oder aus dem Verlauf eine Ergebniskarte mit dem 3D-Würfel.\n\nAuf Geräten mit Bild-in-Bild-Funktion bleiben deine Frage und die Antwort über anderen Apps sichtbar, wenn du auf „Schwebende Antwort“ tippst. Tippe auf das schwebende Fenster und wähle „Neue Antwort“, um erneut zu würfeln, ohne ins Vollbild zurückzukehren.\n\nDie App übernimmt das helle oder dunkle Design deines Geräts und unterstützt 18 Sprachen. Frage und Ergebnis bleiben erhalten, wenn du den Bildschirm drehst, das Design änderst oder die Sprache wechselst.\n\nDu kannst offline, ohne Werbung und ohne Konto würfeln. Wenn du die App-Sprache wechselst, kannst du deine Frage mit Google Übersetzer (https://translate.google.com/) direkt auf dem Gerät übersetzen lassen. Vor dem Download benötigter Sprachpakete über WLAN fragt die App nach deiner Zustimmung.\n\nWähle dein nächstes Vorhaben oder lass bei einem Unentschieden den Würfel entscheiden."
@@ -1028,28 +1082,33 @@ window.storeLocales = [
     "nativeName": "हिन्दी",
     "title": "हाँ या नहीं: फ़ैसला लें",
     "question": "आज रात पिज़्ज़ा?",
+    "d6Question": "खिलाड़ी चुनें (1–6)",
     "short": "3D पासा, अपने विकल्प और विजेट। ऑफ़लाइन चलता है, विज्ञापन नहीं हैं।",
     "headlines": [
-      "फ़ैसला पासे पर छोड़ दें।",
-      "अपना पासा बनाएँ",
-      "जवाब हमेशा नज़र में।",
-      "हिलाकर पासा फेंकें",
-      "होम स्क्रीन से फ़ैसला",
-      "आपकी भाषा में"
+      "एक टैप में फ़ैसला।",
+      "अपना पासा बनाएँ।",
+      "कहीं से भी पासा फेंकें।",
+      "स्वाइप करें या हिलाएँ।",
+      "इतिहास और 3D कार्ड।",
+      "हर ऐप के ऊपर दिखाएँ।",
+      "हाँ/नहीं, शायद या 1–6।",
+      "आपकी भाषा में।"
     ],
     "subtitles": [
-      "बिना विज्ञापन। 3D पासा टैप या स्वाइप करें।",
-      "विकल्पों के वज़न बदलें और पुराने रोल देखें।",
-      "दूसरे काम करते समय भी जवाब साथ रखें।",
-      "फ़ीचर चालू करें और संवेदनशीलता चुनें।",
-      "विजेट या क्विक सेटिंग से पासा फेंकें।",
-      "ऐप में 18 भाषाओं में से चुनें।"
+      "3D हाँ/नहीं पासा। ऑफ़लाइन और बिना विज्ञापन के।",
+      "2 से 6 इमोजी विकल्प जोड़ें और उनका वज़न तय करें।",
+      "होम स्क्रीन विजेट और क्विक सेटिंग टाइल।",
+      "उँगली से घुमाएँ, गति चुनें या डार्क मोड इस्तेमाल करें।",
+      "रोल आँकड़े देखें, पसंदीदा सहेजें और 3D कार्ड शेयर करें।",
+      "दूसरे ऐप चलाते समय भी जवाब सामने रखें।",
+      "पासे तुरंत बदलें और हर विकल्प की गिनती देखें।",
+      "ऐप में 18 भाषाएँ और वैकल्पिक सवाल अनुवाद।"
     ],
     "labels": [
-      "हल्का",
-      "गहरा",
+      "1×2 विजेट",
+      "क्विक सेटिंग",
       "फ़्लोटिंग जवाब",
-      "भाषा चुनें",
+      "3D कार्ड",
       "समर्थित डिवाइस पर पिक्चर-इन-पिक्चर"
     ],
     "paragraphs": [
@@ -1133,7 +1192,6 @@ window.storeLocales = [
       "history_favorites": "पसंदीदा",
       "history_empty": "पासा फेंकने पर नतीजे यहाँ दिखेंगे।",
       "history_empty_favorites": "किसी रोल को पसंदीदा में जोड़ने के लिए उसके पास बने सितारे पर टैप करें।",
-      "history_entry_actions": "रोल की कार्रवाइयाँ",
       "history_stats": "रोल के आँकड़े",
       "history_stats_summary": "%1$s · रैंडम रोल: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -1175,17 +1233,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "पिछले विकल्प",
       "dice_result_accessibility": "नतीजा",
       "die_option_weight_accessibility": "%1$s, वज़न %2$d",
-      "die_remove_option_accessibility": "%1$s हटाएँ"
+      "die_remove_option_accessibility": "%1$s हटाएँ",
+      "question_clear_label": "सवाल साफ़ करें",
+      "share_button_text": "शेयर करें",
+      "die_delete_confirm_message": "क्या “%1$s” को हटाएँ और इसकी सहेजी गई गिनती साफ़ करें?"
     },
     "alt": {
-      "feature": "हाँ या नहीं: फ़ैसला लें. फ़ैसला पासे पर छोड़ दें।",
+      "feature": "हाँ या नहीं: फ़ैसला लें. एक टैप में फ़ैसला।",
       "screenshots": [
-        "फ़ैसला पासे पर छोड़ दें। बिना विज्ञापन। 3D पासा टैप या स्वाइप करें।",
-        "अपना पासा बनाएँ विकल्पों के वज़न बदलें और पुराने रोल देखें।",
-        "जवाब हमेशा नज़र में। दूसरे काम करते समय भी जवाब साथ रखें।",
-        "हिलाकर पासा फेंकें फ़ीचर चालू करें और संवेदनशीलता चुनें।",
-        "होम स्क्रीन से फ़ैसला विजेट या क्विक सेटिंग से पासा फेंकें।",
-        "आपकी भाषा में ऐप में 18 भाषाओं में से चुनें।"
+        "एक टैप में फ़ैसला। 3D हाँ/नहीं पासा। ऑफ़लाइन और बिना विज्ञापन के।",
+        "अपना पासा बनाएँ। 2 से 6 इमोजी विकल्प जोड़ें और उनका वज़न तय करें।",
+        "कहीं से भी पासा फेंकें। होम स्क्रीन विजेट और क्विक सेटिंग टाइल।",
+        "स्वाइप करें या हिलाएँ। उँगली से घुमाएँ, गति चुनें या डार्क मोड इस्तेमाल करें।",
+        "इतिहास और 3D कार्ड। रोल आँकड़े देखें, पसंदीदा सहेजें और 3D कार्ड शेयर करें।",
+        "हर ऐप के ऊपर दिखाएँ। दूसरे ऐप चलाते समय भी जवाब सामने रखें।",
+        "हाँ/नहीं, शायद या 1–6। पासे तुरंत बदलें और हर विकल्प की गिनती देखें।",
+        "आपकी भाषा में। ऐप में 18 भाषाएँ और वैकल्पिक सवाल अनुवाद।"
       ]
     },
     "full": "आज रात पिज़्ज़ा? एक और एपिसोड? थोड़ी सैर? रोज़मर्रा के छोटे फ़ैसले 3D पासे पर छोड़ दें।\n\nचाहें तो सवाल लिखें या जगह खाली छोड़ दें। “फ़ैसला लें!” पर टैप करें। पासा 3D ऐनिमेशन के साथ घूमता है और हर विकल्प के वज़न को ध्यान में रखकर रैंडम नतीजा देता है। आप पासे को उँगली से किसी भी दिशा में घुमा सकते हैं या घूमते हुए रोक सकते हैं। स्वाइप के बाद पासे की चाल तय करती है कि कौन-सा नतीजा आएगा। सेटिंग में पासे की गति (तेज़, क्लासिक या तुरंत) चुनें और चाहें तो क्लिक की हल्की आवाज़ चालू करें।\n\nहाँ/नहीं, हाँ/नहीं/शायद या 1 से 6 तक की संख्याओं वाला पासा चुनें। अपने पासे में दो से छह विकल्प रखें। हर विकल्प में टेक्स्ट या इमोजी डालें और उसका वज़न तय करें। ऐप, होम स्क्रीन के विजेट, क्विक सेटिंग या फ़्लोटिंग विंडो से पासा फेंकें। छोटे 1×2 विजेट में जवाब पूरी चौड़ाई में दिखता है। पासा फेंकने के लिए उसी पर टैप करें। डिवाइस हिलाकर पासा फेंकने का विकल्प सेटिंग में चालू करें और संवेदनशीलता चुनें।\n\nकौन-सा विकल्प कितनी बार आया? रंगों वाली गिनती पर टैप करके देखें। हाल के रोल और रैंडम रोल के आँकड़े देखें। जो रोल पसंद हों, उन्हें पसंदीदा में जोड़ें। आखिरी पूरे हुए रोल या इतिहास में से ऐसा कार्ड शेयर करें जिसमें नतीजा और 3D पासा दिखें।\n\nदूसरे ऐप इस्तेमाल करते समय भी सवाल और जवाब नज़र के सामने रखें। जिन डिवाइस पर पिक्चर-इन-पिक्चर की सुविधा है, वहाँ “फ़्लोटिंग जवाब” पर टैप करके सवाल और जवाब फ़्लोटिंग विंडो में देखें। वहीं से “नया जवाब” पर टैप करके नया जवाब पाएँ।\n\nऐप अपने-आप डिवाइस की लाइट या डार्क थीम अपना लेता है। ऐप में 18 भाषाएँ हैं। स्क्रीन घुमाने, ऐप की भाषा बदलने या थीम बदलने पर भी आपका सवाल और जवाब बने रहते हैं।\n\nपासा ऑफ़लाइन भी फेंक सकते हैं। इसके लिए खाते की ज़रूरत नहीं है और ऐप में विज्ञापन नहीं हैं। सवाल लिखने के बाद ऐप की भाषा बदलें, तो आप Google Translate (https://translate.google.com/) की मदद से सवाल का अनुवाद अपने डिवाइस पर कर सकते हैं। ज़रूरत पड़ने पर ऐप Wi‑Fi से भाषा पैक डाउनलोड करने से पहले आपकी अनुमति माँगता है।\n\nरोज़मर्रा की उलझनों और दोस्तों के साथ मज़ेदार चुनौतियों के लिए पासा फेंककर देखें।"
@@ -1198,28 +1261,33 @@ window.storeLocales = [
     "nativeName": "Bahasa Indonesia",
     "title": "Ya atau Tidak: Dadu 3D",
     "question": "Pizza malam ini?",
+    "d6Question": "Pilih pemain (1–6)",
     "short": "Atur pilihan dadu 3D dan lempar dari widget. Bisa luring, tanpa iklan.",
     "headlines": [
-      "Biar dadu yang memutuskan.",
-      "Buat dadu sendiri",
-      "Jawaban tetap terlihat.",
-      "Goyang untuk melempar",
-      "Putuskan dari layar utama",
-      "Dalam bahasamu"
+      "Putuskan sekali ketuk.",
+      "Buat dadu sendiri.",
+      "Lempar dari mana saja.",
+      "Geser, tahan, atau goyang.",
+      "Riwayat & kartu 3D.",
+      "Mengambang di tiap app.",
+      "Ya/Tidak, Mungkin, 1–6.",
+      "Dalam bahasamu."
     ],
     "subtitles": [
-      "Tanpa iklan. Ketuk atau geser dadu 3D.",
-      "Atur bobot dan lihat lemparan sebelumnya.",
-      "Tetap dekat saat melakukan hal lain.",
-      "Aktifkan fitur ini dan pilih sensitivitasnya.",
-      "Lempar dari widget atau Setelan Cepat.",
-      "Pilih salah satu dari 18 bahasa aplikasi."
+      "Dadu 3D Ya/Tidak. Bisa luring dan tanpa iklan.",
+      "Tambahkan 2 hingga 6 pilihan emoji beserta bobotnya.",
+      "Widget layar utama dan ubin Setelan Cepat.",
+      "Putar dengan jari, atur kecepatan, atau mode gelap.",
+      "Lihat statistik, simpan favorit, dan bagikan kartu 3D.",
+      "Jaga jawaban tetap terlihat saat membuka aplikasi lain.",
+      "Ganti dadu dengan cepat dan lihat jumlah tiap hasil.",
+      "18 bahasa aplikasi dengan terjemahan pertanyaan opsional."
     ],
     "labels": [
-      "Terang",
-      "Gelap",
+      "Widget 1×2",
+      "Setelan Cepat",
       "Jawaban mengambang",
-      "Pilih bahasa",
+      "Kartu 3D",
       "Picture-in-picture pada perangkat yang mendukung"
     ],
     "paragraphs": [
@@ -1303,7 +1371,6 @@ window.storeLocales = [
       "history_favorites": "Favorit",
       "history_empty": "Hasil lemparan akan muncul di sini.",
       "history_empty_favorites": "Ketuk ikon bintang di samping hasil untuk menyimpannya di sini.",
-      "history_entry_actions": "Tindakan untuk hasil lemparan",
       "history_stats": "Statistik lemparan",
       "history_stats_summary": "%1$s · Lemparan acak: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -1345,17 +1412,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Pilihan sebelumnya",
       "dice_result_accessibility": "Hasil",
       "die_option_weight_accessibility": "%1$s, bobot %2$d",
-      "die_remove_option_accessibility": "Hapus %1$s"
+      "die_remove_option_accessibility": "Hapus %1$s",
+      "question_clear_label": "Hapus pertanyaan",
+      "share_button_text": "Bagikan",
+      "die_delete_confirm_message": "Hapus “%1$s” dan bersihkan rekap lemparannya?"
     },
     "alt": {
-      "feature": "Ya atau Tidak: Dadu 3D. Biar dadu yang memutuskan.",
+      "feature": "Ya atau Tidak: Dadu 3D. Putuskan sekali ketuk.",
       "screenshots": [
-        "Biar dadu yang memutuskan. Tanpa iklan. Ketuk atau geser dadu 3D.",
-        "Buat dadu sendiri Atur bobot dan lihat lemparan sebelumnya.",
-        "Jawaban tetap terlihat. Tetap dekat saat melakukan hal lain.",
-        "Goyang untuk melempar Aktifkan fitur ini dan pilih sensitivitasnya.",
-        "Putuskan dari layar utama Lempar dari widget atau Setelan Cepat.",
-        "Dalam bahasamu Pilih salah satu dari 18 bahasa aplikasi."
+        "Putuskan sekali ketuk. Dadu 3D Ya/Tidak. Bisa luring dan tanpa iklan.",
+        "Buat dadu sendiri. Tambahkan 2 hingga 6 pilihan emoji beserta bobotnya.",
+        "Lempar dari mana saja. Widget layar utama dan ubin Setelan Cepat.",
+        "Geser, tahan, atau goyang. Putar dengan jari, atur kecepatan, atau mode gelap.",
+        "Riwayat & kartu 3D. Lihat statistik, simpan favorit, dan bagikan kartu 3D.",
+        "Mengambang di tiap app. Jaga jawaban tetap terlihat saat membuka aplikasi lain.",
+        "Ya/Tidak, Mungkin, 1–6. Ganti dadu dengan cepat dan lihat jumlah tiap hasil.",
+        "Dalam bahasamu. 18 bahasa aplikasi dengan terjemahan pertanyaan opsional."
       ]
     },
     "full": "Pizza malam ini? Satu episode lagi? Jalan-jalan sebentar? Serahkan pilihan sehari-hari pada dadu 3D Ya atau Tidak.\n\nKetik pertanyaan jika perlu, lalu ketuk Putuskan! untuk melempar. Dadu berputar dengan animasi 3D yang mulus, lalu menunjukkan hasil acak sesuai bobot tiap pilihan. Usap dadu ke arah mana pun untuk memutarnya. Kecepatan usapan saat jari diangkat memengaruhi sisi tempat dadu berhenti. Sentuh dadu yang sedang berputar untuk menghentikannya. Kecepatan lemparan (Cepat, Klasik, atau Instan) dan bunyi klik dapat diatur di Setelan.\n\nPilih Ya/Tidak, Ya/Tidak/Mungkin, atau dadu angka 1–6. Untuk membuat dadu sendiri, masukkan dua hingga enam pilihan berupa teks atau emoji, lalu atur bobot tiap pilihan. Lempar dari aplikasi, widget layar utama, Setelan Cepat, atau jendela jawaban mengambang. Di widget 1×2 yang mendatar, ketuk kartu jawaban yang memenuhi lebar widget untuk melempar. Aktifkan “Goyang untuk melempar” di Setelan untuk melempar dengan menggoyangkan perangkat, lalu atur sensitivitasnya.\n\nKetuk rekap lemparan berkode warna untuk melihat berapa kali tiap pilihan muncul. Lihat riwayat dan statistik lemparan acak. Untuk menyimpan hasil ke Favorit, ketuk bintang di sampingnya. Bagikan kartu hasil bergambar dadu 3D langsung dari hasil terbaru atau dari Riwayat.\n\nJawaban langsung tampil saat aplikasi dibuka. Di perangkat yang mendukung picture-in-picture, ketuk “Tampilkan jawaban mengambang” untuk menampilkan pertanyaan dan jawaban di jendela kecil saat memakai aplikasi lain. Ketuk “Jawaban baru” di jendela itu untuk melempar lagi tanpa kembali ke layar penuh.\n\nAplikasi mengikuti tema terang atau gelap perangkat dan mendukung 18 bahasa. Pertanyaan dan jawaban tetap tersimpan saat layar diputar atau saat bahasa atau tema diganti.\n\nLempar dadu secara luring, tanpa akun dan tanpa iklan. Saat mengganti bahasa setelah mengetik pertanyaan, tersedia opsi untuk menerjemahkannya di perangkat dengan Google Terjemahan (https://translate.google.com/). Jika perlu paket bahasa tambahan, aplikasi akan meminta izin sebelum mengunduhnya melalui Wi-Fi.\n\nGunakan saat memilih menu makan malam atau menentukan tantangan seru bersama teman."
@@ -1368,28 +1440,33 @@ window.storeLocales = [
     "nativeName": "Italiano",
     "title": "Sì o no: decidi con il dado",
     "question": "Pizza stasera?",
+    "d6Question": "Scegli un giocatore (1–6)",
     "short": "Dado 3D, opzioni personalizzate e widget. Offline e senza pubblicità.",
     "headlines": [
-      "Lascia decidere il dado.",
-      "Crea il tuo dado",
-      "La risposta sempre con te.",
-      "Agita per lanciare",
-      "Decidi dalla schermata Home",
-      "Nella tua lingua"
+      "Decidi con un tocco.",
+      "Crea il tuo dado.",
+      "Lancia da ovunque.",
+      "Ruota, ferma o agita.",
+      "Cronologia e schede 3D.",
+      "In primo piano sulle app.",
+      "Sì/No, Forse o 1–6.",
+      "Nella tua lingua."
     ],
     "subtitles": [
-      "Zero pubblicità. Tocca o ruota il dado 3D.",
-      "Pesa le opzioni e rivedi i lanci.",
-      "Una finestra mobile mentre fai altro.",
-      "Attiva la funzione e scegli la sensibilità.",
-      "Lancia dal widget o dalle impostazioni rapide.",
-      "Scegli tra 18 lingue nell’app."
+      "Un dado 3D del sì o no. Offline e senza pubblicità.",
+      "Aggiungi da 2 a 6 scelte con emoji e regola i pesi.",
+      "Widget per la schermata Home e impostazioni rapide.",
+      "Gira con un dito, scegli la velocità o il tema scuro.",
+      "Statistiche dei lanci, preferiti e schede risultato 3D.",
+      "Tieni la risposta visibile mentre usi altre app.",
+      "Cambia dado al volo e controlla ogni conteggio.",
+      "18 lingue nell’app con traduzione opzionale."
     ],
     "labels": [
-      "Chiaro",
-      "Scuro",
+      "Widget 1×2",
+      "Impostazioni rapide",
       "Risposta mobile",
-      "Scegli una lingua",
+      "Scheda 3D",
       "Picture-in-picture sui dispositivi compatibili"
     ],
     "paragraphs": [
@@ -1473,7 +1550,6 @@ window.storeLocales = [
       "history_favorites": "Preferiti",
       "history_empty": "Qui vedrai i tuoi lanci.",
       "history_empty_favorites": "Tocca la stella di un lancio per salvarlo qui.",
-      "history_entry_actions": "Azioni del lancio",
       "history_stats": "Statistiche",
       "history_stats_summary": "%1$s · Lanci casuali: %2$d",
       "history_stats_count": "%1$s: %2$d",
@@ -1515,17 +1591,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opzioni precedenti",
       "dice_result_accessibility": "Risultato",
       "die_option_weight_accessibility": "%1$s, peso %2$d",
-      "die_remove_option_accessibility": "Rimuovi %1$s"
+      "die_remove_option_accessibility": "Rimuovi %1$s",
+      "question_clear_label": "Cancella domanda",
+      "share_button_text": "Condividi",
+      "die_delete_confirm_message": "Eliminare “%1$s” e azzerare il suo conteggio salvato?"
     },
     "alt": {
-      "feature": "Sì o no: decidi con il dado. Lascia decidere il dado.",
+      "feature": "Sì o no: decidi con il dado. Decidi con un tocco.",
       "screenshots": [
-        "Lascia decidere il dado. Zero pubblicità. Tocca o ruota il dado 3D.",
-        "Crea il tuo dado Pesa le opzioni e rivedi i lanci.",
-        "La risposta sempre con te. Una finestra mobile mentre fai altro.",
-        "Agita per lanciare Attiva la funzione e scegli la sensibilità.",
-        "Decidi dalla schermata Home Lancia dal widget o dalle impostazioni rapide.",
-        "Nella tua lingua Scegli tra 18 lingue nell’app."
+        "Decidi con un tocco. Un dado 3D del sì o no. Offline e senza pubblicità.",
+        "Crea il tuo dado. Aggiungi da 2 a 6 scelte con emoji e regola i pesi.",
+        "Lancia da ovunque. Widget per la schermata Home e impostazioni rapide.",
+        "Ruota, ferma o agita. Gira con un dito, scegli la velocità o il tema scuro.",
+        "Cronologia e schede 3D. Statistiche dei lanci, preferiti e schede risultato 3D.",
+        "In primo piano sulle app. Tieni la risposta visibile mentre usi altre app.",
+        "Sì/No, Forse o 1–6. Cambia dado al volo e controlla ogni conteggio.",
+        "Nella tua lingua. 18 lingue nell’app con traduzione opzionale."
       ]
     },
     "full": "Pizza stasera? Un altro episodio? Una passeggiata? Lascia che sia un dado 3D del sì o no a sciogliere i piccoli dubbi di tutti i giorni, come quando fai testa o croce o giri una ruota per decidere.\n\nScrivi una domanda o lascia il campo vuoto, poi tocca Decidi! per lanciare il dado con un’animazione 3D fluida. Il risultato è casuale e tiene conto del peso di ogni opzione. Puoi anche far ruotare il dado con un dito in qualsiasi direzione o fermarlo al volo. Nelle Impostazioni, scegli la velocità del lancio (rapida, classica o istantanea) e attiva o disattiva il clic sonoro.\n\nScegli tra Sì/No, Sì/No/Forse e il dado classico con i numeri da 1 a 6. Puoi anche creare un dado scegliendo da due a sei opzioni in testo o emoji e regolare la probabilità di ciascuna. Lancia il dado dall’app, dal widget, dalle impostazioni rapide o dalla risposta flottante. Nel widget orizzontale 1×2, tocca la scheda della risposta, che occupa tutta la larghezza. Nelle Impostazioni, attiva «Agita per lanciare» e regola la sensibilità.\n\nTocca il conteggio a colori per vedere quante volte è uscita ogni opzione. Rivedi i lanci recenti, consulta le statistiche dei lanci casuali, aggiungi i risultati ai preferiti e condividi una scheda del risultato in 3D dall’ultimo lancio o dalla cronologia.\n\nTieni la risposta a portata di mano mentre usi altre app. Sui dispositivi compatibili con il picture-in-picture, tocca Risposta flottante per mostrare domanda e risposta in una finestra flottante. Tocca Nuova risposta per lanciare di nuovo senza tornare a schermo intero.\n\nL’app segue automaticamente il tema chiaro o scuro del dispositivo ed è disponibile in 18 lingue. La domanda e la risposta si conservano quando ruoti lo schermo o cambi lingua o tema.\n\nPuoi lanciare il dado anche offline, senza account e senza pubblicità. Se cambi lingua dopo aver scritto una domanda, puoi tradurla sul dispositivo con Google Traduttore (https://translate.google.com/). L’app ti chiede il consenso prima di scaricare i pacchetti di lingua tramite Wi-Fi.\n\nUsalo per le piccole scelte quotidiane o per improvvisare una sfida tra amici."
@@ -1538,28 +1619,33 @@ window.storeLocales = [
     "nativeName": "日本語",
     "title": "はい・いいえ 意思決定アプリ",
     "question": "今夜はピザにする？",
+    "d6Question": "プレイヤーを選ぶ (1–6)",
     "short": "3Dサイコロでサッと決定。選択肢は自由に設定でき、ウィジェットにも対応。広告なし。オフラインでも使えます。",
     "headlines": [
-      "サイコロにおまかせ。",
-      "自分だけのサイコロ",
-      "答えを小窓に。",
-      "端末を振って決める",
-      "ホーム画面で即決",
-      "使いやすい言語で"
+      "タップで即決。",
+      "自分だけのサイコロ。",
+      "どこからでも振れる。",
+      "回す、止める、振る。",
+      "履歴と3Dカード。",
+      "他のアプリの上にも。",
+      "はい/いいえ・1–6。",
+      "使いやすい言語で。"
     ],
     "subtitles": [
-      "広告なし。3Dサイコロをタップまたはスワイプ。",
-      "選択肢の重みを設定し、結果を見返せます。",
-      "ほかのアプリを使いながら確認。",
-      "設定から有効にして感度を選べます。",
-      "ウィジェットやクイック設定から振れます。",
-      "アプリの表示は18言語から選べます。"
+      "3Dのはい・いいえサイコロ。オフライン・広告なし。",
+      "文字や絵文字で2〜6個の選択肢と重みを設定。",
+      "ホーム画面ウィジェットとクイック設定タイル。",
+      "指で回して止める、速度変更、ダークモード対応。",
+      "出目の統計やお気に入り保存、3Dカードの共有。",
+      "他のアプリを使いながら答えを小窓で表示。",
+      "サイコロを素早く切り替えて回数を一覧表示。",
+      "18言語に対応。質問の端末内翻訳も選べます。"
     ],
     "labels": [
-      "ライト",
-      "ダーク",
+      "1×2 ウィジェット",
+      "クイック設定",
       "フローティング表示",
-      "言語を選択",
+      "3D結果カード",
       "対応端末でピクチャーインピクチャーを利用可能"
     ],
     "paragraphs": [
@@ -1643,7 +1729,6 @@ window.storeLocales = [
       "history_favorites": "お気に入り",
       "history_empty": "サイコロを振った結果がここに表示されます。",
       "history_empty_favorites": "残しておきたい結果の星アイコンをタップすると、ここに表示されます。",
-      "history_entry_actions": "この結果の操作",
       "history_stats": "出目の統計",
       "history_stats_summary": "%1$s · ランダムに振った回数：%2$d回",
       "history_stats_count": "%1$s：%2$d回",
@@ -1685,17 +1770,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "以前の選択肢",
       "dice_result_accessibility": "結果",
       "die_option_weight_accessibility": "%1$s、重み%2$d",
-      "die_remove_option_accessibility": "%1$sを削除"
+      "die_remove_option_accessibility": "%1$sを削除",
+      "question_clear_label": "質問を消去",
+      "share_button_text": "共有",
+      "die_delete_confirm_message": "「%1$s」を削除して保存された集計も消去しますか？"
     },
     "alt": {
-      "feature": "はい・いいえ 意思決定アプリ. サイコロにおまかせ。",
+      "feature": "はい・いいえ 意思決定アプリ. タップで即決。",
       "screenshots": [
-        "サイコロにおまかせ。 広告なし。3Dサイコロをタップまたはスワイプ。",
-        "自分だけのサイコロ 選択肢の重みを設定し、結果を見返せます。",
-        "答えを小窓に。 ほかのアプリを使いながら確認。",
-        "端末を振って決める 設定から有効にして感度を選べます。",
-        "ホーム画面で即決 ウィジェットやクイック設定から振れます。",
-        "使いやすい言語で アプリの表示は18言語から選べます。"
+        "タップで即決。 3Dのはい・いいえサイコロ。オフライン・広告なし。",
+        "自分だけのサイコロ。 文字や絵文字で2〜6個の選択肢と重みを設定。",
+        "どこからでも振れる。 ホーム画面ウィジェットとクイック設定タイル。",
+        "回す、止める、振る。 指で回して止める、速度変更、ダークモード対応。",
+        "履歴と3Dカード。 出目の統計やお気に入り保存、3Dカードの共有。",
+        "他のアプリの上にも。 他のアプリを使いながら答えを小窓で表示。",
+        "はい/いいえ・1–6。 サイコロを素早く切り替えて回数を一覧表示。",
+        "使いやすい言語で。 18言語に対応。質問の端末内翻訳も選べます。"
       ]
     },
     "full": "今夜はピザにする？もう1話見る？散歩に行く？毎日のちょっとした迷いには、3Dの「はい・いいえ」サイコロを振ってみましょう。\n\n質問は空欄でも大丈夫です。「決める！」をタップすると、3Dサイコロが滑らかに回転し、設定した重みに応じてランダムに結果が決まります。指でサイコロを好きな方向に回し、指を離すときの勢いで出目を変えられます。回転中のサイコロに触れて止めることもできます。設定ではロール速度（速い・標準・即時）と効果音を変更できます。\n\n「はい / いいえ」「はい / いいえ / たぶん」「1–6 サイコロ」から選べます。文字や絵文字で2〜6個の選択肢を作り、それぞれの重みを設定して、自分だけのサイコロを作ることもできます。アプリ、ホーム画面のウィジェット、クイック設定、フローティング表示から振れます。横長の1×2ウィジェットでは、幅いっぱいに表示される結果カードをタップして振り直せます。設定では、端末を振って出目を決める機能をオンにして、感度も調整できます。\n\n色分けされた「出目の集計」をタップすると、選択肢ごとに出た回数がわかります。履歴やランダムに振った結果の統計を確認し、残しておきたい結果をお気に入りに追加できます。直近の結果や履歴から、3Dサイコロをあしらった結果カードを共有できます。\n\nアプリを開くと、すぐに答えが表示されます。ピクチャー イン ピクチャーに対応した端末では、「回答を小窓で表示」をタップすると、他のアプリを使いながら小窓で質問と答えを確認できます。全画面に戻らなくても、小窓の「新しい回答」からもう一度振れます。\n\n表示は端末のライトテーマとダークテーマに連動します。アプリ内で18言語から選べます。画面を回転させたり、言語やテーマを切り替えたりしても、質問と答えは引き継がれます。\n\nサイコロはオフラインで振れます。アカウントは不要で、広告もありません。質問を入力したまま言語を切り替えるときは、Google 翻訳（https://translate.google.com/）を使って端末内で質問を翻訳できます。新しい言語パックが必要な場合は、Wi-Fiでダウンロードする前に確認が表示されます。\n\n日常のちょっとした決めごとにも、友達との遊びにも。迷ったらサイコロをひと振り。"
@@ -1708,28 +1798,33 @@ window.storeLocales = [
     "nativeName": "한국어",
     "title": "예/아니요: 결정 도우미",
     "question": "오늘 저녁은 피자?",
+    "d6Question": "플레이어 뽑기 (1–6)",
     "short": "3D 주사위로 결정하세요. 선택지를 직접 만들고 위젯에서 굴려 보세요. 오프라인 사용, 광고 없음.",
     "headlines": [
-      "주사위에 맡겨 보세요.",
-      "나만의 주사위",
-      "답을 작은 창에 띄우세요.",
-      "흔들어서 굴리기",
-      "홈 화면에서 바로 결정",
-      "원하는 언어로"
+      "탭 한 번으로 결정.",
+      "나만의 주사위 만들기.",
+      "어디서나 바로 굴리기.",
+      "밀고, 잡고, 흔들기.",
+      "기록과 3D 결과 카드.",
+      "다른 앱 위에도 고정.",
+      "예/아니요, 아마도, 1–6.",
+      "원하는 언어로."
     ],
     "subtitles": [
-      "광고 없음. 3D 주사위를 탭하거나 스와이프하세요.",
-      "선택지에 가중치를 주고 기록을 확인하세요.",
-      "다른 앱을 쓰면서도 답을 확인하세요.",
-      "기능을 켜고 흔들기 감도를 선택하세요.",
-      "위젯이나 빠른 설정에서 굴리세요.",
-      "앱에서 18개 언어를 선택하세요."
+      "3D 예/아니요 주사위. 오프라인 사용, 광고 없음.",
+      "2~6개의 텍스트·이모지 선택지와 가중치를 설정하세요.",
+      "홈 화면 위젯과 빠른 설정 타일로 바로 굴리세요.",
+      "손가락으로 돌리고, 속도를 고르고, 다크 모드로 사용.",
+      "굴림 통계와 즐겨찾기, 3D 결과 카드 공유까지.",
+      "다른 앱을 쓰는 동안에도 답을 작은 창에 띄워 두세요.",
+      "주사위를 빠르게 바꾸고 선택지별 횟수를 확인하세요.",
+      "18개 앱 언어 지원과 선택형 질문 번역 기능."
     ],
     "labels": [
-      "라이트",
-      "다크",
+      "1×2 위젯",
+      "빠른 설정",
       "플로팅 답변",
-      "언어 선택",
+      "3D 결과 카드",
       "지원 기기에서 PIP 모드 사용 가능"
     ],
     "paragraphs": [
@@ -1813,7 +1908,6 @@ window.storeLocales = [
       "history_favorites": "즐겨찾기",
       "history_empty": "주사위를 굴린 결과가 여기에 표시됩니다.",
       "history_empty_favorites": "결과 옆의 별 아이콘을 누르면 여기에 저장됩니다.",
-      "history_entry_actions": "이 결과에 대한 옵션",
       "history_stats": "굴림 통계",
       "history_stats_summary": "%1$s · 무작위로 굴린 횟수 %2$d회",
       "history_stats_count": "%1$s, %2$d회",
@@ -1855,17 +1949,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "이전 선택지",
       "dice_result_accessibility": "결과",
       "die_option_weight_accessibility": "%1$s, 가중치 %2$d",
-      "die_remove_option_accessibility": "%1$s 삭제"
+      "die_remove_option_accessibility": "%1$s 삭제",
+      "question_clear_label": "질문 지우기",
+      "share_button_text": "공유",
+      "die_delete_confirm_message": "‘%1$s’ 주사위를 삭제하고 저장된 집계를 지울까요?"
     },
     "alt": {
-      "feature": "예/아니요: 결정 도우미. 주사위에 맡겨 보세요.",
+      "feature": "예/아니요: 결정 도우미. 탭 한 번으로 결정.",
       "screenshots": [
-        "주사위에 맡겨 보세요. 광고 없음. 3D 주사위를 탭하거나 스와이프하세요.",
-        "나만의 주사위 선택지에 가중치를 주고 기록을 확인하세요.",
-        "답을 작은 창에 띄우세요. 다른 앱을 쓰면서도 답을 확인하세요.",
-        "흔들어서 굴리기 기능을 켜고 흔들기 감도를 선택하세요.",
-        "홈 화면에서 바로 결정 위젯이나 빠른 설정에서 굴리세요.",
-        "원하는 언어로 앱에서 18개 언어를 선택하세요."
+        "탭 한 번으로 결정. 3D 예/아니요 주사위. 오프라인 사용, 광고 없음.",
+        "나만의 주사위 만들기. 2~6개의 텍스트·이모지 선택지와 가중치를 설정하세요.",
+        "어디서나 바로 굴리기. 홈 화면 위젯과 빠른 설정 타일로 바로 굴리세요.",
+        "밀고, 잡고, 흔들기. 손가락으로 돌리고, 속도를 고르고, 다크 모드로 사용.",
+        "기록과 3D 결과 카드. 굴림 통계와 즐겨찾기, 3D 결과 카드 공유까지.",
+        "다른 앱 위에도 고정. 다른 앱을 쓰는 동안에도 답을 작은 창에 띄워 두세요.",
+        "예/아니요, 아마도, 1–6. 주사위를 빠르게 바꾸고 선택지별 횟수를 확인하세요.",
+        "원하는 언어로. 18개 앱 언어 지원과 선택형 질문 번역 기능."
       ]
     },
     "full": "오늘 저녁은 피자? 한 편 더 볼까? 산책할까? 일상의 작은 결정이 고민될 때 3D 주사위를 굴려 보세요.\n\n질문은 입력해도 되고 비워 두어도 됩니다. ‘결정하기!’를 누르면 주사위가 부드러운 3D 애니메이션으로 굴러가고, 설정한 가중치에 따라 무작위로 결과가 정해집니다. 손가락으로 주사위를 원하는 방향으로 밀고, 손을 뗄 때의 속도로 어느 면이 나올지 바꿀 수 있습니다. 회전 중인 주사위를 터치해 멈출 수도 있습니다. 굴리기 속도(빠르게·기본·즉시)와 클릭 소리는 설정에서 바꿀 수 있습니다.\n\n‘예 / 아니요’, ‘예 / 아니요 / 아마도’, ‘1–6 주사위’ 중에서 고르세요. 텍스트나 이모지로 선택지를 2~6개 만들고 각각의 가중치를 정해 나만의 주사위를 만들 수도 있습니다. 앱, 홈 화면 위젯, 빠른 설정, 답변 팝업에서 주사위를 굴릴 수 있습니다. 가로형 1×2 위젯에서는 너비를 가득 채운 결과 카드를 누르면 됩니다. 기기를 흔들어서 굴리려면 설정에서 ‘흔들어서 굴리기’를 켜고 감도를 선택하세요.\n\n색으로 구분된 굴림 집계를 누르면 선택지별로 몇 번 나왔는지 볼 수 있습니다. 기록과 무작위 굴림 통계를 확인하고, 결과 옆의 별을 눌러 즐겨찾기에 추가할 수 있습니다. 가장 최근 결과나 기록에서 3D 주사위가 담긴 결과 카드를 공유할 수 있습니다.\n\n앱을 열면 바로 답변이 표시됩니다. PIP 모드를 지원하는 기기에서는 ‘답변을 팝업으로 표시’를 눌러 다른 앱을 쓰면서도 작은 팝업 창에서 질문과 답변을 볼 수 있습니다. 전체 화면으로 돌아가지 않아도 팝업 창의 ‘새 답변’를 눌러 다시 굴릴 수 있습니다.\n\n기기의 라이트 또는 다크 테마를 따릅니다. 앱에서 18개 언어 중 원하는 언어를 고를 수 있으며, 화면을 돌리거나 언어 또는 테마를 바꿔도 질문과 답변이 유지됩니다.\n\n오프라인에서도 주사위를 굴릴 수 있습니다. 계정이 필요 없고 광고도 없습니다. 질문을 입력한 뒤 언어를 바꾸면 Google 번역(https://translate.google.com/)을 통해 기기에서 질문을 번역할 수 있습니다. 새 언어 팩이 필요할 때는 Wi-Fi로 다운로드하기 전에 동의를 구합니다.\n\n하루의 작은 선택부터 친구들과의 가벼운 게임까지, 고민될 때 주사위를 굴려 보세요."
@@ -1878,28 +1977,33 @@ window.storeLocales = [
     "nativeName": "Polski",
     "title": "Tak czy nie: wybór i decyzje",
     "question": "Pizza dziś wieczorem?",
+    "d6Question": "Wybierz gracza (1–6)",
     "short": "Kostka 3D, własne opcje i widżet. Działa offline, bez reklam.",
     "headlines": [
-      "Niech zdecyduje kostka.",
-      "Stwórz własną kostkę",
-      "Odpowiedź zawsze pod ręką.",
-      "Potrząśnij, aby rzucić",
-      "Decyduj z ekranu głównego",
-      "W Twoim języku"
+      "Decyduj jednym dotknięciem.",
+      "Stwórz własną kostkę.",
+      "Rzucaj z każdego miejsca.",
+      "Obróć, złap lub potrząśnij.",
+      "Historia i karty 3D.",
+      "Nad innymi aplikacjami.",
+      "Tak/Nie, Może lub 1–6.",
+      "W Twoim języku."
     ],
     "subtitles": [
-      "Bez reklam. Dotknij lub obróć kostkę 3D.",
-      "Ustaw wagi i wróć do wcześniejszych rzutów.",
-      "Pływające okno, gdy robisz coś innego.",
-      "Włącz opcję i wybierz czułość.",
-      "Rzucaj z widżetu lub szybkich ustawień.",
-      "Do wyboru jest 18 języków aplikacji."
+      "Kostka 3D Tak/Nie. Działa offline i bez reklam.",
+      "Dodaj 2–6 opcji z emoji i ustaw ich prawdopodobieństwo.",
+      "Widżety na ekranie głównym i kafelek szybkich ustawień.",
+      "Obracaj palcem, wybierz szybkość lub tryb ciemny.",
+      "Sprawdzaj statystyki, ulubione i udostępniaj karty 3D.",
+      "Miej odpowiedź na widoku w trakcie innych zadań.",
+      "Przełączaj kostki szybko i sprawdzaj licznik rzutów.",
+      "18 języków aplikacji i opcjonalne tłumaczenie pytań."
     ],
     "labels": [
-      "Jasny",
-      "Ciemny",
+      "Widżet 1×2",
+      "Szybkie ustawienia",
       "Pływająca odpowiedź",
-      "Wybierz język",
+      "Karta 3D",
       "Obraz w obrazie na zgodnych urządzeniach"
     ],
     "paragraphs": [
@@ -1983,7 +2087,6 @@ window.storeLocales = [
       "history_favorites": "Ulubione",
       "history_empty": "Wyniki rzutów pojawią się tutaj.",
       "history_empty_favorites": "Dotknij gwiazdki przy rzucie, aby dodać go do ulubionych.",
-      "history_entry_actions": "Opcje rzutu",
       "history_stats": "Statystyki rzutów",
       "history_stats_summary": "%1$s. Rzuty losowe: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -2025,17 +2128,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Wcześniejsze opcje",
       "dice_result_accessibility": "Wynik",
       "die_option_weight_accessibility": "%1$s, waga %2$d",
-      "die_remove_option_accessibility": "Usuń: %1$s"
+      "die_remove_option_accessibility": "Usuń: %1$s",
+      "question_clear_label": "Wyczyść pytanie",
+      "share_button_text": "Udostępnij",
+      "die_delete_confirm_message": "Usunąć kostkę „%1$s” i wyzerować jej zapisany licznik?"
     },
     "alt": {
-      "feature": "Tak czy nie: wybór i decyzje. Niech zdecyduje kostka.",
+      "feature": "Tak czy nie: wybór i decyzje. Decyduj jednym dotknięciem.",
       "screenshots": [
-        "Niech zdecyduje kostka. Bez reklam. Dotknij lub obróć kostkę 3D.",
-        "Stwórz własną kostkę Ustaw wagi i wróć do wcześniejszych rzutów.",
-        "Odpowiedź zawsze pod ręką. Pływające okno, gdy robisz coś innego.",
-        "Potrząśnij, aby rzucić Włącz opcję i wybierz czułość.",
-        "Decyduj z ekranu głównego Rzucaj z widżetu lub szybkich ustawień.",
-        "W Twoim języku Do wyboru jest 18 języków aplikacji."
+        "Decyduj jednym dotknięciem. Kostka 3D Tak/Nie. Działa offline i bez reklam.",
+        "Stwórz własną kostkę. Dodaj 2–6 opcji z emoji i ustaw ich prawdopodobieństwo.",
+        "Rzucaj z każdego miejsca. Widżety na ekranie głównym i kafelek szybkich ustawień.",
+        "Obróć, złap lub potrząśnij. Obracaj palcem, wybierz szybkość lub tryb ciemny.",
+        "Historia i karty 3D. Sprawdzaj statystyki, ulubione i udostępniaj karty 3D.",
+        "Nad innymi aplikacjami. Miej odpowiedź na widoku w trakcie innych zadań.",
+        "Tak/Nie, Może lub 1–6. Przełączaj kostki szybko i sprawdzaj licznik rzutów.",
+        "W Twoim języku. 18 języków aplikacji i opcjonalne tłumaczenie pytań."
       ]
     },
     "full": "Pizza dziś wieczorem? Jeszcze jeden odcinek? Krótki spacer? Zostaw wybór kostce 3D. Sprawdzi się przy codziennych dylematach i zabawie ze znajomymi.\n\nMożesz wpisać pytanie albo zostawić pole puste. Dotknij przycisku „Zdecyduj!”, a kostka obróci się i wylosuje wynik zgodnie z wagami opcji. Możesz też obracać kostkę palcem w dowolnym kierunku albo zatrzymać ją dotknięciem w trakcie obrotu. Jeśli puścisz kostkę w ruchu, rozpęd wpłynie na wynik. W ustawieniach wybierz szybkość rzutu i włącz delikatny dźwięk kliknięcia, jeśli chcesz.\n\nWybierz kostkę „Tak / Nie”, „Tak / Nie / Może” albo kostkę z liczbami od 1 do 6. Możesz też utworzyć własną kostkę i dodać do niej od dwóch do sześciu opcji. Każdą oznacz tekstem lub emoji i nadaj jej wagę, by ustawić szansę na jej wylosowanie. Rzucaj w aplikacji, z widżetu ekranu głównego, z szybkich ustawień lub z pływającego okna. W poziomym widżecie 1×2 wystarczy dotknąć karty z wynikiem, która zajmuje całą jego szerokość. W ustawieniach możesz włączyć rzucanie przez potrząśnięcie urządzeniem i dobrać czułość.\n\nDotknij kolorowego licznika, aby sprawdzić, ile razy wypadła każda opcja. Przeglądaj ostatnie rzuty i statystyki losowań. Rzuty, do których chcesz wrócić, dodaj do ulubionych. Kartę z wynikiem i kostką 3D możesz udostępnić po rzucie lub wybrać ją z historii.\n\nMiej odpowiedź pod ręką podczas korzystania z innych aplikacji. Na urządzeniach obsługujących tryb „obraz w obrazie” dotknij „Pływająca odpowiedź”, aby wyświetlić pytanie i odpowiedź w pływającym oknie. Dotknij „Nowa odpowiedź”, aby wylosować kolejny wynik bez powrotu do pełnego ekranu.\n\nAplikacja automatycznie dopasowuje swój motyw do systemu i obsługuje 18 języków. Zachowuje pytanie i odpowiedź po obróceniu ekranu, zmianie języka lub zmianie motywu.\n\nKostką możesz rzucać offline. Aplikacja nie wymaga konta i nie wyświetla reklam. Gdy zmienisz język aplikacji po wpisaniu pytania, możesz je przetłumaczyć na swoim urządzeniu za pomocą Tłumacza Google (https://translate.google.com/). Jeśli potrzebne są pakiety językowe, aplikacja poprosi o zgodę na ich pobranie przez Wi-Fi.\n\nRzuć kostką, zanim odpowiesz „tak”, „nie” albo „może”."
@@ -2048,28 +2156,33 @@ window.storeLocales = [
     "nativeName": "Português (Brasil)",
     "title": "Sim ou não: tome decisões",
     "question": "Pizza hoje à noite?",
+    "d6Question": "Escolha um jogador (1–6)",
     "short": "Dado 3D de sim ou não, opções personalizadas e widget. Offline e sem anúncios.",
     "headlines": [
-      "Deixe o dado decidir.",
-      "Crie seu próprio dado",
-      "A resposta sempre à mão.",
-      "Agite para lançar",
-      "Decida pela tela inicial",
-      "No seu idioma"
+      "Decida com um toque.",
+      "Crie seu próprio dado.",
+      "Lance de qualquer lugar.",
+      "Gire, pare ou agite.",
+      "Histórico e cartões 3D.",
+      "Flutue sobre outros apps.",
+      "Sim/Não, Talvez ou 1–6.",
+      "No seu idioma."
     ],
     "subtitles": [
-      "Sem anúncios. Toque ou deslize o dado 3D.",
-      "Ajuste os pesos e reveja seus lançamentos.",
-      "Uma janela flutuante enquanto você faz outras coisas.",
-      "Ative a opção e escolha a sensibilidade.",
-      "Jogue pelo widget ou pelas configurações rápidas.",
-      "Escolha um dos 18 idiomas do app."
+      "Um dado 3D de sim ou não. Offline e sem anúncios.",
+      "Adicione de 2 a 6 opções com emojis e defina os pesos.",
+      "Widgets na tela inicial e bloco nas configurações rápidas.",
+      "Gire com o dedo, escolha a velocidade ou o tema escuro.",
+      "Veja estatísticas, salve favoritos e compartilhe cartões 3D.",
+      "Deixe a resposta visível enquanto usa outros apps.",
+      "Troque de dado rápido e acompanhe cada contagem.",
+      "18 idiomas no app com tradução opcional de perguntas."
     ],
     "labels": [
-      "Claro",
-      "Escuro",
+      "Widget 1×2",
+      "Config. rápidas",
       "Resposta flutuante",
-      "Escolhe uma língua",
+      "Cartão 3D",
       "Picture-in-picture em dispositivos compatíveis"
     ],
     "paragraphs": [
@@ -2153,7 +2266,6 @@ window.storeLocales = [
       "history_favorites": "Favoritos",
       "history_empty": "Os teus lançamentos aparecem aqui.",
       "history_empty_favorites": "Toca na estrela de um lançamento para o guardares aqui.",
-      "history_entry_actions": "Ações do lançamento",
       "history_stats": "Estatísticas",
       "history_stats_summary": "%1$s · Lançamentos aleatórios: %2$d",
       "history_stats_count": "%1$s: %2$d",
@@ -2195,17 +2307,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Opções anteriores",
       "dice_result_accessibility": "Resultado",
       "die_option_weight_accessibility": "%1$s, peso %2$d",
-      "die_remove_option_accessibility": "Remover %1$s"
+      "die_remove_option_accessibility": "Remover %1$s",
+      "question_clear_label": "Limpar pergunta",
+      "share_button_text": "Compartilhar",
+      "die_delete_confirm_message": "Excluir “%1$s” e limpar a contagem salva?"
     },
     "alt": {
-      "feature": "Sim ou não: tome decisões. Deixe o dado decidir.",
+      "feature": "Sim ou não: tome decisões. Decida com um toque.",
       "screenshots": [
-        "Deixe o dado decidir. Sem anúncios. Toque ou deslize o dado 3D.",
-        "Crie seu próprio dado Ajuste os pesos e reveja seus lançamentos.",
-        "A resposta sempre à mão. Uma janela flutuante enquanto você faz outras coisas.",
-        "Agite para lançar Ative a opção e escolha a sensibilidade.",
-        "Decida pela tela inicial Jogue pelo widget ou pelas configurações rápidas.",
-        "No seu idioma Escolha um dos 18 idiomas do app."
+        "Decida com um toque. Um dado 3D de sim ou não. Offline e sem anúncios.",
+        "Crie seu próprio dado. Adicione de 2 a 6 opções com emojis e defina os pesos.",
+        "Lance de qualquer lugar. Widgets na tela inicial e bloco nas configurações rápidas.",
+        "Gire, pare ou agite. Gire com o dedo, escolha a velocidade ou o tema escuro.",
+        "Histórico e cartões 3D. Veja estatísticas, salve favoritos e compartilhe cartões 3D.",
+        "Flutue sobre outros apps. Deixe a resposta visível enquanto usa outros apps.",
+        "Sim/Não, Talvez ou 1–6. Troque de dado rápido e acompanhe cada contagem.",
+        "No seu idioma. 18 idiomas no app com tradução opcional de perguntas."
       ]
     },
     "full": "Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de sim ou não ajudar você a resolver as dúvidas do dia a dia. É como tirar cara ou coroa ou girar uma roleta para decidir.\n\nEscreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. O resultado é aleatório e o peso de cada opção define a chance de ela sair. Você também pode girar o dado com o dedo em qualquer direção ou pará-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.\n\nEscolha Sim/Não, Sim/Não/Talvez ou o dado clássico de 1 a 6. Crie também um dado com duas a seis opções de texto ou emojis e ajuste a chance de cada uma sair. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.\n\nToque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas dos lançamentos aleatórios, marque resultados como favoritos e compartilhe um cartão 3D na tela do último resultado ou no histórico.\n\nMantenha a resposta à mão enquanto usa outros apps. Em dispositivos compatíveis com picture-in-picture, toque em Resposta flutuante para exibir a pergunta e a resposta em uma janela flutuante. Use Nova resposta para lançar o dado de novo sem voltar à tela cheia.\n\nO app acompanha o tema claro ou escuro do dispositivo e está disponível em 18 idiomas. A pergunta e a resposta são mantidas ao girar a tela ou trocar de idioma ou de tema.\n\nLance o dado offline, sem conta e sem anúncios. Se você trocar de idioma depois de escrever uma pergunta, pode traduzi-la no dispositivo com o Google Tradutor (https://translate.google.com/). O app pede sua autorização antes de baixar os pacotes de idioma por Wi-Fi.\n\nUse o dado para tomar pequenas decisões ou improvisar um desafio com amigos."
@@ -2218,28 +2335,33 @@ window.storeLocales = [
     "nativeName": "Русский",
     "title": "Да или Нет: Выбор решения",
     "question": "Пицца сегодня вечером?",
+    "d6Question": "Выберите игрока (1–6)",
     "short": "3D-кубик для решений, свои варианты и виджеты. Офлайн и без рекламы.",
     "headlines": [
-      "Пусть решит кубик.",
-      "Создайте свой кубик",
-      "Ответ всегда под рукой.",
-      "Встряхните для броска",
-      "Решайте с главного экрана",
-      "На вашем языке"
+      "Решайте в одно касание.",
+      "Создайте свой кубик.",
+      "Бросайте откуда угодно.",
+      "Крутите, ловите, встряхивайте.",
+      "История и 3D-карточки.",
+      "Поверх любых приложений.",
+      "Да/Нет, Может или 1–6.",
+      "На вашем языке."
     ],
     "subtitles": [
-      "Без рекламы. Нажмите или крутите 3D-кубик.",
-      "Задавайте веса и просматривайте броски.",
-      "Плавающее окно, пока вы заняты другим.",
-      "Включите функцию и выберите чувствительность.",
-      "Бросайте кубик через виджет или быстрые настройки.",
-      "Выберите один из 18 языков приложения."
+      "3D-кубик «Да/Нет». Работает офлайн и без рекламы.",
+      "Добавьте от 2 до 6 вариантов с эмодзи и задайте веса.",
+      "Виджеты на главном экране и плитка быстрых настроек.",
+      "Вращайте пальцем, выберите скорость или тёмную тему.",
+      "Смотрите статистику, избранное и делитесь 3D-карточками.",
+      "Держите ответ на экране, пока заняты другими делами.",
+      "Быстро меняйте кубики и следите за счётчиком бросков.",
+      "18 языков интерфейса и перевод вопроса на устройстве."
     ],
     "labels": [
-      "Светлая",
-      "Тёмная",
+      "Виджет 1×2",
+      "Быстрые настройки",
       "Плавающий ответ",
-      "Выберите язык",
+      "3D-карточка",
       "Картинка в картинке на совместимых устройствах"
     ],
     "paragraphs": [
@@ -2323,7 +2445,6 @@ window.storeLocales = [
       "history_favorites": "Избранное",
       "history_empty": "Здесь появятся результаты бросков.",
       "history_empty_favorites": "Нажмите на звёздочку рядом с броском, чтобы сохранить его здесь.",
-      "history_entry_actions": "Действия с броском",
       "history_stats": "Статистика бросков",
       "history_stats_summary": "%1$s · Случайные броски: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -2365,17 +2486,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Прежние варианты",
       "dice_result_accessibility": "Результат",
       "die_option_weight_accessibility": "%1$s, вес %2$d",
-      "die_remove_option_accessibility": "Удалить: %1$s"
+      "die_remove_option_accessibility": "Удалить: %1$s",
+      "question_clear_label": "Очистить вопрос",
+      "share_button_text": "Поделиться",
+      "die_delete_confirm_message": "Удалить «%1$s» и сбросить сохранённый счётчик?"
     },
     "alt": {
-      "feature": "Да или Нет: Выбор решения. Пусть решит кубик.",
+      "feature": "Да или Нет: Выбор решения. Решайте в одно касание.",
       "screenshots": [
-        "Пусть решит кубик. Без рекламы. Нажмите или крутите 3D-кубик.",
-        "Создайте свой кубик Задавайте веса и просматривайте броски.",
-        "Ответ всегда под рукой. Плавающее окно, пока вы заняты другим.",
-        "Встряхните для броска Включите функцию и выберите чувствительность.",
-        "Решайте с главного экрана Бросайте кубик через виджет или быстрые настройки.",
-        "На вашем языке Выберите один из 18 языков приложения."
+        "Решайте в одно касание. 3D-кубик «Да/Нет». Работает офлайн и без рекламы.",
+        "Создайте свой кубик. Добавьте от 2 до 6 вариантов с эмодзи и задайте веса.",
+        "Бросайте откуда угодно. Виджеты на главном экране и плитка быстрых настроек.",
+        "Крутите, ловите, встряхивайте. Вращайте пальцем, выберите скорость или тёмную тему.",
+        "История и 3D-карточки. Смотрите статистику, избранное и делитесь 3D-карточками.",
+        "Поверх любых приложений. Держите ответ на экране, пока заняты другими делами.",
+        "Да/Нет, Может или 1–6. Быстро меняйте кубики и следите за счётчиком бросков.",
+        "На вашем языке. 18 языков интерфейса и перевод вопроса на устройстве."
       ]
     },
     "full": "Заказать пиццу? Посмотреть ещё одну серию? Пойти погулять? Доверьте мелкие повседневные решения 3D-кубику. Он ответит «да» или «нет» или выберет один из ваших вариантов.\n\nВведите вопрос или оставьте поле пустым, затем нажмите «Решить!». Кубик плавно вращается и случайно выбирает ответ с учётом заданных весов. Крутите кубик пальцем в любую сторону, останавливайте его на ходу или плавно поворачивайте к нужной грани. В настройках можно выбрать скорость броска («Быстро», «Классика» или «Мгновенно») и включить или выключить звук при остановке.\n\nВыберите «Да/Нет», «Да/Нет/Может быть» или обычный кубик с числами от 1 до 6. Можно создать свой кубик с двумя–шестью вариантами из текста или эмодзи и настроить вероятность каждого. Бросайте кубик из приложения, виджета на главном экране, быстрых настроек или плавающего окна с ответом. В горизонтальном виджете 1×2 нажмите на ответ, который занимает всю ширину. В настройках можно включить «Встряхнуть для броска» и выбрать чувствительность.\n\nНажмите на цветной счётчик, чтобы узнать, сколько раз выпал каждый вариант. В истории можно посмотреть недавние броски и статистику случайных бросков, а также сохранить бросок в избранное. Поделитесь карточкой с изображением 3D-кубика сразу после броска или из истории.\n\nНа устройствах с режимом «Картинка в картинке» нажмите «Плавающий ответ», чтобы вопрос и ответ оставались видны поверх других приложений. Нажмите на плавающее окно и выберите «Новый ответ», чтобы бросить кубик снова без возврата в полноэкранный режим.\n\nПриложение подстраивается под светлую или тёмную тему устройства и поддерживает 18 языков. Вопрос и ответ сохраняются при повороте экрана, смене темы и переключении языка.\n\nБросать кубик можно офлайн, без рекламы и без аккаунта. При смене языка приложения вопрос можно перевести прямо на устройстве с помощью Google Переводчика (https://translate.google.com/). Если нужны языковые пакеты, приложение спросит разрешение перед их загрузкой по Wi-Fi.\n\nКубик поможет разрешить дружеский спор, выбрать занятие или принять небольшое решение, если вы сомневаетесь."
@@ -2388,28 +2514,33 @@ window.storeLocales = [
     "nativeName": "ไทย",
     "title": "ใช่หรือไม่: ช่วยตัดสินใจ",
     "question": "คืนนี้กินพิซซ่าไหม?",
+    "d6Question": "เลือกผู้เล่น (1–6)",
     "short": "ลูกเต๋า 3 มิติ ปรับตัวเลือกได้ พร้อมวิดเจ็ต ใช้ออฟไลน์และไม่มีโฆษณา",
     "headlines": [
-      "ให้ลูกเต๋าช่วยตัดสินใจ",
-      "สร้างลูกเต๋าของคุณ",
-      "คำตอบอยู่ใกล้มือ",
-      "เขย่าเพื่อทอย",
-      "ตัดสินใจจากหน้าจอหลัก",
+      "ตัดสินใจในแตะเดียว",
+      "สร้างลูกเต๋าของคุณเอง",
+      "ทอยได้จากทุกที่",
+      "ปัด หยุด หรือเขย่า",
+      "ประวัติและการ์ด 3 มิติ",
+      "ลอยอยู่เหนือทุกแอป",
+      "ใช่/ไม่ อาจจะ หรือ 1–6",
       "ในภาษาของคุณ"
     ],
     "subtitles": [
-      "ไม่มีโฆษณา แตะหรือปัดลูกเต๋า 3 มิติ",
-      "ปรับน้ำหนักตัวเลือกและดูผลย้อนหลัง",
-      "ดูคำตอบได้ขณะทำอย่างอื่น",
-      "เปิดฟีเจอร์และเลือกความไว",
-      "ทอยจากวิดเจ็ตหรือการตั้งค่าด่วน",
-      "เลือกได้จาก 18 ภาษาของแอป"
+      "ลูกเต๋า 3 มิติ ใช่/ไม่ ใช้ออฟไลน์ได้และไม่มีโฆษณา",
+      "เพิ่มตัวเลือกอีโมจิ 2–6 แบบ พร้อมปรับน้ำหนักโอกาสออก",
+      "วิดเจ็ตหน้าจอหลักและปุ่มการตั้งค่าด่วน",
+      "หมุนด้วยนิ้ว เลือกความเร็ว หรือใช้โหมดมืดได้",
+      "ดูสถิติการทอย บันทึกรายการโปรด และแชร์การ์ด 3 มิติ",
+      "ให้คำตอบแสดงค้างไว้ขณะใช้งานแอปอื่น",
+      "สลับลูกเต๋าได้ไวและดูจำนวนครั้งของทุกตัวเลือก",
+      "รองรับ 18 ภาษา พร้อมตัวเลือกแปลคำถามบนอุปกรณ์"
     ],
     "labels": [
-      "สว่าง",
-      "มืด",
+      "วิดเจ็ต 1×2",
+      "การตั้งค่าด่วน",
       "คำตอบลอย",
-      "เลือกภาษา",
+      "การ์ด 3 มิติ",
       "ภาพซ้อนภาพบนอุปกรณ์ที่รองรับ"
     ],
     "paragraphs": [
@@ -2493,7 +2624,6 @@ window.storeLocales = [
       "history_favorites": "รายการโปรด",
       "history_empty": "ผลการทอยจะแสดงที่นี่",
       "history_empty_favorites": "แตะดาวข้างผลการทอยเพื่อบันทึกไว้ที่นี่",
-      "history_entry_actions": "ตัวเลือกสำหรับผลการทอยนี้",
       "history_stats": "สถิติการทอย",
       "history_stats_summary": "%1$s · การทอยแบบสุ่ม: %2$d ครั้ง",
       "history_stats_count": "%1$s %2$d ครั้ง",
@@ -2535,17 +2665,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "ตัวเลือกก่อนหน้า",
       "dice_result_accessibility": "ผลลัพธ์",
       "die_option_weight_accessibility": "%1$s น้ำหนัก %2$d",
-      "die_remove_option_accessibility": "ลบ %1$s"
+      "die_remove_option_accessibility": "ลบ %1$s",
+      "question_clear_label": "ล้างคำถาม",
+      "share_button_text": "แชร์",
+      "die_delete_confirm_message": "ลบ “%1$s” และล้างสรุปการทอยที่บันทึกไว้หรือไม่"
     },
     "alt": {
-      "feature": "ใช่หรือไม่: ช่วยตัดสินใจ. ให้ลูกเต๋าช่วยตัดสินใจ",
+      "feature": "ใช่หรือไม่: ช่วยตัดสินใจ. ตัดสินใจในแตะเดียว",
       "screenshots": [
-        "ให้ลูกเต๋าช่วยตัดสินใจ ไม่มีโฆษณา แตะหรือปัดลูกเต๋า 3 มิติ",
-        "สร้างลูกเต๋าของคุณ ปรับน้ำหนักตัวเลือกและดูผลย้อนหลัง",
-        "คำตอบอยู่ใกล้มือ ดูคำตอบได้ขณะทำอย่างอื่น",
-        "เขย่าเพื่อทอย เปิดฟีเจอร์และเลือกความไว",
-        "ตัดสินใจจากหน้าจอหลัก ทอยจากวิดเจ็ตหรือการตั้งค่าด่วน",
-        "ในภาษาของคุณ เลือกได้จาก 18 ภาษาของแอป"
+        "ตัดสินใจในแตะเดียว ลูกเต๋า 3 มิติ ใช่/ไม่ ใช้ออฟไลน์ได้และไม่มีโฆษณา",
+        "สร้างลูกเต๋าของคุณเอง เพิ่มตัวเลือกอีโมจิ 2–6 แบบ พร้อมปรับน้ำหนักโอกาสออก",
+        "ทอยได้จากทุกที่ วิดเจ็ตหน้าจอหลักและปุ่มการตั้งค่าด่วน",
+        "ปัด หยุด หรือเขย่า หมุนด้วยนิ้ว เลือกความเร็ว หรือใช้โหมดมืดได้",
+        "ประวัติและการ์ด 3 มิติ ดูสถิติการทอย บันทึกรายการโปรด และแชร์การ์ด 3 มิติ",
+        "ลอยอยู่เหนือทุกแอป ให้คำตอบแสดงค้างไว้ขณะใช้งานแอปอื่น",
+        "ใช่/ไม่ อาจจะ หรือ 1–6 สลับลูกเต๋าได้ไวและดูจำนวนครั้งของทุกตัวเลือก",
+        "ในภาษาของคุณ รองรับ 18 ภาษา พร้อมตัวเลือกแปลคำถามบนอุปกรณ์"
       ]
     },
     "full": "คืนนี้กินพิซซ่าดีไหม? ดูอีกตอนดีไหม? ออกไปเดินเล่นดีไหม? ถ้ายังเลือกไม่ถูก ลองทอยลูกเต๋า 3 มิติให้ช่วยตัดสินใจ\n\nพิมพ์คำถามหรือเว้นว่างไว้ก็ได้ แตะ “ตัดสินใจ!” เพื่อทอยลูกเต๋า ลูกเต๋าจะหมุนด้วยภาพเคลื่อนไหว 3 มิติแล้วสุ่มคำตอบตามน้ำหนักของแต่ละตัวเลือก ปัดลูกเต๋าไปทางไหนก็ได้เพื่อหมุน แรงส่งตอนปล่อยนิ้วมีผลต่อลูกเต๋าว่าจะหยุดที่หน้าไหน ถ้ากำลังหมุนอยู่ แตะลูกเต๋าให้หยุดได้ ตั้งความเร็วในการทอย (เร็ว ปกติ ทันที) และเปิดหรือปิดเสียงคลิกได้ในการตั้งค่า\n\nเลือก “ใช่ / ไม่” “ใช่ / ไม่ / อาจจะ” หรือ “ลูกเต๋า 1–6” หรือสร้างลูกเต๋าของคุณเองด้วยข้อความหรืออีโมจิ 2–6 ตัวเลือก แล้วกำหนดน้ำหนักเพื่อปรับโอกาสออกของแต่ละตัวเลือก ทอยได้จากแอป วิดเจ็ตหน้าจอหลัก การตั้งค่าด่วน หรือหน้าต่างคำตอบแบบลอย สำหรับวิดเจ็ตแนวนอน 1×2 ให้แตะการ์ดคำตอบที่แสดงเต็มความกว้างเพื่อทอย เปิด “เขย่าเพื่อทอย” ในการตั้งค่า แล้วปรับความไวต่อการเขย่าได้ตามต้องการ\n\nแตะสรุปการทอยที่แยกตามสีเพื่อดูว่าแต่ละตัวเลือกออกกี่ครั้ง ดูประวัติและสถิติการทอยแบบสุ่ม แล้วแตะดาวเพื่อบันทึกผลที่ต้องการเก็บไว้ในรายการโปรด แชร์การ์ดผลการทอยพร้อมภาพลูกเต๋า 3 มิติได้ทั้งจากผลล่าสุดและจากประวัติ\n\nเปิดแอปแล้วเห็นคำตอบได้ทันที บนอุปกรณ์ที่รองรับการแสดงภาพซ้อนภาพ ให้แตะ “แสดงคำตอบแบบลอย” เพื่อดูคำถามและคำตอบในหน้าต่างลอยระหว่างใช้แอปอื่น แตะ “คำตอบใหม่” ในหน้าต่างนั้นเพื่อทอยอีกครั้งได้เลย\n\nแอปปรับตามธีมสว่างหรือมืดของอุปกรณ์โดยอัตโนมัติ เลือกภาษาในแอปได้ 18 ภาษา และยังมีคำถามกับคำตอบเดิมเมื่อหมุนหน้าจอ เปลี่ยนภาษา หรือเปลี่ยนธีม\n\nทอยลูกเต๋าได้แบบออฟไลน์โดยไม่ต้องมีบัญชีและไม่มีโฆษณา หากเปลี่ยนภาษาหลังจากพิมพ์คำถามไว้ คุณเลือกใช้ Google แปลภาษา (https://translate.google.com/) เพื่อแปลคำถามบนอุปกรณ์ได้ หากต้องใช้ชุดภาษาเพิ่ม แอปจะขออนุญาตก่อนดาวน์โหลดผ่าน Wi-Fi\n\nใช้ช่วยเลือกเรื่องเล็ก ๆ ในแต่ละวัน หรือทอยเล่นกับเพื่อน ๆ ก็ได้"
@@ -2558,28 +2693,33 @@ window.storeLocales = [
     "nativeName": "Türkçe",
     "title": "Evet mi, Hayır mı? Karar Zarı",
     "question": "Bu akşam pizza mı?",
+    "d6Question": "Bir oyuncu seç (1–6)",
     "short": "3D karar zarı, özel seçenekler ve widget. Çevrimdışı çalışır, reklam içermez.",
     "headlines": [
-      "Bırakın zar karar versin.",
-      "Kendi zarını oluştur",
-      "Yanıtınız hep yanınızda.",
-      "Sallayarak zar at",
-      "Ana ekrandan karar ver",
-      "Kendi dilinde"
+      "Tek dokunuşla karar ver.",
+      "Kendi zarını oluştur.",
+      "Her yerden zar at.",
+      "Çevir, durdur veya salla.",
+      "Geçmiş ve 3D kartlar.",
+      "Her uygulamanın üstünde.",
+      "Evet/Hayır, Belki, 1–6.",
+      "Kendi dilinde."
     ],
     "subtitles": [
-      "Reklamsız. 3D zara dokunun veya kaydırın.",
-      "Ağırlıkları ayarla ve eski atışlara bak.",
-      "Başka işler yaparken gözünüzün önünde.",
-      "Özelliği aç ve hassasiyeti seç.",
-      "Widget’tan veya Hızlı Ayarlar’dan zar at.",
-      "18 uygulama dilinden birini seç."
+      "3D Evet/Hayır zarı. Çevrimdışı ve reklamsız.",
+      "2 ila 6 emoji seçeneği ekle ve ağırlıklarını ayarla.",
+      "Ana ekran widget’ları ve Hızlı Ayarlar kutucuğu.",
+      "Parmağınla çevir, hızı seç veya koyu temada kullan.",
+      "Atış istatistikleri, favoriler ve 3D sonuç kartları.",
+      "Başka uygulamaları kullanırken yanıtın görünür kalsın.",
+      "Zarları hızla değiştir ve her atış sayacını gör.",
+      "18 uygulama dili ve isteğe bağlı soru çevirisi."
     ],
     "labels": [
-      "Açık",
-      "Koyu",
+      "1×2 widget",
+      "Hızlı Ayarlar",
       "Yüzen yanıt",
-      "Dil seçin",
+      "3D sonuç kartı",
       "Desteklenen cihazlarda resim içinde resim"
     ],
     "paragraphs": [
@@ -2663,7 +2803,6 @@ window.storeLocales = [
       "history_favorites": "Favoriler",
       "history_empty": "Tamamlanan atışlar burada görünür.",
       "history_empty_favorites": "Bir atışı favorilere eklemek için yanındaki yıldıza dokunun.",
-      "history_entry_actions": "Atış işlemleri",
       "history_stats": "Atış istatistikleri",
       "history_stats_summary": "%1$s. Rastgele atış sayısı: %2$d",
       "history_stats_count": "%1$s · %2$d",
@@ -2705,17 +2844,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Önceki seçenekler",
       "dice_result_accessibility": "Sonuç",
       "die_option_weight_accessibility": "%1$s, ağırlık %2$d",
-      "die_remove_option_accessibility": "Kaldır: %1$s"
+      "die_remove_option_accessibility": "Kaldır: %1$s",
+      "question_clear_label": "Soruyu temizle",
+      "share_button_text": "Paylaş",
+      "die_delete_confirm_message": "“%1$s” silinsin ve kayıtlı sayacı temizlensin mi?"
     },
     "alt": {
-      "feature": "Evet mi, Hayır mı? Karar Zarı. Bırakın zar karar versin.",
+      "feature": "Evet mi, Hayır mı? Karar Zarı. Tek dokunuşla karar ver.",
       "screenshots": [
-        "Bırakın zar karar versin. Reklamsız. 3D zara dokunun veya kaydırın.",
-        "Kendi zarını oluştur Ağırlıkları ayarla ve eski atışlara bak.",
-        "Yanıtınız hep yanınızda. Başka işler yaparken gözünüzün önünde.",
-        "Sallayarak zar at Özelliği aç ve hassasiyeti seç.",
-        "Ana ekrandan karar ver Widget’tan veya Hızlı Ayarlar’dan zar at.",
-        "Kendi dilinde 18 uygulama dilinden birini seç."
+        "Tek dokunuşla karar ver. 3D Evet/Hayır zarı. Çevrimdışı ve reklamsız.",
+        "Kendi zarını oluştur. 2 ila 6 emoji seçeneği ekle ve ağırlıklarını ayarla.",
+        "Her yerden zar at. Ana ekran widget’ları ve Hızlı Ayarlar kutucuğu.",
+        "Çevir, durdur veya salla. Parmağınla çevir, hızı seç veya koyu temada kullan.",
+        "Geçmiş ve 3D kartlar. Atış istatistikleri, favoriler ve 3D sonuç kartları.",
+        "Her uygulamanın üstünde. Başka uygulamaları kullanırken yanıtın görünür kalsın.",
+        "Evet/Hayır, Belki, 1–6. Zarları hızla değiştir ve her atış sayacını gör.",
+        "Kendi dilinde. 18 uygulama dili ve isteğe bağlı soru çevirisi."
       ]
     },
     "full": "Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük seçimleri 3D zara bırakın.\n\nİsterseniz bir soru yazın ya da alanı boş bırakın. “Karar ver!” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir ve hafif tıklama sesini açabilirsiniz.\n\nEvet/Hayır, Evet/Hayır/Belki veya 1’den 6’ya kadar sayıları gösteren zarı seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip her birine ağırlık vererek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.\n\nHer seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine göz atın. Dönüp bakmak istediğiniz atışları favorilere ekleyin. 3D zarın da göründüğü sonuç kartını son tamamlanan atıştan veya geçmişten paylaşabilirsiniz.\n\nBaşka uygulamaları kullanırken sorunuz ve yanıtınız gözünüzün önünde kalsın. Resim içinde resim özelliğini destekleyen cihazlarda “Yanıtı yüzen pencerede göster” düğmesine dokunarak ikisini de yüzen bir pencereye alın. Tam ekrana dönmeden “Yeni yanıt” düğmesiyle zarı yeniden atın.\n\nUygulama, cihazınızın açık veya koyu temasına otomatik olarak uyum sağlar ve 18 dili destekler. Ekranı döndürdüğünüzde, dili veya temayı değiştirdiğinizde sorunuz ve yanıtınız korunur.\n\nİnternet bağlantısı olmadan da zar atabilirsiniz. Uygulama hesap gerektirmez ve reklam içermez. Soru yazdıktan sonra uygulama dilini değiştirirseniz Google Çeviri (https://translate.google.com/) ile sorunuzu cihazınızda çevirebilirsiniz. Dil paketi gerekirse uygulama paketi Wi-Fi üzerinden indirmeden önce onayınızı ister.\n\nGünlük seçimler veya arkadaşlarınızla eğlenceli oyunlar için zarı deneyin."
@@ -2728,28 +2872,33 @@ window.storeLocales = [
     "nativeName": "Tiếng Việt",
     "title": "Có hay không: Ra quyết định",
     "question": "Tối nay ăn pizza nhé?",
+    "d6Question": "Chọn một người chơi (1–6)",
     "short": "Tùy chỉnh xúc xắc 3D. Có tiện ích, dùng ngoại tuyến, không quảng cáo.",
     "headlines": [
-      "Để xúc xắc quyết định.",
-      "Tạo xúc xắc của bạn",
-      "Câu trả lời luôn bên bạn.",
-      "Lắc để gieo",
-      "Quyết định từ màn hình chính",
-      "Bằng ngôn ngữ của bạn"
+      "Quyết định trong một chạm.",
+      "Tạo xúc xắc của riêng bạn.",
+      "Gieo từ mọi nơi.",
+      "Vuốt, giữ hoặc lắc.",
+      "Lịch sử và thẻ 3D.",
+      "Nổi trên mọi ứng dụng.",
+      "Có/Không, Có thể, 1–6.",
+      "Bằng ngôn ngữ của bạn."
     ],
     "subtitles": [
-      "Không quảng cáo. Chạm hoặc vuốt xúc xắc 3D.",
-      "Chỉnh trọng số và xem lại các lượt gieo.",
-      "Vẫn thấy câu trả lời khi làm việc khác.",
-      "Bật tính năng rồi chọn độ nhạy.",
-      "Gieo từ tiện ích hoặc Cài đặt nhanh.",
-      "Chọn một trong 18 ngôn ngữ của ứng dụng."
+      "Xúc xắc 3D Có/Không. Dùng ngoại tuyến, không quảng cáo.",
+      "Thêm 2–6 lựa chọn bằng chữ hoặc emoji và chỉnh trọng số.",
+      "Tiện ích màn hình chính và ô Cài đặt nhanh.",
+      "Xoay bằng tay, chọn tốc độ hoặc dùng giao diện tối.",
+      "Xem thống kê, lưu mục yêu thích và chia sẻ thẻ 3D.",
+      "Giữ câu trả lời luôn hiển thị khi làm việc khác.",
+      "Đổi xúc xắc nhanh và xem số lần xuất hiện của từng mặt.",
+      "18 ngôn ngữ giao diện kèm tùy chọn dịch câu hỏi."
     ],
     "labels": [
-      "Sáng",
-      "Tối",
+      "Tiện ích 1×2",
+      "Cài đặt nhanh",
       "Câu trả lời nổi",
-      "Chọn ngôn ngữ",
+      "Thẻ kết quả 3D",
       "Hình trong hình trên thiết bị hỗ trợ"
     ],
     "paragraphs": [
@@ -2833,7 +2982,6 @@ window.storeLocales = [
       "history_favorites": "Yêu thích",
       "history_empty": "Kết quả các lượt gieo sẽ hiện ở đây.",
       "history_empty_favorites": "Chạm vào ngôi sao bên cạnh kết quả để lưu vào đây.",
-      "history_entry_actions": "Thao tác với kết quả này",
       "history_stats": "Thống kê lượt gieo",
       "history_stats_summary": "%1$s · Lượt gieo ngẫu nhiên: %2$d",
       "history_stats_count": "%1$s, %2$d lần",
@@ -2875,17 +3023,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "Các lựa chọn trước",
       "dice_result_accessibility": "Kết quả",
       "die_option_weight_accessibility": "%1$s, trọng số %2$d",
-      "die_remove_option_accessibility": "Xóa %1$s"
+      "die_remove_option_accessibility": "Xóa %1$s",
+      "question_clear_label": "Xóa câu hỏi",
+      "share_button_text": "Chia sẻ",
+      "die_delete_confirm_message": "Xóa “%1$s” và xóa số lượt đã lưu của xúc xắc này?"
     },
     "alt": {
-      "feature": "Có hay không: Ra quyết định. Để xúc xắc quyết định.",
+      "feature": "Có hay không: Ra quyết định. Quyết định trong một chạm.",
       "screenshots": [
-        "Để xúc xắc quyết định. Không quảng cáo. Chạm hoặc vuốt xúc xắc 3D.",
-        "Tạo xúc xắc của bạn Chỉnh trọng số và xem lại các lượt gieo.",
-        "Câu trả lời luôn bên bạn. Vẫn thấy câu trả lời khi làm việc khác.",
-        "Lắc để gieo Bật tính năng rồi chọn độ nhạy.",
-        "Quyết định từ màn hình chính Gieo từ tiện ích hoặc Cài đặt nhanh.",
-        "Bằng ngôn ngữ của bạn Chọn một trong 18 ngôn ngữ của ứng dụng."
+        "Quyết định trong một chạm. Xúc xắc 3D Có/Không. Dùng ngoại tuyến, không quảng cáo.",
+        "Tạo xúc xắc của riêng bạn. Thêm 2–6 lựa chọn bằng chữ hoặc emoji và chỉnh trọng số.",
+        "Gieo từ mọi nơi. Tiện ích màn hình chính và ô Cài đặt nhanh.",
+        "Vuốt, giữ hoặc lắc. Xoay bằng tay, chọn tốc độ hoặc dùng giao diện tối.",
+        "Lịch sử và thẻ 3D. Xem thống kê, lưu mục yêu thích và chia sẻ thẻ 3D.",
+        "Nổi trên mọi ứng dụng. Giữ câu trả lời luôn hiển thị khi làm việc khác.",
+        "Có/Không, Có thể, 1–6. Đổi xúc xắc nhanh và xem số lần xuất hiện của từng mặt.",
+        "Bằng ngôn ngữ của bạn. 18 ngôn ngữ giao diện kèm tùy chọn dịch câu hỏi."
       ]
     },
     "full": "Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D Có hay Không.\n\nBạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “Quyết định!” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) và bật hoặc tắt tiếng nhấp.\n\nChọn Có/Không, Có/Không/Có thể hoặc xúc xắc 1–6. Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc rồi đặt trọng số cho từng lựa chọn. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.\n\nChạm vào phần tổng hợp lượt gieo theo màu để xem mỗi lựa chọn đã xuất hiện bao nhiêu lần. Xem lại lịch sử, theo dõi thống kê các lượt gieo ngẫu nhiên và chạm vào biểu tượng ngôi sao để lưu kết quả vào mục Yêu thích. Chia sẻ thẻ kết quả có hình xúc xắc 3D ngay từ kết quả mới nhất hoặc từ Lịch sử.\n\nCâu trả lời có sẵn ngay khi mở ứng dụng. Trên thiết bị hỗ trợ chế độ hình trong hình, chạm “Hiển thị câu trả lời nổi” để xem câu hỏi và câu trả lời trong một cửa sổ nhỏ khi dùng ứng dụng khác. Chạm “Câu trả lời mới” trong cửa sổ đó để gieo lại mà không cần quay về toàn màn hình.\n\nỨng dụng tự động dùng giao diện sáng hoặc tối theo thiết bị và hỗ trợ 18 ngôn ngữ. Câu hỏi và câu trả lời vẫn được giữ lại khi bạn xoay màn hình, đổi ngôn ngữ hoặc đổi giao diện.\n\nBạn có thể gieo xúc xắc ngoại tuyến mà không cần tài khoản và không có quảng cáo. Khi đổi ngôn ngữ sau khi đã nhập câu hỏi, bạn có thể chọn dịch câu hỏi ngay trên thiết bị bằng Google Dịch (https://translate.google.com/). Nếu cần thêm gói ngôn ngữ, ứng dụng sẽ xin phép trước khi tải xuống qua Wi-Fi.\n\nDùng xúc xắc để chọn nhanh một việc hằng ngày hoặc bày trò vui cùng bạn bè."
@@ -2898,28 +3051,33 @@ window.storeLocales = [
     "nativeName": "简体中文",
     "title": "是或否：随机决策骰子",
     "question": "今晚吃披萨吗？",
+    "d6Question": "选一位玩家 (1–6)",
     "short": "3D 决策骰子。可自定义选项，支持桌面小组件。离线可用，无广告。",
     "headlines": [
-      "让骰子来决定。",
-      "制作专属骰子",
-      "答案随时在身边。",
-      "摇一摇就能掷骰",
-      "在桌面上直接决定",
-      "使用你的语言"
+      "轻点即决定。",
+      "打造专属骰子。",
+      "随时随地掷骰。",
+      "滑动、按停或摇一摇。",
+      "记录与 3D 结果卡。",
+      "悬浮在任意应用上。",
+      "是/否、也许或 1–6。",
+      "使用你的语言。"
     ],
     "subtitles": [
-      "无广告。轻点或滑动 3D 骰子。",
-      "调整选项权重，回看掷骰记录。",
-      "使用其他应用时，也能查看答案。",
-      "启用功能并选择灵敏度。",
-      "从桌面小组件或快捷设置掷骰。",
-      "应用支持 18 种界面语言。"
+      "3D 是/否决策骰子，离线可用、无广告。",
+      "添加 2–6 个文字或表情选项，自由调节权重。",
+      "桌面小组件与快捷设置磁贴，随时开掷。",
+      "手势旋转、调节速度，浅色深色主题都好用。",
+      "查看掷骰统计、收藏结果并分享 3D 卡片。",
+      "边用其他应用边看悬浮答案，互不打扰。",
+      "快速切换骰子，每个选项的次数一目了然。",
+      "支持 18 种应用语言，可按需在设备上翻译问题。"
     ],
     "labels": [
-      "浅色",
-      "深色",
+      "1×2 小组件",
+      "快捷设置",
       "悬浮答案",
-      "选择语言",
+      "3D 结果卡",
       "支持的设备可使用画中画功能"
     ],
     "paragraphs": [
@@ -3003,7 +3161,6 @@ window.storeLocales = [
       "history_favorites": "收藏",
       "history_empty": "掷骰结果会显示在这里。",
       "history_empty_favorites": "点按记录上的星标，即可将其收藏到这里。",
-      "history_entry_actions": "此结果的操作",
       "history_stats": "掷骰统计",
       "history_stats_summary": "%1$s · 随机掷骰：%2$d 次",
       "history_stats_count": "%1$s，%2$d 次",
@@ -3045,17 +3202,22 @@ window.storeLocales = [
       "roll_tally_earlier_options": "之前的选项",
       "dice_result_accessibility": "结果",
       "die_option_weight_accessibility": "%1$s，权重 %2$d",
-      "die_remove_option_accessibility": "移除%1$s"
+      "die_remove_option_accessibility": "移除%1$s",
+      "question_clear_label": "清除问题",
+      "share_button_text": "分享",
+      "die_delete_confirm_message": "删除“%1$s”并清除其已保存的计数？"
     },
     "alt": {
-      "feature": "是或否：随机决策骰子. 让骰子来决定。",
+      "feature": "是或否：随机决策骰子. 轻点即决定。",
       "screenshots": [
-        "让骰子来决定。 无广告。轻点或滑动 3D 骰子。",
-        "制作专属骰子 调整选项权重，回看掷骰记录。",
-        "答案随时在身边。 使用其他应用时，也能查看答案。",
-        "摇一摇就能掷骰 启用功能并选择灵敏度。",
-        "在桌面上直接决定 从桌面小组件或快捷设置掷骰。",
-        "使用你的语言 应用支持 18 种界面语言。"
+        "轻点即决定。 3D 是/否决策骰子，离线可用、无广告。",
+        "打造专属骰子。 添加 2–6 个文字或表情选项，自由调节权重。",
+        "随时随地掷骰。 桌面小组件与快捷设置磁贴，随时开掷。",
+        "滑动、按停或摇一摇。 手势旋转、调节速度，浅色深色主题都好用。",
+        "记录与 3D 结果卡。 查看掷骰统计、收藏结果并分享 3D 卡片。",
+        "悬浮在任意应用上。 边用其他应用边看悬浮答案，互不打扰。",
+        "是/否、也许或 1–6。 快速切换骰子，每个选项的次数一目了然。",
+        "使用你的语言。 支持 18 种应用语言，可按需在设备上翻译问题。"
       ]
     },
     "full": "今晚吃披萨吗？再看一集吗？要不要出去散步？拿不定主意时，就掷一次 3D“是或否”骰子。\n\n问题可以填写，也可以留空。点按“决定！”，骰子会流畅地转动，再按设定的权重随机给出结果。用手指朝任意方向滑动，也能转动骰子。松手时的速度会影响骰子最后停在哪一面，轻触还在转动的骰子则能让它停下来。可在设置中选择掷骰速度（快速、经典、即时），以及开启或关闭轻微的点击音效。\n\n可选“是 / 否”“是 / 否 / 也许”或“1–6 骰子”，也可以用文字或表情符号添加 2–6 个选项，调整每个选项的权重，做一颗自己的骰子。在应用、桌面小组件、快捷设置或悬浮小窗里都能掷骰。横向 1×2 小组件的结果卡片占满整个宽度，点按卡片即可掷骰。在设置中开启“摇一摇掷骰子”后，还可以调整摇动灵敏度。\n\n计数按颜色区分。点按后即可查看每个选项出现的次数。查看历史记录和随机掷骰统计，点按星标收藏结果，或从最新结果和历史记录中分享带有 3D 骰子图案的结果卡片。\n\n打开应用即可看到答案。在支持画中画的设备上，点按“悬浮显示答案”即可将问题和答案显示在悬浮小窗中，方便一边使用其他应用一边查看。直接点按小窗里的“新答案”就能再掷一次。\n\n应用会自动跟随设备的浅色或深色主题，并支持 18 种语言。旋转屏幕、切换语言或更改主题时，问题和答案都会保留。\n\n掷骰功能可离线使用，无需账号，也没有广告。输入问题后切换语言时，可选择通过 Google 翻译（https://translate.google.com/）在设备上翻译问题。如果需要下载新的语言包，应用会先征得同意，再通过 Wi-Fi 下载。\n\n拿不定主意时掷一次，和朋友玩小游戏时也可以用。"

@@ -2,18 +2,24 @@
 
 Open [the upload workspace](index.html) directly in Chrome or Edge. No server is
 needed. Select a language to see its app name, short description, full description,
-feature graphic, six phone images and six landscape tablet images on one page.
+feature graphic, eight phone images, and eight landscape tablet images on one page.
 Every text field and image alt text has its own Copy button.
 
 For release 3.8 (version code 29), copy the
 [18-language release notes XML](release-notes-3.8.xml) into Play Console.
 The workspace and freshly generated download bundles include this file.
-The current screenshots capture an earlier 3.8 build. Refresh the phone and
-tablet screenshots to show the current navigation, color-coded tally, berry
-Decide button, and full-width 1×2 widget.
+
+Additional shared storefront assets:
+
+- **Promo video (16:9 Play Store / YouTube, 22.4s, music + real dice SFX, no voiceover):**
+  [video/promo-16x9-1920x1080.mp4](video/promo-16x9-1920x1080.mp4)
+- **Vertical video (9:16 Shorts / social, 22.4s):**
+  [video/promo-9x16-1080x1920.mp4](video/promo-9x16-1080x1920.mp4)
+- **Editorial 3D app icon challenger (512 × 512 RGB PNG, for adoption or Play Console A/B test):**
+  [play-store-icon-editorial-512.png](../../2026-10/app-icon-options/play-store-icon-editorial-512.png)
 
 Use **Copy folder path**, then paste the path into the Windows file picker's
-address bar in Play Console. Select the six numbered locale-specific files together. The **Open
+address bar in Play Console. Select the eight numbered locale-specific files together. The **Open
 folder** links show the folder in your browser; they do not launch Explorer.
 Each image also has Open, Save and Copy file path actions.
 
@@ -27,9 +33,9 @@ locales/en-US/
   full-description.txt
   alt-text.json
   00-en-US-feature-1024x500.png                    1024 x 500
-  phone/01-en-US-phone-1080x1920.png ... 06-...   1080 x 1920
+  phone/01-en-US-phone-1080x1920.png ... 08-...   1080 x 1920
   tablet-10-landscape/
-    01-en-US-tablet-10in-landscape-1920x1080.png ... 06-...  1920 x 1080
+    01-en-US-tablet-10in-landscape-1920x1080.png ... 08-...  1920 x 1080
 ```
 
 Screenshot filenames follow `<order>-<locale>-<device>-<width>x<height>.png`.
@@ -40,21 +46,29 @@ therefore identifiable even when separated from its language folder.
 workspace. **Extract the entire ZIP before opening its root `index.html`.** Both
 the full ZIP and individual language ZIPs include a working offline page, text,
 and images. Paths adapt to wherever you extract them. Individual ZIPs show only
-their included language. Download buttons are hidden inside extracted packages.
+their included language. Download and video links are hidden inside extracted packages.
 ZIPs are reproducible local exports; the sources and PNGs are tracked in Git.
 
 ## Upload to each language listing
 
 1. Copy App name, Short description and Full description into the matching fields.
 2. Upload the `00-<locale>-feature-1024x500.png` file to the feature graphic field.
-3. Select all six images in `phone/` for the phone screenshot field.
-4. Select all six images in `tablet-10-landscape/` for the **10-inch tablet** field.
+3. Select all eight images in `phone/` for the phone screenshot field.
+4. Select all eight images in `tablet-10-landscape/` for the **10-inch tablet** field
+   (and reuse the same 16:9 `1920 × 1080` set in the **7-inch tablet** slot).
 5. Copy each image's alt text where Play offers that field.
-6. Preview before publishing. These tools make no Play Console changes.
+6. Upload [promo-16x9-1920x1080.mp4](video/promo-16x9-1920x1080.mp4) to YouTube and paste its URL into Play Console's Promo Video field if desired.
+7. Preview before publishing. These tools make no Play Console changes.
 
-The cards show the 3D decision die, custom die modes and history, floating answer,
-Shake to roll, the home-screen widget, and the language picker. The tablet cards
-use real landscape captures. The widget artwork uses the app's native widget layout.
+The eight-slide arc highlights:
+1. Hero 3D Yes/No decision die
+2. Custom weighted dice (`2–6` text/emoji choices, `1×–5×` weights) & Die Mode picker
+3. Light & Dark home screen widgets (`1×2` compact + wide) & authentic Quick Settings tile
+4. Dark mode, direct 3D swipe physics & Shake to roll settings
+5. Roll History, Roll stats bars, Favorites & 3D Shareable Result Card
+6. Floating answer (Picture-in-Picture) over other apps
+7. Multi-preset `1–6` die & color-coded Roll tally sheet
+8. 18 app languages & optional on-device question translation
 
 The locale codes are en-US, es-ES, fr-FR, ar, es-419, de-DE, hi-IN, id, it-IT,
 ja-JP, ko-KR, pl-PL, pt-BR, ru-RU, th, tr-TR, vi, and zh-CN. These match the
@@ -63,28 +77,26 @@ custom store listings are a separate Play Console feature.
 
 ## Artwork and translations
 
-Generated background masters preserve the approved blue/red style. All headline,
-caption, feature-graphic and dice-face translations are editable HTML text layers
-in [templates/artwork.html](templates/artwork.html), driven by [i18n.json](i18n.json).
+The Tactile Editorial artwork matches the 3.8 palette (Deep Ink, Warm Paper,
+Cobalt, Terracotta, Teal, and Berry) with bundled `Nunito ExtraBold` headings
+and alternating Ink/Paper canvases. All headline, caption, and feature-graphic
+translations are editable HTML text layers in
+[templates/artwork.html](templates/artwork.html), driven by [i18n.json](i18n.json).
 Arabic text uses RTL layout; its feature illustration is mirrored to place the
 headline on the right. The templates choose fonts for the required scripts and
 fit longer translations without clipping.
 
-Screens inside the artwork are real emulator captures of the current app, with
-localized questions, controls and answers. Android system bars are cropped out;
-app controls and answers are not painted over. The floating-answer panel comes
-from an actual picture-in-picture window.
+Screens inside the artwork are real emulator captures of the 3.8 app, with
+localized questions (including dedicated `1–6` player-pick questions on number-die
+rolls), controls, widgets, and Quick Settings tiles rendered directly through
+`DecisionTileService`. Android system bars are cropped out; app controls and
+answers are not painted over. The floating-answer panel comes from an actual
+picture-in-picture window.
 
-Listing text is newly drafted for each language, with region-appropriate Spanish
-and Portuguese wording. App button names are inserted from Android string
-resources to match the captures. These are assistant-authored translations;
-native-speaker editorial review has not been performed. Title translations are
-suggestions and can be kept consistent with any existing localized brand name.
-
-The app icon remains shared. The 10-inch tablet set is captured at 2560 x 1600
-with density 320 (1280 x 800 dp before system insets), then composed into
-1920 x 1080 landscape cards. System bars are cropped while preserving app content.
-Portrait captures are rejected by both the capture fixture and artwork exporter.
+The 10-inch tablet set is captured at 2560 × 1600 with density 320 (1280 × 800 dp
+before system insets), then composed into 1920 × 1080 landscape cards. System bars
+are cropped while preserving app content. Portrait captures are rejected by both
+the capture fixture and artwork exporter.
 
 ## Regenerate
 
@@ -92,9 +104,8 @@ From the repository root, with Node 22+, Python 3, Chrome and the Android SDK:
 
 ```powershell
 node store-assets/2026-09/localized/prepare.mjs
-# Use a separate debug app for the demo questions, rolls and presets.
-.\gradlew.bat -I tools/translation-release.init.gradle -PtranslationInstrumentation assembleDebug assembleDebugAndroidTest
-$env:STORE_APP_ID = 'com.sblashkov.yesnorandomizer.diagnostics'
+.\gradlew.bat assembleDebug assembleDebugAndroidTest
+$env:ANDROID_SERIAL = 'emulator-5554'
 node store-assets/2026-09/localized/capture.mjs
 node store-assets/2026-09/localized/capture.mjs --tablet
 node store-assets/2026-09/localized/render.mjs
@@ -112,25 +123,16 @@ display, orientation, theme and language preferences are restored afterward.
 The utility is skipped by normal test runs unless `storeLocales` is supplied.
 
 Run the renderer without locale arguments for final packaging: this writes the
-phone/feature report (126 images) and, with `--tablet`, the tablet report (108 images). Upload assets
-are opaque RGB PNGs. Phone screenshots are under 8 MB, and feature graphics and
-tablet screenshots are under 15 MB. [copy-validation.json](copy-validation.json),
-[render-validation.json](render-validation.json) and [validation.json](validation.json)
-record the text limits, browser layout checks and file integrity checks.
-[gallery-validation.json](gallery-validation.json) records successful loading of
-all thirteen graphics for each of the 18 language selections, direct language pages,
+phone/feature report (162 images: 18 feature + 144 phone) and, with `--tablet`,
+the tablet report (144 images) for **306 opaque RGB PNGs** total. Phone screenshots
+are under 8 MB, and feature graphics and tablet screenshots are under 15 MB.
+[copy-validation.json](copy-validation.json), [render-validation.json](render-validation.json),
+[tablet-render-validation.json](tablet-render-validation.json), and
+[validation.json](validation.json) record the text limits, browser layout checks,
+and file integrity checks. [gallery-validation.json](gallery-validation.json) records
+successful loading of all 17 graphics per language selection, direct language pages,
 copy-button payloads, successful clipboard write requests, and narrow-screen layout.
-Headless Chrome on this workstation returns empty clipboard reads, so browser
-checks inspect the exact write requests instead of claiming clipboard read-back.
 `render.mjs --check` runs the workspace checks without rerendering images.
-
-Generated bitmap masters were made with the built-in imagegen tool, not the API
-fallback. Exact prompts and reference roles are recorded
-in [generation-prompts.md](generation-prompts.md).
-
-Android Studio's formatter is run on edited source files using the saved user
-scheme. This installation formats Kotlin, JSON and HTML; it reports JavaScript
-modules, CSS and Python files as unsupported rather than substituting another formatter.
 
 Repository-only review sheets: [phone 1](review/1.png), [2](review/2.png),
 [3](review/3.png); [tablet 1](review/tablet-1.png), [2](review/tablet-2.png),

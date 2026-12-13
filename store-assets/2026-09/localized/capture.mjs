@@ -47,8 +47,8 @@ try {
   for (let i = 0; i < locales.length; i += batchSize) {
     // Isolate each ActivityScenario so the previous PiP task cannot retain
     // another locale's configuration. Pull each successful locale immediately.
-    const batch = locales.slice(i, i + batchSize).map(({locale, appLocale, label, question}) =>
-      ({locale, appLocale, label, question}));
+    const batch = locales.slice(i, i + batchSize).map(({locale, appLocale, label, question, d6Question}) =>
+      ({locale, appLocale, label, question, d6Question: d6Question || ''}));
     const name = batch[0].locale;
     const input = Buffer.from(JSON.stringify(batch)).toString('base64');
     const command = ['shell', 'am', 'instrument', '-w', '-r', '-e', 'storeLocales', input,
@@ -70,8 +70,11 @@ try {
       const source = `/sdcard/Android/data/${appId}/files/store-localized/${locale}`;
       const destination = path.join(root, rawFolder, locale);
       await mkdir(destination, {recursive: true});
-      const images = ['light', 'widget', 'languages', 'modes', 'history'];
-      if (!extras) images.push('dark', 'floating', 'shake');
+      const images = [
+        'light', 'widget', 'widget-compact', 'qs-tile', 'sharecard', 'modes', 'editor',
+        'history', 'd6', 'tally', 'settings', 'languages'
+      ];
+      if (!extras) images.push('dark', 'widget-dark', 'widget-compact-dark', 'shake', 'floating');
       for (const image of images) await run(['pull', `${source}/${image}.png`, destination]);
     }
   }

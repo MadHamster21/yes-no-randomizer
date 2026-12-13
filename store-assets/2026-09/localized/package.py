@@ -69,11 +69,16 @@ for item in locales:
         report["images"].append({"file": name, "width": width, "height": height,
                                  "format": "RGB PNG", "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
         files.append(p)
-    for capture in ("light", "dark", "floating", "modes", "history", "shake", "widget", "languages"):
+    for capture in (
+        "light", "dark", "floating", "modes", "editor", "history", "d6", "tally",
+        "settings", "shake", "widget", "widget-dark", "widget-compact",
+        "widget-compact-dark", "qs-tile", "sharecard", "languages"
+    ):
         assert (ROOT / "raw" / item["locale"] / (capture + ".png")).is_file()
         source = ROOT / "raw-tablet" / item["locale"] / (capture + ".png")
+        assert source.is_file(), source
         width, height = struct.unpack(">II", source.read_bytes()[16:24])
-        assert width > height or capture == "floating", source
+        assert width > height or capture in ("floating", "sharecard"), source
     assert len(files) == 6 + 2 * len(numbers)
     with zipfile.ZipFile(ROOT / "bundles" / (item["locale"] + ".zip"), "w", zipfile.ZIP_DEFLATED) as bundle:
         for p in files:

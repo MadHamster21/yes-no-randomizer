@@ -1,11 +1,13 @@
 {
-  "feature": "Evet mi, Hayır mı? Karar Zarı. Bırakın zar karar versin.",
+  "feature": "Evet mi, Hayır mı? Karar Zarı. Tek dokunuşla karar ver.",
   "screenshots": [
-    "Bırakın zar karar versin. Reklamsız. 3D zara dokunun veya kaydırın.",
-    "Kendi zarını oluştur Ağırlıkları ayarla ve eski atışlara bak.",
-    "Yanıtınız hep yanınızda. Başka işler yaparken gözünüzün önünde.",
-    "Sallayarak zar at Özelliği aç ve hassasiyeti seç.",
-    "Ana ekrandan karar ver Widget’tan veya Hızlı Ayarlar’dan zar at.",
-    "Kendi dilinde 18 uygulama dilinden birini seç."
+    "Tek dokunuşla karar ver. 3D Evet/Hayır zarı. Çevrimdışı ve reklamsız.",
+    "Kendi zarını oluştur. 2 ila 6 emoji seçeneği ekle ve ağırlıklarını ayarla.",
+    "Her yerden zar at. Ana ekran widget’ları ve Hızlı Ayarlar kutucuğu.",
+    "Çevir, durdur veya salla. Parmağınla çevir, hızı seç veya koyu temada kullan.",
+    "Geçmiş ve 3D kartlar. Atış istatistikleri, favoriler ve 3D sonuç kartları.",
+    "Her uygulamanın üstünde. Başka uygulamaları kullanırken yanıtın görünür kalsın.",
+    "Evet/Hayır, Belki, 1–6. Zarları hızla değiştir ve her atış sayacını gör.",
+    "Kendi dilinde. 18 uygulama dili ve isteğe bağlı soru çevirisi."
   ]
 }

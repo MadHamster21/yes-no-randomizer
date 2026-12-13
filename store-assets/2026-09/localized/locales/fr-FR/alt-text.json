@@ -1,11 +1,13 @@
 {
-  "feature": "Oui ou non : décision rapide. Laissez le dé décider.",
+  "feature": "Oui ou non : décision rapide. Décide en un geste.",
   "screenshots": [
-    "Laissez le dé décider. Sans pub. Touchez ou faites tourner le dé 3D.",
-    "Crée ton propre dé Pondère tes choix et retrouve tes lancers.",
-    "Gardez la réponse à portée. Une fenêtre flottante pour faire autre chose.",
-    "Secoue pour lancer Active cette option et choisis la sensibilité.",
-    "Décide depuis l’accueil Lance le dé depuis le widget ou les réglages rapides.",
-    "Dans ta langue Choisis parmi 18 langues dans l’app."
+    "Décide en un geste. Un dé 3D oui ou non. Hors ligne et sans publicité.",
+    "Crée ton propre dé. Ajoute 2 à 6 choix avec émojis et règle leur poids.",
+    "Lance-le depuis partout. Widgets sur l’écran d’accueil et réglages rapides.",
+    "Glisse, arrête ou secoue. Tourne au doigt, choisis la vitesse ou le mode sombre.",
+    "Suivi et cartes 3D. Statistiques, favoris et cartes de résultat en 3D.",
+    "Flotte sur tes apps. Garde ta réponse à l’écran en faisant autre chose.",
+    "Oui/Non, Peut-être ou 1–6. Change de dé vite et consulte chaque décompte.",
+    "Dans ta langue. 18 langues avec traduction de question en option."
   ]
 }

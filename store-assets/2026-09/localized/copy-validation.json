@@ -2,7 +2,7 @@
   {
     "locale": "en-US",
     "title": {
-      "characters": 25,
+      "characters": 26,
       "limit": 30
     },
     "short-description": {
@@ -10,7 +10,7 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 1874,
+      "characters": 1752,
       "limit": 4000
     }
   },

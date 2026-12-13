@@ -13,9 +13,13 @@ const select = document.getElementById('locale');
 select.innerHTML = window.storeLocales.map(item => `<option value="${item.locale}">${esc(item.nativeName)} · ${item.locale}</option>`).join('');
 document.getElementById('all-bundles').href = url('all-locales.zip');
 document.getElementById('release-notes').href = url('release-notes-3.8.xml');
+document.getElementById('promo-16x9').href = url('video/promo-16x9-1920x1080.mp4');
+document.getElementById('promo-9x16').href = url('video/promo-9x16-1080x1920.mp4');
 if (window.storeStandalone) {
   document.getElementById('all-bundles').hidden = true;
   document.getElementById('bundle').hidden = true;
+  document.getElementById('promo-16x9').hidden = true;
+  document.getElementById('promo-9x16').hidden = true;
 }
 const field = (id, label, value, limit, dir) => `<div class="field"><div class="field-heading"><label for="${id}"><strong>${label}</strong></label><span>${Array.from(value).length} / ${limit}</span><button data-copy="${id}">Copy ${label.toLowerCase()}</button></div><textarea id="${id}" dir="${dir}" readonly class="${id === 'full' ? 'full' : ''}" rows="${id === 'full' ? 12 : 2}">${esc(value)}</textarea></div>`;
 function show(locale) {
@@ -34,7 +38,8 @@ function show(locale) {
     <h2>Feature graphic · 1024 × 500</h2><div class="feature">${asset('Feature graphic', `${base}/${featureFile(item.locale)}`, item.alt.feature, 'alt-feature')}</div>
     <h2 id="phone">Phone screenshots · 1080 × 1920</h2>${folder('phone images', `${base}/phone`)}
     <div class="cards">${item.headlines.map((headline, i) => asset(`${i + 1}. ${esc(headline)}`, `${base}/phone/${phoneFile(item.locale, i + 1)}`, item.alt.screenshots[i], `alt-phone-${i}`)).join('')}</div>
-    <h2 id="tablet">10-inch tablet screenshots · landscape · 1920 × 1080</h2>${folder('tablet images', `${base}/tablet-10-landscape`)}
+    <h2 id="tablet">10-inch &amp; 7-inch tablet screenshots · landscape · 1920 × 1080</h2>${folder('tablet images', `${base}/tablet-10-landscape`)}
+    <p>These 16:9 landscape images fit both Play Console’s 10-inch tablet and 7-inch tablet slots.</p>
     <div class="cards tablet">${item.headlines.map((headline, i) => asset(`${i + 1}. ${esc(headline)}`, `${base}/tablet-10-landscape/${tabletFile(item.locale, i + 1)}`, item.alt.screenshots[i], `alt-tablet-${i}`)).join('')}</div>`;
   document.getElementById('status').textContent = '';
   history.replaceState(null, '', '#' + item.locale);

@@ -5,41 +5,46 @@
     "resource": "values",
     "label": "🇺🇸 English (US)",
     "nativeName": "English (US)",
-    "title": "Yes or No: Decision Maker",
+    "title": "Yes or No: Decision Picker",
     "question": "Pizza tonight?",
-    "short": "Tap, swipe or shake a 3D decision die. Custom options, widgets and no ads.",
+    "d6Question": "Pick a player (1–6)",
+    "short": "3D Yes/No die and custom decision picker. Widgets, roll stats, and no ads.",
     "headlines": [
-      "Let the dice decide.",
-      "Make it your die.",
-      "Float your answer.",
-      "Roll with a shake.",
-      "Decide from Home.",
-      "Your language."
+      "Decide in a tap.",
+      "Build your own die.",
+      "Roll from anywhere.",
+      "Swipe, catch, or shake.",
+      "Track and share rolls.",
+      "Float over any app.",
+      "Yes/No, Maybe, or 1–6.",
+      "In your language."
     ],
     "subtitles": [
-      "Zero ads. Tap or swipe the 3D die.",
-      "Build weighted dice and revisit past rolls.",
-      "Keep it close while you multitask.",
-      "Enable Shake to roll and pick a sensitivity.",
-      "Roll from your home screen or Quick Settings.",
-      "Choose from 18 app languages."
+      "Roll a 3D Yes/No die. Ad-free and offline.",
+      "Add 2 to 6 emoji options and set their odds.",
+      "Home screen widgets and a Quick Settings tile.",
+      "Spin by hand, pick a speed, or roll in Dark mode.",
+      "See roll stats, save favorites, and share 3D cards.",
+      "Keep your answer pinned while multitasking.",
+      "Switch dice fast and see every roll count.",
+      "18 app languages with optional question translation."
     ],
     "labels": [
-      "Light",
-      "Dark",
+      "1×2 widget",
+      "Quick Settings",
       "Floating answer",
-      "Choose a language",
+      "3D result card",
       "Picture-in-picture on supported devices"
     ],
     "paragraphs": [
-      "Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.",
-      "Enter a question or leave the field blank. Tap “{decide}” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.",
-      "Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.",
-      "Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.",
-      "On devices that support picture-in-picture, tap “{float}” to keep your question and answer visible over other apps. Tap the floating window to use “{new}” and roll again without returning to full screen.",
-      "The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.",
-      "Rolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.",
-      "Use it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck."
+      "Pizza tonight? One more episode? Take a walk? Roll a 3D decision die to settle everyday yes-or-no questions, break a tie, or pick from your own options.",
+      "Type a question (with room for up to three lines) or leave it blank. Tap “{decide}” for a weighted random roll, or swipe the 3D die in any direction, catch it mid-spin, and steer it to a face. In Settings, pick Instant, Quick, or Classic speed and turn sound or haptics on or off.",
+      "Switch between Yes/No, Yes/No/Maybe, and a 1–6 die, or make custom dice with two to six text or emoji choices and 1× to 5× odds. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.",
+      "Tap the color-coded tally to see every option count. Open History to check your last 20 rolls, view random-roll stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed 3D result card.",
+      "On supported devices, tap “{float}” to keep your question and answer visible over other apps, then tap “{new}” right inside the floating window without leaving what you’re doing.",
+      "Works in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Your question, active die, and tally stay put when you rotate, switch themes, or change languages.",
+      "Core rolling works offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading any language packs over Wi-Fi.",
+      "A simple, calm way to settle small choices, group debates, or game-night turns."
     ]
   },
   {
@@ -50,28 +55,33 @@
     "nativeName": "Español (España)",
     "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
-      "Deja que decida el dado.",
-      "Crea tu propio dado",
-      "Tu respuesta, a mano.",
-      "Agita para tirar",
-      "Decide desde el inicio",
-      "En tu idioma"
+      "Decide con un toque.",
+      "Crea tu propio dado.",
+      "Tira desde cualquier sitio.",
+      "Desliza, frena o agita.",
+      "Historial y tarjetas 3D.",
+      "Flota sobre otras apps.",
+      "Sí/No, Quizá o 1–6.",
+      "En tu idioma."
     ],
     "subtitles": [
-      "Sin anuncios. Toca o desliza el dado 3D.",
-      "Ajusta los pesos y revisa tus tiradas.",
-      "Una ventana flotante mientras haces otras cosas.",
-      "Activa la función y elige la sensibilidad.",
-      "Tira desde el widget o los ajustes rápidos.",
-      "Elige entre 18 idiomas en la app."
+      "Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+      "Añade de 2 a 6 opciones con emojis y ajusta sus pesos.",
+      "Widgets en la pantalla de inicio y ajustes rápidos.",
+      "Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+      "Consulta estadísticas, favoritos y comparte tarjetas 3D.",
+      "Mantén la respuesta visible mientras haces otra cosa.",
+      "Cambia de dado al instante y consulta el recuento.",
+      "18 idiomas en la app con traducción opcional."
     ],
     "labels": [
-      "Claro",
-      "Oscuro",
+      "Widget 1×2",
+      "Ajustes rápidos",
       "Respuesta flotante",
-      "Elige un idioma",
+      "Tarjeta 3D",
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
@@ -93,28 +103,33 @@
     "nativeName": "Français",
     "title": "Oui ou non : décision rapide",
     "question": "Pizza ce soir ?",
+    "d6Question": "Choisir un joueur (1–6)",
     "short": "Dé 3D, choix personnalisés et widget. Hors ligne et sans publicité.",
     "headlines": [
-      "Laissez le dé décider.",
-      "Crée ton propre dé",
-      "Gardez la réponse à portée.",
-      "Secoue pour lancer",
-      "Décide depuis l’accueil",
-      "Dans ta langue"
+      "Décide en un geste.",
+      "Crée ton propre dé.",
+      "Lance-le depuis partout.",
+      "Glisse, arrête ou secoue.",
+      "Suivi et cartes 3D.",
+      "Flotte sur tes apps.",
+      "Oui/Non, Peut-être ou 1–6.",
+      "Dans ta langue."
     ],
     "subtitles": [
-      "Sans pub. Touchez ou faites tourner le dé 3D.",
-      "Pondère tes choix et retrouve tes lancers.",
-      "Une fenêtre flottante pour faire autre chose.",
-      "Active cette option et choisis la sensibilité.",
-      "Lance le dé depuis le widget ou les réglages rapides.",
-      "Choisis parmi 18 langues dans l’app."
+      "Un dé 3D oui ou non. Hors ligne et sans publicité.",
+      "Ajoute 2 à 6 choix avec émojis et règle leur poids.",
+      "Widgets sur l’écran d’accueil et réglages rapides.",
+      "Tourne au doigt, choisis la vitesse ou le mode sombre.",
+      "Statistiques, favoris et cartes de résultat en 3D.",
+      "Garde ta réponse à l’écran en faisant autre chose.",
+      "Change de dé vite et consulte chaque décompte.",
+      "18 langues avec traduction de question en option."
     ],
     "labels": [
-      "Clair",
-      "Sombre",
+      "Widget 1×2",
+      "Réglages rapides",
       "Réponse flottante",
-      "Choisissez une langue",
+      "Carte 3D",
       "Image dans l’image sur les appareils compatibles"
     ],
     "paragraphs": [
@@ -137,28 +152,33 @@
     "dir": "rtl",
     "title": "نعم أم لا: صانع القرار",
     "question": "بيتزا الليلة؟",
+    "d6Question": "اختر لاعبًا (1–6)",
     "short": "نرد ثلاثي الأبعاد بخيارات مخصصة وأداة للشاشة الرئيسية. بلا إعلانات.",
     "headlines": [
-      "دع النرد يقرر.",
-      "نرد من اختيارك",
-      "إجابتك في نافذة عائمة.",
-      "هزّ وارمِ",
-      "قرّر من الشاشة الرئيسية",
-      "بلغتك"
+      "قرّر بلمسة واحدة.",
+      "صمّم نردك بنفسك.",
+      "ارمِ من أي مكان.",
+      "اسحب أو أوقف أو هزّ.",
+      "السجل وبطاقات 3D.",
+      "عائم فوق التطبيقات.",
+      "نعم/لا أو ربما أو 1–6.",
+      "بلغتك."
     ],
     "subtitles": [
-      "بلا إعلانات. المس أو اسحب النرد ثلاثي الأبعاد.",
-      "خصّص أوزان الخيارات وراجع الرميات السابقة.",
-      "احتفظ بها أمامك أثناء استخدام تطبيق آخر.",
-      "فعّل الرمي بالهزّ واختر مستوى الحساسية.",
-      "ارمِ النرد من أداة الشاشة أو الإعدادات السريعة.",
-      "اختر من بين 18 لغة للتطبيق."
+      "نرد ثلاثي الأبعاد لقراراتك. بلا إعلانات ودون إنترنت.",
+      "أضف ٢ إلى ٦ خيارات بالرموز التعبيرية وحدّد أوزانها.",
+      "أدوات للشاشة الرئيسية وزر في الإعدادات السريعة.",
+      "دوّره بإصبعك أو اختر السرعة أو استخدم الوضع الداكن.",
+      "تابع الإحصاءات والمفضلة وشارك بطاقات نتيجة ثلاثية الأبعاد.",
+      "أبقِ الإجابة أمامك أثناء استخدام تطبيقات أخرى.",
+      "بدّل بين النردات سريعًا وتابع عدّاد كل خيار.",
+      "١٨ لغة للتطبيق مع ترجمة اختيارية للسؤال."
     ],
     "labels": [
-      "فاتح",
-      "داكن",
+      "أداة 1×2",
+      "الإعدادات السريعة",
       "إجابة عائمة",
-      "اختر لغة",
+      "بطاقة 3D",
       "صورة داخل صورة على الأجهزة المتوافقة"
     ],
     "paragraphs": [
@@ -180,28 +200,33 @@
     "nativeName": "Español (Latinoamérica)",
     "title": "Sí o no: toma decisiones",
     "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
     "short": "Dado 3D con opciones personalizadas y widgets. Sin anuncios y sin conexión.",
     "headlines": [
-      "Deja que el dado decida.",
-      "Crea tu propio dado",
-      "Tu respuesta siempre a mano.",
-      "Agita para tirar",
-      "Decide desde el inicio",
-      "En tu idioma"
+      "Decide con un toque.",
+      "Crea tu propio dado.",
+      "Lanza desde cualquier lugar.",
+      "Desliza, frena o agita.",
+      "Historial y tarjetas 3D.",
+      "Flota sobre otras apps.",
+      "Sí/No, Tal vez o 1–6.",
+      "En tu idioma."
     ],
     "subtitles": [
-      "Sin anuncios. Toca o desliza el dado 3D.",
-      "Pondera opciones y revisa tus tiradas.",
-      "Una ventana flotante mientras haces otras cosas.",
-      "Activa la función y elige la sensibilidad.",
-      "Tira desde el widget o la configuración rápida.",
-      "Elige entre 18 idiomas en la app."
+      "Un dado 3D de sí o no. Sin anuncios y sin conexión.",
+      "Agrega de 2 a 6 opciones con emojis y define sus pesos.",
+      "Widgets en la pantalla de inicio y configuración rápida.",
+      "Gíralo con el dedo, elige velocidad o usa modo oscuro.",
+      "Revisa estadísticas, favoritos y comparte tarjetas 3D.",
+      "Mantén la respuesta a la vista mientras haces otra cosa.",
+      "Cambia de dado rápido y consulta el conteo de tiros.",
+      "18 idiomas en la app con traducción opcional."
     ],
     "labels": [
-      "Claro",
-      "Oscuro",
+      "Widget 1×2",
+      "Configuración rápida",
       "Respuesta flotante",
-      "Elige un idioma",
+      "Tarjeta 3D",
       "Imagen en imagen en dispositivos compatibles"
     ],
     "paragraphs": [
@@ -223,28 +248,33 @@
     "nativeName": "Deutsch",
     "title": "Ja oder Nein: Entscheider",
     "question": "Heute Abend Pizza?",
+    "d6Question": "Spieler wählen (1–6)",
     "short": "3D-Entscheidungswürfel, eigene Optionen und Widgets. Offline, ohne Werbung.",
     "headlines": [
-      "Lass den Würfel entscheiden.",
-      "Dein eigener Würfel",
-      "Deine Antwort bleibt dabei.",
-      "Schütteln und würfeln",
-      "Direkt vom Startbildschirm",
-      "In deiner Sprache"
+      "Mit einem Tipp.",
+      "Dein eigener Würfel.",
+      "Von überall würfeln.",
+      "Drehen, fangen, schütteln.",
+      "Verlauf & 3D-Karten.",
+      "Schwebt über jeder App.",
+      "Ja/Nein, Vielleicht, 1–6.",
+      "In deiner Sprache."
     ],
     "subtitles": [
-      "Werbefrei. Tippe oder drehe den 3D-Würfel.",
-      "Passe Gewichte an und sieh frühere Würfe.",
-      "Ein schwebendes Fenster für nebenbei.",
-      "Aktiviere die Funktion und wähle die Empfindlichkeit.",
-      "Würfle im Widget oder in den Schnelleinstellungen.",
-      "Wähle aus 18 App-Sprachen."
+      "Ein 3D-Ja/Nein-Würfel. Offline und ohne Werbung.",
+      "2 bis 6 Text- oder Emoji-Optionen mit eigenen Gewichten.",
+      "Startbildschirm-Widgets und Schnelleinstellungen.",
+      "Mit dem Finger drehen, Tempo wählen oder im Dunkelmodus.",
+      "Statistiken ansehen, Favoriten merken und 3D-Karten teilen.",
+      "Behalte deine Antwort neben anderen Apps im Blick.",
+      "Schnell Würfel wechseln und jeden Zähler sehen.",
+      "18 App-Sprachen mit optionaler Fragen-Übersetzung."
     ],
     "labels": [
-      "Hell",
-      "Dunkel",
+      "1×2-Widget",
+      "Schnelleinstellungen",
       "Schwebende Antwort",
-      "Sprache wählen",
+      "3D-Ergebniskarte",
       "Bild-in-Bild auf unterstützten Geräten"
     ],
     "paragraphs": [
@@ -266,28 +296,33 @@
     "nativeName": "हिन्दी",
     "title": "हाँ या नहीं: फ़ैसला लें",
     "question": "आज रात पिज़्ज़ा?",
+    "d6Question": "खिलाड़ी चुनें (1–6)",
     "short": "3D पासा, अपने विकल्प और विजेट। ऑफ़लाइन चलता है, विज्ञापन नहीं हैं।",
     "headlines": [
-      "फ़ैसला पासे पर छोड़ दें।",
-      "अपना पासा बनाएँ",
-      "जवाब हमेशा नज़र में।",
-      "हिलाकर पासा फेंकें",
-      "होम स्क्रीन से फ़ैसला",
-      "आपकी भाषा में"
+      "एक टैप में फ़ैसला।",
+      "अपना पासा बनाएँ।",
+      "कहीं से भी पासा फेंकें।",
+      "स्वाइप करें या हिलाएँ।",
+      "इतिहास और 3D कार्ड।",
+      "हर ऐप के ऊपर दिखाएँ।",
+      "हाँ/नहीं, शायद या 1–6।",
+      "आपकी भाषा में।"
     ],
     "subtitles": [
-      "बिना विज्ञापन। 3D पासा टैप या स्वाइप करें।",
-      "विकल्पों के वज़न बदलें और पुराने रोल देखें।",
-      "दूसरे काम करते समय भी जवाब साथ रखें।",
-      "फ़ीचर चालू करें और संवेदनशीलता चुनें।",
-      "विजेट या क्विक सेटिंग से पासा फेंकें।",
-      "ऐप में 18 भाषाओं में से चुनें।"
+      "3D हाँ/नहीं पासा। ऑफ़लाइन और बिना विज्ञापन के।",
+      "2 से 6 इमोजी विकल्प जोड़ें और उनका वज़न तय करें।",
+      "होम स्क्रीन विजेट और क्विक सेटिंग टाइल।",
+      "उँगली से घुमाएँ, गति चुनें या डार्क मोड इस्तेमाल करें।",
+      "रोल आँकड़े देखें, पसंदीदा सहेजें और 3D कार्ड शेयर करें।",
+      "दूसरे ऐप चलाते समय भी जवाब सामने रखें।",
+      "पासे तुरंत बदलें और हर विकल्प की गिनती देखें।",
+      "ऐप में 18 भाषाएँ और वैकल्पिक सवाल अनुवाद।"
     ],
     "labels": [
-      "हल्का",
-      "गहरा",
+      "1×2 विजेट",
+      "क्विक सेटिंग",
       "फ़्लोटिंग जवाब",
-      "भाषा चुनें",
+      "3D कार्ड",
       "समर्थित डिवाइस पर पिक्चर-इन-पिक्चर"
     ],
     "paragraphs": [
@@ -309,28 +344,33 @@
     "nativeName": "Bahasa Indonesia",
     "title": "Ya atau Tidak: Dadu 3D",
     "question": "Pizza malam ini?",
+    "d6Question": "Pilih pemain (1–6)",
     "short": "Atur pilihan dadu 3D dan lempar dari widget. Bisa luring, tanpa iklan.",
     "headlines": [
-      "Biar dadu yang memutuskan.",
-      "Buat dadu sendiri",
-      "Jawaban tetap terlihat.",
-      "Goyang untuk melempar",
-      "Putuskan dari layar utama",
-      "Dalam bahasamu"
+      "Putuskan sekali ketuk.",
+      "Buat dadu sendiri.",
+      "Lempar dari mana saja.",
+      "Geser, tahan, atau goyang.",
+      "Riwayat & kartu 3D.",
+      "Mengambang di tiap app.",
+      "Ya/Tidak, Mungkin, 1–6.",
+      "Dalam bahasamu."
     ],
     "subtitles": [
-      "Tanpa iklan. Ketuk atau geser dadu 3D.",
-      "Atur bobot dan lihat lemparan sebelumnya.",
-      "Tetap dekat saat melakukan hal lain.",
-      "Aktifkan fitur ini dan pilih sensitivitasnya.",
-      "Lempar dari widget atau Setelan Cepat.",
-      "Pilih salah satu dari 18 bahasa aplikasi."
+      "Dadu 3D Ya/Tidak. Bisa luring dan tanpa iklan.",
+      "Tambahkan 2 hingga 6 pilihan emoji beserta bobotnya.",
+      "Widget layar utama dan ubin Setelan Cepat.",
+      "Putar dengan jari, atur kecepatan, atau mode gelap.",
+      "Lihat statistik, simpan favorit, dan bagikan kartu 3D.",
+      "Jaga jawaban tetap terlihat saat membuka aplikasi lain.",
+      "Ganti dadu dengan cepat dan lihat jumlah tiap hasil.",
+      "18 bahasa aplikasi dengan terjemahan pertanyaan opsional."
     ],
     "labels": [
-      "Terang",
-      "Gelap",
+      "Widget 1×2",
+      "Setelan Cepat",
       "Jawaban mengambang",
-      "Pilih bahasa",
+      "Kartu 3D",
       "Picture-in-picture pada perangkat yang mendukung"
     ],
     "paragraphs": [
@@ -352,28 +392,33 @@
     "nativeName": "Italiano",
     "title": "Sì o no: decidi con il dado",
     "question": "Pizza stasera?",
+    "d6Question": "Scegli un giocatore (1–6)",
     "short": "Dado 3D, opzioni personalizzate e widget. Offline e senza pubblicità.",
     "headlines": [
-      "Lascia decidere il dado.",
-      "Crea il tuo dado",
-      "La risposta sempre con te.",
-      "Agita per lanciare",
-      "Decidi dalla schermata Home",
-      "Nella tua lingua"
+      "Decidi con un tocco.",
+      "Crea il tuo dado.",
+      "Lancia da ovunque.",
+      "Ruota, ferma o agita.",
+      "Cronologia e schede 3D.",
+      "In primo piano sulle app.",
+      "Sì/No, Forse o 1–6.",
+      "Nella tua lingua."
     ],
     "subtitles": [
-      "Zero pubblicità. Tocca o ruota il dado 3D.",
-      "Pesa le opzioni e rivedi i lanci.",
-      "Una finestra mobile mentre fai altro.",
-      "Attiva la funzione e scegli la sensibilità.",
-      "Lancia dal widget o dalle impostazioni rapide.",
-      "Scegli tra 18 lingue nell’app."
+      "Un dado 3D del sì o no. Offline e senza pubblicità.",
+      "Aggiungi da 2 a 6 scelte con emoji e regola i pesi.",
+      "Widget per la schermata Home e impostazioni rapide.",
+      "Gira con un dito, scegli la velocità o il tema scuro.",
+      "Statistiche dei lanci, preferiti e schede risultato 3D.",
+      "Tieni la risposta visibile mentre usi altre app.",
+      "Cambia dado al volo e controlla ogni conteggio.",
+      "18 lingue nell’app con traduzione opzionale."
     ],
     "labels": [
-      "Chiaro",
-      "Scuro",
+      "Widget 1×2",
+      "Impostazioni rapide",
       "Risposta mobile",
-      "Scegli una lingua",
+      "Scheda 3D",
       "Picture-in-picture sui dispositivi compatibili"
     ],
     "paragraphs": [
@@ -395,28 +440,33 @@
     "nativeName": "日本語",
     "title": "はい・いいえ 意思決定アプリ",
     "question": "今夜はピザにする？",
+    "d6Question": "プレイヤーを選ぶ (1–6)",
     "short": "3Dサイコロでサッと決定。選択肢は自由に設定でき、ウィジェットにも対応。広告なし。オフラインでも使えます。",
     "headlines": [
-      "サイコロにおまかせ。",
-      "自分だけのサイコロ",
-      "答えを小窓に。",
-      "端末を振って決める",
-      "ホーム画面で即決",
-      "使いやすい言語で"
+      "タップで即決。",
+      "自分だけのサイコロ。",
+      "どこからでも振れる。",
+      "回す、止める、振る。",
+      "履歴と3Dカード。",
+      "他のアプリの上にも。",
+      "はい/いいえ・1–6。",
+      "使いやすい言語で。"
     ],
     "subtitles": [
-      "広告なし。3Dサイコロをタップまたはスワイプ。",
-      "選択肢の重みを設定し、結果を見返せます。",
-      "ほかのアプリを使いながら確認。",
-      "設定から有効にして感度を選べます。",
-      "ウィジェットやクイック設定から振れます。",
-      "アプリの表示は18言語から選べます。"
+      "3Dのはい・いいえサイコロ。オフライン・広告なし。",
+      "文字や絵文字で2〜6個の選択肢と重みを設定。",
+      "ホーム画面ウィジェットとクイック設定タイル。",
+      "指で回して止める、速度変更、ダークモード対応。",
+      "出目の統計やお気に入り保存、3Dカードの共有。",
+      "他のアプリを使いながら答えを小窓で表示。",
+      "サイコロを素早く切り替えて回数を一覧表示。",
+      "18言語に対応。質問の端末内翻訳も選べます。"
     ],
     "labels": [
-      "ライト",
-      "ダーク",
+      "1×2 ウィジェット",
+      "クイック設定",
       "フローティング表示",
-      "言語を選択",
+      "3D結果カード",
       "対応端末でピクチャーインピクチャーを利用可能"
     ],
     "paragraphs": [
@@ -438,28 +488,33 @@
     "nativeName": "한국어",
     "title": "예/아니요: 결정 도우미",
     "question": "오늘 저녁은 피자?",
+    "d6Question": "플레이어 뽑기 (1–6)",
     "short": "3D 주사위로 결정하세요. 선택지를 직접 만들고 위젯에서 굴려 보세요. 오프라인 사용, 광고 없음.",
     "headlines": [
-      "주사위에 맡겨 보세요.",
-      "나만의 주사위",
-      "답을 작은 창에 띄우세요.",
-      "흔들어서 굴리기",
-      "홈 화면에서 바로 결정",
-      "원하는 언어로"
+      "탭 한 번으로 결정.",
+      "나만의 주사위 만들기.",
+      "어디서나 바로 굴리기.",
+      "밀고, 잡고, 흔들기.",
+      "기록과 3D 결과 카드.",
+      "다른 앱 위에도 고정.",
+      "예/아니요, 아마도, 1–6.",
+      "원하는 언어로."
     ],
     "subtitles": [
-      "광고 없음. 3D 주사위를 탭하거나 스와이프하세요.",
-      "선택지에 가중치를 주고 기록을 확인하세요.",
-      "다른 앱을 쓰면서도 답을 확인하세요.",
-      "기능을 켜고 흔들기 감도를 선택하세요.",
-      "위젯이나 빠른 설정에서 굴리세요.",
-      "앱에서 18개 언어를 선택하세요."
+      "3D 예/아니요 주사위. 오프라인 사용, 광고 없음.",
+      "2~6개의 텍스트·이모지 선택지와 가중치를 설정하세요.",
+      "홈 화면 위젯과 빠른 설정 타일로 바로 굴리세요.",
+      "손가락으로 돌리고, 속도를 고르고, 다크 모드로 사용.",
+      "굴림 통계와 즐겨찾기, 3D 결과 카드 공유까지.",
+      "다른 앱을 쓰는 동안에도 답을 작은 창에 띄워 두세요.",
+      "주사위를 빠르게 바꾸고 선택지별 횟수를 확인하세요.",
+      "18개 앱 언어 지원과 선택형 질문 번역 기능."
     ],
     "labels": [
-      "라이트",
-      "다크",
+      "1×2 위젯",
+      "빠른 설정",
       "플로팅 답변",
-      "언어 선택",
+      "3D 결과 카드",
       "지원 기기에서 PIP 모드 사용 가능"
     ],
     "paragraphs": [
@@ -481,28 +536,33 @@
     "nativeName": "Polski",
     "title": "Tak czy nie: wybór i decyzje",
     "question": "Pizza dziś wieczorem?",
+    "d6Question": "Wybierz gracza (1–6)",
     "short": "Kostka 3D, własne opcje i widżet. Działa offline, bez reklam.",
     "headlines": [
-      "Niech zdecyduje kostka.",
-      "Stwórz własną kostkę",
-      "Odpowiedź zawsze pod ręką.",
-      "Potrząśnij, aby rzucić",
-      "Decyduj z ekranu głównego",
-      "W Twoim języku"
+      "Decyduj jednym dotknięciem.",
+      "Stwórz własną kostkę.",
+      "Rzucaj z każdego miejsca.",
+      "Obróć, złap lub potrząśnij.",
+      "Historia i karty 3D.",
+      "Nad innymi aplikacjami.",
+      "Tak/Nie, Może lub 1–6.",
+      "W Twoim języku."
     ],
     "subtitles": [
-      "Bez reklam. Dotknij lub obróć kostkę 3D.",
-      "Ustaw wagi i wróć do wcześniejszych rzutów.",
-      "Pływające okno, gdy robisz coś innego.",
-      "Włącz opcję i wybierz czułość.",
-      "Rzucaj z widżetu lub szybkich ustawień.",
-      "Do wyboru jest 18 języków aplikacji."
+      "Kostka 3D Tak/Nie. Działa offline i bez reklam.",
+      "Dodaj 2–6 opcji z emoji i ustaw ich prawdopodobieństwo.",
+      "Widżety na ekranie głównym i kafelek szybkich ustawień.",
+      "Obracaj palcem, wybierz szybkość lub tryb ciemny.",
+      "Sprawdzaj statystyki, ulubione i udostępniaj karty 3D.",
+      "Miej odpowiedź na widoku w trakcie innych zadań.",
+      "Przełączaj kostki szybko i sprawdzaj licznik rzutów.",
+      "18 języków aplikacji i opcjonalne tłumaczenie pytań."
     ],
     "labels": [
-      "Jasny",
-      "Ciemny",
+      "Widżet 1×2",
+      "Szybkie ustawienia",
       "Pływająca odpowiedź",
-      "Wybierz język",
+      "Karta 3D",
       "Obraz w obrazie na zgodnych urządzeniach"
     ],
     "paragraphs": [
@@ -524,28 +584,33 @@
     "nativeName": "Português (Brasil)",
     "title": "Sim ou não: tome decisões",
     "question": "Pizza hoje à noite?",
+    "d6Question": "Escolha um jogador (1–6)",
     "short": "Dado 3D de sim ou não, opções personalizadas e widget. Offline e sem anúncios.",
     "headlines": [
-      "Deixe o dado decidir.",
-      "Crie seu próprio dado",
-      "A resposta sempre à mão.",
-      "Agite para lançar",
-      "Decida pela tela inicial",
-      "No seu idioma"
+      "Decida com um toque.",
+      "Crie seu próprio dado.",
+      "Lance de qualquer lugar.",
+      "Gire, pare ou agite.",
+      "Histórico e cartões 3D.",
+      "Flutue sobre outros apps.",
+      "Sim/Não, Talvez ou 1–6.",
+      "No seu idioma."
     ],
     "subtitles": [
-      "Sem anúncios. Toque ou deslize o dado 3D.",
-      "Ajuste os pesos e reveja seus lançamentos.",
-      "Uma janela flutuante enquanto você faz outras coisas.",
-      "Ative a opção e escolha a sensibilidade.",
-      "Jogue pelo widget ou pelas configurações rápidas.",
-      "Escolha um dos 18 idiomas do app."
+      "Um dado 3D de sim ou não. Offline e sem anúncios.",
+      "Adicione de 2 a 6 opções com emojis e defina os pesos.",
+      "Widgets na tela inicial e bloco nas configurações rápidas.",
+      "Gire com o dedo, escolha a velocidade ou o tema escuro.",
+      "Veja estatísticas, salve favoritos e compartilhe cartões 3D.",
+      "Deixe a resposta visível enquanto usa outros apps.",
+      "Troque de dado rápido e acompanhe cada contagem.",
+      "18 idiomas no app com tradução opcional de perguntas."
     ],
     "labels": [
-      "Claro",
-      "Escuro",
+      "Widget 1×2",
+      "Config. rápidas",
       "Resposta flutuante",
-      "Escolhe uma língua",
+      "Cartão 3D",
       "Picture-in-picture em dispositivos compatíveis"
     ],
     "paragraphs": [
@@ -567,28 +632,33 @@
     "nativeName": "Русский",
     "title": "Да или Нет: Выбор решения",
     "question": "Пицца сегодня вечером?",
+    "d6Question": "Выберите игрока (1–6)",
     "short": "3D-кубик для решений, свои варианты и виджеты. Офлайн и без рекламы.",
     "headlines": [
-      "Пусть решит кубик.",
-      "Создайте свой кубик",
-      "Ответ всегда под рукой.",
-      "Встряхните для броска",
-      "Решайте с главного экрана",
-      "На вашем языке"
+      "Решайте в одно касание.",
+      "Создайте свой кубик.",
+      "Бросайте откуда угодно.",
+      "Крутите, ловите, встряхивайте.",
+      "История и 3D-карточки.",
+      "Поверх любых приложений.",
+      "Да/Нет, Может или 1–6.",
+      "На вашем языке."
     ],
     "subtitles": [
-      "Без рекламы. Нажмите или крутите 3D-кубик.",
-      "Задавайте веса и просматривайте броски.",
-      "Плавающее окно, пока вы заняты другим.",
-      "Включите функцию и выберите чувствительность.",
-      "Бросайте кубик через виджет или быстрые настройки.",
-      "Выберите один из 18 языков приложения."
+      "3D-кубик «Да/Нет». Работает офлайн и без рекламы.",
+      "Добавьте от 2 до 6 вариантов с эмодзи и задайте веса.",
+      "Виджеты на главном экране и плитка быстрых настроек.",
+      "Вращайте пальцем, выберите скорость или тёмную тему.",
+      "Смотрите статистику, избранное и делитесь 3D-карточками.",
+      "Держите ответ на экране, пока заняты другими делами.",
+      "Быстро меняйте кубики и следите за счётчиком бросков.",
+      "18 языков интерфейса и перевод вопроса на устройстве."
     ],
     "labels": [
-      "Светлая",
-      "Тёмная",
+      "Виджет 1×2",
+      "Быстрые настройки",
       "Плавающий ответ",
-      "Выберите язык",
+      "3D-карточка",
       "Картинка в картинке на совместимых устройствах"
     ],
     "paragraphs": [
@@ -610,28 +680,33 @@
     "nativeName": "ไทย",
     "title": "ใช่หรือไม่: ช่วยตัดสินใจ",
     "question": "คืนนี้กินพิซซ่าไหม?",
+    "d6Question": "เลือกผู้เล่น (1–6)",
     "short": "ลูกเต๋า 3 มิติ ปรับตัวเลือกได้ พร้อมวิดเจ็ต ใช้ออฟไลน์และไม่มีโฆษณา",
     "headlines": [
-      "ให้ลูกเต๋าช่วยตัดสินใจ",
-      "สร้างลูกเต๋าของคุณ",
-      "คำตอบอยู่ใกล้มือ",
-      "เขย่าเพื่อทอย",
-      "ตัดสินใจจากหน้าจอหลัก",
+      "ตัดสินใจในแตะเดียว",
+      "สร้างลูกเต๋าของคุณเอง",
+      "ทอยได้จากทุกที่",
+      "ปัด หยุด หรือเขย่า",
+      "ประวัติและการ์ด 3 มิติ",
+      "ลอยอยู่เหนือทุกแอป",
+      "ใช่/ไม่ อาจจะ หรือ 1–6",
       "ในภาษาของคุณ"
     ],
     "subtitles": [
-      "ไม่มีโฆษณา แตะหรือปัดลูกเต๋า 3 มิติ",
-      "ปรับน้ำหนักตัวเลือกและดูผลย้อนหลัง",
-      "ดูคำตอบได้ขณะทำอย่างอื่น",
-      "เปิดฟีเจอร์และเลือกความไว",
-      "ทอยจากวิดเจ็ตหรือการตั้งค่าด่วน",
-      "เลือกได้จาก 18 ภาษาของแอป"
+      "ลูกเต๋า 3 มิติ ใช่/ไม่ ใช้ออฟไลน์ได้และไม่มีโฆษณา",
+      "เพิ่มตัวเลือกอีโมจิ 2–6 แบบ พร้อมปรับน้ำหนักโอกาสออก",
+      "วิดเจ็ตหน้าจอหลักและปุ่มการตั้งค่าด่วน",
+      "หมุนด้วยนิ้ว เลือกความเร็ว หรือใช้โหมดมืดได้",
+      "ดูสถิติการทอย บันทึกรายการโปรด และแชร์การ์ด 3 มิติ",
+      "ให้คำตอบแสดงค้างไว้ขณะใช้งานแอปอื่น",
+      "สลับลูกเต๋าได้ไวและดูจำนวนครั้งของทุกตัวเลือก",
+      "รองรับ 18 ภาษา พร้อมตัวเลือกแปลคำถามบนอุปกรณ์"
     ],
     "labels": [
-      "สว่าง",
-      "มืด",
+      "วิดเจ็ต 1×2",
+      "การตั้งค่าด่วน",
       "คำตอบลอย",
-      "เลือกภาษา",
+      "การ์ด 3 มิติ",
       "ภาพซ้อนภาพบนอุปกรณ์ที่รองรับ"
     ],
     "paragraphs": [
@@ -653,28 +728,33 @@
     "nativeName": "Türkçe",
     "title": "Evet mi, Hayır mı? Karar Zarı",
     "question": "Bu akşam pizza mı?",
+    "d6Question": "Bir oyuncu seç (1–6)",
     "short": "3D karar zarı, özel seçenekler ve widget. Çevrimdışı çalışır, reklam içermez.",
     "headlines": [
-      "Bırakın zar karar versin.",
-      "Kendi zarını oluştur",
-      "Yanıtınız hep yanınızda.",
-      "Sallayarak zar at",
-      "Ana ekrandan karar ver",
-      "Kendi dilinde"
+      "Tek dokunuşla karar ver.",
+      "Kendi zarını oluştur.",
+      "Her yerden zar at.",
+      "Çevir, durdur veya salla.",
+      "Geçmiş ve 3D kartlar.",
+      "Her uygulamanın üstünde.",
+      "Evet/Hayır, Belki, 1–6.",
+      "Kendi dilinde."
     ],
     "subtitles": [
-      "Reklamsız. 3D zara dokunun veya kaydırın.",
-      "Ağırlıkları ayarla ve eski atışlara bak.",
-      "Başka işler yaparken gözünüzün önünde.",
-      "Özelliği aç ve hassasiyeti seç.",
-      "Widget’tan veya Hızlı Ayarlar’dan zar at.",
-      "18 uygulama dilinden birini seç."
+      "3D Evet/Hayır zarı. Çevrimdışı ve reklamsız.",
+      "2 ila 6 emoji seçeneği ekle ve ağırlıklarını ayarla.",
+      "Ana ekran widget’ları ve Hızlı Ayarlar kutucuğu.",
+      "Parmağınla çevir, hızı seç veya koyu temada kullan.",
+      "Atış istatistikleri, favoriler ve 3D sonuç kartları.",
+      "Başka uygulamaları kullanırken yanıtın görünür kalsın.",
+      "Zarları hızla değiştir ve her atış sayacını gör.",
+      "18 uygulama dili ve isteğe bağlı soru çevirisi."
     ],
     "labels": [
-      "Açık",
-      "Koyu",
+      "1×2 widget",
+      "Hızlı Ayarlar",
       "Yüzen yanıt",
-      "Dil seçin",
+      "3D sonuç kartı",
       "Desteklenen cihazlarda resim içinde resim"
     ],
     "paragraphs": [
@@ -696,28 +776,33 @@
     "nativeName": "Tiếng Việt",
     "title": "Có hay không: Ra quyết định",
     "question": "Tối nay ăn pizza nhé?",
+    "d6Question": "Chọn một người chơi (1–6)",
     "short": "Tùy chỉnh xúc xắc 3D. Có tiện ích, dùng ngoại tuyến, không quảng cáo.",
     "headlines": [
-      "Để xúc xắc quyết định.",
-      "Tạo xúc xắc của bạn",
-      "Câu trả lời luôn bên bạn.",
-      "Lắc để gieo",
-      "Quyết định từ màn hình chính",
-      "Bằng ngôn ngữ của bạn"
+      "Quyết định trong một chạm.",
+      "Tạo xúc xắc của riêng bạn.",
+      "Gieo từ mọi nơi.",
+      "Vuốt, giữ hoặc lắc.",
+      "Lịch sử và thẻ 3D.",
+      "Nổi trên mọi ứng dụng.",
+      "Có/Không, Có thể, 1–6.",
+      "Bằng ngôn ngữ của bạn."
     ],
     "subtitles": [
-      "Không quảng cáo. Chạm hoặc vuốt xúc xắc 3D.",
-      "Chỉnh trọng số và xem lại các lượt gieo.",
-      "Vẫn thấy câu trả lời khi làm việc khác.",
-      "Bật tính năng rồi chọn độ nhạy.",
-      "Gieo từ tiện ích hoặc Cài đặt nhanh.",
-      "Chọn một trong 18 ngôn ngữ của ứng dụng."
+      "Xúc xắc 3D Có/Không. Dùng ngoại tuyến, không quảng cáo.",
+      "Thêm 2–6 lựa chọn bằng chữ hoặc emoji và chỉnh trọng số.",
+      "Tiện ích màn hình chính và ô Cài đặt nhanh.",
+      "Xoay bằng tay, chọn tốc độ hoặc dùng giao diện tối.",
+      "Xem thống kê, lưu mục yêu thích và chia sẻ thẻ 3D.",
+      "Giữ câu trả lời luôn hiển thị khi làm việc khác.",
+      "Đổi xúc xắc nhanh và xem số lần xuất hiện của từng mặt.",
+      "18 ngôn ngữ giao diện kèm tùy chọn dịch câu hỏi."
     ],
     "labels": [
-      "Sáng",
-      "Tối",
+      "Tiện ích 1×2",
+      "Cài đặt nhanh",
       "Câu trả lời nổi",
-      "Chọn ngôn ngữ",
+      "Thẻ kết quả 3D",
       "Hình trong hình trên thiết bị hỗ trợ"
     ],
     "paragraphs": [
@@ -739,28 +824,33 @@
     "nativeName": "简体中文",
     "title": "是或否：随机决策骰子",
     "question": "今晚吃披萨吗？",
+    "d6Question": "选一位玩家 (1–6)",
     "short": "3D 决策骰子。可自定义选项，支持桌面小组件。离线可用，无广告。",
     "headlines": [
-      "让骰子来决定。",
-      "制作专属骰子",
-      "答案随时在身边。",
-      "摇一摇就能掷骰",
-      "在桌面上直接决定",
-      "使用你的语言"
+      "轻点即决定。",
+      "打造专属骰子。",
+      "随时随地掷骰。",
+      "滑动、按停或摇一摇。",
+      "记录与 3D 结果卡。",
+      "悬浮在任意应用上。",
+      "是/否、也许或 1–6。",
+      "使用你的语言。"
     ],
     "subtitles": [
-      "无广告。轻点或滑动 3D 骰子。",
-      "调整选项权重，回看掷骰记录。",
-      "使用其他应用时，也能查看答案。",
-      "启用功能并选择灵敏度。",
-      "从桌面小组件或快捷设置掷骰。",
-      "应用支持 18 种界面语言。"
+      "3D 是/否决策骰子，离线可用、无广告。",
+      "添加 2–6 个文字或表情选项，自由调节权重。",
+      "桌面小组件与快捷设置磁贴，随时开掷。",
+      "手势旋转、调节速度，浅色深色主题都好用。",
+      "查看掷骰统计、收藏结果并分享 3D 卡片。",
+      "边用其他应用边看悬浮答案，互不打扰。",
+      "快速切换骰子，每个选项的次数一目了然。",
+      "支持 18 种应用语言，可按需在设备上翻译问题。"
     ],
     "labels": [
-      "浅色",
-      "深色",
+      "1×2 小组件",
+      "快捷设置",
       "悬浮答案",
-      "选择语言",
+      "3D 结果卡",
       "支持的设备可使用画中画功能"
     ],
     "paragraphs": [

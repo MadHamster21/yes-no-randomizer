@@ -6,10 +6,19 @@ import android.app.UiAutomation
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.text.TextPaint
+import android.text.TextUtils
 import android.util.Base64
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
@@ -24,11 +33,14 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.core.content.IntentCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -36,8 +48,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
+import com.sblashkov.yesnorandomizer.history.ResultCard
+import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
+import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
 import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
+import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.json.JSONArray
@@ -84,7 +100,7 @@ class StoreListingCapture {
     val extras = args.getString("storeExtras") == "true"
     val output = File(context.getExternalFilesDir(null), "store-localized").apply { mkdirs() }
     val decisions = QuickDecisionStore(context)
-    val sampleOptions = listOf("🍕" to 1, "🍜" to 1, "🌮" to 1)
+    val sampleOptions = listOf("🍕" to 3, "🍜" to 2, "🌮" to 1)
 
     fun SemanticsNodeInteraction.activate() = performSemanticsAction(SemanticsActions.OnClick) {
       check(it())
@@ -137,18 +153,25 @@ class StoreListingCapture {
       screenshot.recycle()
     }
 
-    fun saveWidget(file: File) {
+    fun saveWidget(
+      file: File,
+      tier: DecisionAppWidgetProvider.SizeTier = DecisionAppWidgetProvider.SizeTier.WIDE,
+      widthDp: Int = 400,
+      heightDp: Int = 220,
+      showTallyChips: Boolean = true
+    ) {
       compose.runOnIdle {
         val localized = compose.activity
         val density = localized.resources.displayMetrics.density
-        val width = (400 * density).roundToInt()
-        val height = (180 * density).roundToInt()
+        val width = (widthDp * density).roundToInt()
+        val height = (heightDp * density).roundToInt()
         val state = decisions.readActiveState().copy(displayedSlot = 0)
         val widget = DecisionAppWidgetProvider.buildTierViews(
-          localized,
-          0,
-          state,
-          DecisionAppWidgetProvider.SizeTier.WIDE
+          localizedContext = localized,
+          appWidgetId = 0,
+          state = state,
+          tier = tier,
+          showTallyChips = showTallyChips
         ).apply(localized, FrameLayout(localized))
         widget.findViewById<ViewFlipper>(R.id.widget_answer_flipper).apply {
           inAnimation = null
@@ -170,6 +193,107 @@ class StoreListingCapture {
       }
     }
 
+    fun saveQsTile(file: File) {
+      compose.runOnIdle {
+        val localized = compose.activity
+        val state = decisions.readActiveState()
+        val sharedQuestion = decisions.readSharedQuestion()
+        val preset = decisions.readActivePreset(localized)
+        val presentation = DecisionTileService.resolveTilePresentation(
+          localized, state, sharedQuestion, preset
+        )
+        val w = 888
+        val h = 290
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val isRtl = localized.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        try {
+          val canvas = Canvas(bitmap)
+          val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#DCE6FD")
+          }
+          val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+            color = Color.parseColor("#B5C9F6")
+          }
+          val rect = RectF(2f, 2f, w - 2f, h - 2f)
+          canvas.drawRoundRect(rect, 80f, 80f, bgPaint)
+          canvas.drawRoundRect(rect, 80f, 80f, strokePaint)
+
+          val iconSize = 156f
+          val iconLeft = if (isRtl) w - 52f - iconSize else 52f
+          val iconTop = (h - iconSize) / 2f
+          val answerText = presentation.iconAnswerText ?: "?"
+          val tileBmp = DecisionTileService.createAnswerTileBitmap(answerText, state.rollCount)
+          try {
+            val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+              colorFilter =
+                PorterDuffColorFilter(Color.parseColor("#162B5C"), PorterDuff.Mode.SRC_IN)
+            }
+            canvas.drawBitmap(
+              tileBmp,
+              null,
+              RectF(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize),
+              iconPaint
+            )
+          } finally {
+            tileBmp.recycle()
+          }
+
+          val textStart = if (isRtl) 52f else iconLeft + iconSize + 36f
+          val textWidth = w - 52f - iconSize - 36f - 52f
+          val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#162B5C")
+            textSize = 54f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            textAlign = if (isRtl) Paint.Align.RIGHT else Paint.Align.LEFT
+          }
+          val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#36508A")
+            textSize = 44f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            textAlign = if (isRtl) Paint.Align.RIGHT else Paint.Align.LEFT
+          }
+          val fittedLabel = TextUtils.ellipsize(
+            presentation.label, labelPaint, textWidth, TextUtils.TruncateAt.END
+          ).toString()
+          val fittedSub = TextUtils.ellipsize(
+            presentation.subtitle, subPaint, textWidth, TextUtils.TruncateAt.END
+          ).toString()
+          val textX = if (isRtl) w - 52f - iconSize - 36f else textStart
+          canvas.drawText(fittedLabel, textX, 134f, labelPaint)
+          canvas.drawText(fittedSub, textX, 198f, subPaint)
+
+          file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } finally {
+          bitmap.recycle()
+        }
+      }
+    }
+
+    fun saveShareCard(file: File, darkTheme: Boolean = false) {
+      compose.runOnIdle {
+        val localized = compose.activity
+        val entry = DecisionHistoryStore(localized).read().recent.first()
+        val preset = decisions.readActivePreset(localized)
+        val scheme = appColorScheme(darkTheme = darkTheme)
+        val snapshot = ResultCard.historySnapshot(localized, entry, preset, scheme)
+        val intent = ResultCard.createShareIntent(
+          localized, entry.question, entry.outcome, entry.accent, snapshot, darkTheme = darkTheme
+        )
+        val uri = checkNotNull(
+          IntentCompat.getParcelableExtra(
+            intent,
+            android.content.Intent.EXTRA_STREAM,
+            Uri::class.java
+          )
+        )
+        checkNotNull(localized.contentResolver.openInputStream(uri)).use { input ->
+          file.outputStream().use { out -> input.copyTo(out) }
+        }
+      }
+    }
+
     try {
       if (tablet) {
         automation.setRotation(UiAutomation.ROTATION_FREEZE_0)
@@ -181,16 +305,19 @@ class StoreListingCapture {
         val item = locales.getJSONObject(i)
         val locale = item.getString("locale")
         val folder = File(output, locale).apply { mkdirs() }
+        var customPresetId = ""
         compose.runOnIdle {
           decisions.setActiveModeId(MODE_YES_NO)
           decisions.saveBuiltInWeights(MODE_YES_NO, listOf(1, 1))
-          decisions.resetActiveMode()
+          decisions.resetActiveMode(MODE_YES_NO)
+          decisions.resetActiveMode(MODE_CLASSIC_D6)
           DecisionHistoryStore(context).clear()
-          if (decisions.readAllPresets()
-              .none { it.options.map { option -> option.label } == sampleOptions.map { it.first } }
-          ) {
-            decisions.saveCustomPreset(null, "", sampleOptions)
-          }
+          val existingCustom = decisions.readAllPresets()
+            .firstOrNull { it.options.map { option -> option.label } == sampleOptions.map { it.first } }
+          val savedCustom = checkNotNull(
+            decisions.saveCustomPreset(existingCustom?.id, "", sampleOptions)
+          )
+          customPresetId = savedCustom.id
         }
         setTheme(false)
         compose.onNodeWithTag("settings-button").activate()
@@ -206,6 +333,7 @@ class StoreListingCapture {
         compose.waitForIdle()
         compose.onNodeWithTag("settings-close").activate()
         compose.onNode(hasSetTextAction()).performTextReplacement(item.getString("question"))
+        compose.onNode(hasSetTextAction()).performImeAction()
         compose.runOnIdle {
           val window = compose.activity.window
           WindowCompat.getInsetsController(window, window.decorView)
@@ -215,20 +343,96 @@ class StoreListingCapture {
           ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
             ?.isVisible(WindowInsetsCompat.Type.ime()) != true
         }
+        // Build a lively Yes/No tally (Yes 2, No 1 -> landing on YES) for the hero & widget cards.
+        showResult(false)
+        showResult(true)
         showResult(true)
         save(File(folder, "light.png"))
-        saveWidget(File(folder, "widget.png"))
+        saveWidget(
+          File(folder, "widget.png"),
+          tier = DecisionAppWidgetProvider.SizeTier.WIDE,
+          widthDp = 400,
+          heightDp = 220,
+          showTallyChips = true
+        )
+        saveWidget(
+          File(folder, "widget-compact.png"),
+          tier = DecisionAppWidgetProvider.SizeTier.ROW,
+          widthDp = 220,
+          heightDp = 72,
+          showTallyChips = false
+        )
+        saveQsTile(File(folder, "qs-tile.png"))
+        saveShareCard(File(folder, "sharecard.png"), darkTheme = false)
+
+        // Capture 1-6 Die hero + Roll tally sheet with a sensible number-die question in History.
+        val d6Question = item.optString("d6Question", "")
+        compose.onNode(hasSetTextAction()).performTextReplacement(d6Question)
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.runOnIdle {
+          val window = compose.activity.window
+          WindowCompat.getInsetsController(window, window.decorView)
+            .hide(WindowInsetsCompat.Type.ime())
+        }
+        compose.waitUntil(5_000) {
+          ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) != true
+        }
+        compose.onNodeWithTag("die-mode-button").activate()
+        compose.onNodeWithTag("select-die-$MODE_CLASSIC_D6").activate()
+        compose.runOnIdle {
+          decisions.rollActivePreset { 5 }
+          decisions.rollActivePreset { 3 }
+        }
+        compose.waitUntil(5_000) {
+          compose.onNodeWithTag("answer-dice").fetchSemanticsNode()
+            .config[SemanticsProperties.StateDescription] == "4"
+        }
+        save(File(folder, "d6.png"))
+        compose.onNodeWithTag("decision-tally-text").activate()
+        save(File(folder, "tally.png"), dialogTag = "roll-tally-sheet")
+        compose.onNodeWithTag("roll-tally-close").activate()
+
+        // Return to Yes/No and restore the Yes/No question before History, Modes & Dark captures.
+        compose.onNodeWithTag("die-mode-button").activate()
+        compose.onNodeWithTag("select-die-$MODE_YES_NO").activate()
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).performTextReplacement(item.getString("question"))
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.runOnIdle {
+          val window = compose.activity.window
+          WindowCompat.getInsetsController(window, window.decorView)
+            .hide(WindowInsetsCompat.Type.ime())
+        }
+        compose.waitUntil(5_000) {
+          ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) != true
+        }
+        compose.onNodeWithTag("decision-history").activate()
+        compose.onNodeWithTag("history-stats-toggle").activate()
+        compose.onNodeWithTag("history-stats").assertIsDisplayed()
+        compose.onAllNodesWithTag("history-favorite-action")[0].activate()
+        save(File(folder, "history.png"), dialogTag = "decision-history-screen")
+        compose.onNodeWithTag("history-close").activate()
+
+        // Capture Die Mode bottom sheet + full Custom Die Editor showing weighted emoji options.
+        compose.onNodeWithTag("die-mode-button").activate()
+        save(File(folder, "modes.png"), dialogTag = "die-mode-dialog")
+        compose.onNodeWithTag("edit-die-$customPresetId").activate()
+        save(File(folder, "editor.png"), dialogTag = "die-editor-screen")
+        compose.onNodeWithTag("die-editor-cancel").activate()
+        compose.waitForIdle()
+        if (compose.onAllNodesWithTag("die-mode-close").fetchSemanticsNodes().isNotEmpty()) {
+          compose.onNodeWithTag("die-mode-close").activate()
+        }
+
+        // Capture grouped Settings screen + 18-language picker dialog.
         compose.onNodeWithTag("settings-button").activate()
+        save(File(folder, "settings.png"), dialogTag = "settings-screen")
         compose.onNodeWithTag("language-picker").performScrollTo().activate()
         save(File(folder, "languages.png"), dialogTag = "language-list")
         compose.onNode(hasText(compose.activity.getString(android.R.string.cancel))).activate()
         compose.onNodeWithTag("settings-close").activate()
-        compose.onNodeWithTag("die-mode-button").activate()
-        save(File(folder, "modes.png"), dialogTag = "die-mode-dialog")
-        compose.onNodeWithTag("die-mode-close").activate()
-        compose.onNodeWithTag("decision-history").activate()
-        save(File(folder, "history.png"), dialogTag = "decision-history-screen")
-        compose.onNodeWithTag("history-close").activate()
         if (extras) {
           instrumentation.sendStatus(
             0,
@@ -238,6 +442,20 @@ class StoreListingCapture {
         setTheme(true)
         showResult(false)
         save(File(folder, "dark.png"))
+        saveWidget(
+          File(folder, "widget-dark.png"),
+          tier = DecisionAppWidgetProvider.SizeTier.WIDE,
+          widthDp = 400,
+          heightDp = 220,
+          showTallyChips = true
+        )
+        saveWidget(
+          File(folder, "widget-compact-dark.png"),
+          tier = DecisionAppWidgetProvider.SizeTier.ROW,
+          widthDp = 220,
+          heightDp = 72,
+          showTallyChips = false
+        )
         compose.onNodeWithTag("settings-button").activate()
         compose.onNodeWithTag("shake-to-roll-toggle").performScrollTo().activate()
         compose.onNodeWithTag("shake-sensitivity-medium").performScrollTo()

@@ -1,15 +1,15 @@
-Pizza tonight? One more episode? Take a walk? Let a 3D decision die settle everyday yes-or-no questions, break a tie, or pick from your own options.
+Pizza tonight? One more episode? Take a walk? Roll a 3D decision die to settle everyday yes-or-no questions, break a tie, or pick from your own options.
 
-Enter a question or leave the field blank. Tap “Decide!” for a random roll using your die’s weights. You can also swipe the die in any direction, catch it while it spins, or gently steer it toward a face. In Settings, choose Quick, Classic, or Instant roll speed and turn the landing sound on or off.
+Type a question (with room for up to three lines) or leave it blank. Tap “Decide!” for a weighted random roll, or swipe the 3D die in any direction, catch it mid-spin, and steer it to a face. In Settings, pick Instant, Quick, or Classic speed and turn sound or haptics on or off.
 
-Pick Yes/No, Yes/No/Maybe, or a die numbered 1 to 6. Create your own die with two to six text or emoji options and adjust how likely each one is to come up. Roll from the app, home screen widget, Quick Settings tile, or floating answer. On the horizontal 1×2 widget, tap anywhere on the full-width answer card to roll. To roll by shaking your device, turn on Shake to roll in Settings and choose a sensitivity level.
+Switch between Yes/No, Yes/No/Maybe, and a 1–6 die, or make custom dice with two to six text or emoji choices and 1× to 5× odds. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.
 
-Tap the color-coded tally to see how many times each option came up. In History, browse recent rolls, check stats for random rolls, and save favorites. Share a result card with an image of the 3D die right after a roll or from History.
+Tap the color-coded tally to see every option count. Open History to check your last 20 rolls, view random-roll stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed 3D result card.
 
-On devices that support picture-in-picture, tap “Float answer” to keep your question and answer visible over other apps. Tap the floating window to use “New answer” and roll again without returning to full screen.
+On supported devices, tap “Float answer” to keep your question and answer visible over other apps, then tap “New answer” right inside the floating window without leaving what you’re doing.
 
-The app follows your device’s light or dark theme and supports 18 languages. It keeps your question and answer when you rotate the screen, change the theme, or switch languages.
+Works in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Your question, active die, and tally stay put when you rotate, switch themes, or change languages.
 
-Rolls work offline. The app is ad-free and requires no account. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/). The app asks before downloading any language packs it needs over Wi-Fi.
+Core rolling works offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading any language packs over Wi-Fi.
 
-Use it to settle a friendly debate, pick what to do next, or make a small decision when you’re stuck.
+A simple, calm way to settle small choices, group debates, or game-night turns.
