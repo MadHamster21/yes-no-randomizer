@@ -163,8 +163,13 @@ internal object ResultCard {
     val accentRatio = if (darkTheme) 0.24f else 0.14f
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = LinearGradient(
-      0f, 0f, SIZE.toFloat(), SIZE.toFloat(),
-      baseBackground, ColorUtils.blendARGB(baseBackground, accent, accentRatio), Shader.TileMode.CLAMP
+      0f,
+      0f,
+      SIZE.toFloat(),
+      SIZE.toFloat(),
+      baseBackground,
+      ColorUtils.blendARGB(baseBackground, accent, accentRatio),
+      Shader.TileMode.CLAMP
     )
     canvas.drawPaint(paint)
     paint.shader = null
