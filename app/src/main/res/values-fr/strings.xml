@@ -106,6 +106,13 @@
     <string name="die_discard_action">Ignorer</string>
     <string name="die_new_title">Nouveau dé</string>
     <string name="die_weights_hint">Plus le poids d’une option est élevé, plus elle a de chances de sortir.</string>
+    <string name="die_preview_cube_accessibility">Aperçu 3D interactif du dé</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d faces prêtes</string>
+    <string name="die_preview_faces_under">%1$d/%2$d faces</string>
+    <string name="die_preview_faces_over">%1$d/%2$d au total</string>
+    <string name="die_preview_drag_hint">Faites tourner le dé pour voir les 6 faces.</string>
+    <string name="die_preview_fill_hint">Ajoutez des choix ou augmentez le poids de %1$d pour 6 faces.</string>
+    <string name="die_preview_reduce_hint">Réduisez le poids total de %1$d pour tenir sur 6 faces.</string>
     <string name="roll_tally_title">Décompte des lancers</string>
     <string name="roll_tally_reset">Réinitialiser le décompte</string>
     <string name="roll_tally_reset_message">Le décompte et le dernier résultat enregistré pour ce dé seront effacés. L’historique des lancers sera conservé.</string>

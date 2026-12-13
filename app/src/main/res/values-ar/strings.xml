@@ -106,6 +106,13 @@
     <string name="die_discard_action">تجاهل</string>
     <string name="die_new_title">نرد جديد</string>
     <string name="die_weights_hint">كلما زاد وزن الخيار، زاد احتمال ظهوره.</string>
+    <string name="die_preview_cube_accessibility">معاينة تفاعلية للنرد ثلاثي الأبعاد</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d أوجه جاهزة</string>
+    <string name="die_preview_faces_under">%1$d/%2$d أوجه</string>
+    <string name="die_preview_faces_over">%1$d/%2$d إجمالي</string>
+    <string name="die_preview_drag_hint">اسحب النرد لمعاينة الأوجه الستة.</string>
+    <string name="die_preview_fill_hint">أضف خيارات أو ارفع الأوزان بمقدار %1$d لملء 6 أوجه.</string>
+    <string name="die_preview_reduce_hint">قلّل مجموع الأوزان بمقدار %1$d ليلائم 6 أوجه.</string>
     <string name="roll_tally_title">حصيلة الرميات</string>
     <string name="roll_tally_reset">إعادة ضبط الحصيلة</string>
     <string name="roll_tally_reset_message">سيؤدي ذلك إلى تصفير حصيلة هذا النرد ومسح نتيجته الأخيرة المحفوظة. سيبقى سجل الرميات.</string>

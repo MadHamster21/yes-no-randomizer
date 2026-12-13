@@ -106,6 +106,13 @@
     <string name="die_discard_action">Не сохранять</string>
     <string name="die_new_title">Новый кубик</string>
     <string name="die_weights_hint">Чем больше вес, тем вероятнее выпадет этот вариант.</string>
+    <string name="die_preview_cube_accessibility">Интерактивный предпросмотр 3D-кубика</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d граней готово</string>
+    <string name="die_preview_faces_under">%1$d/%2$d граней</string>
+    <string name="die_preview_faces_over">%1$d/%2$d всего</string>
+    <string name="die_preview_drag_hint">Покрутите кубик, чтобы проверить все 6 граней.</string>
+    <string name="die_preview_fill_hint">Добавьте варианты или увеличьте вес на %1$d до 6 граней.</string>
+    <string name="die_preview_reduce_hint">Уменьшите общий вес на %1$d, чтобы уместить в 6 граней.</string>
     <string name="roll_tally_title">Счёт бросков</string>
     <string name="roll_tally_reset">Сбросить счёт</string>
     <string name="roll_tally_reset_message">Счёт и последний сохранённый результат для этого кубика будут сброшены. История бросков сохранится.</string>

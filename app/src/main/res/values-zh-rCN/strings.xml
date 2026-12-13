@@ -106,6 +106,13 @@
     <string name="die_discard_action">放弃</string>
     <string name="die_new_title">新骰子</string>
     <string name="die_weights_hint">权重越高，掷出该选项的概率越大。</string>
+    <string name="die_preview_cube_accessibility">可旋转 3D 骰子预览</string>
+    <string name="die_preview_faces_ready">已填满 %1$d/%1$d 面</string>
+    <string name="die_preview_faces_under">%1$d/%2$d 面</string>
+    <string name="die_preview_faces_over">总计 %1$d/%2$d</string>
+    <string name="die_preview_drag_hint">拖动骰子即可查看全部 6 个面。</string>
+    <string name="die_preview_fill_hint">再添加选项或将权重增加 %1$d，即可填满 6 个面。</string>
+    <string name="die_preview_reduce_hint">请将总权重减少 %1$d，以适配 6 个面。</string>
     <string name="roll_tally_title">掷骰计数</string>
     <string name="roll_tally_reset">重置掷骰计数</string>
     <string name="roll_tally_reset_message">此骰子的计数和最近保存的结果将被清除。历史记录会保留。</string>

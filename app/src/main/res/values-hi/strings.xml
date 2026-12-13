@@ -106,6 +106,13 @@
     <string name="die_discard_action">बदलाव छोड़ें</string>
     <string name="die_new_title">नया पासा</string>
     <string name="die_weights_hint">जिस विकल्प का वज़न ज़्यादा होगा, उसके आने की संभावना भी ज़्यादा होगी।</string>
+    <string name="die_preview_cube_accessibility">इंटरैक्टिव 3D पासा प्रीव्यू</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d फलक तैयार</string>
+    <string name="die_preview_faces_under">%1$d/%2$d फलक</string>
+    <string name="die_preview_faces_over">%1$d/%2$d कुल</string>
+    <string name="die_preview_drag_hint">सभी 6 फलक देखने के लिए पासा घुमाएँ।</string>
+    <string name="die_preview_fill_hint">6 फलक भरने के लिए विकल्प जोड़ें या वज़न %1$d बढ़ाएँ।</string>
+    <string name="die_preview_reduce_hint">6 फलकों के लिए कुल वज़न %1$d कम करें।</string>
     <string name="roll_tally_title">रोल की गिनती</string>
     <string name="roll_tally_reset">गिनती रीसेट करें</string>
     <string name="roll_tally_reset_message">इस पासे की गिनती रीसेट होगी और आखिरी सहेजा हुआ नतीजा मिट जाएगा। रोल का इतिहास बना रहेगा।</string>

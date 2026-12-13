@@ -227,12 +227,7 @@ internal class QuickDecisionStore(context: Context) {
   fun readAllPresets(
     localizedContext: Context = appContext.localizedAppContext()
   ): List<DiePreset> {
-    val weightOverrides = mapOf(
-      MODE_YES_NO to readBuiltInWeights(MODE_YES_NO),
-      MODE_YES_NO_MAYBE to readBuiltInWeights(MODE_YES_NO_MAYBE),
-      MODE_CLASSIC_D6 to readBuiltInWeights(MODE_CLASSIC_D6)
-    ).filterValues { it.isNotEmpty() }
-    val builtIns = DieMechanics.builtInPresets(localizedContext, weightOverrides)
+    val builtIns = DieMechanics.builtInPresets(localizedContext)
     val customs = readCustomPresetRecords().map { it.toPreset() }
     return builtIns + customs
   }
@@ -269,6 +264,7 @@ internal class QuickDecisionStore(context: Context) {
       .filter { [label, _] -> label.isNotEmpty() }
       .take(MAX_DIE_OPTIONS)
     if (cleaned.size < MIN_DIE_OPTIONS) return null
+    if (!DieMechanics.isValidWeightTotal(cleaned.sumOf { it.second })) return null
 
     val currentRecords = readCustomPresetRecords().toMutableList()
     val existingIndex = existingId?.let { id -> currentRecords.indexOfFirst { it.id == id } } ?: -1

@@ -15,6 +15,7 @@ import kotlin.random.Random
 
 internal const val MIN_DIE_OPTIONS = 2
 internal const val MAX_DIE_OPTIONS = 6
+internal const val CUBE_FACE_COUNT = 6
 internal const val MIN_OPTION_WEIGHT = 1
 internal const val MAX_OPTION_WEIGHT = 5
 internal const val MAX_CUSTOM_DICE = 3
@@ -63,7 +64,8 @@ internal data class DieOption(
   val label: String,
   val weight: Int = 1,
   val paletteSlot: DiePaletteSlot = DiePaletteSlot.SLOT_0,
-  val isBuiltInLabel: Boolean = false
+  val isBuiltInLabel: Boolean = false,
+  val pipCount: Int? = null
 ) {
   val clampedWeight: Int
     get() = weight.coerceIn(MIN_OPTION_WEIGHT, MAX_OPTION_WEIGHT)
@@ -174,9 +176,10 @@ internal object DieMechanics {
         DieOption(
           key = "$OUTCOME_D6_PREFIX$pip",
           label = pip.toString(),
-          weight = weightFor(MODE_CLASSIC_D6, pip - 1),
+          weight = 1,
           paletteSlot = DiePaletteSlot.fromIndex(pip - 1),
-          isBuiltInLabel = true
+          isBuiltInLabel = true,
+          pipCount = pip
         )
       },
       isBuiltIn = true
@@ -196,9 +199,63 @@ internal object DieMechanics {
   )
 
   /**
+   * Exact divisors of 6 that map cleanly onto a 6-sided physical cube without rounding:
+   * sum=2 -> 3× each, sum=3 -> 2× each, sum=6 -> 1× each.
+   */
+  fun isValidWeightTotal(totalWeight: Int): Boolean =
+    totalWeight == 2 || totalWeight == 3 || totalWeight == CUBE_FACE_COUNT
+
+  /**
+   * Highest weight a single option can hold in a valid [optionCount]-option 6-sided cube
+   * while leaving at least 1 face for every other option (7 - optionCount).
+   */
+  fun maxWeightForOptionCount(optionCount: Int): Int =
+    (CUBE_FACE_COUNT - (optionCount.coerceIn(MIN_DIE_OPTIONS, MAX_DIE_OPTIONS) - 1))
+      .coerceIn(MIN_OPTION_WEIGHT, MAX_OPTION_WEIGHT)
+
+  /**
+   * Exact face count (out of 6) each option receives when [weights] form a valid cube divisor
+   * (sum in {2, 3, 6}); returns null when weights are under-filled (4, 5) or over-filled (> 6).
+   */
+  fun exactFaceCounts(weights: List<Int>): List<Int>? {
+    if (weights.size !in MIN_DIE_OPTIONS..MAX_DIE_OPTIONS) return null
+    val clamped = weights.map { it.coerceIn(MIN_OPTION_WEIGHT, MAX_OPTION_WEIGHT) }
+    val total = clamped.sum()
+    if (!isValidWeightTotal(total)) return null
+    val factor = CUBE_FACE_COUNT / total
+    return clamped.map { it * factor }
+  }
+
+  /**
+   * Builds a 6-face preview layout for the live 3D Die Editor cube.
+   * - Valid sums (2, 3, 6): exact fair 6-face allocation (all non-null).
+   * - Under-filled sums (4, 5): places real faces fairly and leaves 1..2 open `null` ('?') slots.
+   * - Over-filled sums (> 6): falls back to proportional 6-face preview while Save stays guarded.
+   */
+  fun previewSixFaces(options: List<DieOption>): List<DieOption?> {
+    require(options.size in MIN_DIE_OPTIONS..MAX_DIE_OPTIONS)
+    val clampedWeights = options.map { it.clampedWeight }
+    val total = clampedWeights.sum()
+    if (isValidWeightTotal(total)) {
+      val exact = checkNotNull(exactFaceCounts(clampedWeights)).toIntArray()
+      return placeFairlyOnSixFaces(options, exact)
+    }
+    if (total < CUBE_FACE_COUNT) {
+      // Reserve open slots as a trailing null bucket placed symmetrically (opposite poles for 2 open slots).
+      val withOpen: List<DieOption?> = options + listOf<DieOption?>(null)
+      val counts = IntArray(options.size + 1) { idx ->
+        if (idx < options.size) clampedWeights[idx] else CUBE_FACE_COUNT - total
+      }
+      return placeFairlyOnSixFaces(withOpen, counts)
+    }
+    val proportionalCounts = proportionalFaceCounts(options)
+    return placeFairlyOnSixFaces(options, proportionalCounts)
+  }
+
+  /**
    * Distributes the 6 physical OpenGL cube faces [FRONT, BACK, TOP, BOTTOM, LEFT, RIGHT] across
    * [preset]'s 2..6 options so every option receives at least 1 physical face on the 3D cube and
-   * extra faces are allocated proportionally to option weights.
+   * pairs / 4-face bands stay geometrically fair (opposite faces, equatorial bands).
    */
   fun allocateSixFaces(preset: DiePreset): List<DieOption> {
     val options = preset.options
@@ -211,8 +268,14 @@ internal object DieMechanics {
       return listOf(options[0], options[5], options[1], options[4], options[2], options[3])
     }
 
+    val exact = exactFaceCounts(options.map { it.clampedWeight })?.toIntArray()
+    val counts = exact ?: proportionalFaceCounts(options)
+    return placeFairlyOnSixFaces(options, counts).map { checkNotNull(it) }
+  }
+
+  private fun proportionalFaceCounts(options: List<DieOption>): IntArray {
     val counts = IntArray(options.size) { 1 }
-    val extraFaces = 6 - options.size
+    val extraFaces = CUBE_FACE_COUNT - options.size
     repeat(extraFaces) {
       val bestIndex = options.indices.maxWith(
         compareBy<Int> { options[it].clampedWeight.toDouble() / counts[it] }
@@ -221,37 +284,45 @@ internal object DieMechanics {
       )
       counts[bestIndex]++
     }
+    return counts
+  }
 
+  private fun <T> placeFairlyOnSixFaces(items: List<T>, counts: IntArray): List<T> {
     // Equal 2-option dice keep the classic alternating [FRONT/TOP/LEFT = opt0, BACK/BOTTOM/RIGHT = opt1] layout.
-    if (options.size == 2 && counts[0] == 3 && counts[1] == 3) {
-      return listOf(options[0], options[1], options[0], options[1], options[0], options[1])
+    if (items.size == 2 && counts[0] == 3 && counts[1] == 3) {
+      return listOf(items[0], items[1], items[0], items[1], items[0], items[1])
     }
 
     // Place pairs on opposite cube faces [(FRONT, BACK), (TOP, BOTTOM), (LEFT, RIGHT)] so identical
-    // labels/colors avoid sharing adjacent 3D edges whenever possible.
-    val assigned = arrayOfNulls<DieOption>(6)
+    // labels/colors sit directly opposite and 4-face options wrap cleanly in a 4-face equatorial band.
+    val assigned = arrayOfNulls<Any?>(CUBE_FACE_COUNT)
+    val occupied = BooleanArray(CUBE_FACE_COUNT)
     val remaining = counts.copyOf()
     var nextOppositePair = 0
-    for (optionIndex in options.indices) {
+    for (optionIndex in items.indices) {
       while (remaining[optionIndex] >= 2 && nextOppositePair < 3) {
-        assigned[nextOppositePair * 2] = options[optionIndex]
-        assigned[nextOppositePair * 2 + 1] = options[optionIndex]
+        assigned[nextOppositePair * 2] = items[optionIndex]
+        assigned[nextOppositePair * 2 + 1] = items[optionIndex]
+        occupied[nextOppositePair * 2] = true
+        occupied[nextOppositePair * 2 + 1] = true
         remaining[optionIndex] -= 2
         nextOppositePair++
       }
     }
     var slot = 0
-    for (optionIndex in options.indices) {
+    for (optionIndex in items.indices) {
       while (remaining[optionIndex] > 0) {
-        while (slot < 6 && assigned[slot] != null) slot++
-        if (slot < 6) {
-          assigned[slot] = options[optionIndex]
+        while (slot < CUBE_FACE_COUNT && occupied[slot]) slot++
+        if (slot < CUBE_FACE_COUNT) {
+          assigned[slot] = items[optionIndex]
+          occupied[slot] = true
           slot++
         }
         remaining[optionIndex]--
       }
     }
-    return assigned.map { checkNotNull(it) }
+    @Suppress("UNCHECKED_CAST")
+    return List(CUBE_FACE_COUNT) { idx -> assigned[idx] as T }
   }
 
   fun chooseWeightedOption(

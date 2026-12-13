@@ -106,6 +106,13 @@
     <string name="die_discard_action">Scarta</string>
     <string name="die_new_title">Nuovo dado</string>
     <string name="die_weights_hint">Più alto è il peso di un’opzione, più è probabile che esca.</string>
+    <string name="die_preview_cube_accessibility">Anteprima 3D interattiva del dado</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d facce pronte</string>
+    <string name="die_preview_faces_under">%1$d/%2$d facce</string>
+    <string name="die_preview_faces_over">%1$d/%2$d totale</string>
+    <string name="die_preview_drag_hint">Ruota il dado per controllare tutte le 6 facce.</string>
+    <string name="die_preview_fill_hint">Aggiungi opzioni o aumenta i pesi di %1$d per 6 facce.</string>
+    <string name="die_preview_reduce_hint">Riduci il peso totale di %1$d per rientrare in 6 facce.</string>
     <string name="roll_tally_title">Conteggio dei lanci</string>
     <string name="roll_tally_reset">Azzera il conteggio</string>
     <string name="roll_tally_reset_message">Il conteggio e l’ultimo risultato salvato per questo dado saranno cancellati. La cronologia dei lanci verrà conservata.</string>

@@ -107,6 +107,13 @@
     <string name="die_discard_action">Discard</string>
     <string name="die_new_title">New die</string>
     <string name="die_weights_hint">Higher weights make an option more likely.</string>
+    <string name="die_preview_cube_accessibility">Interactive 3D die preview</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d faces ready</string>
+    <string name="die_preview_faces_under">%1$d/%2$d faces</string>
+    <string name="die_preview_faces_over">%1$d/%2$d total</string>
+    <string name="die_preview_drag_hint">Drag the die to inspect all 6 faces.</string>
+    <string name="die_preview_fill_hint">Add options or raise weights by %1$d to fill all 6 faces.</string>
+    <string name="die_preview_reduce_hint">Reduce total weight by %1$d to fit 6 faces.</string>
     <string name="roll_tally_title">Roll tally</string>
     <string name="roll_tally_reset">Reset tally</string>
     <string name="roll_tally_reset_message">This clears this die’s counts and latest saved result. Your roll history is kept.</string>

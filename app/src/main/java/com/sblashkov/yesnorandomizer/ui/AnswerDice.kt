@@ -14,6 +14,7 @@ import android.os.Build
 import android.text.TextPaint
 import android.text.TextUtils
 import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -24,6 +25,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -48,6 +51,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
+import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -170,6 +174,76 @@ fun AnswerDice(
   }
 }
 
+/**
+ * Compact interactive 3D preview cube for the Die Editor: rotatable 360° by dragging with no
+ * sound, haptics, or decision-store side effects.
+ */
+@Composable
+internal fun DiePreviewCube(
+  labels: DiceLabels,
+  backgroundColor: androidx.compose.ui.graphics.Color,
+  modifier: Modifier = Modifier
+) {
+  val context = LocalContext.current
+  val colorScheme = MaterialTheme.colorScheme
+  val diceColors = remember(colorScheme, backgroundColor) {
+    DiceColors.fromScheme(colorScheme).copy(background = backgroundColor.toArgb())
+  }
+  var orientation by remember {
+    mutableStateOf(DiceFace.FRONT.orientation.dragged(-24f, 36f))
+  }
+  val diceView = remember(context) {
+    DiceTextureView(
+      context, diceColors, 0f, 0f, orientation.matrix(), labels
+    )
+  }
+  DisposableEffect(diceView) {
+    onDispose { diceView.close() }
+  }
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  DisposableEffect(diceView, lifecycle) {
+    val observer = LifecycleEventObserver { _, event ->
+      when (event) {
+        Lifecycle.Event.ON_START -> diceView.onResume()
+        Lifecycle.Event.ON_STOP -> diceView.onPause()
+        else -> Unit
+      }
+    }
+    if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+      diceView.onPause()
+    }
+    lifecycle.addObserver(observer)
+    onDispose {
+      lifecycle.removeObserver(observer)
+      diceView.onPause()
+    }
+  }
+  LaunchedEffect(diceView, diceColors, labels) {
+    diceView.updateAppearance(diceColors, labels)
+  }
+  LaunchedEffect(diceView, orientation) {
+    diceView.updateOrientation(orientation)
+  }
+
+  val previewDescription = stringResource(R.string.die_preview_cube_accessibility)
+  Box(
+    modifier = modifier
+      .pointerInput(Unit) {
+        detectDragGestures { change, dragAmount ->
+          change.consume()
+          orientation = orientation.dragged(dragAmount.x * 0.65f, dragAmount.y * 0.65f)
+        }
+      }
+      .semantics { contentDescription = previewDescription },
+    contentAlignment = Alignment.Center
+  ) {
+    AndroidView(
+      factory = { diceView },
+      modifier = Modifier.fillMaxSize()
+    )
+  }
+}
+
 data class DiceColors(
   val background: Int,
   val yesColor: Int,
@@ -195,7 +269,8 @@ data class DiceColors(
 data class DiceFaceSpec(
   val label: String,
   val backgroundColor: Int,
-  val textColor: Int
+  val textColor: Int,
+  val pipCount: Int? = null
 )
 
 data class DiceLabels(
@@ -223,11 +298,12 @@ data class DiceLabels(
     ): DiceLabels {
       val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
       val specs = DieMechanics.allocateSixFaces(preset).map { option ->
-        val [bgColor, textColor] = option.paletteSlot.faceColors(colorScheme)
+        val (bgColor, textColor) = option.paletteSlot.faceColors(colorScheme)
         DiceFaceSpec(
           label = option.cubeDisplayLabel(locale),
           backgroundColor = bgColor.toArgb(),
-          textColor = textColor.toArgb()
+          textColor = textColor.toArgb(),
+          pipCount = option.pipCount
         )
       }
       return DiceLabels(
@@ -235,6 +311,29 @@ data class DiceLabels(
         no = context.getString(R.string.no_value).uppercase(locale),
         customFaces = specs
       )
+    }
+
+    internal fun forEditorPreview(
+      options: List<DieOption>,
+      colorScheme: ColorScheme,
+      locale: Locale
+    ): DiceLabels {
+      val openBg = colorScheme.surfaceContainerHighest.toArgb()
+      val openFg = colorScheme.onSurfaceVariant.toArgb()
+      val specs = DieMechanics.previewSixFaces(options).map { option ->
+        if (option == null) {
+          DiceFaceSpec(label = "?", backgroundColor = openBg, textColor = openFg)
+        } else {
+          val (bgColor, textColor) = option.paletteSlot.faceColors(colorScheme)
+          DiceFaceSpec(
+            label = option.cubeDisplayLabel(locale).ifBlank { "?" },
+            backgroundColor = bgColor.toArgb(),
+            textColor = textColor.toArgb(),
+            pipCount = option.pipCount
+          )
+        }
+      }
+      return DiceLabels(yes = "", no = "", customFaces = specs)
     }
   }
 }
@@ -516,19 +615,24 @@ class Cube(
       paint.style = Paint.Style.FILL
       canvas.drawRoundRect(rect, cornerRadius, cornerRadius, paint)
 
-      // Dynamic Text Scaling
+      // Dynamic Text Scaling or Authentic Die Pips (1..6)
       paint.style = Paint.Style.FILL
       paint.color = textColor
 
-      val maxTextWidth = rect.width() - horizontalPadding
-      drawFaceLabel(
-        canvas = canvas,
-        rect = rect,
-        rawText = text,
-        maxTextWidth = maxTextWidth,
-        paint = paint,
-        allowMultiLine = hasCustomFaces
-      )
+      val pipCount = customSpec?.pipCount
+      if (pipCount != null && pipCount in 1..6) {
+        drawFacePips(canvas = canvas, rect = rect, pipCount = pipCount, paint = paint)
+      } else {
+        val maxTextWidth = rect.width() - horizontalPadding
+        drawFaceLabel(
+          canvas = canvas,
+          rect = rect,
+          rawText = text,
+          maxTextWidth = maxTextWidth,
+          paint = paint,
+          allowMultiLine = hasCustomFaces
+        )
+      }
     }
 
     val textures = intArrayOf(textureId)
@@ -552,6 +656,30 @@ class Cube(
     }
 
     return textures[0]
+  }
+
+  private fun drawFacePips(canvas: Canvas, rect: RectF, pipCount: Int, paint: Paint) {
+    // Atlas cell is 1:1.5 vertically and maps onto a 1:1 square 3D face, so scaling rx/ry
+    // proportionally to rect.width()/rect.height() yields true circles on the 3D cube.
+    val radiusFraction = if (pipCount == 1) 0.145f else 0.102f
+    val rx = rect.width() * radiusFraction
+    val ry = rect.height() * radiusFraction
+    val lo = 0.27f
+    val mid = 0.50f
+    val hi = 0.73f
+    val points: List<Pair<Float, Float>> = when (pipCount) {
+      1 -> listOf(mid to mid)
+      2 -> listOf(lo to lo, hi to hi)
+      3 -> listOf(lo to lo, mid to mid, hi to hi)
+      4 -> listOf(lo to lo, hi to lo, lo to hi, hi to hi)
+      5 -> listOf(lo to lo, hi to lo, mid to mid, lo to hi, hi to hi)
+      else -> listOf(lo to lo, hi to lo, lo to mid, hi to mid, lo to hi, hi to hi)
+    }
+    for ([fx, fy] in points) {
+      val cx = rect.left + rect.width() * fx
+      val cy = rect.top + rect.height() * fy
+      canvas.drawOval(cx - rx, cy - ry, cx + rx, cy + ry, paint)
+    }
   }
 
   private fun drawFaceLabel(

@@ -106,6 +106,13 @@
     <string name="die_discard_action">Descartar</string>
     <string name="die_new_title">Nuevo dado</string>
     <string name="die_weights_hint">Un peso mayor aumenta la probabilidad de que salga la opción.</string>
+    <string name="die_preview_cube_accessibility">Vista previa 3D interactiva del dado</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d caras listas</string>
+    <string name="die_preview_faces_under">%1$d/%2$d caras</string>
+    <string name="die_preview_faces_over">%1$d/%2$d total</string>
+    <string name="die_preview_drag_hint">Gira el dado para ver las 6 caras.</string>
+    <string name="die_preview_fill_hint">Agrega opciones o sube los pesos en %1$d para llenar 6 caras.</string>
+    <string name="die_preview_reduce_hint">Reduce el peso total en %1$d para ajustarlo a 6 caras.</string>
     <string name="roll_tally_title">Recuento de lanzamientos</string>
     <string name="roll_tally_reset">Reiniciar el recuento</string>
     <string name="roll_tally_reset_message">Se borrarán el recuento y el último resultado guardado de este dado. Se conservará el historial de lanzamientos.</string>

@@ -106,6 +106,13 @@
     <string name="die_discard_action">저장 안 함</string>
     <string name="die_new_title">새 주사위</string>
     <string name="die_weights_hint">가중치가 높을수록 해당 선택지가 나올 가능성이 커집니다.</string>
+    <string name="die_preview_cube_accessibility">대화형 3D 주사위 미리보기</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d면 준비됨</string>
+    <string name="die_preview_faces_under">%1$d/%2$d면</string>
+    <string name="die_preview_faces_over">합계 %1$d/%2$d</string>
+    <string name="die_preview_drag_hint">주사위를 돌려 6개 면을 모두 확인하세요.</string>
+    <string name="die_preview_fill_hint">6면을 채우려면 선택지를 추가하거나 가중치를 %1$d 늘리세요.</string>
+    <string name="die_preview_reduce_hint">6면에 맞추려면 총 가중치를 %1$d 줄이세요.</string>
     <string name="roll_tally_title">굴림 집계</string>
     <string name="roll_tally_reset">집계 초기화</string>
     <string name="roll_tally_reset_message">이 주사위의 집계와 가장 최근에 저장된 결과를 지웁니다. 굴림 기록은 유지됩니다.</string>

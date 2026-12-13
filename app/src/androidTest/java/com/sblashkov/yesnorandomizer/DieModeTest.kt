@@ -116,10 +116,16 @@ class DieModeTest {
     )
     compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.size == 6 }
 
-    // Switch to Classic 1–6 Die and roll -> lands on "1".."6", records the matching count and syncs widget + QS
+    // Switch to Classic 1–6 Die and roll -> renders authentic 1..6 dotted pips on GL atlas
     compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("edit-die-$MODE_YES_NO").assertDoesNotExist()
+    compose.onNodeWithTag("edit-die-$MODE_YES_NO_MAYBE").assertDoesNotExist()
+    compose.onNodeWithTag("edit-die-$MODE_CLASSIC_D6").assertDoesNotExist()
     compose.onNodeWithTag("select-die-$MODE_CLASSIC_D6").performClick()
     compose.waitForIdle()
+    compose.waitUntil(5_000) {
+      glLabels(findDiceView()).customFaces.map { it.pipCount } == listOf(1, 6, 2, 5, 3, 4)
+    }
 
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
@@ -243,6 +249,52 @@ class DieModeTest {
     compose.onNodeWithTag("die-discard-confirm").assertIsDisplayed().performClick()
     compose.onNodeWithTag("die-mode-dialog").assertIsDisplayed()
     assertEquals(MODE_YES_NO, QuickDecisionStore(compose.activity).activeModeId())
+  }
+
+  @Test
+  fun dieEditorEnforcesSixFaceDivisorsHidesImpossibleChipsAndShowsLive3dPreview() {
+    compose.waitForIdle()
+    compose.onNodeWithTag("die-mode-button").performClick()
+    compose.onNodeWithTag("new-custom-die-button").performScrollTo().performClick()
+    compose.onNodeWithTag("die-editor-screen").assertIsDisplayed()
+    compose.onNodeWithTag("die-preview-cube").assertIsDisplayed()
+    compose.onNodeWithTag("die-weights-status").assertTextContains("6/6", substring = true)
+
+    // 2 options: 1x + 1x (sum=2 -> 3+3 faces, 50% each) is valid once labeled
+    compose.onNodeWithTag("die-option-input-0").performScrollTo().performTextInput("Coffee")
+    compose.onNodeWithTag("die-option-input-1").performScrollTo().performTextInput("Tea")
+    compose.onNodeWithTag("die-option-share-0").assertTextEquals("50%")
+    compose.onNodeWithTag("die-editor-save").assertIsEnabled()
+
+    // Tapping 3x on option 0 makes 3+1=4 (invalid on a 6-face cube) -> disables Save with guidance
+    compose.onNodeWithTag("die-weight-0-3").performScrollTo().performClick()
+    compose.onNodeWithTag("die-weights-status").assertTextContains("4/6", substring = true)
+    compose.onNodeWithTag("die-editor-save").assertIsNotEnabled()
+
+    // Adding a 3rd option hides impossible 5x chip (max=4 for 3 options), sum=3+1+1=5 -> still invalid
+    compose.onNodeWithTag("die-add-option-button").performScrollTo().performClick()
+    compose.onNodeWithTag("die-weight-0-5").assertDoesNotExist()
+    compose.onNodeWithTag("die-option-input-2").performScrollTo().performTextInput("Matcha")
+    compose.onNodeWithTag("die-weights-status").assertTextContains("5/6", substring = true)
+    compose.onNodeWithTag("die-editor-save").assertIsNotEnabled()
+
+    // Raising option 1 to 2x reaches 3+2+1=6 -> valid (50% / 33% / 17%) and re-enables Save!
+    compose.onNodeWithTag("die-weight-1-2").performScrollTo().performClick()
+    compose.onNodeWithTag("die-weights-status").assertTextContains("6/6", substring = true)
+    compose.onNodeWithTag("die-option-share-0").assertTextEquals("50%")
+    compose.onNodeWithTag("die-option-share-1").assertTextEquals("33%")
+    compose.onNodeWithTag("die-option-share-2").assertTextEquals("17%")
+    compose.onNodeWithTag("die-editor-save").assertIsEnabled()
+
+    // Store also rejects invalid totals directly
+    val store = QuickDecisionStore(compose.activity)
+    assertNull(
+      store.saveCustomPreset(
+        existingId = null,
+        rawTitle = "Invalid Four",
+        rawOptions = listOf("A" to 1, "B" to 1, "C" to 1, "D" to 1)
+      )
+    )
   }
 
   @Test

@@ -106,6 +106,13 @@
     <string name="die_discard_action">Abaikan</string>
     <string name="die_new_title">Dadu baru</string>
     <string name="die_weights_hint">Semakin besar bobot suatu pilihan, semakin besar peluangnya untuk muncul.</string>
+    <string name="die_preview_cube_accessibility">Pratinjau dadu 3D interaktif</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d sisi siap</string>
+    <string name="die_preview_faces_under">%1$d/%2$d sisi</string>
+    <string name="die_preview_faces_over">%1$d/%2$d total</string>
+    <string name="die_preview_drag_hint">Geser dadu untuk melihat semua 6 sisi.</string>
+    <string name="die_preview_fill_hint">Tambah pilihan atau naikkan bobot %1$d agar pas 6 sisi.</string>
+    <string name="die_preview_reduce_hint">Kurangi total bobot %1$d agar pas 6 sisi.</string>
     <string name="roll_tally_title">Rekap lemparan</string>
     <string name="roll_tally_reset">Setel ulang rekap</string>
     <string name="roll_tally_reset_message">Jumlah lemparan dan hasil terakhir yang tersimpan untuk dadu ini akan dihapus. Riwayat lemparan tetap tersimpan.</string>

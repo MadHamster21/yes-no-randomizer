@@ -106,6 +106,13 @@
     <string name="die_discard_action">Không lưu</string>
     <string name="die_new_title">Xúc xắc mới</string>
     <string name="die_weights_hint">Trọng số càng cao, lựa chọn đó càng dễ xuất hiện.</string>
+    <string name="die_preview_cube_accessibility">Xem trước xúc xắc 3D tương tác</string>
+    <string name="die_preview_faces_ready">Đủ %1$d/%1$d mặt</string>
+    <string name="die_preview_faces_under">%1$d/%2$d mặt</string>
+    <string name="die_preview_faces_over">Tổng %1$d/%2$d</string>
+    <string name="die_preview_drag_hint">Xoay xúc xắc để kiểm tra đủ 6 mặt.</string>
+    <string name="die_preview_fill_hint">Thêm lựa chọn hoặc tăng trọng số thêm %1$d cho đủ 6 mặt.</string>
+    <string name="die_preview_reduce_hint">Giảm tổng trọng số đi %1$d để vừa 6 mặt.</string>
     <string name="roll_tally_title">Tổng hợp lượt gieo</string>
     <string name="roll_tally_reset">Đặt lại số lượt gieo</string>
     <string name="roll_tally_reset_message">Thao tác này xóa số lượt gieo và kết quả đã lưu gần nhất của xúc xắc này. Lịch sử lượt gieo vẫn được giữ lại.</string>

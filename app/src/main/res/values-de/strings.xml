@@ -106,6 +106,13 @@
     <string name="die_discard_action">Verwerfen</string>
     <string name="die_new_title">Neuer Würfel</string>
     <string name="die_weights_hint">Ein höheres Gewicht macht ein Ergebnis wahrscheinlicher.</string>
+    <string name="die_preview_cube_accessibility">Interaktive 3D-Würfelvorschau</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d Seiten bereit</string>
+    <string name="die_preview_faces_under">%1$d/%2$d Seiten</string>
+    <string name="die_preview_faces_over">%1$d/%2$d gesamt</string>
+    <string name="die_preview_drag_hint">Drehe den Würfel, um alle 6 Seiten zu prüfen.</string>
+    <string name="die_preview_fill_hint">Füge Optionen hinzu oder erhöhe Gewichte um %1$d für 6 Seiten.</string>
+    <string name="die_preview_reduce_hint">Verringere das Gesamtgewicht um %1$d für 6 Seiten.</string>
     <string name="roll_tally_title">Wurfzähler</string>
     <string name="roll_tally_reset">Wurfzähler zurücksetzen</string>
     <string name="roll_tally_reset_message">Die Wurfzahlen und das zuletzt gespeicherte Ergebnis dieses Würfels werden gelöscht. Der Verlauf bleibt erhalten.</string>

@@ -106,6 +106,13 @@
     <string name="die_discard_action">ไม่บันทึก</string>
     <string name="die_new_title">ลูกเต๋าใหม่</string>
     <string name="die_weights_hint">น้ำหนักที่มากขึ้นทำให้ตัวเลือกนั้นมีโอกาสออกสูงขึ้น</string>
+    <string name="die_preview_cube_accessibility">ตัวอย่างลูกเต๋า 3 มิติแบบหมุนได้</string>
+    <string name="die_preview_faces_ready">ครบ %1$d/%1$d หน้าแล้ว</string>
+    <string name="die_preview_faces_under">%1$d/%2$d หน้า</string>
+    <string name="die_preview_faces_over">รวม %1$d/%2$d</string>
+    <string name="die_preview_drag_hint">ลากเพื่อหมุนดูลูกเต๋าทั้ง 6 หน้า</string>
+    <string name="die_preview_fill_hint">เพิ่มตัวเลือกหรือเพิ่มน้ำหนักอีก %1$d ให้ครบ 6 หน้า</string>
+    <string name="die_preview_reduce_hint">ลดน้ำหนักรวมลง %1$d เพื่อให้พอดี 6 หน้า</string>
     <string name="roll_tally_title">สรุปการทอย</string>
     <string name="roll_tally_reset">รีเซ็ตสรุปการทอย</string>
     <string name="roll_tally_reset_message">ระบบจะล้างจำนวนครั้งที่ทอยและผลล่าสุดที่บันทึกไว้ของลูกเต๋านี้ โดยเก็บประวัติการทอยไว้</string>

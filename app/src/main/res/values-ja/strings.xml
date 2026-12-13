@@ -106,6 +106,13 @@
     <string name="die_discard_action">破棄</string>
     <string name="die_new_title">新しいサイコロ</string>
     <string name="die_weights_hint">重みが大きいほど、その選択肢が出やすくなります。</string>
+    <string name="die_preview_cube_accessibility">操作できる3Dサイコロのプレビュー</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d 面設定済み</string>
+    <string name="die_preview_faces_under">%1$d/%2$d 面</string>
+    <string name="die_preview_faces_over">合計 %1$d/%2$d</string>
+    <string name="die_preview_drag_hint">サイコロを回して6面すべてを確認できます。</string>
+    <string name="die_preview_fill_hint">6面になるよう選択肢を追加するか重みを%1$d増やしてください。</string>
+    <string name="die_preview_reduce_hint">6面に収まるよう合計の重みを%1$d減らしてください。</string>
     <string name="roll_tally_title">出目の集計</string>
     <string name="roll_tally_reset">集計をリセット</string>
     <string name="roll_tally_reset_message">このサイコロの集計と最後に保存された結果を消去します。履歴は残ります。</string>

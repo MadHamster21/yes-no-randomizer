@@ -106,6 +106,13 @@
     <string name="die_discard_action">Odrzuć</string>
     <string name="die_new_title">Nowa kostka</string>
     <string name="die_weights_hint">Większa waga zwiększa szansę na dany wynik.</string>
+    <string name="die_preview_cube_accessibility">Interaktywny podgląd kostki 3D</string>
+    <string name="die_preview_faces_ready">%1$d/%1$d ścian gotowych</string>
+    <string name="die_preview_faces_under">%1$d/%2$d ścian</string>
+    <string name="die_preview_faces_over">%1$d/%2$d łącznie</string>
+    <string name="die_preview_drag_hint">Obróć kostkę, aby obejrzeć wszystkie 6 ścian.</string>
+    <string name="die_preview_fill_hint">Dodaj opcje lub zwiększ wagi o %1$d, aby wypełnić 6 ścian.</string>
+    <string name="die_preview_reduce_hint">Zmniejsz łączną wagę o %1$d, aby zmieścić się na 6 ścianach.</string>
     <string name="roll_tally_title">Podsumowanie rzutów</string>
     <string name="roll_tally_reset">Wyzeruj licznik rzutów</string>
     <string name="roll_tally_reset_message">Spowoduje to wyzerowanie licznika tej kostki i usunięcie jej ostatniego zapisanego wyniku. Historia rzutów zostanie zachowana.</string>

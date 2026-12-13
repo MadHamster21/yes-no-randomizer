@@ -5,6 +5,8 @@ import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionEngine
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -166,5 +168,82 @@ class DieMechanicsTest {
     assertEquals(listOf(0, 1, 0, 1, 2, 0), preset.tallyEntries(state).map { it.count })
     val renamed = preset.copy(options = options.reversed().map { it.copy(label = "Renamed") })
     assertEquals(listOf(0, 2, 1, 0, 1, 0), renamed.tallyEntries(state).map { it.count })
+  }
+
+  @Test
+  fun physicalSixFaceValidationAndFairnessInvariantsHoldForEveryPartition() {
+    // Only exact divisors of 6 (2, 3, 6) map cleanly onto a 6-sided cube without rounding
+    assertTrue(DieMechanics.isValidWeightTotal(2))
+    assertTrue(DieMechanics.isValidWeightTotal(3))
+    assertTrue(DieMechanics.isValidWeightTotal(6))
+    for (invalid in listOf(0, 1, 4, 5, 7, 8, 10, 12)) {
+      assertFalse("Expected $invalid to be invalid", DieMechanics.isValidWeightTotal(invalid))
+    }
+
+    assertEquals(5, DieMechanics.maxWeightForOptionCount(2))
+    assertEquals(4, DieMechanics.maxWeightForOptionCount(3))
+    assertEquals(3, DieMechanics.maxWeightForOptionCount(4))
+    assertEquals(2, DieMechanics.maxWeightForOptionCount(5))
+    assertEquals(1, DieMechanics.maxWeightForOptionCount(6))
+
+    assertEquals(listOf(3, 3), DieMechanics.exactFaceCounts(listOf(1, 1)))
+    assertEquals(listOf(4, 2), DieMechanics.exactFaceCounts(listOf(2, 1)))
+    assertEquals(listOf(2, 2, 2), DieMechanics.exactFaceCounts(listOf(1, 1, 1)))
+    assertNull(DieMechanics.exactFaceCounts(listOf(1, 1, 1, 1)))
+    assertNull(DieMechanics.exactFaceCounts(listOf(3, 1)))
+    assertNull(DieMechanics.exactFaceCounts(listOf(4, 3)))
+
+    // Opposite cube pairs in DiceFace order: (FRONT=0, BACK=1), (TOP=2, BOTTOM=3), (LEFT=4, RIGHT=5)
+    val oppositePairs = listOf(0 to 1, 2 to 3, 4 to 5)
+
+    // Verify all 10 valid face partitions of 6 obey geometric fairness:
+    // - any option with exactly 2 faces sits on an exact opposite pair
+    // - any option with exactly 4 faces forms a 4-face equatorial band (2 full opposite pairs)
+    val allPartitions = listOf(
+      listOf(3, 3), listOf(4, 2), listOf(5, 1),
+      listOf(2, 2, 2), listOf(3, 2, 1), listOf(4, 1, 1),
+      listOf(2, 2, 1, 1), listOf(3, 1, 1, 1),
+      listOf(2, 1, 1, 1, 1), listOf(1, 1, 1, 1, 1, 1)
+    )
+    for (weights in allPartitions) {
+      val opts = weights.mapIndexed { i, w ->
+        DieOption("opt_$i", "Opt $i", weight = w, paletteSlot = DiePaletteSlot.fromIndex(i))
+      }
+      val faces = DieMechanics.allocateSixFaces(DiePreset("p", "P", opts, isBuiltIn = false))
+      assertEquals(6, faces.size)
+      for ((i, w) in weights.withIndex()) {
+        val key = "opt_$i"
+        val indices = faces.indices.filter { faces[it].key == key }
+        assertEquals("Exact face count for $weights[$i]", w, indices.size)
+        if (w == 2) {
+          assertTrue(
+            "2-face option must sit on opposite cube faces for $weights (got $indices)",
+            oppositePairs.any { (a, b) -> indices.contains(a) && indices.contains(b) }
+          )
+        }
+        if (w == 4) {
+          val fullOppositePairs = oppositePairs.count { (a, b) ->
+            indices.contains(a) && indices.contains(b)
+          }
+          assertEquals(
+            "4-face option must wrap a 4-face equatorial band (2 opposite pairs) for $weights",
+            2,
+            fullOppositePairs
+          )
+        }
+      }
+    }
+
+    // Under-filled preview (sum=4) places 2 open '?' slots on opposite poles; sum=5 leaves 1 open slot
+    val fourEqual = (0..3).map { DieOption("o$it", "O$it", weight = 1) }
+    val preview4 = DieMechanics.previewSixFaces(fourEqual)
+    val open4 = preview4.indices.filter { preview4[it] == null }
+    assertEquals(2, open4.size)
+    assertTrue(
+      "2 open preview slots should be opposite poles (got $open4)",
+      oppositePairs.any { (a, b) -> open4.contains(a) && open4.contains(b) }
+    )
+    val fiveEqual = (0..4).map { DieOption("o$it", "O$it", weight = 1) }
+    assertEquals(1, DieMechanics.previewSixFaces(fiveEqual).count { it == null })
   }
 }

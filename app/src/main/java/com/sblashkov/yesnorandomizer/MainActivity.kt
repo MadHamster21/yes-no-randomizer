@@ -984,17 +984,12 @@ class MainActivity : ComponentActivity() {
             },
             dieEditor = { presetId ->
               val preset = allPresets.firstOrNull { it.id == presetId }
-              if (presetId != null && preset == null) {
+              if (presetId != null && (preset == null || preset.isBuiltIn)) {
                 LaunchedEffect(presetId) { navController.popBackStack() }
               } else {
                 DieEditorScreen(
                   existingPreset = preset,
                   onCancel = { navController.popBackStack() },
-                  onSaveBuiltIn = { id, weights ->
-                    decisionStore?.saveBuiltInWeights(id, weights)
-                    refreshSurfacesForActiveMode(snapDice = true)
-                    navController.popBackStack()
-                  },
                   onSaveCustom = { id, title, options ->
                     decisionStore?.let { store ->
                       val saved = store.saveCustomPreset(id, title, options)
