@@ -2,7 +2,7 @@
   {
     "locale": "en-US",
     "title": {
-      "characters": 26,
+      "characters": 28,
       "limit": 30
     },
     "short-description": {
@@ -10,14 +10,14 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 1752,
+      "characters": 1760,
       "limit": 4000
     }
   },
   {
     "locale": "es-ES",
     "title": {
-      "characters": 24,
+      "characters": 25,
       "limit": 30
     },
     "short-description": {
@@ -32,7 +32,7 @@
   {
     "locale": "fr-FR",
     "title": {
-      "characters": 28,
+      "characters": 26,
       "limit": 30
     },
     "short-description": {
@@ -47,7 +47,7 @@
   {
     "locale": "ar",
     "title": {
-      "characters": 22,
+      "characters": 28,
       "limit": 30
     },
     "short-description": {
@@ -62,7 +62,7 @@
   {
     "locale": "es-419",
     "title": {
-      "characters": 24,
+      "characters": 25,
       "limit": 30
     },
     "short-description": {
@@ -77,7 +77,7 @@
   {
     "locale": "de-DE",
     "title": {
-      "characters": 25,
+      "characters": 27,
       "limit": 30
     },
     "short-description": {
@@ -92,7 +92,7 @@
   {
     "locale": "hi-IN",
     "title": {
-      "characters": 23,
+      "characters": 26,
       "limit": 30
     },
     "short-description": {
@@ -107,7 +107,7 @@
   {
     "locale": "id",
     "title": {
-      "characters": 22,
+      "characters": 28,
       "limit": 30
     },
     "short-description": {
@@ -122,7 +122,7 @@
   {
     "locale": "it-IT",
     "title": {
-      "characters": 27,
+      "characters": 23,
       "limit": 30
     },
     "short-description": {
@@ -137,7 +137,7 @@
   {
     "locale": "ja-JP",
     "title": {
-      "characters": 14,
+      "characters": 15,
       "limit": 30
     },
     "short-description": {
@@ -152,7 +152,7 @@
   {
     "locale": "ko-KR",
     "title": {
-      "characters": 13,
+      "characters": 17,
       "limit": 30
     },
     "short-description": {
@@ -182,7 +182,7 @@
   {
     "locale": "pt-BR",
     "title": {
-      "characters": 25,
+      "characters": 26,
       "limit": 30
     },
     "short-description": {
@@ -197,7 +197,7 @@
   {
     "locale": "ru-RU",
     "title": {
-      "characters": 25,
+      "characters": 30,
       "limit": 30
     },
     "short-description": {
@@ -212,7 +212,7 @@
   {
     "locale": "th",
     "title": {
-      "characters": 24,
+      "characters": 28,
       "limit": 30
     },
     "short-description": {
@@ -227,7 +227,7 @@
   {
     "locale": "tr-TR",
     "title": {
-      "characters": 29,
+      "characters": 26,
       "limit": 30
     },
     "short-description": {
@@ -257,7 +257,7 @@
   {
     "locale": "zh-CN",
     "title": {
-      "characters": 10,
+      "characters": 13,
       "limit": 30
     },
     "short-description": {

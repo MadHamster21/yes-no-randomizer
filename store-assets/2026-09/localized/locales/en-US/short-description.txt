@@ -1,1 +1,1 @@
-3D Yes/No die and custom decision picker. Widgets, roll stats, and no ads.
+3D Yes/No die & custom weighted dice with widgets, roll stats, and no ads.

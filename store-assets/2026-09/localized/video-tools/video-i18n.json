@@ -1,198 +1,486 @@
 {
   "en-US": {
     "dinnerQuestion": "Dinner tonight?",
-    "badges": ["3D DECISION DIE", "SWIPE OR SHAKE", "CUSTOM WEIGHTED DICE"],
+    "badges": [
+      "3D DECISION DIE",
+      "SWIPE OR SHAKE",
+      "CUSTOM WEIGHTED DICE"
+    ],
     "pills": [
-      ["No ads", "Works offline", "18 languages"],
-      ["Direct spin", "Dark mode", "Shake to roll"],
-      ["Yes / No / Maybe", "1–6 Die", "Custom emojis"]
+      [
+        "No ads",
+        "Works offline",
+        "18 languages"
+      ],
+      [
+        "Direct spin",
+        "Dark mode",
+        "Shake to roll"
+      ],
+      [
+        "Yes / No / Maybe",
+        "Classic die",
+        "Custom emojis"
+      ]
     ],
     "endSub": "3D dice · Custom weights · Widgets · No ads",
     "endCta": "Get it on Google Play"
   },
   "es-ES": {
     "dinnerQuestion": "¿Cena esta noche?",
-    "badges": ["DADO 3D DE DECISIÓN", "DESLIZA O AGITA", "DADOS CON PESOS"],
+    "badges": [
+      "DADO 3D DE DECISIÓN",
+      "DESLIZA O AGITA",
+      "DADOS CON PESOS"
+    ],
     "pills": [
-      ["Sin anuncios", "Sin conexión", "18 idiomas"],
-      ["Giro manual", "Modo oscuro", "Agita para tirar"],
-      ["Sí / No / Quizá", "Dado 1–6", "Emojis propios"]
+      [
+        "Sin anuncios",
+        "Sin conexión",
+        "18 idiomas"
+      ],
+      [
+        "Giro manual",
+        "Modo oscuro",
+        "Agita para tirar"
+      ],
+      [
+        "Sí / No / Quizá",
+        "Dado clásico",
+        "Emojis propios"
+      ]
     ],
     "endSub": "Dado 3D · Pesos a medida · Widgets · Sin anuncios",
     "endCta": "Disponible en Google Play"
   },
   "fr-FR": {
     "dinnerQuestion": "Dîner ce soir ?",
-    "badges": ["DÉ 3D DE DÉCISION", "GLISSE OU SECOUE", "DÉS PONDÉRÉS"],
+    "badges": [
+      "DÉ 3D DE DÉCISION",
+      "GLISSE OU SECOUE",
+      "DÉS PONDÉRÉS"
+    ],
     "pills": [
-      ["Sans pub", "Hors ligne", "18 langues"],
-      ["Lancer au doigt", "Mode sombre", "Secoue pour lancer"],
-      ["Oui / Non / Peut-être", "Dé 1–6", "Émojis perso"]
+      [
+        "Sans pub",
+        "Hors ligne",
+        "18 langues"
+      ],
+      [
+        "Lancer au doigt",
+        "Mode sombre",
+        "Secoue pour lancer"
+      ],
+      [
+        "Oui / Non / Peut-être",
+        "Dé classique",
+        "Émojis perso"
+      ]
     ],
     "endSub": "Dé 3D · Choix pondérés · Widgets · Sans pub",
     "endCta": "Disponible sur Google Play"
   },
   "ar": {
     "dinnerQuestion": "العشاء الليلة؟",
-    "badges": ["نرد قرار ثلاثي الأبعاد", "اسحب أو هزّ", "نرد بأوزان مخصصة"],
+    "badges": [
+      "نرد قرار ثلاثي الأبعاد",
+      "اسحب أو هزّ",
+      "نرد بأوزان مخصصة"
+    ],
     "pills": [
-      ["بلا إعلانات", "دون إنترنت", "١٨ لغة"],
-      ["تدوير باللمس", "الوضع الداكن", "هزّ للرمي"],
-      ["نعم / لا / ربما", "نرد ١–٦", "رموز تعبيرية"]
+      [
+        "بلا إعلانات",
+        "دون إنترنت",
+        "١٨ لغة"
+      ],
+      [
+        "تدوير باللمس",
+        "الوضع الداكن",
+        "هزّ للرمي"
+      ],
+      [
+        "نعم / لا / ربما",
+        "نرد كلاسيكي",
+        "رموز تعبيرية"
+      ]
     ],
     "endSub": "نرد ثلاثي الأبعاد · أوزان مخصصة · أدوات · بلا إعلانات",
     "endCta": "احصل عليه من Google Play"
   },
   "es-419": {
     "dinnerQuestion": "¿Cena esta noche?",
-    "badges": ["DADO 3D DE DECISIÓN", "DESLIZA O AGITA", "DADOS CON PESOS"],
+    "badges": [
+      "DADO 3D DE DECISIÓN",
+      "DESLIZA O AGITA",
+      "DADOS CON PESOS"
+    ],
     "pills": [
-      ["Sin anuncios", "Sin conexión", "18 idiomas"],
-      ["Giro manual", "Modo oscuro", "Agita para lanzar"],
-      ["Sí / No / Tal vez", "Dado 1–6", "Emojis propios"]
+      [
+        "Sin anuncios",
+        "Sin conexión",
+        "18 idiomas"
+      ],
+      [
+        "Giro manual",
+        "Modo oscuro",
+        "Agita para lanzar"
+      ],
+      [
+        "Sí / No / Tal vez",
+        "Dado clásico",
+        "Emojis propios"
+      ]
     ],
     "endSub": "Dado 3D · Pesos a medida · Widgets · Sin anuncios",
     "endCta": "Disponible en Google Play"
   },
   "de-DE": {
     "dinnerQuestion": "Was essen wir heute?",
-    "badges": ["3D-ENTSCHEIDUNGSWÜRFEL", "DREHEN ODER SCHÜTTELN", "EIGENE GEWICHTE"],
+    "badges": [
+      "3D-ENTSCHEIDUNGSWÜRFEL",
+      "DREHEN ODER SCHÜTTELN",
+      "EIGENE GEWICHTE"
+    ],
     "pills": [
-      ["Ohne Werbung", "Offline nutzbar", "18 Sprachen"],
-      ["Per Finger drehen", "Dunkelmodus", "Schütteln"],
-      ["Ja / Nein / Vielleicht", "1–6 Würfel", "Eigene Emojis"]
+      [
+        "Ohne Werbung",
+        "Offline nutzbar",
+        "18 Sprachen"
+      ],
+      [
+        "Per Finger drehen",
+        "Dunkelmodus",
+        "Schütteln"
+      ],
+      [
+        "Ja / Nein / Vielleicht",
+        "Klassischer Würfel",
+        "Eigene Emojis"
+      ]
     ],
     "endSub": "3D-Würfel · Eigene Gewichte · Widgets · Ohne Werbung",
     "endCta": "Jetzt bei Google Play"
   },
   "hi-IN": {
     "dinnerQuestion": "आज रात क्या खाएँ?",
-    "badges": ["3D फ़ैसला पासा", "स्वाइप या हिलाएँ", "कस्टम वज़न पासा"],
+    "badges": [
+      "3D फ़ैसला पासा",
+      "स्वाइप या हिलाएँ",
+      "कस्टम वज़न पासा"
+    ],
     "pills": [
-      ["बिना विज्ञापन", "ऑफ़लाइन चलता है", "18 भाषाएँ"],
-      ["उँगली से घुमाएँ", "डार्क मोड", "हिलाकर फेंकें"],
-      ["हाँ / नहीं / शायद", "1–6 पासा", "इमोजी विकल्प"]
+      [
+        "बिना विज्ञापन",
+        "ऑफ़लाइन चलता है",
+        "18 भाषाएँ"
+      ],
+      [
+        "उँगली से घुमाएँ",
+        "डार्क मोड",
+        "हिलाकर फेंकें"
+      ],
+      [
+        "हाँ / नहीं / शायद",
+        "क्लासिक पासा",
+        "इमोजी विकल्प"
+      ]
     ],
     "endSub": "3D पासा · कस्टम वज़न · विजेट · बिना विज्ञापन",
     "endCta": "Google Play पर पाएँ"
   },
   "id": {
     "dinnerQuestion": "Makan malam apa?",
-    "badges": ["DADU 3D KEPUTUSAN", "GESER ATAU GOYANG", "DADU BOBOT KUSTOM"],
+    "badges": [
+      "DADU 3D KEPUTUSAN",
+      "GESER ATAU GOYANG",
+      "DADU BOBOT KUSTOM"
+    ],
     "pills": [
-      ["Tanpa iklan", "Bisa luring", "18 bahasa"],
-      ["Putar langsung", "Mode gelap", "Goyang & lempar"],
-      ["Ya / Tidak / Mungkin", "Dadu 1–6", "Emoji kustom"]
+      [
+        "Tanpa iklan",
+        "Bisa luring",
+        "18 bahasa"
+      ],
+      [
+        "Putar langsung",
+        "Mode gelap",
+        "Goyang & lempar"
+      ],
+      [
+        "Ya / Tidak / Mungkin",
+        "Dadu klasik",
+        "Emoji kustom"
+      ]
     ],
     "endSub": "Dadu 3D · Bobot kustom · Widget · Tanpa iklan",
     "endCta": "Temukan di Google Play"
   },
   "it-IT": {
     "dinnerQuestion": "Cena stasera?",
-    "badges": ["DADO 3D DECISIONALE", "RUOTA O AGITA", "DADI CON PESI"],
+    "badges": [
+      "DADO 3D DECISIONALE",
+      "RUOTA O AGITA",
+      "DADI CON PESI"
+    ],
     "pills": [
-      ["Senza pubblicità", "Funziona offline", "18 lingue"],
-      ["Giro con il dito", "Tema scuro", "Agita per lanciare"],
-      ["Sì / No / Forse", "Dado 1–6", "Emoji personalizzate"]
+      [
+        "Senza pubblicità",
+        "Funziona offline",
+        "18 lingue"
+      ],
+      [
+        "Giro con il dito",
+        "Tema scuro",
+        "Agita per lanciare"
+      ],
+      [
+        "Sì / No / Forse",
+        "Dado classico",
+        "Emoji personalizzate"
+      ]
     ],
     "endSub": "Dado 3D · Pesi personalizzati · Widget · Senza pubblicità",
     "endCta": "Disponibile su Google Play"
   },
   "ja-JP": {
     "dinnerQuestion": "今夜の晩ごはんは？",
-    "badges": ["3D 決定サイコロ", "回す・振って決定", "カスタム重み付け"],
+    "badges": [
+      "3D 決定サイコロ",
+      "回す・振って決定",
+      "カスタム重み付け"
+    ],
     "pills": [
-      ["広告なし", "オフライン対応", "18言語対応"],
-      ["指で直接回転", "ダークモード", "振ってロール"],
-      ["はい/いいえ/たぶん", "1–6 サイコロ", "絵文字カスタム"]
+      [
+        "広告なし",
+        "オフライン対応",
+        "18言語対応"
+      ],
+      [
+        "指で直接回転",
+        "ダークモード",
+        "振ってロール"
+      ],
+      [
+        "はい/いいえ/たぶん",
+        "標準サイコロ",
+        "絵文字カスタム"
+      ]
     ],
     "endSub": "3Dサイコロ · 重み付け · ウィジェット · 広告なし",
     "endCta": "Google Play で手に入れよう"
   },
   "ko-KR": {
     "dinnerQuestion": "오늘 저녁 메뉴는?",
-    "badges": ["3D 결정 주사위", "밀거나 흔들기", "맞춤 가중치 주사위"],
+    "badges": [
+      "3D 결정 주사위",
+      "밀거나 흔들기",
+      "맞춤 가중치 주사위"
+    ],
     "pills": [
-      ["광고 없음", "오프라인 사용", "18개 언어"],
-      ["손가락 회전", "다크 모드", "흔들어 굴리기"],
-      ["예 / 아니요 / 아마도", "1–6 주사위", "이모지 선택지"]
+      [
+        "광고 없음",
+        "오프라인 사용",
+        "18개 언어"
+      ],
+      [
+        "손가락 회전",
+        "다크 모드",
+        "흔들어 굴리기"
+      ],
+      [
+        "예 / 아니요 / 아마도",
+        "클래식 주사위",
+        "이모지 선택지"
+      ]
     ],
     "endSub": "3D 주사위 · 맞춤 가중치 · 위젯 · 광고 없음",
     "endCta": "Google Play에서 다운로드"
   },
   "pl-PL": {
     "dinnerQuestion": "Co na kolację?",
-    "badges": ["KOSTKA 3D DO DECYZJI", "OBRÓĆ LUB POTRZĄŚNIJ", "WŁASNE WAGI"],
+    "badges": [
+      "KOSTKA 3D DO DECYZJI",
+      "OBRÓĆ LUB POTRZĄŚNIJ",
+      "WŁASNE WAGI"
+    ],
     "pills": [
-      ["Bez reklam", "Działa offline", "18 języków"],
-      ["Obrót palcem", "Tryb ciemny", "Potrząśnij"],
-      ["Tak / Nie / Może", "Kostka 1–6", "Własne emoji"]
+      [
+        "Bez reklam",
+        "Działa offline",
+        "18 języków"
+      ],
+      [
+        "Obrót palcem",
+        "Tryb ciemny",
+        "Potrząśnij"
+      ],
+      [
+        "Tak / Nie / Może",
+        "Klasyczna kostka",
+        "Własne emoji"
+      ]
     ],
     "endSub": "Kostka 3D · Własne wagi · Widżety · Bez reklam",
     "endCta": "Pobierz z Google Play"
   },
   "pt-BR": {
     "dinnerQuestion": "Jantar hoje à noite?",
-    "badges": ["DADO 3D DE DECISÃO", "GIRE OU AGITE", "DADOS COM PESOS"],
+    "badges": [
+      "DADO 3D DE DECISÃO",
+      "GIRE OU AGITE",
+      "DADOS COM PESOS"
+    ],
     "pills": [
-      ["Sem anúncios", "Funciona offline", "18 idiomas"],
-      ["Giro com o dedo", "Tema escuro", "Agite para lançar"],
-      ["Sim / Não / Talvez", "Dado 1–6", "Emojis próprios"]
+      [
+        "Sem anúncios",
+        "Funciona offline",
+        "18 idiomas"
+      ],
+      [
+        "Giro com o dedo",
+        "Tema escuro",
+        "Agite para lançar"
+      ],
+      [
+        "Sim / Não / Talvez",
+        "Dado clássico",
+        "Emojis próprios"
+      ]
     ],
     "endSub": "Dado 3D · Pesos sob medida · Widgets · Sem anúncios",
     "endCta": "Disponível no Google Play"
   },
   "ru-RU": {
     "dinnerQuestion": "Что на ужин?",
-    "badges": ["3D-КУБИК РЕШЕНИЙ", "КРУТИ ИЛИ ВСТРЯХНИ", "СВОИ ВЕСА ГРАНЕЙ"],
+    "badges": [
+      "3D-КУБИК РЕШЕНИЙ",
+      "КРУТИ ИЛИ ВСТРЯХНИ",
+      "СВОИ ВЕСА ГРАНЕЙ"
+    ],
     "pills": [
-      ["Без рекламы", "Работает офлайн", "18 языков"],
-      ["Вращение пальцем", "Тёмная тема", "Бросок встряхиванием"],
-      ["Да / Нет / Может", "Кубик 1–6", "Свои эмодзи"]
+      [
+        "Без рекламы",
+        "Работает офлайн",
+        "18 языков"
+      ],
+      [
+        "Вращение пальцем",
+        "Тёмная тема",
+        "Бросок встряхиванием"
+      ],
+      [
+        "Да / Нет / Может",
+        "Классический кубик",
+        "Свои эмодзи"
+      ]
     ],
     "endSub": "3D-кубик · Свои веса · Виджеты · Без рекламы",
     "endCta": "Доступно в Google Play"
   },
   "th": {
     "dinnerQuestion": "เย็นนี้กินอะไรดี?",
-    "badges": ["ลูกเต๋า 3 มิติช่วยตัดสินใจ", "ปัดหรือเขย่า", "กำหนดน้ำหนักเองได้"],
+    "badges": [
+      "ลูกเต๋า 3 มิติช่วยตัดสินใจ",
+      "ปัดหรือเขย่า",
+      "กำหนดน้ำหนักเองได้"
+    ],
     "pills": [
-      ["ไม่มีโฆษณา", "ใช้ออฟไลน์ได้", "18 ภาษา"],
-      ["หมุนด้วยนิ้ว", "โหมดมืด", "เขย่าเพื่อทอย"],
-      ["ใช่ / ไม่ / อาจจะ", "ลูกเต๋า 1–6", "อีโมจิกำหนดเอง"]
+      [
+        "ไม่มีโฆษณา",
+        "ใช้ออฟไลน์ได้",
+        "18 ภาษา"
+      ],
+      [
+        "หมุนด้วยนิ้ว",
+        "โหมดมืด",
+        "เขย่าเพื่อทอย"
+      ],
+      [
+        "ใช่ / ไม่ / อาจจะ",
+        "ลูกเต๋าคลาสสิก",
+        "อีโมจิกำหนดเอง"
+      ]
     ],
     "endSub": "ลูกเต๋า 3 มิติ · กำหนดน้ำหนัก · วิดเจ็ต · ไม่มีโฆษณา",
     "endCta": "ดาวน์โหลดได้บน Google Play"
   },
   "tr-TR": {
     "dinnerQuestion": "Akşam yemeğinde ne var?",
-    "badges": ["3D KARAR ZARI", "ÇEVİR VEYA SALLA", "ÖZEL AĞIRLIKLI ZAR"],
+    "badges": [
+      "3D KARAR ZARI",
+      "ÇEVİR VEYA SALLA",
+      "ÖZEL AĞIRLIKLI ZAR"
+    ],
     "pills": [
-      ["Reklamsız", "Çevrimdışı", "18 dil"],
-      ["Elle çevir", "Koyu tema", "Sallayarak at"],
-      ["Evet / Hayır / Belki", "1–6 Zar", "Özel emojiler"]
+      [
+        "Reklamsız",
+        "Çevrimdışı",
+        "18 dil"
+      ],
+      [
+        "Elle çevir",
+        "Koyu tema",
+        "Sallayarak at"
+      ],
+      [
+        "Evet / Hayır / Belki",
+        "Klasik zar",
+        "Özel emojiler"
+      ]
     ],
     "endSub": "3D zar · Özel ağırlıklar · Widget’lar · Reklamsız",
     "endCta": "Google Play’den edinin"
   },
   "vi": {
     "dinnerQuestion": "Tối nay ăn gì?",
-    "badges": ["XÚC XẮC 3D QUYẾT ĐỊNH", "VUỐT HOẶC LẮC", "TRỌNG SỐ TÙY CHỈNH"],
+    "badges": [
+      "XÚC XẮC 3D QUYẾT ĐỊNH",
+      "VUỐT HOẶC LẮC",
+      "TRỌNG SỐ TÙY CHỈNH"
+    ],
     "pills": [
-      ["Không quảng cáo", "Dùng ngoại tuyến", "18 ngôn ngữ"],
-      ["Xoay trực tiếp", "Chế độ tối", "Lắc để gieo"],
-      ["Có / Không / Có thể", "Xúc xắc 1–6", "Emoji tùy chọn"]
+      [
+        "Không quảng cáo",
+        "Dùng ngoại tuyến",
+        "18 ngôn ngữ"
+      ],
+      [
+        "Xoay trực tiếp",
+        "Chế độ tối",
+        "Lắc để gieo"
+      ],
+      [
+        "Có / Không / Có thể",
+        "Xúc xắc cổ điển",
+        "Emoji tùy chọn"
+      ]
     ],
     "endSub": "Xúc xắc 3D · Trọng số riêng · Tiện ích · Không quảng cáo",
     "endCta": "Tải trên Google Play"
   },
   "zh-CN": {
     "dinnerQuestion": "今晚吃什么？",
-    "badges": ["3D 决策骰子", "滑动或摇一摇", "自定义权重骰子"],
+    "badges": [
+      "3D 决策骰子",
+      "滑动或摇一摇",
+      "自定义权重骰子"
+    ],
     "pills": [
-      ["无广告", "离线可用", "18 种语言"],
-      ["手势直转", "深色模式", "摇一摇掷骰"],
-      ["是 / 否 / 也许", "1–6 骰子", "自定义表情"]
+      [
+        "无广告",
+        "离线可用",
+        "18 种语言"
+      ],
+      [
+        "手势直转",
+        "深色模式",
+        "摇一摇掷骰"
+      ],
+      [
+        "是 / 否 / 也许",
+        "经典骰子",
+        "自定义表情"
+      ]
     ],
     "endSub": "3D 骰子 · 自定义权重 · 小组件 · 无广告",
     "endCta": "立即前往 Google Play 下载"

@@ -7,7 +7,7 @@
       "locale": "en-US",
       "copy": {
         "title": {
-          "characters": 26,
+          "characters": 28,
           "limit": 30
         },
         "short-description": {
@@ -15,7 +15,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1752,
+          "characters": 1760,
           "limit": 4000
         }
       },
@@ -25,8 +25,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 495637,
-          "sha256": "169a8c625ab9ece3429fd68a8502336385511c5f4fa3b080db9bf75f162d4432"
+          "bytes": 495760,
+          "sha256": "7d25bdff2cba503505f440defa3830f53466f9c14f0943b3ef8b53d88b5506c8"
         },
         {
           "file": "phone/01-en-US-phone-1080x1920.png",
@@ -41,16 +41,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 648838,
-          "sha256": "1f5ecd79054147168b3076b23e8b997dbea1ba699fa512b86da62ef77079ac71"
+          "bytes": 664359,
+          "sha256": "8b46049eab5cc994adfe35c8814e2b9000f8957efcfb396d843103542d80b4ec"
         },
         {
           "file": "phone/03-en-US-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 575579,
-          "sha256": "c1e51fbc6e5ff5cd68be495dcbcac12d1ba4032a10cae712a65303883278cb84"
+          "bytes": 571105,
+          "sha256": "201b0f18b724d6913f63270bc054efe8f6588552fdfa913bf1d3a8ebb2685f9f"
         },
         {
           "file": "phone/04-en-US-phone-1080x1920.png",
@@ -65,8 +65,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 705221,
-          "sha256": "2cebbbbc4e8c17282d66cd73586af9b55e36c93ab2bdbb96815121c7d01be680"
+          "bytes": 708337,
+          "sha256": "61890f5a75052a488838971e07d29a52b1f79b26221faf22222096b9974fd1b5"
         },
         {
           "file": "phone/06-en-US-phone-1080x1920.png",
@@ -81,8 +81,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 642529,
-          "sha256": "839dc8b9bd65e062bb1a341e16deaca3bcc21d3ea34db0e89d5ce837f104b9f7"
+          "bytes": 648085,
+          "sha256": "fc3b199b82edd57fe70dd5853496cf796757fde6c9d72fdb2c4956cc00029a23"
         },
         {
           "file": "phone/08-en-US-phone-1080x1920.png",
@@ -105,16 +105,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 626135,
-          "sha256": "7c4b39afb75e5b4266d9c6ff64f7aab42af5eaad797d080f8bc077bc25f0a701"
+          "bytes": 636998,
+          "sha256": "1f07fd1678442540f5192d54d073715e474b8c2ebc006632e1db206fbf2225c5"
         },
         {
           "file": "tablet-10-landscape/03-en-US-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 722562,
-          "sha256": "b7c5f917c117ff5a1fb9ff4a2879d52374f634db30ff37d6cc4ac8a40a7dd0fc"
+          "bytes": 719045,
+          "sha256": "1accca9ddcaeb10c62d95216d37175e438254fe7be45999ee9e3a61fd4c6ab49"
         },
         {
           "file": "tablet-10-landscape/04-en-US-tablet-10in-landscape-1920x1080.png",
@@ -129,8 +129,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 676662,
-          "sha256": "f7cae4afb4712bcb882e5c8cf320c9a1781f3a27d4269ab6130b79140083800b"
+          "bytes": 678463,
+          "sha256": "5b2479b9603aa8892d8fd23d91537f97b1798b396887cf193be5de208476e024"
         },
         {
           "file": "tablet-10-landscape/06-en-US-tablet-10in-landscape-1920x1080.png",
@@ -145,8 +145,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 605049,
-          "sha256": "b5e2edec896639176a18c2bc5ca68c282c2aff4e49c937858efe53fa2e4dadb5"
+          "bytes": 607706,
+          "sha256": "1bf4907892b4cf983df40285ea46c945f5c749a2420678742395fd75945db161"
         },
         {
           "file": "tablet-10-landscape/08-en-US-tablet-10in-landscape-1920x1080.png",
@@ -162,7 +162,7 @@
       "locale": "es-ES",
       "copy": {
         "title": {
-          "characters": 24,
+          "characters": 25,
           "limit": 30
         },
         "short-description": {
@@ -180,8 +180,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499724,
-          "sha256": "8dcf0aa448a90c5bc34c596aaeb53223c3615c9059c0ee880e93756ddd92c016"
+          "bytes": 500195,
+          "sha256": "05f4e3b72f682297afff3bd3842bdf7fca522f7bcbcb9b4470edf131b55c200d"
         },
         {
           "file": "phone/01-es-ES-phone-1080x1920.png",
@@ -196,16 +196,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 666292,
-          "sha256": "8155a3c8215c05416ac44e863769742650f3e14b9269c2bb2ab66f233ddd4a33"
+          "bytes": 677375,
+          "sha256": "03979f283430d1e7dfd21c19c54abe6381657046eafc45a52efe738474b47d5a"
         },
         {
           "file": "phone/03-es-ES-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 598415,
-          "sha256": "bab0d7702540eb514cd065df6e53a616e7e6d074665aa8696461ee3780fc89ea"
+          "bytes": 595391,
+          "sha256": "c392d3e724284105ff705ac6fcc4981e4451376083484c97b42cd21706141960"
         },
         {
           "file": "phone/04-es-ES-phone-1080x1920.png",
@@ -220,8 +220,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 727489,
-          "sha256": "ec3164d95223722f63205f3409a2466a8ddb3712f7a2aa741c5df9bb1b52b103"
+          "bytes": 727540,
+          "sha256": "44bd232635d94e6a77cec341c231423ce394838b41bdb8f57234b80b6c1920b9"
         },
         {
           "file": "phone/06-es-ES-phone-1080x1920.png",
@@ -236,8 +236,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 642285,
-          "sha256": "ea15b27c73923194c182dfff7eda1d4e9a89a1c98864f838e217a45b0eae7808"
+          "bytes": 646606,
+          "sha256": "c69b33d470100fa7c648df3894fe1ccc22c01aa74d1b8c625dc8686ab93cad3d"
         },
         {
           "file": "phone/08-es-ES-phone-1080x1920.png",
@@ -260,16 +260,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 639900,
-          "sha256": "b798253aaddecf069a396c86e26b4350a43352faf8772e57353b63742d5ffc57"
+          "bytes": 646246,
+          "sha256": "265b301835415b8c588625d926422ffb897978d639f7efa4c516b66fed8b8736"
         },
         {
           "file": "tablet-10-landscape/03-es-ES-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 732868,
-          "sha256": "22c3045965fd6c2bcbb21da51b217607df64739b9780aeca680650345514b3ed"
+          "bytes": 729223,
+          "sha256": "b9e712840fd816ba23598880f928b3d58aad13a9a917df4d8f3755e8bf186b94"
         },
         {
           "file": "tablet-10-landscape/04-es-ES-tablet-10in-landscape-1920x1080.png",
@@ -284,8 +284,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 683591,
-          "sha256": "376c0f139a6d89fc6d9921ab772f2dfc779b39a08c9cece0c418b9006b4986b5"
+          "bytes": 683903,
+          "sha256": "3c80dbaf3f1db3fcd2e31a905740df9da6434809551bf75423ff629118e14bb1"
         },
         {
           "file": "tablet-10-landscape/06-es-ES-tablet-10in-landscape-1920x1080.png",
@@ -300,8 +300,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 611204,
-          "sha256": "489aeb2dab945db62ab7eabc6a392996b07c889a63a1fd8506c325b87752df16"
+          "bytes": 613177,
+          "sha256": "3f4fd8060a2ebeb411123a9e4908cf1ba6562d4ec15201860808bb8bdd7a7fb0"
         },
         {
           "file": "tablet-10-landscape/08-es-ES-tablet-10in-landscape-1920x1080.png",
@@ -317,7 +317,7 @@
       "locale": "fr-FR",
       "copy": {
         "title": {
-          "characters": 28,
+          "characters": 26,
           "limit": 30
         },
         "short-description": {
@@ -335,8 +335,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499463,
-          "sha256": "0e54d3b92d784622d15ff4b07ed99d476c0b2d61eaa628cb45f52eeddcc9f171"
+          "bytes": 499614,
+          "sha256": "7998735e6ca812b0b3316c93a945e92936a34b036958a27496435a2d9d74cd94"
         },
         {
           "file": "phone/01-fr-FR-phone-1080x1920.png",
@@ -351,16 +351,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 664236,
-          "sha256": "4369fcc085e74e5ad0c4e4008f4d84fefd521a86ebb613cbb659646bff46d247"
+          "bytes": 675826,
+          "sha256": "8918e3dd15e221e860bfdf949c05971f3d78c183b3682e01aff16861fdf0a7f3"
         },
         {
           "file": "phone/03-fr-FR-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 591683,
-          "sha256": "6f7458c66312a66fd3ee539763cc8dc5d66d3b2c40967ee4863239c4ee9cac44"
+          "bytes": 590150,
+          "sha256": "19dd0a151a460f40af20c04a4d0fc17e49e500894640b365742c361fa97fbf03"
         },
         {
           "file": "phone/04-fr-FR-phone-1080x1920.png",
@@ -375,8 +375,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 719356,
-          "sha256": "51d0d26631f83fe11f21c2e1fca925fde3fa9ca6214fc060ff08c8b3ba168305"
+          "bytes": 719419,
+          "sha256": "0edf51156063e02a5c53f6982f320c829b06dec008e3304815dab162b9030c7b"
         },
         {
           "file": "phone/06-fr-FR-phone-1080x1920.png",
@@ -391,8 +391,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 653007,
-          "sha256": "9716c80d8b0055753c8e8ab6d380d9f63c584771040a19aecff242be9d03f8f6"
+          "bytes": 657488,
+          "sha256": "39fef00b3a5e7673c91e547c995e1b7c56501bb4b7269cc2ccdf0c57e09e4cc3"
         },
         {
           "file": "phone/08-fr-FR-phone-1080x1920.png",
@@ -415,16 +415,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 636731,
-          "sha256": "1a199173468abef468ec8e904013605a37f584c72fba32d4de20b86bd3876693"
+          "bytes": 645133,
+          "sha256": "518b37d83baec5c8ab328b764d01ee6af35cf32f5529b99595ae8847a02c0f7c"
         },
         {
           "file": "tablet-10-landscape/03-fr-FR-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 727166,
-          "sha256": "a0d19720f442b6487f3ff6a506f9fd7aec129495c774ca56d30bc3f46183c05a"
+          "bytes": 725858,
+          "sha256": "76f12126581038a4c7a1ba3c88731c152174eec55bc4b57f225b68e61a26085b"
         },
         {
           "file": "tablet-10-landscape/04-fr-FR-tablet-10in-landscape-1920x1080.png",
@@ -439,8 +439,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 680151,
-          "sha256": "82f7093a354078ce0583b37ebe8b1296db3b43ac4e07f72b0cdb269bb152b4cb"
+          "bytes": 680224,
+          "sha256": "2ff49c699b5a1ac17f9b7eada72155f17b600a05161915f8184f929c65fd0638"
         },
         {
           "file": "tablet-10-landscape/06-fr-FR-tablet-10in-landscape-1920x1080.png",
@@ -455,8 +455,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 616287,
-          "sha256": "099402c96e10daccdc85ffab723f1824c71e8fdd7a54a92e6375d96c47db28ef"
+          "bytes": 618674,
+          "sha256": "3314296a79ef51a7efbfa6753fb1dbde7e9d596ad7787201ae54345f8cf04246"
         },
         {
           "file": "tablet-10-landscape/08-fr-FR-tablet-10in-landscape-1920x1080.png",
@@ -472,7 +472,7 @@
       "locale": "ar",
       "copy": {
         "title": {
-          "characters": 22,
+          "characters": 28,
           "limit": 30
         },
         "short-description": {
@@ -490,8 +490,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 498397,
-          "sha256": "669a0b745427170762c19470928689268826c2e87c54d98a8fa6099b74c58108"
+          "bytes": 498707,
+          "sha256": "8a4febc14e985afe2f89af37d6f6799bb59289212a83f9eb1b41292e66e0f548"
         },
         {
           "file": "phone/01-ar-phone-1080x1920.png",
@@ -506,16 +506,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 634344,
-          "sha256": "845243a5b2c8163746426eeb79f289a8ae0757c1bd0059300b5354e23a56b6ae"
+          "bytes": 644095,
+          "sha256": "f2a77dc8e827e58f51b62f69f8c8948b211446a9a093ea22f6fdc3d146707af1"
         },
         {
           "file": "phone/03-ar-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 565775,
-          "sha256": "bcf5170c0985c75b13bd8e035136d8964e3b228e5f1f5aaa22194a1024f3c82b"
+          "bytes": 558179,
+          "sha256": "0746cb146b7b8feb6d5fb63fe10beb2187dd2c5365564cfdbd64d73dd38ce7f8"
         },
         {
           "file": "phone/04-ar-phone-1080x1920.png",
@@ -530,8 +530,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 686581,
-          "sha256": "5bd4d0668f928defa176e8e795cf4fc7e1963f124beeef62f461b5c163307afe"
+          "bytes": 684020,
+          "sha256": "70c3a1d5ca0009b6f64ab6e8c725415a47dcc5f6b1dbbf89d104dd47887934e9"
         },
         {
           "file": "phone/06-ar-phone-1080x1920.png",
@@ -546,8 +546,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 626272,
-          "sha256": "394dd534b287b0ae1d67e4e86c52f580a56776d95795fe9561d4e4a3fb6e2bae"
+          "bytes": 629025,
+          "sha256": "a79400a4cb55966970e1b5d558074f2caa7580ae4351f1c114fc38bac3e1fdff"
         },
         {
           "file": "phone/08-ar-phone-1080x1920.png",
@@ -570,16 +570,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 614366,
-          "sha256": "8e2f3fb344849bea5dcecdc49ebe40ce408371ea5470a03d88ac40d972160f82"
+          "bytes": 618890,
+          "sha256": "9e83e6fb3bb0f673a9e768d704d92902c52c969a7e125503e22f77993aec98d9"
         },
         {
           "file": "tablet-10-landscape/03-ar-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 707419,
-          "sha256": "a05e250155902a1d4ee046267e18868a1e1236d79a99d464a07a636f50a2be03"
+          "bytes": 702435,
+          "sha256": "07c9143e2ea3efe608529eaf8946510db555e4038cd6b0955d8169b778da8f32"
         },
         {
           "file": "tablet-10-landscape/04-ar-tablet-10in-landscape-1920x1080.png",
@@ -594,8 +594,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 661605,
-          "sha256": "9a77d9962942a6dcba1268969833f129fc159d99454458858e5578b0c7cc39d6"
+          "bytes": 660422,
+          "sha256": "2e84353b4903a945a692d975c5644dfd24e3c0ac7037390aa1aec826a1c76c24"
         },
         {
           "file": "tablet-10-landscape/06-ar-tablet-10in-landscape-1920x1080.png",
@@ -610,8 +610,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 594375,
-          "sha256": "76ab7a9794bf8442cef960fd8117459a822295fa8966b1f24b41bc65d2e2d2d3"
+          "bytes": 595624,
+          "sha256": "ffd9e6073fa8dc40002cdbc29be13096f31309b30d33b40f13c3d9eae08f1c5b"
         },
         {
           "file": "tablet-10-landscape/08-ar-tablet-10in-landscape-1920x1080.png",
@@ -627,7 +627,7 @@
       "locale": "es-419",
       "copy": {
         "title": {
-          "characters": 24,
+          "characters": 25,
           "limit": 30
         },
         "short-description": {
@@ -645,8 +645,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499724,
-          "sha256": "8dcf0aa448a90c5bc34c596aaeb53223c3615c9059c0ee880e93756ddd92c016"
+          "bytes": 500195,
+          "sha256": "05f4e3b72f682297afff3bd3842bdf7fca522f7bcbcb9b4470edf131b55c200d"
         },
         {
           "file": "phone/01-es-419-phone-1080x1920.png",
@@ -661,16 +661,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 666897,
-          "sha256": "66dc32a19246ba7accd5bff5d32c564247e7d88f809da7a255e672252381bbbb"
+          "bytes": 676991,
+          "sha256": "a322cdea66eff47dab89ebb4d51f5a0fe0ef95e7add453109049f93ac343f526"
         },
         {
           "file": "phone/03-es-419-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 603403,
-          "sha256": "e93a99d336cbbf02b679527d735cb92898e2d070da38a7cfe571c9ea34c2b1f6"
+          "bytes": 600411,
+          "sha256": "69fa0235e9ea15dbedc63b7d56f0a23ad64ccfd5485ebd0b7c9d1a28341face7"
         },
         {
           "file": "phone/04-es-419-phone-1080x1920.png",
@@ -685,8 +685,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 731307,
-          "sha256": "2444a6dc7a1c5bc0e648b0af4f73473cc949d19d5f30194a5ac04d76b66a011e"
+          "bytes": 731853,
+          "sha256": "23cac9cf2cd84bef747865b93816168e596784c4b24932465fb8922d943135cf"
         },
         {
           "file": "phone/06-es-419-phone-1080x1920.png",
@@ -701,8 +701,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 645573,
-          "sha256": "98a0bf108b2679503f74b04cc1965161ee9aa4dfc376a6855be809c0138c0d6e"
+          "bytes": 650234,
+          "sha256": "7a5b7fc9e16d88d220fd05c4028faa074694eab435bf93a0a23dfe703dba6f38"
         },
         {
           "file": "phone/08-es-419-phone-1080x1920.png",
@@ -725,16 +725,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 639866,
-          "sha256": "471ba5712d09ac3f547e7292da4796181d0c476eb5d288cc49405fd3c960df20"
+          "bytes": 646123,
+          "sha256": "4995fabdbfa775fe3ebea7f2b23ba42790d2f1a4e9d1ae96be493d4b3446c8b7"
         },
         {
           "file": "tablet-10-landscape/03-es-419-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 739576,
-          "sha256": "0486fd53ec5764286c321f119f7f3cc2c33c28b157729392d3e728da1be8ff1a"
+          "bytes": 736200,
+          "sha256": "1f7685f510d58b9635f2a92158418f7a47dcb21ee940414226cfe934ab4b4808"
         },
         {
           "file": "tablet-10-landscape/04-es-419-tablet-10in-landscape-1920x1080.png",
@@ -749,8 +749,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 685568,
-          "sha256": "e6732821eadda26a9b07758f336fe97cda329fb1768c9b6e8934812770f246c5"
+          "bytes": 686214,
+          "sha256": "1629d5f166f0cf73370da6d3a3bef9032ba14058b03612c31ccf06a26ad14fd3"
         },
         {
           "file": "tablet-10-landscape/06-es-419-tablet-10in-landscape-1920x1080.png",
@@ -765,8 +765,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 614105,
-          "sha256": "a6111192801a7369fa4cc523d0b25799f8fa738a2e03a84deb8ccac1cba79662"
+          "bytes": 616061,
+          "sha256": "fa975490e122094f6992f8725974faf7c5bb9528669da13e8c8784aa58c0576f"
         },
         {
           "file": "tablet-10-landscape/08-es-419-tablet-10in-landscape-1920x1080.png",
@@ -782,7 +782,7 @@
       "locale": "de-DE",
       "copy": {
         "title": {
-          "characters": 25,
+          "characters": 27,
           "limit": 30
         },
         "short-description": {
@@ -800,8 +800,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 496910,
-          "sha256": "6b78ac49d356ccbec1ec0df376e0ce0d3f3ae51bea75f4ed687bd782c3273f8d"
+          "bytes": 497209,
+          "sha256": "7d346e787fcc965f6879abe8c92b36bf711dca9334b87e17dfc86417877f8e5e"
         },
         {
           "file": "phone/01-de-DE-phone-1080x1920.png",
@@ -816,16 +816,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 670597,
-          "sha256": "b1edccca885eb5e2600ed8ff46ae38fc5ceb248029bd0a92889368ae8c464144"
+          "bytes": 682780,
+          "sha256": "ea0fb289713cd58ad1305480b706ac2a21dc16a68505b518c3d8482a813f097c"
         },
         {
           "file": "phone/03-de-DE-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 586451,
-          "sha256": "d05864eac09108ba797264883af39b5b2d8cee2758038f3c4451bc0e741c4100"
+          "bytes": 576032,
+          "sha256": "9dc03dcf466769229f71fa4bbcf7904d68e2a8bdb4e0978bad0a58b665b32bd5"
         },
         {
           "file": "phone/04-de-DE-phone-1080x1920.png",
@@ -840,8 +840,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 719692,
-          "sha256": "600489e9d0d4f41da82dc80d98244887e9cb9dc8902346a06c8bf262c5380e6d"
+          "bytes": 717951,
+          "sha256": "077233b2234e68545b89ab04f792095db6b24e05837398af65ac587c8ff55ff0"
         },
         {
           "file": "phone/06-de-DE-phone-1080x1920.png",
@@ -856,8 +856,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 650001,
-          "sha256": "bd9794f8bfad37dd66d64f68b9aed001d2c17df74043d1045e224c40190eba24"
+          "bytes": 654654,
+          "sha256": "f8168155f0b3e72a54954c391cacb89c317f931e183b25c66dd8c0bad38192e9"
         },
         {
           "file": "phone/08-de-DE-phone-1080x1920.png",
@@ -880,16 +880,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 641712,
-          "sha256": "e810e60966822a074cb4c3b82c1898457e7fbfc418223b2c2b693a510dcdae99"
+          "bytes": 650815,
+          "sha256": "e6e49fe3ec9ab2a446c51487ac8e41dcf4943c271b6e97505b6704fe1bf399e9"
         },
         {
           "file": "tablet-10-landscape/03-de-DE-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 730684,
-          "sha256": "ed2c5b8dd2e0a67994b454a6dc65ea96541f4a994c98ebc0eecbceaf4a3863ba"
+          "bytes": 723045,
+          "sha256": "180f8167734319063c5811cb7ab3efc5d31c7a73eced6d5d618fc80b4cf4c1bf"
         },
         {
           "file": "tablet-10-landscape/04-de-DE-tablet-10in-landscape-1920x1080.png",
@@ -904,8 +904,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 682636,
-          "sha256": "814277549b0684f25a09b241d4ddc84a2dd80c93118cfdbbd56fd2a50a6ac93a"
+          "bytes": 681835,
+          "sha256": "94ecc82e276084a4f28df0bdab357b2d703b17f0752a266a66d82284e70132bf"
         },
         {
           "file": "tablet-10-landscape/06-de-DE-tablet-10in-landscape-1920x1080.png",
@@ -920,8 +920,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 612308,
-          "sha256": "c0085fe47c9577b3804ede05e7bc1c1ffc13e72957afa2f843947f982234e57c"
+          "bytes": 614641,
+          "sha256": "0b61a674c27e34d608cecae125a686aa030a3a6be376bcc25f3a1269936cc912"
         },
         {
           "file": "tablet-10-landscape/08-de-DE-tablet-10in-landscape-1920x1080.png",
@@ -937,7 +937,7 @@
       "locale": "hi-IN",
       "copy": {
         "title": {
-          "characters": 23,
+          "characters": 26,
           "limit": 30
         },
         "short-description": {
@@ -955,8 +955,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 496707,
-          "sha256": "cededb42d12bf2108011bdf28f7c228217e6758cb4b68aa84cf30e5a1004ea82"
+          "bytes": 497278,
+          "sha256": "0603d44cee644b0a974e4b4c86f7631388502932bdf1f2ef7c0b745994be6bf4"
         },
         {
           "file": "phone/01-hi-IN-phone-1080x1920.png",
@@ -971,16 +971,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 643504,
-          "sha256": "8a68355c47da1bc4b11486a5384770160efe54f99ca5406ea030a82fabd47810"
+          "bytes": 653801,
+          "sha256": "079d5f143f3bf795d2f5ef48d2349282233e4d9fe3868290e28f55d7aec84fff"
         },
         {
           "file": "phone/03-hi-IN-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 570961,
-          "sha256": "2704f9126a9df4e3908070a8390f1d067bbf47578e7960341e906264d16a7d2b"
+          "bytes": 562192,
+          "sha256": "47f24262602d74108652683981f59466434d22485082b4c18c6f55c0654d73eb"
         },
         {
           "file": "phone/04-hi-IN-phone-1080x1920.png",
@@ -995,8 +995,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 709299,
-          "sha256": "38412ee10f945ffca91b8467da2d41c9c6c5a5757d75c85f9c7ffd32888c8162"
+          "bytes": 707376,
+          "sha256": "07bbfcc589926d5f83b983050abfc83a7ecf93f1ba15fde893b4c204cd153555"
         },
         {
           "file": "phone/06-hi-IN-phone-1080x1920.png",
@@ -1011,8 +1011,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 630494,
-          "sha256": "d2ddb12b3abe9890fc98c4c0f74a3f76b6d7fbdce8ff393467ae54c2ffaef63a"
+          "bytes": 634093,
+          "sha256": "07d92da2ab6e4645b150b27995352bff3913e20ae866a5d9cfb6af76e48d8a8e"
         },
         {
           "file": "phone/08-hi-IN-phone-1080x1920.png",
@@ -1035,16 +1035,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 620503,
-          "sha256": "a053df4c5257ab7f7115bbde329ffd70b30e50db413cd6b7e9bc89a7930cac52"
+          "bytes": 626521,
+          "sha256": "f21e25993667968995ac88a7b8744d948b87c630126180bc834df7e878543a69"
         },
         {
           "file": "tablet-10-landscape/03-hi-IN-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 716746,
-          "sha256": "56f5a10dd8cf644eef73d2cb52aca1a8a2e99e01b6b0aaa8741a9cda13648354"
+          "bytes": 710928,
+          "sha256": "46daaa0f9968dea323b017cea07cb177f13847b4e31b534f8557be57ce282830"
         },
         {
           "file": "tablet-10-landscape/04-hi-IN-tablet-10in-landscape-1920x1080.png",
@@ -1059,8 +1059,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 677878,
-          "sha256": "64cac3c19cac5377f28b51460364e3f1a25e6f8f6c7c04229711700bd478d8a3"
+          "bytes": 677106,
+          "sha256": "d88c965c169514b41894a76180aff44aaab0767bf2d7866c840ea16de947b1ca"
         },
         {
           "file": "tablet-10-landscape/06-hi-IN-tablet-10in-landscape-1920x1080.png",
@@ -1075,8 +1075,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 602596,
-          "sha256": "17f9ff6833e8d915e1eb90f54def3fff852de54c0a1ea16bf5b8beb09748ec53"
+          "bytes": 603939,
+          "sha256": "c64191f1f0819e43ac1099747ea44e9359a89fe0015e2a83056ae809b335c500"
         },
         {
           "file": "tablet-10-landscape/08-hi-IN-tablet-10in-landscape-1920x1080.png",
@@ -1092,7 +1092,7 @@
       "locale": "id",
       "copy": {
         "title": {
-          "characters": 22,
+          "characters": 28,
           "limit": 30
         },
         "short-description": {
@@ -1110,8 +1110,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499003,
-          "sha256": "e3116f06c2a616b435ab0a92ad2ff7b8e9f426a18d5cb69dda00b04eccc055ab"
+          "bytes": 499791,
+          "sha256": "e3af3e9581f07af4868ff9a04d1e392c4674308322e395349e1d86740ea5bed2"
         },
         {
           "file": "phone/01-id-phone-1080x1920.png",
@@ -1126,16 +1126,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 655672,
-          "sha256": "a869325d2fe23a9803338bb2250193098c374443a0532044e277350e4d0d3a36"
+          "bytes": 665469,
+          "sha256": "8fa07341b95403862f8a11980b64e2e9fefd1600d869723e1d8387c4ab84204f"
         },
         {
           "file": "phone/03-id-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 588875,
-          "sha256": "c56ccfed4476586f097f1ed7cd39cdfcb013010d6ba6c9ad0653e9032f779825"
+          "bytes": 582959,
+          "sha256": "f1d47c6b5dde8ed44e6c6b0b3e9f83cbd316482a84619eb8f5635df65115de4d"
         },
         {
           "file": "phone/04-id-phone-1080x1920.png",
@@ -1150,8 +1150,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 712494,
-          "sha256": "9236badf0292b6a39b80aa7b9c1394dcc7e4832c3bef3222f3f6352db70bb413"
+          "bytes": 713640,
+          "sha256": "97bd507ef71cb8fc96f47b9466ee970bba0c1570d1ccebb9b60c3bf6fb60af94"
         },
         {
           "file": "phone/06-id-phone-1080x1920.png",
@@ -1166,8 +1166,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 651156,
-          "sha256": "eb2c1242631ea59acd6dce2e1acbfacc88a03d6ee4fcff33f4eaa9e7154f6690"
+          "bytes": 655866,
+          "sha256": "2eaf68c1483c639b6a5ecfe0ac24dd95fef66a7ef0ca2a481518eb12af24b40f"
         },
         {
           "file": "phone/08-id-phone-1080x1920.png",
@@ -1190,16 +1190,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 633365,
-          "sha256": "e5cdba0c93a26fb4fd058ed010bd2d5fba51e04926b71cf73dcede28c70c4f13"
+          "bytes": 639620,
+          "sha256": "5f4915dd26d76ec3c37895efcefa537673762d2199a5034511317ba316ca7b5e"
         },
         {
           "file": "tablet-10-landscape/03-id-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 725884,
-          "sha256": "e4bba55796a080097063f7d68dfddf67d6f669384389fd22a038c0a9c973dadf"
+          "bytes": 720844,
+          "sha256": "0cea037c790ad1185a1d33fcaf275278f769d40dea9a9db396c11f5f846f2c91"
         },
         {
           "file": "tablet-10-landscape/04-id-tablet-10in-landscape-1920x1080.png",
@@ -1214,8 +1214,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 677769,
-          "sha256": "b489942a3a43fb66775b61da8b66a2aa5e3e6b28ad7690beb5b6abc69a00788f"
+          "bytes": 679902,
+          "sha256": "128bb3a6afe9804aa8f0ad7b6e142f3d3bb6760f9dd7888b978eee833c7ee8ee"
         },
         {
           "file": "tablet-10-landscape/06-id-tablet-10in-landscape-1920x1080.png",
@@ -1230,8 +1230,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 614527,
-          "sha256": "f66a738fcff035e019804afb940db3e70d6b570ccef66c7bae35b13fa857eee6"
+          "bytes": 617035,
+          "sha256": "2cbab44857ab8829c2176a57bc4fc86b0d209d96cfc443c0265353147b60b1f1"
         },
         {
           "file": "tablet-10-landscape/08-id-tablet-10in-landscape-1920x1080.png",
@@ -1247,7 +1247,7 @@
       "locale": "it-IT",
       "copy": {
         "title": {
-          "characters": 27,
+          "characters": 23,
           "limit": 30
         },
         "short-description": {
@@ -1265,8 +1265,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 498764,
-          "sha256": "aef822c20f12bef6751e35efb91b66b41a9ea96bba96ee46ef501970e7c2993d"
+          "bytes": 499246,
+          "sha256": "312b13ea967c8d27c177e55e4ba1ed920d8c20277535ef78734f51f32e7bab93"
         },
         {
           "file": "phone/01-it-IT-phone-1080x1920.png",
@@ -1281,16 +1281,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 660506,
-          "sha256": "07253cd21eb8a36d47513f47547c65a4c3668351509f76c57833b34a666fdbb5"
+          "bytes": 672855,
+          "sha256": "2a63e353905ef08e179c1540d800d4af45f5eafc08464dcc81bb5ca609df81d6"
         },
         {
           "file": "phone/03-it-IT-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 572640,
-          "sha256": "400f648d55a413ec174bf4167fd60352b45509d8156bf2beb7ee621aee890bec"
+          "bytes": 573556,
+          "sha256": "5b0a63685a56ac14a0ab6382e2487f54d059b91e3351af34edb7ee3c5fc3d6a8"
         },
         {
           "file": "phone/04-it-IT-phone-1080x1920.png",
@@ -1305,8 +1305,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 725838,
-          "sha256": "07b1df3494724e9c4f7079d21c3779e02c37538a86a03b4f4dc0eb541f432573"
+          "bytes": 728220,
+          "sha256": "ac223b8d3fb36f6f66a05caea8c5509832c882ea1fb6d2d036df541ac33f6804"
         },
         {
           "file": "phone/06-it-IT-phone-1080x1920.png",
@@ -1321,8 +1321,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 639361,
-          "sha256": "59da3ddd072db6b096fb6b7bcc246d4955148b3be01d49964a4916c63faea594"
+          "bytes": 644027,
+          "sha256": "d002b74114dde507860660e2a48a4126b80699893b31e411dbc24965a6440746"
         },
         {
           "file": "phone/08-it-IT-phone-1080x1920.png",
@@ -1345,16 +1345,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 633115,
-          "sha256": "c502238eabf7dc3189cca46408e4997b938170c3f2552e6ad40e339b23eb5768"
+          "bytes": 642125,
+          "sha256": "8fb158daa8fffb8e3d15229f9b51e4448a662a86aedc9ecde54c99cccf614543"
         },
         {
           "file": "tablet-10-landscape/03-it-IT-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 719069,
-          "sha256": "cf27137e894466fc89f9d23dd9c25b17bbb09440fc5f83d045b8e02c8d225654"
+          "bytes": 719593,
+          "sha256": "c8f7053f5033b9d5ab112525de2b130cf2f41224ecd7701cb2bc6369ed524ed9"
         },
         {
           "file": "tablet-10-landscape/04-it-IT-tablet-10in-landscape-1920x1080.png",
@@ -1369,8 +1369,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 681231,
-          "sha256": "432c973bc5c6e5904fe82742845f7af425f0c53109121b9270ab1ca4812a2605"
+          "bytes": 682963,
+          "sha256": "a52e01b1c86990eda012cab8fd8282aaca589bc1f569bcf5aad6f63560b66982"
         },
         {
           "file": "tablet-10-landscape/06-it-IT-tablet-10in-landscape-1920x1080.png",
@@ -1385,8 +1385,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 608486,
-          "sha256": "539d15412de4c6bf15425b85b4967a13a57725a573d751bbfe4f52744dd91eca"
+          "bytes": 610798,
+          "sha256": "95c9792d83d0c37af37bab72ad45ec63d8134d2c7003a6921c682894cee67545"
         },
         {
           "file": "tablet-10-landscape/08-it-IT-tablet-10in-landscape-1920x1080.png",
@@ -1402,7 +1402,7 @@
       "locale": "ja-JP",
       "copy": {
         "title": {
-          "characters": 14,
+          "characters": 15,
           "limit": 30
         },
         "short-description": {
@@ -1420,8 +1420,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 502007,
-          "sha256": "10e67f8ea780255eb884185ac247cf5f0bbb5df92a92b880468c80daab335182"
+          "bytes": 502327,
+          "sha256": "54c95fe2a187edade13689d4b1a445c5c8160b9e2e40da30632bdad9c39a62a3"
         },
         {
           "file": "phone/01-ja-JP-phone-1080x1920.png",
@@ -1436,16 +1436,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 672780,
-          "sha256": "7b346e34531c1fa9b1c101596f1d2fa42ee668f1a353df4b37db0e70b345ae22"
+          "bytes": 684391,
+          "sha256": "fd5fa8b5e1ec6348ca0fc2044a65d299fa908abee6afba72a2e033e0fc44c4eb"
         },
         {
           "file": "phone/03-ja-JP-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 604872,
-          "sha256": "9968911d888799d1e0886f5bc29e638eb028be324a5186094fbd3ebc1d4dd9bd"
+          "bytes": 595175,
+          "sha256": "629329b7397ed5d1cff8cc6d298fa2813d930f4054e2a1e525d687e3628a80c2"
         },
         {
           "file": "phone/04-ja-JP-phone-1080x1920.png",
@@ -1460,8 +1460,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 724012,
-          "sha256": "839800bc4f348012170d101345625af084b793e5b006502612f556ec8aade5f2"
+          "bytes": 726518,
+          "sha256": "811d4f539d649db568d534daffd40f80236071a7be311a84c153a0684bcc0999"
         },
         {
           "file": "phone/06-ja-JP-phone-1080x1920.png",
@@ -1476,8 +1476,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 631986,
-          "sha256": "c06d1ecd0c4d80b8b571faec6b4a7b53add0ab404b42562094cee1087ea335ca"
+          "bytes": 636672,
+          "sha256": "a0b678324f2da14537a78d0fd475dd55324eb5e7957717e7a433ec5984970c44"
         },
         {
           "file": "phone/08-ja-JP-phone-1080x1920.png",
@@ -1500,16 +1500,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 643974,
-          "sha256": "a1bc90ddce944cf2b6994937248680d443cd04909ec286d40c8b695109e1de8e"
+          "bytes": 651241,
+          "sha256": "7bc63eed40c4fd39730dab60bd9bc10adcb33afe8b53cfbf009dfd2d28056ebf"
         },
         {
           "file": "tablet-10-landscape/03-ja-JP-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 748304,
-          "sha256": "2408e3631d70e35c002374a5372878847921110a9250ef3cca923cbbf82f4ba2"
+          "bytes": 739794,
+          "sha256": "d553f26830a9f905aeaa2b52098cff38d12a27c244c0ce54823e063395a1fc66"
         },
         {
           "file": "tablet-10-landscape/04-ja-JP-tablet-10in-landscape-1920x1080.png",
@@ -1524,8 +1524,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 687447,
-          "sha256": "b0f803bd34cc1e1b1d468e0ec923a300cbf2ffeb55b970f07b846de5f92266c5"
+          "bytes": 688799,
+          "sha256": "3928c64d744b238f66393e23564228e8b55a34e8bcc5a763c6ce2db41d9dafb3"
         },
         {
           "file": "tablet-10-landscape/06-ja-JP-tablet-10in-landscape-1920x1080.png",
@@ -1540,8 +1540,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 605426,
-          "sha256": "b96edb08ea971e2f0f30b868f3e7c70c0134c3f646bba2a5ca8bba8526f587f9"
+          "bytes": 607903,
+          "sha256": "b28fc7550648e96ff36d575c4460a1954df02c9e6a92e27eb4fa0f1cb2a98c90"
         },
         {
           "file": "tablet-10-landscape/08-ja-JP-tablet-10in-landscape-1920x1080.png",
@@ -1557,7 +1557,7 @@
       "locale": "ko-KR",
       "copy": {
         "title": {
-          "characters": 13,
+          "characters": 17,
           "limit": 30
         },
         "short-description": {
@@ -1575,8 +1575,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 492749,
-          "sha256": "2beedd2d258c3eb288bbfd0c90a8c9c3778bdc79b4a652f2e3b58f0362b7e81d"
+          "bytes": 492815,
+          "sha256": "f9ca3be9d4bc8f27d929fd7c25510427d6a809b5c7378bf11ef1cd923073d9bd"
         },
         {
           "file": "phone/01-ko-KR-phone-1080x1920.png",
@@ -1591,16 +1591,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 639662,
-          "sha256": "e695f3bee998765a1136f26189a9765d1a0dde76b3134637790f7c5bc006c88b"
+          "bytes": 651542,
+          "sha256": "d16bbd7d0e6ef05fb85c6bf2902d961b09b2c37d813d116cacf28d6c9a4ed948"
         },
         {
           "file": "phone/03-ko-KR-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 548948,
-          "sha256": "6de622d3834e6f9e51d785430db0dcf25bd248f70c9edb57bf2a2eba8f65f3fa"
+          "bytes": 542788,
+          "sha256": "7393100b56e497bee6d8b6d388da6492b05ba2653490c0a87c70c36598015a57"
         },
         {
           "file": "phone/04-ko-KR-phone-1080x1920.png",
@@ -1615,8 +1615,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 681255,
-          "sha256": "61fc3570e308d1ee1aa1d66d1b96ab248d0bbe80e8a88f73622a28a13e80f9b5"
+          "bytes": 681478,
+          "sha256": "e60f0cdc7b9cec201b65b96bcfb3fc637e6529824313b5c1731c72d29efe3603"
         },
         {
           "file": "phone/06-ko-KR-phone-1080x1920.png",
@@ -1631,8 +1631,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 630788,
-          "sha256": "20ab7b2e08b028157f80bd830c1564e65ed70449d82e7adef8e0e3cbf6d8db43"
+          "bytes": 635029,
+          "sha256": "1e7bc0c5abad84d2e63cba2448e601f494070a41a8772eeb14ed06b96b258160"
         },
         {
           "file": "phone/08-ko-KR-phone-1080x1920.png",
@@ -1655,16 +1655,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 623154,
-          "sha256": "7ba27014f28e0ba576a27913f6911b9ed2ce70c0fa75037f387ec6aaa6a9daf7"
+          "bytes": 630353,
+          "sha256": "51da8f7eff5a8040c0ee7622e4e8228e153cb6503d0c5afbfdca5cfbad3374f2"
         },
         {
           "file": "tablet-10-landscape/03-ko-KR-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 697539,
-          "sha256": "1811b7682caf23f5c3a43e1e9ca811e243e16c12c6180061412f6c052b5623a7"
+          "bytes": 691883,
+          "sha256": "594f8ca38df2ac13b6e17a6d7e4196d2f06f75bbcdc6dbf246589cd779bf156e"
         },
         {
           "file": "tablet-10-landscape/04-ko-KR-tablet-10in-landscape-1920x1080.png",
@@ -1679,8 +1679,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 661548,
-          "sha256": "7e577023b4781a074021efc57b80fd64dd6953cc919daf050efa48e1ff880b14"
+          "bytes": 661682,
+          "sha256": "4e4de50a8676d32e70d21e572eab27fae9ce43818d5f2f2b46b38ee129152746"
         },
         {
           "file": "tablet-10-landscape/06-ko-KR-tablet-10in-landscape-1920x1080.png",
@@ -1695,8 +1695,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 596126,
-          "sha256": "308153f0d875e261b233ea04e905e78a3202c71283d3494191b6904fa085c955"
+          "bytes": 598740,
+          "sha256": "cb83fd66e382def592eb6cadb823e27d9fffd5e2adddeefbbbd29d3deef698d4"
         },
         {
           "file": "tablet-10-landscape/08-ko-KR-tablet-10in-landscape-1920x1080.png",
@@ -1730,8 +1730,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 503023,
-          "sha256": "7cc3cb9f805cb851804cb4f0fdac9b8b3b3ce5ee548dd86c63e1158c04d935f2"
+          "bytes": 503473,
+          "sha256": "54eeeb4ffb38d8ca40c3e5a9c2fb75a57d03fa11eb54cd9f4137e90042c72de4"
         },
         {
           "file": "phone/01-pl-PL-phone-1080x1920.png",
@@ -1746,16 +1746,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 686377,
-          "sha256": "3aa271e7c95030027439cfce1a52945f53716f9d89589623fd0acf338134d408"
+          "bytes": 700994,
+          "sha256": "38f721991c7e7ac6c7700bf5620ef454683fcf184f965e7ba4b0d4505ffb6a21"
         },
         {
           "file": "phone/03-pl-PL-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 599138,
-          "sha256": "365cc6e58fa07ce609c4ff9a1de0d279203f18cc87b2ba6a24b7322172ee4352"
+          "bytes": 597046,
+          "sha256": "21e662cc22dc827691a7707d6d4cff2ea9bc8564d6a461da622cde1aeb5d095b"
         },
         {
           "file": "phone/04-pl-PL-phone-1080x1920.png",
@@ -1770,8 +1770,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 721563,
-          "sha256": "403718634c9f0268100951b7519c81e9e111acd5a903027d024ac265bac2f03e"
+          "bytes": 724625,
+          "sha256": "3cb87f5f815db440c78a98ecd7b870fa10be85e91ee0c5e4209556ecab8dd602"
         },
         {
           "file": "phone/06-pl-PL-phone-1080x1920.png",
@@ -1786,8 +1786,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 656411,
-          "sha256": "d7001a14a2a408da8b9c37462e201bf0c1871bf4375fd07761237314ebb170b3"
+          "bytes": 661157,
+          "sha256": "127bfb9c7bdbb039a489325fcd9b76387d1a7d022d862744fabeeb40ad424358"
         },
         {
           "file": "phone/08-pl-PL-phone-1080x1920.png",
@@ -1810,16 +1810,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 646898,
-          "sha256": "c320ff3dd22f22f8ac53dfb7051c59a886cbf65e437eff05d9a8b28a70cf93a0"
+          "bytes": 655675,
+          "sha256": "b4165dae063ccf3cc94212908fdba2079a396279358a35de6ae9a98192eb4ccc"
         },
         {
           "file": "tablet-10-landscape/03-pl-PL-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 736936,
-          "sha256": "4defc7c9772b5c08392f8c406348f22394f2459e9bb58705e1a3ec78663d6ff3"
+          "bytes": 735564,
+          "sha256": "bce88035dcc4606cbc891167193c23e595caab55976f74261260e4083d6d3e5c"
         },
         {
           "file": "tablet-10-landscape/04-pl-PL-tablet-10in-landscape-1920x1080.png",
@@ -1834,8 +1834,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 686696,
-          "sha256": "9583b2c62d4649e03424249b98a3277f01836cca71f63abb690147b32418421a"
+          "bytes": 688089,
+          "sha256": "517c9ae710f1e2a709678d86a6177c8d6adc7b374e92884c3d64e69c870ed629"
         },
         {
           "file": "tablet-10-landscape/06-pl-PL-tablet-10in-landscape-1920x1080.png",
@@ -1850,8 +1850,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 616742,
-          "sha256": "e2e6e3d328668a40b3f642217b3bc499e15539dc665d94b46027b59f90ccd3e1"
+          "bytes": 619011,
+          "sha256": "8f21b62925748a95ab704fa568d69db355ce80243660aec60d2f37f3ff889a5d"
         },
         {
           "file": "tablet-10-landscape/08-pl-PL-tablet-10in-landscape-1920x1080.png",
@@ -1867,7 +1867,7 @@
       "locale": "pt-BR",
       "copy": {
         "title": {
-          "characters": 25,
+          "characters": 26,
           "limit": 30
         },
         "short-description": {
@@ -1885,8 +1885,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 500364,
-          "sha256": "c64f74e9a7872e434d8f9e1caea17b2043c116e73e1f7954f198e0a0d0ae53f7"
+          "bytes": 500662,
+          "sha256": "3965a8408894e1f40892039d03484648c4771649d481265e2181c298bc4191f6"
         },
         {
           "file": "phone/01-pt-BR-phone-1080x1920.png",
@@ -1901,16 +1901,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 682203,
-          "sha256": "a87b6d4e622f127a548ebf0f478799b25974d6c9463599cddcfe530498f6e097"
+          "bytes": 691882,
+          "sha256": "38af67d7e978d54c4818c1db03d0f4e5c35af8f4d897b96dee48ff0b4bd76cf0"
         },
         {
           "file": "phone/03-pt-BR-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 605041,
-          "sha256": "c11bb70b336263da6be265ad02d9d3ff4456799b699190d5ba90be8dc7a8eda4"
+          "bytes": 603619,
+          "sha256": "25f1a03694dea0bc0822934d6c1daf82084b33f218bbae0fe5fe8e6d07556a2e"
         },
         {
           "file": "phone/04-pt-BR-phone-1080x1920.png",
@@ -1925,8 +1925,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 745690,
-          "sha256": "36e172e0ea81b10ffac9f8af5ae7bf9d02baba388497df5d7469c926db1349fb"
+          "bytes": 747232,
+          "sha256": "37cbc24321465cb2adc217fb90f1667547cf164656c4703d1b2a9e4d06d01511"
         },
         {
           "file": "phone/06-pt-BR-phone-1080x1920.png",
@@ -1941,8 +1941,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 660423,
-          "sha256": "015035688e30a099999ed8761d194051e677defa073942a112d64d055c1d5d15"
+          "bytes": 665225,
+          "sha256": "c8985f5459bcc81fc9974bfbe8747a5566b1d6725ed9f3412a373a7060c3e12c"
         },
         {
           "file": "phone/08-pt-BR-phone-1080x1920.png",
@@ -1965,16 +1965,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 642398,
-          "sha256": "bfaa89a1c38bdbd403dae4809e6dbef39bad00b9e6ecc58013a953d234be9cfb"
+          "bytes": 649413,
+          "sha256": "9f83074fefe80b905f5a1ce17e0748e422b6a77ea9959f9b6ee146fd4a2f6527"
         },
         {
           "file": "tablet-10-landscape/03-pt-BR-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 743635,
-          "sha256": "72758b9d7692101e162d49b5b99d9beb5bd61468e1895dd5da37df416ad54411"
+          "bytes": 741610,
+          "sha256": "8e71a1de9b4820e400e34d6148934c2fc7ea4afcd9edbd41965be1cbca7b9845"
         },
         {
           "file": "tablet-10-landscape/04-pt-BR-tablet-10in-landscape-1920x1080.png",
@@ -1989,8 +1989,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 693289,
-          "sha256": "01b659556889333e74f7da1516777fa73edfe35238ca69a85e7fd60e2d388791"
+          "bytes": 692465,
+          "sha256": "7eb985efc582f6bd0e154c5b7e89bf5ef1f12e879e4f17d054190ebeee0d6469"
         },
         {
           "file": "tablet-10-landscape/06-pt-BR-tablet-10in-landscape-1920x1080.png",
@@ -2005,8 +2005,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 619235,
-          "sha256": "ca5f9b31b6aa7254a1bbbda6247110f8bb76ff0ab0817b63ef7e6ecd2f6d4d38"
+          "bytes": 621360,
+          "sha256": "b99c1cb06ac9dcc0452b167f35485a225e0ad47ec31f2c4ecacbd04778bcc9dd"
         },
         {
           "file": "tablet-10-landscape/08-pt-BR-tablet-10in-landscape-1920x1080.png",
@@ -2022,7 +2022,7 @@
       "locale": "ru-RU",
       "copy": {
         "title": {
-          "characters": 25,
+          "characters": 30,
           "limit": 30
         },
         "short-description": {
@@ -2040,8 +2040,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499914,
-          "sha256": "451ce7ee37461576808c0c2de2e13d76389308b02ed7a50546485b256feb6113"
+          "bytes": 501168,
+          "sha256": "d3f017379ee3aeff3b7898dec34c2be5d47c514517912548199b5c9a5df6c849"
         },
         {
           "file": "phone/01-ru-RU-phone-1080x1920.png",
@@ -2056,16 +2056,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 680581,
-          "sha256": "ee3bf93478d3396d56f196450b6e53a1f78da4ebcff6b35388f1801ae99b11f1"
+          "bytes": 696305,
+          "sha256": "d710179c0cc9d7a1841a45c63bc4b9eab6c09a4243cd743612dd0665fed13329"
         },
         {
           "file": "phone/03-ru-RU-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 598445,
-          "sha256": "a5afc20cbf495bb23819745d9fbc9be023487c7d93111a60df01467568056751"
+          "bytes": 595551,
+          "sha256": "44127f568a2c031eaf808afdfb083a5601f94ead474ed5d9330c296504bfc76d"
         },
         {
           "file": "phone/04-ru-RU-phone-1080x1920.png",
@@ -2080,8 +2080,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 745032,
-          "sha256": "dce8e3d9d0ee8f9e452a7d62866265501f535c283e01450d4a4a3cd9a70ab4a9"
+          "bytes": 750060,
+          "sha256": "0790450e7149c7c91ff0ed37329c128702b2c268bb33cb5811c4a7052635f850"
         },
         {
           "file": "phone/06-ru-RU-phone-1080x1920.png",
@@ -2096,8 +2096,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 651391,
-          "sha256": "4eebc4b2cd45ba5407eafb39d260195bb11fff9a5265d58347201b708a3db521"
+          "bytes": 657783,
+          "sha256": "4eb23e19214fd8dc71f1a45786a4e937696decde54bae38be62fcb99259ecb55"
         },
         {
           "file": "phone/08-ru-RU-phone-1080x1920.png",
@@ -2120,16 +2120,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 644598,
-          "sha256": "c2722e15fe369b68e37ae33f777bd5a0bdf1c20c56d03b876beacc0b2af5e80b"
+          "bytes": 655894,
+          "sha256": "9d1bd0050f9fe007044f95d308ed9e3da7dca7b21c55d72860b5091e87f7090f"
         },
         {
           "file": "tablet-10-landscape/03-ru-RU-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 730457,
-          "sha256": "9795be64229f5c534b37e7e7a5d16bbe80dcd7c9bd4aea974275bc740a4ffd29"
+          "bytes": 727668,
+          "sha256": "9428080590008a6befc65bc72866681b7b2db81dad8f26e0fd286dda56cc1426"
         },
         {
           "file": "tablet-10-landscape/04-ru-RU-tablet-10in-landscape-1920x1080.png",
@@ -2144,8 +2144,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 696162,
-          "sha256": "a4fb1f77b752ab6f5313165a13475c7d20f023d332a42ca091acc0cbcf3a428a"
+          "bytes": 698741,
+          "sha256": "2a6a44e838ff1aefbb94e60d01e3297c32f057547edac902117896c49fc407c9"
         },
         {
           "file": "tablet-10-landscape/06-ru-RU-tablet-10in-landscape-1920x1080.png",
@@ -2160,8 +2160,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 611830,
-          "sha256": "783b755646cbe71866db441290ba22c6184a3be7f7bcdd7293adc67142283545"
+          "bytes": 615104,
+          "sha256": "e1198eaec1f297d4a7c61529bc28dd63b76ffe488727951b638f02db824cbc68"
         },
         {
           "file": "tablet-10-landscape/08-ru-RU-tablet-10in-landscape-1920x1080.png",
@@ -2177,7 +2177,7 @@
       "locale": "th",
       "copy": {
         "title": {
-          "characters": 24,
+          "characters": 28,
           "limit": 30
         },
         "short-description": {
@@ -2195,8 +2195,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 505242,
-          "sha256": "50c4a2d97dd518506a2d23b516bfca8202ff0457569463d114f78d228d329698"
+          "bytes": 505081,
+          "sha256": "dc5a6837819e69fae31e554a5d6307bc8f4350db9a3d8cad81674e84367c01e8"
         },
         {
           "file": "phone/01-th-phone-1080x1920.png",
@@ -2211,16 +2211,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 667473,
-          "sha256": "4f1f43747e47cf3df75add37001f4ba680f3d428fc4cf2a63fd6395707dea0a9"
+          "bytes": 679481,
+          "sha256": "24c9c661b99adbd9e57f96793daab71d0ef0ac1202dd5cde5d33e79ca18ba62d"
         },
         {
           "file": "phone/03-th-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 588484,
-          "sha256": "061fb3db779251cd3b398c29f7e2baff51f908f9d5ea7c5a207550db8bf94253"
+          "bytes": 584787,
+          "sha256": "195141eb22a2ddb4c7fc1642e7d9647d30afaabacba4e63e72a5c5c3def78406"
         },
         {
           "file": "phone/04-th-phone-1080x1920.png",
@@ -2235,8 +2235,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 715515,
-          "sha256": "03c446e119b64b79473c2898a56d3aea16d653cde539e87f4003e2c7a925318e"
+          "bytes": 719722,
+          "sha256": "cebe9063eab0078f5fd0cbad3ce7c510997c8093ede4f40fbc5ebbdf420b7bad"
         },
         {
           "file": "phone/06-th-phone-1080x1920.png",
@@ -2251,8 +2251,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 639844,
-          "sha256": "2ccef8b35e780d3cb66a692295060e520b3649b380c07f634e37df2f85a6cbae"
+          "bytes": 645369,
+          "sha256": "0eabb191c65a8217d3597b2877d3fc3503df44fd47f7c7ef27f869f5252486c8"
         },
         {
           "file": "phone/08-th-phone-1080x1920.png",
@@ -2275,16 +2275,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 636829,
-          "sha256": "50c574f880c9f5fa896ba0ab56bb0fcf6b415b90973dffb36bd181b2d19ec461"
+          "bytes": 645734,
+          "sha256": "fa0f19edadff032fc655fde154160830b0cc499a67b91d512acf3fc5ea80a6d0"
         },
         {
           "file": "tablet-10-landscape/03-th-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 729660,
-          "sha256": "718df8fbed6b3d658f51680494738facb00671d85a3997a891257352ae072906"
+          "bytes": 726528,
+          "sha256": "dea76da56432449f3a6148176c25729f2724651bb142c1acbcc88f5c644ab13f"
         },
         {
           "file": "tablet-10-landscape/04-th-tablet-10in-landscape-1920x1080.png",
@@ -2299,8 +2299,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 683209,
-          "sha256": "e22c7eee2652e89a8b9c04a55c73a2c3934d6627b4c5bb0a69dbffb8314dd407"
+          "bytes": 685374,
+          "sha256": "b324b8ca2b7995914aa91fd9c4034a6d3aabf1099192392d0b3d0b18c39c9ded"
         },
         {
           "file": "tablet-10-landscape/06-th-tablet-10in-landscape-1920x1080.png",
@@ -2315,8 +2315,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 610064,
-          "sha256": "7ec6eb51d06a918e6bcf3a9544f7c1b45e180677ef605281d42616925b6e62a5"
+          "bytes": 612721,
+          "sha256": "e72924bec9e4489f6e8a80f8352c3b54a98253f3daabca9676f907d0b33469ee"
         },
         {
           "file": "tablet-10-landscape/08-th-tablet-10in-landscape-1920x1080.png",
@@ -2332,7 +2332,7 @@
       "locale": "tr-TR",
       "copy": {
         "title": {
-          "characters": 29,
+          "characters": 26,
           "limit": 30
         },
         "short-description": {
@@ -2350,8 +2350,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 499488,
-          "sha256": "63675dacaab2f19fc550f00946513c1d7ae4094c102ca9b0a922de2bf2693293"
+          "bytes": 500098,
+          "sha256": "f746682be929a09c29658f07e1fdeeeaca906f667103c9f79e8eaae624cc79b0"
         },
         {
           "file": "phone/01-tr-TR-phone-1080x1920.png",
@@ -2366,16 +2366,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 655402,
-          "sha256": "a70f9a9b5d82eb2508529fc68a9d520140c4b194a35cb042e9d0a8083dd0ba63"
+          "bytes": 664878,
+          "sha256": "51e31c207ff05ed977275337d4f163e83cd9fa48a080c3013ee05cb7acd2d76e"
         },
         {
           "file": "phone/03-tr-TR-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 576042,
-          "sha256": "83a4885f6657e60dbf58523cac6a1f10360aa9bc8be2b2ca40995d379ef7f6b0"
+          "bytes": 574975,
+          "sha256": "6aa0ebffae5ea16847a229c6391daef26d380ececc00ae1b2e85cf21c36be1d3"
         },
         {
           "file": "phone/04-tr-TR-phone-1080x1920.png",
@@ -2390,8 +2390,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 723322,
-          "sha256": "731364d265e1ee745b7a2c1d997e58f34667becc263f56979359bf132c6e1397"
+          "bytes": 722122,
+          "sha256": "05f71e6ad78e7d340aa5b5a90e750eabb146dca6e6cc524a04633bf92b9adb78"
         },
         {
           "file": "phone/06-tr-TR-phone-1080x1920.png",
@@ -2406,8 +2406,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 636455,
-          "sha256": "a01c8881a70c1cfead6f97237a566c7c0b91c9c8d514f60ee7babfc2e3958128"
+          "bytes": 639213,
+          "sha256": "be46550a760c850e8dbed11889359078ca48dc1ce4d64e132fa7c1ffe95e0160"
         },
         {
           "file": "phone/08-tr-TR-phone-1080x1920.png",
@@ -2430,16 +2430,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 631085,
-          "sha256": "4280f113e60bf953bc206b82e325bd0bca36dbe1f36a7989b9555e9e116093ad"
+          "bytes": 637754,
+          "sha256": "07589a0cffd022add2a468276b3306cac72df99c78ce02adb891540de150f8e0"
         },
         {
           "file": "tablet-10-landscape/03-tr-TR-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 719484,
-          "sha256": "62c2cd9101aea60ac2ba10f79d8913bbcf92bd230b8905b2c113c011529a22d0"
+          "bytes": 718205,
+          "sha256": "4b28e325672dca0e9ad4d1dafbfa1e0db26337d5a9a074709f29b65ada0b1f91"
         },
         {
           "file": "tablet-10-landscape/04-tr-TR-tablet-10in-landscape-1920x1080.png",
@@ -2454,8 +2454,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 683118,
-          "sha256": "e5bffd799885718c36cc29e61e654fb7d18386844045bd9dea7f37ebc7f37de8"
+          "bytes": 681899,
+          "sha256": "a70cbbb8a063b5786dd8d41c2b51c4fb839b61fb481a05112fae53e4f481213b"
         },
         {
           "file": "tablet-10-landscape/06-tr-TR-tablet-10in-landscape-1920x1080.png",
@@ -2470,8 +2470,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 609401,
-          "sha256": "20cc853b656c26e2b9d9991057fdbf62da1f3e408c831c9c0a0ffa156bee367c"
+          "bytes": 610488,
+          "sha256": "fbbbf6d562cc9a4b8f1c72394ab736bce8dc91347f6c3c141aaecae797d0015a"
         },
         {
           "file": "tablet-10-landscape/08-tr-TR-tablet-10in-landscape-1920x1080.png",
@@ -2505,8 +2505,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 505826,
-          "sha256": "441e7e5f0d6338b56dfa3b52e90ed3cf91f80d31167ef025bf64a6eb9b035622"
+          "bytes": 506271,
+          "sha256": "f1dfcba4939b437ddda8f9f322471ef2d4a4be3334be55c5ffccf59174f09485"
         },
         {
           "file": "phone/01-vi-phone-1080x1920.png",
@@ -2521,16 +2521,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 683361,
-          "sha256": "06710e691ac228dfa17748499f1bec6b6ad41efbf3863ec8485c164a5f5127d4"
+          "bytes": 695471,
+          "sha256": "fdcd5ca0fc36c32597a5e06e6f381de472322de2a8eb5912cd23f960a535f50e"
         },
         {
           "file": "phone/03-vi-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 593417,
-          "sha256": "78596a499d1be8f8934b18fc715dfeaa3c30291e7b470a5379941aed13563369"
+          "bytes": 589373,
+          "sha256": "88c74befd0fbd8ab543b36e2034bd688eaadf66ff1c88d69eb28afa40e06ac0a"
         },
         {
           "file": "phone/04-vi-phone-1080x1920.png",
@@ -2545,8 +2545,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 731751,
-          "sha256": "dc596c5ad587574822224e7a092462b3e9f95c75db85d357ea077d3faee7349f"
+          "bytes": 734704,
+          "sha256": "a77680bd5ee567c05818584e052d550cc3e1eb2ebce3cd9ccb44250d2a6d1cb4"
         },
         {
           "file": "phone/06-vi-phone-1080x1920.png",
@@ -2561,8 +2561,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 659695,
-          "sha256": "95ba818c2ff65110cbb6b92a9fc0029b355a5ab5ea9fc09f725d45d1cdf31dd8"
+          "bytes": 665142,
+          "sha256": "6c6d4b55d07dfb62d0231c7f380604736b26be79496a0649e1598dbe9159f7d5"
         },
         {
           "file": "phone/08-vi-phone-1080x1920.png",
@@ -2585,16 +2585,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 647566,
-          "sha256": "5ee89857d98aaee9bc5146bf527f8297d4c93f774c8a48fd757e3b605810d7f9"
+          "bytes": 655204,
+          "sha256": "fe5b61a2cea4f6a84be3ba4733c2a1f807604cca86f4246ce0f4a4bd9dc7aa71"
         },
         {
           "file": "tablet-10-landscape/03-vi-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 735983,
-          "sha256": "540c92d26ba8b8c236441789a7601d5ac0f07723624ca2e6e03df10c15f49a50"
+          "bytes": 731536,
+          "sha256": "ca79fc04628b5ac51c50fa7b887d835e6802164d213ddf66dcc5687e8785ab02"
         },
         {
           "file": "tablet-10-landscape/04-vi-tablet-10in-landscape-1920x1080.png",
@@ -2609,8 +2609,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 689684,
-          "sha256": "e6ded8b4b19cf762c9759c481f111e0032fc149ad1293d1fd7ab1005795a1364"
+          "bytes": 691419,
+          "sha256": "6c5dbceaa00e528bddf4d8211703220d63c910a9a1b70646f5ef892d51177299"
         },
         {
           "file": "tablet-10-landscape/06-vi-tablet-10in-landscape-1920x1080.png",
@@ -2625,8 +2625,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 620162,
-          "sha256": "a4093f83678b1e7e628dfe45989ee1010550caf3826778b93967a045e490d19a"
+          "bytes": 622657,
+          "sha256": "9938fa7f55dc3efc642198eb55c3d0acac710de25baedf8601844e2c0f3244c6"
         },
         {
           "file": "tablet-10-landscape/08-vi-tablet-10in-landscape-1920x1080.png",
@@ -2642,7 +2642,7 @@
       "locale": "zh-CN",
       "copy": {
         "title": {
-          "characters": 10,
+          "characters": 13,
           "limit": 30
         },
         "short-description": {
@@ -2660,8 +2660,8 @@
           "width": 1024,
           "height": 500,
           "format": "RGB PNG",
-          "bytes": 496845,
-          "sha256": "3950d7eb0cbf45599273870ca23687afa7299d1156eb8c77f7d0f98cef3563b3"
+          "bytes": 497654,
+          "sha256": "cb807ebb8c9c0c2d5d5599bb5bdaeb73fc29f2a0b6055c0004e0b1722baffc4d"
         },
         {
           "file": "phone/01-zh-CN-phone-1080x1920.png",
@@ -2676,16 +2676,16 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 650501,
-          "sha256": "d61274ee1121d2e0050465ad8d724ea3070e3b0fa6abef2ea34aca4245367040"
+          "bytes": 662127,
+          "sha256": "28cd06af828ae6c30a248e5615af2ecdeeed78c28dfb1ed46af3c511a29287ac"
         },
         {
           "file": "phone/03-zh-CN-phone-1080x1920.png",
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 574561,
-          "sha256": "f580cac64f043f4f30fc2fca6cf0b0c125088ff9025d8af3abb782e1d169ee23"
+          "bytes": 566225,
+          "sha256": "ab888c18b8f5c46ccb9fa8d2c758ca50a9468389c373c6c109618536d5142759"
         },
         {
           "file": "phone/04-zh-CN-phone-1080x1920.png",
@@ -2700,8 +2700,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 706495,
-          "sha256": "7231bfa73a953ed1e3d30d001b2fb89c9a0ac6430a0059288666c547b723c220"
+          "bytes": 708404,
+          "sha256": "7f8cb9c16a7e680007cff3ec7117ae37e4c55c216c15ee47c4bbcb25a8327fe1"
         },
         {
           "file": "phone/06-zh-CN-phone-1080x1920.png",
@@ -2716,8 +2716,8 @@
           "width": 1080,
           "height": 1920,
           "format": "RGB PNG",
-          "bytes": 628217,
-          "sha256": "025762c7fb8a3a9a7a639a7142a17210a0450a0fd643b95df1371f1b913ad616"
+          "bytes": 632768,
+          "sha256": "ebf3ca2656a1c4d87ea9f88b80db9fc896f479f33d999f7e69e6b180def4d99b"
         },
         {
           "file": "phone/08-zh-CN-phone-1080x1920.png",
@@ -2740,16 +2740,16 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 626488,
-          "sha256": "b5dded58c837b596051789295e58bd1e3f0d3f810834efb926e803c714b80aea"
+          "bytes": 634678,
+          "sha256": "2f4f2e4d6b37b263c9e8fee992d832dbe50e0d7e2c024917c97bd0bc85fcf2fb"
         },
         {
           "file": "tablet-10-landscape/03-zh-CN-tablet-10in-landscape-1920x1080.png",
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 717898,
-          "sha256": "60ebc72016055ad3780f5e5e824ed5bac2c59b78fac46c084037399a8e596be2"
+          "bytes": 711905,
+          "sha256": "9922e21c6953235a2666aacef83c8277d28a7d9f9c717b8e7b85550672cef8c7"
         },
         {
           "file": "tablet-10-landscape/04-zh-CN-tablet-10in-landscape-1920x1080.png",
@@ -2764,8 +2764,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 675879,
-          "sha256": "7243550886e14c3c1745e921e2d8d397dce308dd4b4ebe1000064d2be0071940"
+          "bytes": 676884,
+          "sha256": "2efb3fb043ed1f4e60558a73e4177846a024aa30f8240f4e986fde90a7e9fa2e"
         },
         {
           "file": "tablet-10-landscape/06-zh-CN-tablet-10in-landscape-1920x1080.png",
@@ -2780,8 +2780,8 @@
           "width": 1920,
           "height": 1080,
           "format": "RGB PNG",
-          "bytes": 607139,
-          "sha256": "50aacfade0d2fa950198a7ae161cfd5afba521531d15bc5ff5c97d488894e099"
+          "bytes": 609712,
+          "sha256": "e3368c501f5484b9614d3d19af83075158b01300a2f3ff821304af3c53921d6f"
         },
         {
           "file": "tablet-10-landscape/08-zh-CN-tablet-10in-landscape-1920x1080.png",
