@@ -116,7 +116,7 @@ class DecisionTileService : TileService() {
         R.plurals.roll_tally_total, state.rollCount, state.rollCount
       )
       val fallbackLabel = if (activePreset.id == MODE_YES_NO) {
-        localizedContext.getString(R.string.app_name)
+        localizedContext.getString(R.string.app_launcher_name)
       } else {
         activePreset.title
       }

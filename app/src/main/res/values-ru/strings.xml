@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Случайный ответ Да/Нет</string>
+    <string name="app_name">Случайный выбор решений</string>
+    <string name="app_launcher_name">Случайный выбор</string>
     <string name="decide_button_text">Решить!</string>
     <string name="question_text_hint">Ваш вопрос (необязательно)</string>
     <string name="yes_value">Да</string>

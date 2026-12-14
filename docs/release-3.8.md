@@ -6,8 +6,14 @@ Version 3.8 (29) on `main` includes all four Phase 2 milestones.
   answer. The current question, die, answer, and tally stay in sync. The short
   1×2 widget uses the whole card for the answer and rolls when tapped. The
   widget palette follows the system theme.
-- Pick Yes/No, Yes/No/Maybe, or a classic 1–6 die. Create a die with two to six
-  weighted text or emoji choices.
+- Pick Yes/No, Yes/No/Maybe, or a dotted **Classic die** (1–6 pips). Create up
+  to 3 custom dice with two to six weighted text or emoji choices (`1×–5×`
+  totaling 2, 3, or 6 faces) and inspect all six faces live on a draggable 3D
+  preview cube inside the die editor. Built-in presets are read-only so standard
+  odds stay fair.
+- Branded as **Random Decision Picker: Dice** on Google Play, with split
+  on-device naming (**Random Picker** on the launcher icon, widgets, and Quick
+  Settings tile; **Random Decision Picker** on 3D share cards and Settings).
 - Tap the color-coded tally to see every option and its count. Reset requires
   confirmation and preserves History. Tap the total on medium and wide widgets
   or long-press the Quick Settings tile to open the same tally. The tile’s tally

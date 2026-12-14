@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Pengacak Ya/Tidak</string>
+    <string name="app_name">Pemilih Keputusan Acak</string>
+    <string name="app_launcher_name">Pemilih Acak</string>
     <string name="decide_button_text">Putuskan!</string>
     <string name="question_text_hint">Masukkan pertanyaan Anda (opsional)</string>
     <string name="yes_value">Ya</string>
@@ -47,7 +48,7 @@
     <string name="widget_reset_label">Reset</string>
     <string name="widget_open_app_label">Buka aplikasi</string>
     <string name="add_widget_label">Tambahkan widget layar utama</string>
-    <string name="add_widget_unsupported">Tekan lama area kosong di layar utama, lalu pilih Widget untuk menambahkan Pengacak Ya/Tidak.</string>
+    <string name="add_widget_unsupported">Tekan lama area kosong di layar utama, lalu pilih Widget untuk menambahkan Pemilih Acak.</string>
     <string name="qs_tile_subtitle_idle">Ketuk untuk melempar</string>
     <string name="maybe_value">Mungkin</string>
     <string name="die_mode_label">Mode dadu</string>

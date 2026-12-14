@@ -571,7 +571,7 @@ class DecisionWidgetTest {
     )
     assertTrue(isActive1)
     assertEquals("NO", iconAnswerText1)
-    assertEquals(localized.getString(R.string.app_name), label2)
+    assertEquals(localized.getString(R.string.app_launcher_name), label2)
     assertEquals("3 rolls", subtitle2)
 
     // Rolled with question -> left icon has NO, right side shows question + tally

@@ -268,7 +268,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
         SizeTier.WIDE -> {
           val modeHeader = if (activePreset.id == MODE_YES_NO) {
-            localizedContext.getString(R.string.app_name)
+            localizedContext.getString(R.string.app_launcher_name)
           } else {
             activePreset.title
           }

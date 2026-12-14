@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">हाँ या नहीं — रैंडम फ़ैसला</string>
+    <string name="app_name">रैंडम फ़ैसला पिकर</string>
+    <string name="app_launcher_name">रैंडम पिकर</string>
     <string name="decide_button_text">फ़ैसला लें!</string>
     <string name="question_text_hint">अपना सवाल लिखें (ज़रूरी नहीं)</string>
     <string name="yes_value">हाँ</string>

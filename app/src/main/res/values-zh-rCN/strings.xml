@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">随机选择：是或否</string>
+    <string name="app_name">随机决策选择器</string>
+    <string name="app_launcher_name">随机决定</string>
     <string name="decide_button_text">决定！</string>
     <string name="question_text_hint">输入问题（可留空）</string>
     <string name="yes_value">是</string>

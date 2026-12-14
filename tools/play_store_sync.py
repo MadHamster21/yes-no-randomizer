@@ -1,4 +1,4 @@
-"""End-to-end Google Play Console sync CLI for Yes/No Randomizer.
+"""End-to-end Google Play Console sync CLI for Random Decision Picker: Dice.
 
 Updates localized store listings (title, short/full descriptions, optional YouTube video URLs),
 graphics (feature graphic, 8 phone screenshots, 8 10-inch + 7-inch tablet screenshots, app icon),

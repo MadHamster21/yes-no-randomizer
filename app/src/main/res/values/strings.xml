@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Yes/No Randomizer</string>
+    <string name="app_name">Random Decision Picker</string>
+    <string name="app_launcher_name">Random Picker</string>
     <string name="decide_button_text">Decide!</string>
     <string name="question_text_hint">Enter your question (optional)</string>
     <string name="yes_value">Yes</string>
@@ -47,7 +48,7 @@
     <string name="widget_reset_label">Reset</string>
     <string name="widget_open_app_label">Open app</string>
     <string name="add_widget_label">Add home screen widget</string>
-    <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Yes/No Randomizer.</string>
+    <string name="add_widget_unsupported">Long-press your home screen and open Widgets to add Random Picker.</string>
     <string name="qs_tile_subtitle_idle">Tap to roll</string>
     <string name="maybe_value">Maybe</string>
     <string name="die_mode_label">Die mode</string>

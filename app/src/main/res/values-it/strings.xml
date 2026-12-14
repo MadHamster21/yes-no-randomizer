@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Sì o No casuale</string>
+    <string name="app_name">Scelta decisioni casuali</string>
+    <string name="app_launcher_name">Scelta casuale</string>
     <string name="decide_button_text">Decidi!</string>
     <string name="question_text_hint">Inserisci la tua domanda (facoltativo)</string>
     <string name="yes_value">Sì</string>

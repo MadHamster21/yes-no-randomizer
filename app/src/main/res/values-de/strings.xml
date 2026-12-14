@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Ja/Nein-Zufallsgenerator</string>
+    <string name="app_name">Zufalls-Entscheider</string>
+    <string name="app_launcher_name">Zufallswahl</string>
     <string name="decide_button_text">Entscheiden!</string>
     <string name="question_text_hint">Deine Frage (optional)</string>
     <string name="yes_value">Ja</string>

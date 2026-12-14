@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">예/아니요 랜덤 결정</string>
+    <string name="app_name">랜덤 결정 도우미</string>
+    <string name="app_launcher_name">랜덤 결정</string>
     <string name="decide_button_text">결정하기!</string>
     <string name="question_text_hint">질문을 입력하세요(선택 사항)</string>
     <string name="yes_value">예</string>

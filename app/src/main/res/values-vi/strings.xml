@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Ngẫu nhiên Có/Không</string>
+    <string name="app_name">Chọn quyết định ngẫu nhiên</string>
+    <string name="app_launcher_name">Chọn ngẫu nhiên</string>
     <string name="decide_button_text">Quyết định!</string>
     <string name="question_text_hint">Nhập câu hỏi (có thể để trống)</string>
     <string name="yes_value">Có</string>

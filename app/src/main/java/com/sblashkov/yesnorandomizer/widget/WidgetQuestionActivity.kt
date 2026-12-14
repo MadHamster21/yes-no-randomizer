@@ -150,7 +150,7 @@ internal fun WidgetQuestionOverlay(
     ) {
       Column(modifier = Modifier.padding(20.dp)) {
         Text(
-          text = stringResource(R.string.app_name),
+          text = stringResource(R.string.app_launcher_name),
           style = MaterialTheme.typography.labelLarge,
           color = MaterialTheme.colorScheme.primary
         )

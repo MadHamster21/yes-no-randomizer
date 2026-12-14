@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Losowanie Tak/Nie</string>
+    <string name="app_name">Losowy wybór decyzji</string>
+    <string name="app_launcher_name">Losowy wybór</string>
     <string name="decide_button_text">Zdecyduj!</string>
     <string name="question_text_hint">Wpisz pytanie (opcjonalnie)</string>
     <string name="yes_value">Tak</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">สุ่มใช่หรือไม่</string>
+    <string name="app_name">ตัวช่วยสุ่มตัดสินใจ</string>
+    <string name="app_launcher_name">สุ่มเลือก</string>
     <string name="decide_button_text">ตัดสินใจ!</string>
     <string name="question_text_hint">พิมพ์คำถาม (เว้นว่างได้)</string>
     <string name="yes_value">ใช่</string>

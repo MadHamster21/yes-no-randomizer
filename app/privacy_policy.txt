@@ -1,17 +1,17 @@
-PRIVACY POLICY — YES/NO RANDOMIZER
-Last updated: December 8, 2026
+PRIVACY POLICY — RANDOM DECISION PICKER
+Last updated: December 13, 2026
 
 Developer and contact
 
-Yes/No Randomizer is provided by Marser Labs (Sergey Blashkov). For privacy
-questions or requests about information you have sent to the developer, contact
-privacy@marserlabs.com (for general app feedback, you may also write to
-support@marserlabs.com).
+Random Decision Picker (previously Yes/No Randomizer) is provided by Marser Labs
+(Sergey Blashkov). For privacy questions or requests about information you have
+sent to the developer, contact privacy@marserlabs.com (for general app feedback,
+you may also write to support@marserlabs.com).
 
 Questions, answers and local settings
 
 The app lets you enter an optional question and obtain a decision (such as Yes/No,
-Yes/No/Maybe, 1–6, or a custom die option) in the app, a floating
+Yes/No/Maybe, Classic 1–6 die, or a custom die option) in the app, a floating
 Picture-in-Picture window, a home-screen widget, or a Quick Settings tile. The
 active question, custom die presets and option weights, the latest answer, and
 running roll counts are stored locally in app preferences. While a translation

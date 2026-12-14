@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">はい・いいえ ランダム決定</string>
+    <string name="app_name">ランダム意思決定ピッカー</string>
+    <string name="app_launcher_name">ランダム決定</string>
     <string name="decide_button_text">決める！</string>
     <string name="question_text_hint">質問を入力（空欄でも可）</string>
     <string name="yes_value">はい</string>

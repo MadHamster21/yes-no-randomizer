@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Oui ou Non au hasard</string>
+    <string name="app_name">Décideur aléatoire</string>
+    <string name="app_launcher_name">Choix aléatoire</string>
     <string name="decide_button_text">Décider&#160;!</string>
     <string name="question_text_hint">Écris ta question (facultatif)</string>
     <string name="yes_value">Oui</string>

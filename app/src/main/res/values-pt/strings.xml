@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Sim ou Não Aleatório</string>
+    <string name="app_name">Seletor de Decisões</string>
+    <string name="app_launcher_name">Seletor Aleatório</string>
     <string name="decide_button_text">Decidir!</string>
     <string name="question_text_hint">Escreve a tua pergunta (opcional)</string>
     <string name="yes_value">Sim</string>

@@ -26,7 +26,7 @@ Google Play uses a **Google Cloud Service Account** (a local JSON key file, giti
 ### 3. Invite the Service Account in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console/) → **Users and permissions → Invite new users**.
 2. Paste the service account email address.
-3. Under **App permissions**, add **Yes/No Randomizer** (`com.sblashkov.yesnorandomizer`) and grant:
+3. Under **App permissions**, add **Random Decision Picker: Dice** (`com.sblashkov.yesnorandomizer`) and grant:
    - **View app information and download bulk reports (read-only)**
    - **Manage store presence** *(for titles, descriptions, screenshots, feature graphics, icon, and promo video URLs)*
    - **Release to production, exclude devices, and use Play App Signing** *(and **Release apps to testing tracks** if uploading `.aab` bundles)*

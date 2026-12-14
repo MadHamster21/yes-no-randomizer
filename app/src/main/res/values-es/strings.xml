@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="app_name">Aleatorizador Sí/No</string>
+    <string name="app_name">Selector de decisiones</string>
+    <string name="app_launcher_name">Selector al azar</string>
     <string name="decide_button_text">¡Decidir!</string>
     <string name="question_text_hint">Escribe tu pregunta (opcional)</string>
     <string name="yes_value">Sí</string>
