@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,7 +26,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -69,7 +67,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -94,51 +91,6 @@ import com.sblashkov.yesnorandomizer.mode.MIN_DIE_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MIN_OPTION_WEIGHT
 import java.util.Locale
 import kotlin.math.roundToInt
-
-@Composable
-internal fun DieModeButton(
-  activePreset: DiePreset,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier
-) {
-  val colors = MaterialTheme.colorScheme
-  OutlinedButton(
-    onClick = onClick,
-    shape = CircleShape,
-    colors = ButtonDefaults.outlinedButtonColors(
-      containerColor = colors.surfaceContainerLow,
-      contentColor = colors.onSurface
-    ),
-    border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.28f)),
-    contentPadding = PaddingValues(start = 12.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
-    modifier = modifier
-      .heightIn(min = 40.dp)
-      .testTag("die-mode-button")
-  ) {
-    Icon(
-      painter = painterResource(R.drawable.ic_qs_dice),
-      contentDescription = stringResource(R.string.die_mode_label),
-      tint = colors.primary,
-      modifier = Modifier.size(18.dp)
-    )
-    Spacer(Modifier.width(8.dp))
-    Text(
-      text = activePreset.title,
-      style = MaterialTheme.typography.labelLarge,
-      maxLines = 1,
-      softWrap = false,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1f, fill = false)
-    )
-    Spacer(Modifier.width(2.dp))
-    Icon(
-      imageVector = Icons.Default.ArrowDropDown,
-      contentDescription = null,
-      tint = colors.onSurfaceVariant,
-      modifier = Modifier.size(18.dp)
-    )
-  }
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

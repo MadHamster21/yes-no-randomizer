@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -64,9 +67,13 @@ import com.sblashkov.yesnorandomizer.history.displayLabel
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
+import com.sblashkov.yesnorandomizer.mode.MODE_WHEEL_BREAK
+import com.sblashkov.yesnorandomizer.mode.MODE_WHEEL_FOOD
+import com.sblashkov.yesnorandomizer.mode.MODE_WHEEL_MOVIE
 import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
 import com.sblashkov.yesnorandomizer.mode.OUTCOME_D6_PREFIX
 import com.sblashkov.yesnorandomizer.mode.OUTCOME_MAYBE
+import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_NO
 import com.sblashkov.yesnorandomizer.widget.OUTCOME_YES
 import java.text.DateFormat
@@ -157,8 +164,13 @@ internal fun DecisionHistoryScreen(
         }
       }
       items(entries, key = { it.id }) { entry ->
+        val matchedPreset = presets.firstOrNull { it.id == entry.modeId }
+        val isWheelEntry = matchedPreset?.isWheel == true ||
+            WheelMechanics.isBuiltInWheelId(entry.modeId) ||
+            entry.modeId.startsWith("wheel_")
         HistoryEntryCard(
           entry = entry,
+          isWheel = isWheelEntry,
           isFavorite = entry.id in favorites,
           canRoll = canRoll && entry.modeId in availableModes,
           onFavorite = { onFavorite(entry.id) },
@@ -212,7 +224,7 @@ private fun RollStatsPanel(
       onClick = onToggle,
       modifier = Modifier.testTag("history-stats-toggle")
     ) {
-      Text(stringResource(R.string.history_stats))
+      Text(stringResource(if (preset.isWheel) R.string.history_stats_wheel else R.string.history_stats))
       Icon(
         if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
         contentDescription = null
@@ -235,11 +247,22 @@ private fun RollStatsPanel(
           verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
           Text(
-            stringResource(R.string.history_stats_summary, preset.title, stats.total),
+            stringResource(
+              if (preset.isWheel) R.string.history_stats_wheel_summary else R.string.history_stats_summary,
+              preset.title,
+              stats.total
+            ),
             style = MaterialTheme.typography.titleSmall
           )
           if (stats.total > 0) {
-            stats.counts.forEach { (outcome, count) ->
+            val displayCounts = if (preset.options.size > 8) {
+              stats.counts.entries
+                .filter { it.value > 0 }
+                .sortedByDescending { it.value }
+            } else {
+              stats.counts.entries.toList()
+            }
+            displayCounts.forEach { (outcome, count) ->
               val label = outcome.displayLabel(context)
               val fraction = count.toFloat() / stats.total
               val barColor = paletteSlotForOutcome(preset, outcome).swatchColor(colors)
@@ -286,7 +309,10 @@ private fun RollStatsPanel(
             }
           }
           Text(
-            stringResource(R.string.history_stats_window, RECENT_ROLL_LIMIT),
+            stringResource(
+              if (preset.isWheel) R.string.history_stats_wheel_window else R.string.history_stats_window,
+              RECENT_ROLL_LIMIT
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant
           )
@@ -314,6 +340,7 @@ private fun paletteSlotForOutcome(preset: DiePreset, outcome: HistoryOutcome): D
 @Composable
 private fun HistoryEntryCard(
   entry: DecisionHistoryEntry,
+  isWheel: Boolean,
   isFavorite: Boolean,
   canRoll: Boolean,
   onFavorite: () -> Unit,
@@ -331,6 +358,9 @@ private fun HistoryEntryCard(
     when (entry.modeId) {
       MODE_YES_NO_MAYBE -> R.string.die_preset_yes_no_maybe
       MODE_CLASSIC_D6 -> R.string.die_preset_classic_d6
+      MODE_WHEEL_FOOD -> R.string.wheel_preset_food_title
+      MODE_WHEEL_MOVIE -> R.string.wheel_preset_movie_title
+      MODE_WHEEL_BREAK -> R.string.wheel_preset_break_title
       else -> R.string.die_preset_yes_no
     }
   )
@@ -439,11 +469,22 @@ private fun HistoryEntryCard(
             overflow = TextOverflow.Ellipsis
           )
         }
-        Text(
-          stringResource(R.string.history_entry_metadata, title, timestamp, method),
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.onSurfaceVariant
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Icon(
+            painter = painterResource(if (isWheel) R.drawable.ic_wheel else R.drawable.ic_qs_dice),
+            contentDescription = null,
+            tint = colors.onSurfaceVariant.copy(alpha = 0.85f),
+            modifier = Modifier.size(14.dp)
+          )
+          Spacer(Modifier.width(5.dp))
+          Text(
+            stringResource(R.string.history_entry_metadata, title, timestamp, method),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
       }
     }
   }

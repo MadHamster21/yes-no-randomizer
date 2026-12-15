@@ -63,13 +63,19 @@ internal fun RollTallySummary(
   total: Int,
   entries: List<TallyEntry>,
   showLabels: Boolean,
-  onClick: () -> Unit
+  onClick: () -> Unit,
+  isWheel: Boolean = false
 ) {
   val colors = MaterialTheme.colorScheme
-  val title = stringResource(R.string.roll_tally_title)
-  val totalText = pluralStringResource(R.plurals.roll_tally_total, total, total)
+  val title = stringResource(if (isWheel) R.string.wheel_tally_title else R.string.roll_tally_title)
+  val totalText = pluralStringResource(
+    if (isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
+    total,
+    total
+  )
   val numbers = rememberTallyNumberFormat()
-  val shape = RoundedCornerShape(18.dp)
+  val compactCapsule = isWheel || entries.size > 6
+  val shape = if (compactCapsule) CircleShape else RoundedCornerShape(18.dp)
 
   val header: @Composable () -> Unit = {
     Row(
@@ -121,7 +127,14 @@ internal fun RollTallySummary(
       .semantics { contentDescription = "$title, $totalText" }
       .testTag("decision-tally-text")
   ) {
-    if (showLabels) {
+    if (compactCapsule) {
+      Box(
+        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
+      ) {
+        header()
+      }
+    } else if (showLabels) {
       FlowRow(
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -181,7 +194,7 @@ internal fun RollTallySheet(
         itemVerticalAlignment = Alignment.CenterVertically
       ) {
         Text(
-          stringResource(R.string.roll_tally_title),
+          stringResource(if (preset.isWheel) R.string.wheel_tally_title else R.string.roll_tally_title),
           style = MaterialTheme.typography.headlineSmall,
           modifier = Modifier.semantics { heading() }
         )
@@ -192,7 +205,11 @@ internal fun RollTallySheet(
         }
       }
       Text(
-        pluralStringResource(R.plurals.roll_tally_total, state.rollCount, state.rollCount),
+        pluralStringResource(
+          if (preset.isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
+          state.rollCount,
+          state.rollCount
+        ),
         color = colors.onSurfaceVariant,
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier
@@ -203,18 +220,26 @@ internal fun RollTallySheet(
         val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
         HorizontalDivider()
         TallyDetailRow(entry.option.label, numbers.format(entry.count)) {
-          Box(
-            modifier = Modifier
-              .size(28.dp)
-              .background(bg, CircleShape),
-            contentAlignment = Alignment.Center
-          ) {
-            Text(
-              text = numbers.format(index + 1),
-              color = fg,
-              style = MaterialTheme.typography.labelMedium,
-              modifier = Modifier.clearAndSetSemantics {}
+          if (preset.isWheel) {
+            Box(
+              modifier = Modifier
+                .size(16.dp)
+                .background(bg, CircleShape)
             )
+          } else {
+            Box(
+              modifier = Modifier
+                .size(28.dp)
+                .background(bg, CircleShape),
+              contentAlignment = Alignment.Center
+            ) {
+              Text(
+                text = numbers.format(index + 1),
+                color = fg,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.clearAndSetSemantics {}
+              )
+            }
           }
         }
       }
@@ -248,7 +273,13 @@ internal fun RollTallySheet(
       AlertDialog(
         onDismissRequest = { confirmReset = false },
         title = { Text(stringResource(R.string.roll_tally_reset)) },
-        text = { Text(stringResource(R.string.roll_tally_reset_message)) },
+        text = {
+          Text(
+            stringResource(
+              if (preset.isWheel) R.string.wheel_tally_reset_message else R.string.roll_tally_reset_message
+            )
+          )
+        },
         confirmButton = {
           TextButton(
             onClick = {

@@ -17,10 +17,25 @@ internal const val SETTINGS_ROUTE = "settings"
 internal const val HISTORY_ROUTE = "history"
 private const val CREATE_DIE_ROUTE = "dice/new"
 private const val EDIT_DIE_ROUTE = "dice/edit"
+private const val CREATE_WHEEL_ROUTE = "wheel/new"
+private const val EDIT_WHEEL_ROUTE = "wheel/edit"
+private const val DUPLICATE_WHEEL_ROUTE = "wheel/duplicate"
 private const val PRESET_ID = "presetId"
 
 internal fun NavHostController.openDieEditor(presetId: String? = null) {
   val route = if (presetId == null) CREATE_DIE_ROUTE else "$EDIT_DIE_ROUTE/${Uri.encode(presetId)}"
+  navigate(route) { launchSingleTop = true }
+}
+
+internal fun NavHostController.openWheelEditor(
+  presetId: String? = null,
+  duplicateFromId: String? = null
+) {
+  val route = when {
+    presetId != null -> "$EDIT_WHEEL_ROUTE/${Uri.encode(presetId)}"
+    duplicateFromId != null -> "$DUPLICATE_WHEEL_ROUTE/${Uri.encode(duplicateFromId)}"
+    else -> CREATE_WHEEL_ROUTE
+  }
   navigate(route) { launchSingleTop = true }
 }
 
@@ -30,12 +45,14 @@ internal fun AppNavigation(
   decision: @Composable () -> Unit,
   settings: @Composable () -> Unit,
   history: @Composable () -> Unit,
-  dieEditor: @Composable (String?) -> Unit
+  dieEditor: @Composable (String?) -> Unit,
+  wheelEditor: @Composable (presetId: String?, duplicateFromId: String?) -> Unit
 ) {
   val currentDecision by rememberUpdatedState(decision)
   val currentSettings by rememberUpdatedState(settings)
   val currentHistory by rememberUpdatedState(history)
   val currentDieEditor by rememberUpdatedState(dieEditor)
+  val currentWheelEditor by rememberUpdatedState(wheelEditor)
   NavHost(
     navController = controller,
     startDestination = DECISION_ROUTE,
@@ -51,6 +68,19 @@ internal fun AppNavigation(
       arguments = listOf(navArgument(PRESET_ID) { type = NavType.StringType })
     ) { entry ->
       currentDieEditor(checkNotNull(entry.arguments?.getString(PRESET_ID)))
+    }
+    composable(CREATE_WHEEL_ROUTE) { currentWheelEditor(null, null) }
+    composable(
+      "$EDIT_WHEEL_ROUTE/{$PRESET_ID}",
+      arguments = listOf(navArgument(PRESET_ID) { type = NavType.StringType })
+    ) { entry ->
+      currentWheelEditor(checkNotNull(entry.arguments?.getString(PRESET_ID)), null)
+    }
+    composable(
+      "$DUPLICATE_WHEEL_ROUTE/{$PRESET_ID}",
+      arguments = listOf(navArgument(PRESET_ID) { type = NavType.StringType })
+    ) { entry ->
+      currentWheelEditor(null, checkNotNull(entry.arguments?.getString(PRESET_ID)))
     }
   }
 }

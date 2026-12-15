@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.TallyEntry
@@ -71,6 +73,13 @@ internal fun DecisionLayout(
   showTallyLabels: Boolean = true,
   onShowTally: () -> Unit = {},
   questionSupport: (@Composable () -> Unit)? = null,
+  isBusy: Boolean = diceState.isRolling,
+  @DrawableRes decideIconRes: Int = R.drawable.ic_qs_dice,
+  presetHeader: (@Composable () -> Unit)? = null,
+  stageVisual: (@Composable (Dp) -> Unit)? = null,
+  stageFooter: (@Composable () -> Unit)? = null,
+  stageUtilityBar: (@Composable () -> Unit)? = null,
+  extraStageHeight: Dp = 0.dp,
   floatingAction: @Composable () -> Unit
 ) {
   val density = LocalDensity.current
@@ -88,18 +97,32 @@ internal fun DecisionLayout(
       val wide = maxWidth >= 600.dp && maxWidth > maxHeight
       val shortLandscape = wide && maxHeight < 300.dp
       val landscapePadding = if (shortLandscape) 4.dp else 16.dp
+      val hasUnifiedUtilityBar = stageUtilityBar != null
       val extraTallyHeight = when {
-        tallyTotal == 0 || showTallyLabels -> 0.dp
+        hasUnifiedUtilityBar || tallyTotal == 0 || showTallyLabels || tallyEntries.size > 6 -> 0.dp
         tallyEntries.size > 3 -> 40.dp
         else -> 16.dp
       }
-      val diceSize = if (wide) {
-        val resultHeight = maxHeight - 64.dp - landscapePadding * 2 - extraTallyHeight
-        val minimumDiceSize = if (shortLandscape) 112.dp else 136.dp
-        minOf(resultHeight, maxWidth / 2 - 48.dp, 300.dp).coerceAtLeast(minimumDiceSize)
+      val presetHeaderReserve = if (presetHeader != null && !(wide && hasUnifiedUtilityBar)) {
+        if (shortLandscape) 38.dp else 46.dp
       } else {
-        // Reserve space for the question input, translation row, tally, and thumb-zone CTA dock.
-        minOf(maxHeight - 312.dp - extraTallyHeight, maxWidth - 48.dp, 300.dp).coerceAtLeast(136.dp)
+        0.dp
+      }
+      val stageSize = if (wide) {
+        // In wide Wheel mode, presetHeader & utility bar move to the left control pane so the Wheel gets full hero scale!
+        val rightOverhead = if (hasUnifiedUtilityBar) {
+          (if (shortLandscape) 44.dp else 54.dp) + landscapePadding * 2
+        } else {
+          64.dp + landscapePadding * 2 + extraTallyHeight + presetHeaderReserve + extraStageHeight
+        }
+        val resultHeight = maxHeight - rightOverhead
+        val minimumStageSize = if (shortLandscape) 112.dp else 148.dp
+        minOf(resultHeight, maxWidth / 2 - 40.dp, 300.dp).coerceAtLeast(minimumStageSize)
+      } else {
+        // Reserve space for question input, translation row, preset pill, winner banner, tally/utility row, and CTA dock.
+        val reserved = 304.dp + extraTallyHeight + presetHeaderReserve + extraStageHeight
+        val minimumStageSize = if (stageVisual != null) 204.dp else 136.dp
+        minOf(maxHeight - reserved, maxWidth - 40.dp, 316.dp).coerceAtLeast(minimumStageSize)
       }
 
       val questionSection: @Composable () -> Unit = {
@@ -156,10 +179,11 @@ internal fun DecisionLayout(
           )
           // Reserve the same compact toolbar for idle, progress, and translated
           // questions. Keep it outside the text field's variable-height supporting text.
+          val supportHeight = if (wide && hasUnifiedUtilityBar && question.isBlank()) 8.dp else 48.dp
           Box(
             Modifier
               .fillMaxWidth()
-              .height(48.dp),
+              .height(supportHeight),
             contentAlignment = Alignment.CenterStart
           ) {
             questionSupport?.invoke()
@@ -169,21 +193,37 @@ internal fun DecisionLayout(
 
       val dieStage: @Composable () -> Unit = {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-          AnswerDice(
-            diceState,
-            diceModifier.size(diceSize),
-            soundEnabled = soundEnabled,
-            hapticsEnabled = hapticsEnabled
-          )
-          Spacer(Modifier.height(if (shortLandscape) 4.dp else 8.dp))
-          Box(
-            modifier = Modifier
-              .heightIn(min = 48.dp)
-              .testTag("decision-tally-row"),
-            contentAlignment = Alignment.Center
-          ) {
-            if (tallyTotal > 0) {
-              RollTallySummary(tallyTotal, tallyEntries, showTallyLabels, onShowTally)
+          if (presetHeader != null && !(wide && hasUnifiedUtilityBar)) {
+            presetHeader()
+            Spacer(Modifier.height(if (shortLandscape) 2.dp else 6.dp))
+          }
+          if (stageVisual != null) {
+            stageVisual(stageSize)
+          } else {
+            AnswerDice(
+              diceState,
+              diceModifier.size(stageSize),
+              soundEnabled = soundEnabled,
+              hapticsEnabled = hapticsEnabled
+            )
+          }
+          if (stageFooter != null) {
+            Spacer(Modifier.height(if (shortLandscape) 4.dp else 8.dp))
+            stageFooter()
+          }
+          if (!(wide && hasUnifiedUtilityBar)) {
+            Spacer(Modifier.height(if (shortLandscape) 4.dp else 4.dp))
+            Box(
+              modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("decision-tally-row"),
+              contentAlignment = Alignment.Center
+            ) {
+              if (stageUtilityBar != null) {
+                stageUtilityBar()
+              } else if (tallyTotal > 0) {
+                RollTallySummary(tallyTotal, tallyEntries, showTallyLabels, onShowTally)
+              }
             }
           }
         }
@@ -196,7 +236,11 @@ internal fun DecisionLayout(
             .fillMaxWidth(),
           horizontalAlignment = Alignment.CenterHorizontally
         ) {
-          DecideButton(enabled = !diceState.isRolling, onClick = onDecide)
+          DecideButton(
+            enabled = !isBusy,
+            iconRes = decideIconRes,
+            onClick = onDecide
+          )
           if (!pinActions) {
             Spacer(Modifier.height(if (shortLandscape) 2.dp else 6.dp))
             floatingAction()
@@ -215,7 +259,7 @@ internal fun DecisionLayout(
             .heightIn(min = maxHeight)
             .padding(horizontal = 24.dp, vertical = landscapePadding)
             .testTag("wide-decision-layout"),
-          horizontalArrangement = Arrangement.spacedBy(32.dp),
+          horizontalArrangement = Arrangement.spacedBy(28.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
           Column(
@@ -229,8 +273,23 @@ internal fun DecisionLayout(
                 .testTag("decision-form"),
               horizontalAlignment = Alignment.CenterHorizontally
             ) {
+              if (hasUnifiedUtilityBar && presetHeader != null) {
+                presetHeader()
+                Spacer(Modifier.height(if (shortLandscape) 6.dp else 10.dp))
+              }
               questionSection()
               actionDock()
+              if (stageUtilityBar != null) {
+                Spacer(Modifier.height(if (shortLandscape) 2.dp else 4.dp))
+                Box(
+                  modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("decision-tally-row"),
+                  contentAlignment = Alignment.Center
+                ) {
+                  stageUtilityBar()
+                }
+              }
             }
           }
           Column(
@@ -248,13 +307,14 @@ internal fun DecisionLayout(
             .verticalScroll(scrollState)
             .heightIn(min = maxHeight)
             .padding(horizontal = 24.dp, vertical = 8.dp),
-          horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.SpaceBetween
+          horizontalAlignment = Alignment.CenterHorizontally
         ) {
           Box(Modifier.testTag("decision-form")) {
             questionSection()
           }
+          Spacer(Modifier.weight(0.38f, fill = true))
           dieStage()
+          Spacer(Modifier.weight(0.62f, fill = true))
           actionDock()
         }
       }
@@ -273,8 +333,12 @@ internal fun DecisionLayout(
 }
 
 @Composable
-private fun DecideButton(enabled: Boolean, onClick: () -> Unit) {
-  // The die plays the roll feedback when it settles.
+private fun DecideButton(
+  enabled: Boolean,
+  @DrawableRes iconRes: Int,
+  onClick: () -> Unit
+) {
+  // The die or wheel plays tactile feedback when it settles.
   SoundEffectOnInteraction(enabled = false) {
     Button(
       enabled = enabled,
@@ -299,7 +363,7 @@ private fun DecideButton(enabled: Boolean, onClick: () -> Unit) {
           .background(LocalContentColor.current.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center
       ) {
-        Icon(painterResource(R.drawable.ic_qs_dice), null, Modifier.size(21.dp))
+        Icon(painterResource(iconRes), null, Modifier.size(21.dp))
       }
       Spacer(Modifier.size(10.dp))
       Text(
