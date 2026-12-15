@@ -63,7 +63,8 @@ class DecisionTileService : TileService() {
     tile.icon = if (iconAnswerText != null) {
       Icon.createWithBitmap(createAnswerTileBitmap(iconAnswerText, state.rollCount))
     } else {
-      Icon.createWithResource(this, R.drawable.ic_qs_dice)
+      val iconRes = if (activePreset.isWheel) R.drawable.ic_wheel else R.drawable.ic_qs_dice
+      Icon.createWithResource(this, iconRes)
     }
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

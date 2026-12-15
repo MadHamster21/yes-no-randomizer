@@ -331,7 +331,11 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       )
 
       val rows = listOf(R.id.widget_tally_chips_first, R.id.widget_tally_chips_second)
-      val entries = if (hasRolls && showChips) preset.tallyEntries(state) else emptyList()
+      val entries = if (hasRolls && showChips && preset.options.size <= 6) {
+        preset.tallyEntries(state)
+      } else {
+        emptyList()
+      }
       val numbers = NumberFormat.getIntegerInstance(context.resources.configuration.locales[0])
       for ((rowIndex, rowId) in rows.withIndex()) {
         removeAllViews(rowId)
@@ -390,6 +394,12 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         DecisionAccent.AMBER ->
           if (compact) R.drawable.widget_compact_amber_bg else R.drawable.widget_hero_amber_bg
 
+        DecisionAccent.ROSEWOOD ->
+          if (compact) R.drawable.widget_compact_no_bg else R.drawable.widget_hero_no_bg
+
+        DecisionAccent.SLATE ->
+          if (compact) R.drawable.widget_compact_yes_bg else R.drawable.widget_hero_yes_bg
+
         DecisionAccent.NEUTRAL ->
           if (compact) R.drawable.widget_compact_neutral_bg else R.drawable.widget_hero_neutral_bg
       }
@@ -397,8 +407,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     @ColorRes
     private fun resolveTextColor(accent: DecisionAccent): Int =
       when (accent) {
-        DecisionAccent.PRIMARY -> R.color.widget_yes_text
-        DecisionAccent.TERTIARY -> R.color.widget_no_text
+        DecisionAccent.PRIMARY, DecisionAccent.SLATE -> R.color.widget_yes_text
+        DecisionAccent.TERTIARY, DecisionAccent.ROSEWOOD -> R.color.widget_no_text
         DecisionAccent.SECONDARY -> R.color.widget_secondary_text
         DecisionAccent.VIOLET -> R.color.widget_violet_text
         DecisionAccent.EMERALD -> R.color.widget_emerald_text

@@ -25,13 +25,24 @@ internal const val MODE_CLASSIC_D6 = "classic_d6"
 internal const val OUTCOME_MAYBE = "maybe"
 internal const val OUTCOME_D6_PREFIX = "d6_"
 
+internal enum class DecisionTool(val id: String) {
+  DICE("dice"),
+  WHEEL("wheel");
+
+  companion object {
+    fun fromId(id: String?): DecisionTool = entries.firstOrNull { it.id == id } ?: DICE
+  }
+}
+
 internal enum class DiePaletteSlot(val accent: DecisionAccent) {
   SLOT_0(DecisionAccent.PRIMARY),
   SLOT_1(DecisionAccent.TERTIARY),
   SLOT_2(DecisionAccent.SECONDARY),
   SLOT_3(DecisionAccent.VIOLET),
   SLOT_4(DecisionAccent.EMERALD),
-  SLOT_5(DecisionAccent.AMBER);
+  SLOT_5(DecisionAccent.AMBER),
+  SLOT_6(DecisionAccent.ROSEWOOD),
+  SLOT_7(DecisionAccent.SLATE);
 
   fun faceColors(scheme: ColorScheme): Pair<Color, Color> {
     val isDark = scheme.background.luminance() < 0.5f
@@ -47,6 +58,12 @@ internal enum class DiePaletteSlot(val accent: DecisionAccent) {
 
       SLOT_5 -> if (isDark) Color(0xFFF5CE82) to Color(0xFF482D12)
       else Color(0xFF805016) to Color.White
+
+      SLOT_6 -> if (isDark) Color(0xFFF2B5C7) to Color(0xFF4C162A)
+      else Color(0xFF943B5C) to Color.White
+
+      SLOT_7 -> if (isDark) Color(0xFFB8CEE8) to Color(0xFF172B44)
+      else Color(0xFF3E597A) to Color.White
     }
   }
 
@@ -54,6 +71,7 @@ internal enum class DiePaletteSlot(val accent: DecisionAccent) {
 
   companion object {
     fun fromIndex(index: Int): DiePaletteSlot = entries[index.mod(entries.size)]
+    fun fromDiceIndex(index: Int): DiePaletteSlot = entries[index.mod(MAX_DIE_OPTIONS)]
     fun forAccent(accent: DecisionAccent): DiePaletteSlot? =
       entries.firstOrNull { it.accent == accent }
   }
@@ -65,10 +83,13 @@ internal data class DieOption(
   val weight: Int = 1,
   val paletteSlot: DiePaletteSlot = DiePaletteSlot.SLOT_0,
   val isBuiltInLabel: Boolean = false,
-  val pipCount: Int? = null
+  val pipCount: Int? = null,
+  val enabled: Boolean = true
 ) {
   val clampedWeight: Int
     get() = weight.coerceIn(MIN_OPTION_WEIGHT, MAX_OPTION_WEIGHT)
+
+  fun clampedWeight(maxWeight: Int): Int = weight.coerceIn(MIN_OPTION_WEIGHT, maxWeight)
 
   fun cubeDisplayLabel(locale: Locale): String =
     if (isBuiltInLabel) label.uppercase(locale) else label
@@ -78,13 +99,23 @@ internal data class DiePreset(
   val id: String,
   val title: String,
   val options: List<DieOption>,
-  val isBuiltIn: Boolean
+  val isBuiltIn: Boolean,
+  val tool: DecisionTool = DecisionTool.DICE
 ) {
+  val isWheel: Boolean
+    get() = tool == DecisionTool.WHEEL
+
+  val maxOptionWeight: Int
+    get() = if (isWheel) MAX_WHEEL_WEIGHT else MAX_OPTION_WEIGHT
+
+  val activeOptions: List<DieOption>
+    get() = options.filter { it.enabled }.ifEmpty { options }
+
   val hasCustomWeights: Boolean
-    get() = options.any { it.clampedWeight != 1 }
+    get() = options.any { it.clampedWeight(maxOptionWeight) != 1 }
 
   val isDefaultEqualYesNo: Boolean
-    get() = id == MODE_YES_NO && options.size == 2 &&
+    get() = !isWheel && id == MODE_YES_NO && options.size == 2 &&
         options[0].clampedWeight == options[1].clampedWeight
 }
 
@@ -327,13 +358,14 @@ internal object DieMechanics {
 
   fun chooseWeightedOption(
     options: List<DieOption>,
+    maxWeight: Int = MAX_OPTION_WEIGHT,
     nextRandomInt: (Int) -> Int = Random::nextInt
   ): DieOption {
     require(options.isNotEmpty()) { "Options must not be empty" }
-    val totalWeight = options.sumOf { it.clampedWeight }
+    val totalWeight = options.sumOf { it.clampedWeight(maxWeight) }
     var remaining = nextRandomInt(totalWeight).coerceIn(0, totalWeight - 1)
     for (option in options) {
-      val w = option.clampedWeight
+      val w = option.clampedWeight(maxWeight)
       if (remaining < w) return option
       remaining -= w
     }

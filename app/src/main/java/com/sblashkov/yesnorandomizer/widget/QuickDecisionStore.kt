@@ -9,19 +9,29 @@ import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.localizedAppContext
 import com.sblashkov.yesnorandomizer.mode.CustomDieRecord
+import com.sblashkov.yesnorandomizer.mode.CustomWheelRecord
+import com.sblashkov.yesnorandomizer.mode.DecisionTool
 import com.sblashkov.yesnorandomizer.mode.DieMechanics
 import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePaletteSlot
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.mode.MAX_CUSTOM_DICE
+import com.sblashkov.yesnorandomizer.mode.MAX_CUSTOM_WHEELS
 import com.sblashkov.yesnorandomizer.mode.MAX_DIE_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MAX_OPTION_WEIGHT
+import com.sblashkov.yesnorandomizer.mode.MAX_WHEEL_OPTIONS
+import com.sblashkov.yesnorandomizer.mode.MAX_WHEEL_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.MIN_DIE_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MIN_OPTION_WEIGHT
+import com.sblashkov.yesnorandomizer.mode.MIN_WHEEL_OPTIONS
+import com.sblashkov.yesnorandomizer.mode.MIN_WHEEL_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
+import com.sblashkov.yesnorandomizer.mode.MODE_WHEEL_FOOD
 import com.sblashkov.yesnorandomizer.mode.MODE_YES_NO_MAYBE
 import com.sblashkov.yesnorandomizer.mode.OUTCOME_D6_PREFIX
 import com.sblashkov.yesnorandomizer.mode.OUTCOME_MAYBE
+import com.sblashkov.yesnorandomizer.mode.WheelMechanics
+import com.sblashkov.yesnorandomizer.mode.WheelSliceDraft
 import com.sblashkov.yesnorandomizer.translation.QuestionSnapshot
 import java.util.Locale
 import kotlin.random.Random
@@ -38,7 +48,9 @@ internal enum class DecisionAccent(val id: String) {
   SECONDARY("secondary"),
   VIOLET("violet"),
   EMERALD("emerald"),
-  AMBER("amber");
+  AMBER("amber"),
+  ROSEWOOD("rosewood"),
+  SLATE("slate");
 
   companion object {
     fun fromId(id: String?): DecisionAccent = entries.firstOrNull { it.id == id } ?: NEUTRAL
@@ -88,9 +100,19 @@ internal object QuickDecisionEngine {
   fun rollNextPreset(
     current: QuickDecisionState,
     preset: DiePreset,
-    nextRandomInt: (Int) -> Int = Random::nextInt
+    nextRandomInt: (Int) -> Int = Random::nextInt,
+    eliminatedKeys: Set<String> = emptySet()
   ): QuickDecisionState {
-    val chosen = DieMechanics.chooseWeightedOption(preset.options, nextRandomInt)
+    val eligible = if (preset.isWheel) {
+      WheelMechanics.eligibleOptions(preset.options, eliminatedKeys)
+    } else {
+      preset.options
+    }
+    val chosen = DieMechanics.chooseWeightedOption(
+      options = eligible,
+      nextRandomInt = nextRandomInt,
+      maxWeight = preset.maxOptionWeight
+    )
     return recordOptionOutcome(current, chosen, preset.id)
   }
 
@@ -212,19 +234,50 @@ internal class QuickDecisionStore(context: Context) {
     val raw = widgetPrefs.getString(ACTIVE_MODE_PREF_KEY, null)
       ?: appPrefs.getString(ACTIVE_MODE_PREF_KEY, null)
       ?: MODE_YES_NO
-    if (raw == MODE_YES_NO || raw == MODE_YES_NO_MAYBE || raw == MODE_CLASSIC_D6) {
-      return raw
+    if (isValidModeId(raw)) return raw
+    return MODE_YES_NO
+  }
+
+  fun activeTool(): DecisionTool = toolForModeId(activeModeId())
+
+  fun toolForModeId(modeId: String): DecisionTool =
+    if (WheelMechanics.isBuiltInWheelId(modeId) || readCustomWheelRecords().any { it.id == modeId }) {
+      DecisionTool.WHEEL
+    } else {
+      DecisionTool.DICE
     }
-    return if (readCustomPresetRecords().any { it.id == raw }) raw else MODE_YES_NO
+
+  fun lastModeIdForTool(tool: DecisionTool): String = when (tool) {
+    DecisionTool.DICE -> {
+      val saved = widgetPrefs.getString(LAST_DICE_MODE_PREF_KEY, null)
+      if (saved != null && isValidDiceModeId(saved)) saved else MODE_YES_NO
+    }
+
+    DecisionTool.WHEEL -> {
+      val saved = widgetPrefs.getString(LAST_WHEEL_MODE_PREF_KEY, null)
+      if (saved != null && isValidWheelModeId(saved)) saved else MODE_WHEEL_FOOD
+    }
+  }
+
+  fun switchTool(tool: DecisionTool): String {
+    val target = lastModeIdForTool(tool)
+    setActiveModeId(target)
+    return target
   }
 
   fun setActiveModeId(modeId: String) {
+    val tool = toolForModeId(modeId)
     widgetPrefs.edit {
       putString(ACTIVE_MODE_PREF_KEY, modeId)
+      if (tool == DecisionTool.WHEEL) {
+        putString(LAST_WHEEL_MODE_PREF_KEY, modeId)
+      } else {
+        putString(LAST_DICE_MODE_PREF_KEY, modeId)
+      }
     }
   }
 
-  fun readAllPresets(
+  fun readDicePresets(
     localizedContext: Context = appContext.localizedAppContext()
   ): List<DiePreset> {
     val builtIns = DieMechanics.builtInPresets(localizedContext)
@@ -232,12 +285,142 @@ internal class QuickDecisionStore(context: Context) {
     return builtIns + customs
   }
 
+  fun readWheelPresets(
+    localizedContext: Context = appContext.localizedAppContext()
+  ): List<DiePreset> {
+    val builtIns = WheelMechanics.builtInWheels(localizedContext)
+    val customs = readCustomWheelRecords().map { it.toPreset() }
+    return builtIns + customs
+  }
+
+  fun readAllPresets(
+    localizedContext: Context = appContext.localizedAppContext()
+  ): List<DiePreset> = readDicePresets(localizedContext) + readWheelPresets(localizedContext)
+
   fun readActivePreset(
     localizedContext: Context = appContext.localizedAppContext()
   ): DiePreset {
     val all = readAllPresets(localizedContext)
     val currentId = activeModeId()
     return all.firstOrNull { it.id == currentId } ?: all.first()
+  }
+
+  fun isEliminationEnabled(modeId: String): Boolean =
+    widgetPrefs.getBoolean("$WHEEL_ELIM_ENABLED_PREFIX$modeId", false)
+
+  fun setEliminationEnabled(modeId: String, enabled: Boolean) {
+    widgetPrefs.edit {
+      putBoolean("$WHEEL_ELIM_ENABLED_PREFIX$modeId", enabled)
+      if (!enabled) remove("$WHEEL_ELIM_KEYS_PREFIX$modeId")
+    }
+  }
+
+  fun readEliminatedKeys(modeId: String): Set<String> {
+    if (!isEliminationEnabled(modeId)) return emptySet()
+    val raw = widgetPrefs.getString("$WHEEL_ELIM_KEYS_PREFIX$modeId", null) ?: return emptySet()
+    return raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+  }
+
+  fun recordEliminatedKey(modeId: String, optionKey: String): Set<String> {
+    if (!isEliminationEnabled(modeId)) return emptySet()
+    val next = readEliminatedKeys(modeId) + optionKey
+    widgetPrefs.edit {
+      putString("$WHEEL_ELIM_KEYS_PREFIX$modeId", next.joinToString(","))
+    }
+    return next
+  }
+
+  fun clearEliminatedKeys(modeId: String) {
+    widgetPrefs.edit { remove("$WHEEL_ELIM_KEYS_PREFIX$modeId") }
+  }
+
+  fun saveCustomWheel(
+    existingId: String?,
+    rawTitle: String,
+    rawSlices: List<WheelSliceDraft>
+  ): DiePreset? {
+    val cleaned = rawSlices
+      .map { draft ->
+        draft.copy(
+          label = draft.label.trim(),
+          weight = draft.weight.coerceIn(MIN_WHEEL_WEIGHT, MAX_WHEEL_WEIGHT)
+        )
+      }
+      .filter { it.label.isNotEmpty() }
+      .take(MAX_WHEEL_OPTIONS)
+    if (cleaned.size < MIN_WHEEL_OPTIONS) return null
+    if (cleaned.count { it.enabled } < MIN_WHEEL_OPTIONS) return null
+
+    val currentRecords = readCustomWheelRecords().toMutableList()
+    val existingIndex = existingId?.let { id -> currentRecords.indexOfFirst { it.id == id } } ?: -1
+    if (existingIndex < 0 && currentRecords.size >= MAX_CUSTOM_WHEELS) return null
+    val existingRecord = currentRecords.getOrNull(existingIndex)
+
+    val id = existingRecord?.id ?: nextCustomWheelId()
+    val options = cleaned.mapIndexed { index, slice ->
+      val preservedKey = existingRecord?.options?.getOrNull(index)?.key ?: "wopt_${index + 1}"
+      DieOption(
+        key = preservedKey,
+        label = slice.label,
+        weight = slice.weight,
+        paletteSlot = DiePaletteSlot.fromIndex(index),
+        isBuiltInLabel = false,
+        enabled = slice.enabled
+      )
+    }
+    val title = rawTitle.trim().ifEmpty {
+      DieMechanics.autoTitleForOptions(options.filter { it.enabled }.map { it.label })
+    }
+    val updatedRecord = CustomWheelRecord(id = id, title = title, options = options)
+    if (existingIndex >= 0) {
+      currentRecords[existingIndex] = updatedRecord
+    } else {
+      currentRecords.add(updatedRecord)
+    }
+
+    widgetPrefs.edit {
+      putString(CUSTOM_WHEELS_KEY, WheelMechanics.serializeCustomWheels(currentRecords))
+      // Clear stale eliminations for keys that no longer exist or were disabled.
+      val validKeys = options.filter { it.enabled }.map { it.key }.toSet()
+      val keptElim = readEliminatedKeys(id).filter { it in validKeys }
+      if (keptElim.isEmpty()) {
+        remove("$WHEEL_ELIM_KEYS_PREFIX$id")
+      } else {
+        putString("$WHEEL_ELIM_KEYS_PREFIX$id", keptElim.joinToString(","))
+      }
+      if (existingRecord != null) {
+        val slot = modeSlot(id)
+        val currentOutcome = widgetPrefs.getString("${slot}_outcome", null)
+        if (currentOutcome != null) {
+          val matching = options.firstOrNull { it.key == currentOutcome }
+          if (matching != null) {
+            putString("${slot}_label", matching.label)
+            putString("${slot}_accent", matching.paletteSlot.accent.id)
+          }
+        }
+      }
+    }
+    return updatedRecord.toPreset()
+  }
+
+  fun deleteCustomWheel(presetId: String) {
+    val remaining = readCustomWheelRecords().filterNot { it.id == presetId }
+    val slotPrefix = "${modeSlot(presetId)}_"
+    val slotKeys = widgetPrefs.all.keys.filter { it.startsWith(slotPrefix) }
+    val wasActive = widgetPrefs.getString(ACTIVE_MODE_PREF_KEY, null) == presetId
+    val wasLastWheel = widgetPrefs.getString(LAST_WHEEL_MODE_PREF_KEY, null) == presetId
+    widgetPrefs.edit {
+      if (remaining.isEmpty()) {
+        remove(CUSTOM_WHEELS_KEY)
+      } else {
+        putString(CUSTOM_WHEELS_KEY, WheelMechanics.serializeCustomWheels(remaining))
+      }
+      for (key in slotKeys) remove(key)
+      remove("$WHEEL_ELIM_ENABLED_PREFIX$presetId")
+      remove("$WHEEL_ELIM_KEYS_PREFIX$presetId")
+      if (wasActive) putString(ACTIVE_MODE_PREF_KEY, MODE_WHEEL_FOOD)
+      if (wasLastWheel) putString(LAST_WHEEL_MODE_PREF_KEY, MODE_WHEEL_FOOD)
+    }
   }
 
   fun saveBuiltInWeights(modeId: String, weights: List<Int>) {
@@ -278,7 +461,7 @@ internal class QuickDecisionStore(context: Context) {
         key = preservedKey,
         label = label,
         weight = weight,
-        paletteSlot = DiePaletteSlot.fromIndex(index),
+        paletteSlot = DiePaletteSlot.fromDiceIndex(index),
         isBuiltInLabel = false
       )
     }
@@ -315,6 +498,7 @@ internal class QuickDecisionStore(context: Context) {
     val slotPrefix = "${modeSlot(presetId)}_"
     val slotKeys = widgetPrefs.all.keys.filter { it.startsWith(slotPrefix) }
     val wasActive = widgetPrefs.getString(ACTIVE_MODE_PREF_KEY, null) == presetId
+    val wasLastDice = widgetPrefs.getString(LAST_DICE_MODE_PREF_KEY, null) == presetId
     widgetPrefs.edit {
       if (remaining.isEmpty()) {
         remove(CUSTOM_PRESETS_KEY)
@@ -323,6 +507,7 @@ internal class QuickDecisionStore(context: Context) {
       }
       for (key in slotKeys) remove(key)
       if (wasActive) putString(ACTIVE_MODE_PREF_KEY, MODE_YES_NO)
+      if (wasLastDice) putString(LAST_DICE_MODE_PREF_KEY, MODE_YES_NO)
     }
   }
 
@@ -340,7 +525,18 @@ internal class QuickDecisionStore(context: Context) {
     synchronized(rollLock) {
       val preset = readActivePreset()
       val current = readActiveState(preset.id)
-      val next = QuickDecisionEngine.rollNextPreset(current, preset, nextRandomInt)
+      var eliminated = if (preset.isWheel) readEliminatedKeys(preset.id) else emptySet()
+      if (preset.isWheel && isEliminationEnabled(preset.id) &&
+        preset.activeOptions.isNotEmpty() &&
+        preset.activeOptions.all { it.key in eliminated }
+      ) {
+        clearEliminatedKeys(preset.id)
+        eliminated = emptySet()
+      }
+      val next = QuickDecisionEngine.rollNextPreset(current, preset, nextRandomInt, eliminated)
+      if (preset.isWheel && isEliminationEnabled(preset.id) && next.outcomeKey != null) {
+        recordEliminatedKey(preset.id, next.outcomeKey)
+      }
       recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
     }
 
@@ -376,6 +572,7 @@ internal class QuickDecisionStore(context: Context) {
     method: RollMethod
   ): QuickDecisionState {
     val title = readCustomPresetRecords().firstOrNull { it.id == next.modeId }?.title
+      ?: readCustomWheelRecords().firstOrNull { it.id == next.modeId }?.title
     // Write history before publishing the tally change to the app, widgets, and tile.
     DecisionHistoryStore(appContext).append(next, title, question, method)
     writeSlot(modeSlot(next.modeId), next)
@@ -426,8 +623,21 @@ internal class QuickDecisionStore(context: Context) {
     widgetPrefs.unregisterOnSharedPreferenceChangeListener(listener)
   }
 
+  private fun isValidDiceModeId(modeId: String): Boolean =
+    modeId == MODE_YES_NO || modeId == MODE_YES_NO_MAYBE || modeId == MODE_CLASSIC_D6 ||
+        readCustomPresetRecords().any { it.id == modeId }
+
+  private fun isValidWheelModeId(modeId: String): Boolean =
+    WheelMechanics.isBuiltInWheelId(modeId) || readCustomWheelRecords().any { it.id == modeId }
+
+  private fun isValidModeId(modeId: String): Boolean =
+    isValidDiceModeId(modeId) || isValidWheelModeId(modeId)
+
   private fun readCustomPresetRecords(): List<CustomDieRecord> =
     DieMechanics.deserializeCustomPresets(widgetPrefs.getString(CUSTOM_PRESETS_KEY, null))
+
+  private fun readCustomWheelRecords(): List<CustomWheelRecord> =
+    WheelMechanics.deserializeCustomWheels(widgetPrefs.getString(CUSTOM_WHEELS_KEY, null))
 
   private fun readBuiltInWeights(modeId: String): List<Int> =
     DieMechanics.deserializeWeights(widgetPrefs.getString("$BUILTIN_WEIGHTS_PREFIX$modeId", null))
@@ -436,6 +646,12 @@ internal class QuickDecisionStore(context: Context) {
     val next = widgetPrefs.getInt(CUSTOM_ID_SEQ_KEY, 0) + 1
     widgetPrefs.edit { putInt(CUSTOM_ID_SEQ_KEY, next) }
     return "custom_$next"
+  }
+
+  private fun nextCustomWheelId(): String {
+    val next = widgetPrefs.getInt(CUSTOM_WHEEL_ID_SEQ_KEY, 0) + 1
+    widgetPrefs.edit { putInt(CUSTOM_WHEEL_ID_SEQ_KEY, next) }
+    return "wheel_custom_$next"
   }
 
   private fun migrateLegacyPerSurfaceSlotsIfNeeded(modeId: String) {
@@ -514,6 +730,12 @@ internal class QuickDecisionStore(context: Context) {
     private const val SHARED_QUESTION_REVISION_KEY = "shared_question_revision"
     private const val CUSTOM_PRESETS_KEY = "custom_die_presets_v1"
     private const val CUSTOM_ID_SEQ_KEY = "custom_die_id_seq"
+    private const val CUSTOM_WHEELS_KEY = "custom_wheel_presets_v1"
+    private const val CUSTOM_WHEEL_ID_SEQ_KEY = "custom_wheel_id_seq"
+    private const val LAST_DICE_MODE_PREF_KEY = "last_dice_mode_pref"
+    private const val LAST_WHEEL_MODE_PREF_KEY = "last_wheel_mode_pref"
+    private const val WHEEL_ELIM_ENABLED_PREFIX = "wheel_elim_enabled_"
+    private const val WHEEL_ELIM_KEYS_PREFIX = "wheel_elim_keys_"
     private const val BUILTIN_WEIGHTS_PREFIX = "builtin_weights_"
   }
 }
