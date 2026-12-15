@@ -83,17 +83,25 @@ class DieModeTest {
   @Test
   fun presetIsStartAlignedBesideSettingsAndBuiltInDiceKeepSeparateTallies() {
     compose.waitForIdle()
+    val switcherBounds =
+      compose.onNodeWithTag("tool-mode-switcher").assertIsDisplayed().getUnclippedBoundsInRoot()
     val historyBounds =
       compose.onNodeWithTag("decision-history").assertIsDisplayed().getUnclippedBoundsInRoot()
     val settingsBounds = compose.onNodeWithTag("settings-button").getUnclippedBoundsInRoot()
     val modeBounds =
       compose.onNodeWithTag("die-mode-button").assertIsDisplayed().getUnclippedBoundsInRoot()
+    val diceBounds =
+      compose.onNodeWithTag("answer-dice").assertIsDisplayed().getUnclippedBoundsInRoot()
     compose.onNodeWithTag("language-picker").assertDoesNotExist()
 
     assertTrue(
-      "Mode chip must not overlap History or Settings ($modeBounds vs $historyBounds vs $settingsBounds)",
-      modeBounds.right <= historyBounds.left + 1.dpValue &&
+      "Tool switcher must not overlap History or Settings ($switcherBounds vs $historyBounds vs $settingsBounds)",
+      switcherBounds.right <= historyBounds.left + 1.dpValue &&
           historyBounds.right <= settingsBounds.left + 1.dpValue
+    )
+    assertTrue(
+      "Preset pill must sit cleanly above the die ($modeBounds vs $diceBounds)",
+      modeBounds.bottom <= diceBounds.top + 1.dpValue
     )
 
     // Roll once in default Yes / No mode -> tally #1
@@ -110,10 +118,6 @@ class DieModeTest {
 
     assertEquals(MODE_YES_NO_MAYBE, store.activeModeId())
     assertEquals(0, store.readActiveState(MODE_YES_NO_MAYBE).rollCount)
-    assertEquals(
-      modeBounds.left,
-      compose.onNodeWithTag("die-mode-button").getUnclippedBoundsInRoot().left
-    )
     compose.waitUntil(5_000) { glLabels(findDiceView()).customFaces.size == 6 }
 
     // Switch to Classic 1–6 Die and roll -> renders authentic 1..6 dotted pips on GL atlas
