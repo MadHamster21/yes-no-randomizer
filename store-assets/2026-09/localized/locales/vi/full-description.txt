@@ -1,8 +1,8 @@
-Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D Có hay Không.
+Tối nay ăn pizza không? Xem thêm một tập nhé? Hay đi dạo một chút? Khi phân vân trước những lựa chọn hằng ngày, hãy thử gieo xúc xắc 3D quyết định.
 
-Bạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “Quyết định!” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì) và bật hoặc tắt tiếng nhấp.
+Bạn có thể nhập câu hỏi hoặc để trống. Chạm vào nút “Quyết định!” để gieo. Xúc xắc xoay mượt mà trong không gian 3D và cho kết quả ngẫu nhiên theo trọng số đã đặt. Vuốt theo hướng bất kỳ để xoay xúc xắc. Tốc độ vuốt khi nhấc ngón tay ảnh hưởng đến mặt xuất hiện sau cùng. Bạn cũng có thể chạm vào xúc xắc đang xoay để làm nó dừng lại. Vào Cài đặt để chỉnh tốc độ gieo (Nhanh, Cổ điển, Tức thì), âm thanh và rung phản hồi.
 
-Chọn Có/Không, Có/Không/Có thể hoặc xúc xắc 1–6. Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc rồi đặt trọng số cho từng lựa chọn. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.
+Chọn Có/Không, Có/Không/Có thể hoặc xúc xắc cổ điển (1–6). Bạn cũng có thể tự tạo xúc xắc với 2–6 lựa chọn bằng chữ hoặc biểu tượng cảm xúc, phân bổ trọng số trên cả 6 mặt và xem trước trực tiếp ở dạng 3D. Gieo từ ứng dụng, tiện ích trên màn hình chính, Cài đặt nhanh hoặc cửa sổ câu trả lời nổi. Với tiện ích ngang 1×2, chỉ cần chạm vào thẻ câu trả lời phủ hết chiều ngang để gieo. Bật “Lắc để gieo” trong Cài đặt rồi chỉnh độ nhạy.
 
 Chạm vào phần tổng hợp lượt gieo theo màu để xem mỗi lựa chọn đã xuất hiện bao nhiêu lần. Xem lại lịch sử, theo dõi thống kê các lượt gieo ngẫu nhiên và chạm vào biểu tượng ngôi sao để lưu kết quả vào mục Yêu thích. Chia sẻ thẻ kết quả có hình xúc xắc 3D ngay từ kết quả mới nhất hoặc từ Lịch sử.
 

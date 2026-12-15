@@ -15,7 +15,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1760,
+          "characters": 1815,
           "limit": 4000
         }
       },
@@ -170,7 +170,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2087,
+          "characters": 2089,
           "limit": 4000
         }
       },
@@ -325,7 +325,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2205,
+          "characters": 2204,
           "limit": 4000
         }
       },
@@ -480,7 +480,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1776,
+          "characters": 1831,
           "limit": 4000
         }
       },
@@ -635,7 +635,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2130,
+          "characters": 2150,
           "limit": 4000
         }
       },
@@ -790,7 +790,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2255,
+          "characters": 2271,
           "limit": 4000
         }
       },
@@ -945,7 +945,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1913,
+          "characters": 1930,
           "limit": 4000
         }
       },
@@ -1100,7 +1100,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2162,
+          "characters": 2243,
           "limit": 4000
         }
       },
@@ -1255,7 +1255,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2105,
+          "characters": 2118,
           "limit": 4000
         }
       },
@@ -1410,7 +1410,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 964,
+          "characters": 973,
           "limit": 4000
         }
       },
@@ -1565,7 +1565,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1111,
+          "characters": 1129,
           "limit": 4000
         }
       },
@@ -1720,7 +1720,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2155,
+          "characters": 2150,
           "limit": 4000
         }
       },
@@ -1871,11 +1871,11 @@
           "limit": 30
         },
         "short-description": {
-          "characters": 78,
+          "characters": 77,
           "limit": 80
         },
         "full-description": {
-          "characters": 1990,
+          "characters": 2006,
           "limit": 4000
         }
       },
@@ -2030,7 +2030,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2072,
+          "characters": 2123,
           "limit": 4000
         }
       },
@@ -2185,7 +2185,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 1686,
+          "characters": 1722,
           "limit": 4000
         }
       },
@@ -2340,7 +2340,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2105,
+          "characters": 2132,
           "limit": 4000
         }
       },
@@ -2495,7 +2495,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 2105,
+          "characters": 2143,
           "limit": 4000
         }
       },
@@ -2650,7 +2650,7 @@
           "limit": 80
         },
         "full-description": {
-          "characters": 708,
+          "characters": 721,
           "limit": 4000
         }
       },

@@ -1,8 +1,8 @@
-¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de sí o no decida por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.
+¿Pizza esta noche? ¿Un episodio más? ¿Salimos a caminar? Deja que un dado 3D de decisiones elija por ti. Es una forma sencilla de salir de dudas, como lanzar una moneda o girar una ruleta.
 
-Escribe una pregunta o deja el campo vacío. Toca ¡Decidir! para lanzar el dado al azar con una animación 3D fluida. El resultado depende de los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido del clic.
+Escribe una pregunta o deja el campo vacío. Toca ¡Decidir! para lanzar el dado al azar con una animación 3D fluida. El resultado respeta los pesos que asignes a las opciones. También puedes girar el dado con el dedo en cualquier dirección o detenerlo mientras gira. En Configuración, elige un lanzamiento rápido, clásico o instantáneo y activa o desactiva el sonido y la vibración.
 
-Elige Sí/No, Sí/No/Tal vez o el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Lanza el dado desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado con solo agitar el dispositivo, activa la función y ajusta la sensibilidad en Configuración.
+Elige Sí/No, Sí/No/Tal vez o el dado clásico (1–6). También puedes crear dados propios con dos a seis opciones de texto o emojis, ajustar sus pesos en las seis caras y ver una vista previa en 3D en vivo. Lanza el dado desde la app, el widget, la configuración rápida o la respuesta flotante. En el widget horizontal 1×2, toca la tarjeta de respuesta, que ocupa todo el ancho. Para lanzar el dado al agitar el dispositivo, activa la opción y ajusta la sensibilidad en Configuración.
 
 Toca el conteo por colores para ver cuántas veces salió cada opción. Consulta el historial y las estadísticas de los lanzamientos al azar, marca tus resultados favoritos y comparte una tarjeta 3D desde el último resultado o el historial.
 

@@ -1,8 +1,8 @@
-Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de sim ou não ajudar você a resolver as dúvidas do dia a dia. É como tirar cara ou coroa ou girar uma roleta para decidir.
+Pizza hoje à noite? Mais um episódio? Que tal uma caminhada? Deixe um dado 3D de decisões ajudar você a resolver as dúvidas do dia a dia, como tirar cara ou coroa ou girar uma roleta.
 
 Escreva uma pergunta ou deixe o campo em branco e toque em Decidir! para lançar o dado com uma animação 3D fluida. O resultado é aleatório e o peso de cada opção define a chance de ela sair. Você também pode girar o dado com o dedo em qualquer direção ou pará-lo enquanto gira. Nas configurações, ajuste a velocidade, o som e a vibração.
 
-Escolha Sim/Não, Sim/Não/Talvez ou o dado clássico de 1 a 6. Crie também um dado com duas a seis opções de texto ou emojis e ajuste a chance de cada uma sair. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.
+Escolha Sim/Não, Sim/Não/Talvez ou o dado clássico (1–6). Crie também dados com duas a seis opções de texto ou emojis, distribua os pesos nas seis faces e acompanhe tudo na prévia 3D ao vivo. Lance o dado pelo app, pelo widget, pelas configurações rápidas ou pela resposta flutuante. No widget horizontal 1×2, toque no cartão de resposta, que ocupa toda a largura. Nas configurações, ative a opção de agitar para lançar e escolha a sensibilidade.
 
 Toque na contagem por cores para ver quantas vezes cada opção saiu. Consulte os lançamentos recentes e as estatísticas dos lançamentos aleatórios, marque resultados como favoritos e compartilhe um cartão 3D na tela do último resultado ou no histórico.
 

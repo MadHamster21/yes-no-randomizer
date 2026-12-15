@@ -1,8 +1,8 @@
-¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de sí o no decida por ti. Puedes usarlo para resolver las pequeñas dudas del día a día, igual que al jugar a cara o cruz o girar una ruleta.
+¿Pizza esta noche? ¿Un capítulo más? ¿Salimos a pasear? Deja que un dado 3D de decisiones elija por ti en las pequeñas dudas del día a día, igual que al lanzar una moneda o girar una ruleta.
 
-Escribe una pregunta o deja el campo en blanco y pulsa ¡Decidir! para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o silencia el clic.
+Escribe una pregunta o deja el campo en blanco y pulsa ¡Decidir! para tirar el dado con una animación 3D fluida. El resultado es aleatorio y respeta los pesos del dado. También puedes girarlo con el dedo en cualquier dirección o frenarlo en pleno giro. En Ajustes, elige una tirada rápida, clásica o instantánea y activa o desactiva el sonido y la vibración.
 
-Elige entre Sí/No, Sí/No/Quizá y el dado clásico del 1 al 6. También puedes crear un dado con entre dos y seis opciones de texto o emojis y ajustar la probabilidad de que salga cada una. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal de 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa la opción de agitar para tirar y elige la sensibilidad en Ajustes.
+Elige entre Sí/No, Sí/No/Quizá y el dado clásico (1–6). También puedes crear dados propios con dos a seis opciones de texto o emojis, ajustar sus pesos en las seis caras y ver una vista previa en 3D al momento. Tira desde la app, el widget, los ajustes rápidos o la respuesta flotante. En el widget horizontal 1×2, pulsa la tarjeta de respuesta, que ocupa todo el ancho. Activa «Agitar para tirar» y elige la sensibilidad en Ajustes.
 
 Pulsa el recuento por colores para ver cuántas veces ha salido cada opción. Consulta el historial y las estadísticas de las tiradas al azar, marca resultados como favoritos y comparte una tarjeta 3D desde el último resultado o desde el historial.
 

@@ -1,8 +1,8 @@
 Bu akşam pizza mı? Bir bölüm daha mı? Yürüyüşe çıkalım mı? Günlük seçimleri 3D zara bırakın.
 
-İsterseniz bir soru yazın ya da alanı boş bırakın. “Karar ver!” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir ve hafif tıklama sesini açabilirsiniz.
+İsterseniz bir soru yazın ya da alanı boş bırakın. “Karar ver!” düğmesine dokunduğunuzda zar 3D animasyonla döner ve seçeneklerin ağırlıklarına göre rastgele bir sonuç verir. Zarı parmağınızla istediğiniz yöne çevirebilir veya dönerken dokunup durdurabilirsiniz. Parmağınızı kaldırdığınızda zarın hareketi sonucu etkiler. Ayarlarda atış hızını seçebilir, tıklama sesini ve titreşimi açıp kapatabilirsiniz.
 
-Evet/Hayır, Evet/Hayır/Belki veya 1’den 6’ya kadar sayıları gösteren zarı seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip her birine ağırlık vererek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.
+Evet/Hayır, Evet/Hayır/Belki veya klasik zarı (1–6) seçin. İsterseniz metin ya da emojiyle iki ila altı seçenek ekleyip altı yüze ağırlık dağıtarak ve canlı 3D önizlemede inceleyerek kendi zarınızı oluşturun. Uygulamadan, ana ekrandaki widget üzerinden, Hızlı Ayarlar’dan veya yüzen pencereden zar atabilirsiniz. Yatay 1×2 widget üzerinde yanıt kartı tüm genişliği kaplar. Zar atmak için karta dokunun. “Sallayarak zar at” seçeneğini ayarlardan açabilir ve hassasiyeti belirleyebilirsiniz.
 
 Her seçeneğin kaç kez geldiğini görmek için renkli sayaca dokunun. Son atışlara ve rastgele atış istatistiklerine göz atın. Dönüp bakmak istediğiniz atışları favorilere ekleyin. 3D zarın da göründüğü sonuç kartını son tamamlanan atıştan veya geçmişten paylaşabilirsiniz.
 

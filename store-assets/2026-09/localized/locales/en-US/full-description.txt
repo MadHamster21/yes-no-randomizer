@@ -2,7 +2,7 @@ Pizza tonight? One more episode? Take a walk? Roll a 3D decision die to settle e
 
 Type a question (with room for up to three lines) or leave it blank. Tap “Decide!” for a weighted random roll, or swipe the 3D die in any direction, catch it mid-spin, and steer it to a face. In Settings, pick Instant, Quick, or Classic speed and turn sound or haptics on or off.
 
-Switch between Yes/No, Yes/No/Maybe, and a Classic 1–6 die, or make custom dice with two to six text or emoji choices and 1× to 5× odds. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.
+Switch between Yes/No, Yes/No/Maybe, and a dotted Classic die (1–6), or create custom dice with two to six text or emoji choices, 1× to 5× weights across all six faces, and a live 3D preview. Roll from the app, resizable Light and Dark home screen widgets (including a full-width 1×2 tap-to-roll card), the Quick Settings tile, or a floating window, all kept in sync. Turn on Shake to roll with Low, Medium, or High sensitivity in Settings.
 
 Tap the color-coded tally to see every option count. Open History to check your last 20 rolls, view random-roll stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed 3D result card.
 

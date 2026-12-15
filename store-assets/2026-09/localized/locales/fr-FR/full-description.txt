@@ -1,8 +1,8 @@
-Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D oui ou non trancher les petites hésitations du quotidien. Une alternative au pile ou face et à la roue de décision.
+Pizza ce soir ? Encore un épisode ? Une promenade ? Laisse ce dé 3D de décision trancher les petites hésitations du quotidien, comme un pile ou face ou une roue de décision.
 
-Écris une question ou laisse le champ vide, puis appuie sur Décider&#160;! Le dé s’anime en 3D et choisit une réponse au hasard, selon la probabilité associée à chaque choix. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le clic sonore.
+Écris une question ou laisse le champ vide, puis appuie sur Décider&#160;! Le dé s’anime en 3D et choisit une réponse au hasard selon le poids de chaque option. Tu peux aussi le faire tourner du doigt dans n’importe quel sens ou l’arrêter en plein mouvement. Dans les paramètres, choisis la vitesse du lancer (rapide, classique ou instantanée) et active ou coupe le son et les vibrations.
 
-Choisis Oui/Non, Oui/Non/Peut-être ou le dé classique numéroté de 1 à 6. Tu peux aussi créer des dés avec deux à six choix en texte ou en émojis et régler les chances de tomber sur chacun. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active l’option pour lancer le dé en secouant ton appareil et règle la sensibilité.
+Choisis Oui/Non, Oui/Non/Peut-être ou le dé classique (1–6). Tu peux aussi créer tes propres dés avec deux à six choix en texte ou en émojis, répartir leurs poids sur les six faces et les prévisualiser en 3D en direct. Lance le dé depuis l’app, le widget, les réglages rapides ou la réponse flottante. Dans le widget horizontal 1×2, touche la carte de réponse, qui occupe toute la largeur. Dans les paramètres, active le lancer en secouant ton appareil et règle la sensibilité.
 
 Touche le décompte par couleur pour savoir combien de fois chaque option est sortie. Retrouve tes derniers lancers, consulte les statistiques des lancers aléatoires et ajoute des résultats à tes favoris. Partage une carte de résultat en 3D depuis le dernier lancer ou l’historique.
 
