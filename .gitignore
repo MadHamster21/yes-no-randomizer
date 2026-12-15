@@ -35,8 +35,11 @@ google-services.json
 *.hprof
 
 
-# Play Console API automation secrets & local virtual environment
+# Play Console & YouTube API automation secrets & local virtual environment
 play-api-key.json
+youtube-oauth-client.json
+youtube-oauth-token.json
+client_secret_*.json
 tools/*service-account*.json
 tools/*api-key*.json
 tools/.venv-play/
