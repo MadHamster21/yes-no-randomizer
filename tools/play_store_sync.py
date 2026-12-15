@@ -123,22 +123,43 @@ def build_service(key_path: Path):
     return build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
 
 
+def exec_with_retry(request_factory, label: str = "API call", max_attempts: int = 6):
+    from googleapiclient.errors import HttpError
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return request_factory().execute(num_retries=3)
+        except HttpError as exc:
+            status = getattr(exc.resp, "status", None)
+            if status in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                wait = min(2 ** attempt, 32)
+                print(f"  [retry {attempt}/{max_attempts - 1}] {label} got HTTP {status}; waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
+        except (OSError, TimeoutError) as exc:
+            if attempt < max_attempts:
+                wait = min(2 ** attempt, 32)
+                print(f"  [retry {attempt}/{max_attempts - 1}] {label} got {type(exc).__name__}; waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
+
+
 def upload_image(service, package: str, edit_id: str, locale: str, image_type: str, file_path: Path):
     from googleapiclient.http import MediaFileUpload
 
-    media = MediaFileUpload(str(file_path), mimetype="image/png", resumable=False)
-    return (
-        service.edits()
-        .images()
-        .upload(
+    def _build():
+        media = MediaFileUpload(str(file_path), mimetype="image/png", resumable=False)
+        return service.edits().images().upload(
             packageName=package,
             editId=edit_id,
             language=locale,
             imageType=image_type,
             media_body=media,
         )
-        .execute()
-    )
+
+    return exec_with_retry(_build, label=f"upload {locale}/{image_type}/{file_path.name}")
 
 
 def main() -> int:
@@ -270,9 +291,12 @@ def main() -> int:
         if args.icon:
             icon_locale = "en-US" if "en-US" in locales else locales[0]
             print(f"Uploading 512x512 app icon ({args.icon_path.name}) to {icon_locale}...")
-            service.edits().images().deleteall(
-                packageName=args.package, editId=edit_id, language=icon_locale, imageType="icon"
-            ).execute()
+            exec_with_retry(
+                lambda: service.edits().images().deleteall(
+                    packageName=args.package, editId=edit_id, language=icon_locale, imageType="icon"
+                ),
+                label=f"deleteall {icon_locale}/icon",
+            )
             upload_image(service, args.package, edit_id, icon_locale, "icon", args.icon_path)
 
         for idx, p in enumerate(plans, start=1):
@@ -291,19 +315,22 @@ def main() -> int:
                 else:
                     # Preserve any existing YouTube video URL already configured in Play Console
                     try:
-                        existing = (
-                            service.edits()
-                            .listings()
-                            .get(packageName=args.package, editId=edit_id, language=loc)
-                            .execute()
+                        existing = exec_with_retry(
+                            lambda: service.edits().listings().get(
+                                packageName=args.package, editId=edit_id, language=loc
+                            ),
+                            label=f"get listing {loc}",
                         )
                         if existing.get("video"):
                             body["video"] = existing["video"]
                     except Exception:
                         pass
-                service.edits().listings().update(
-                    packageName=args.package, editId=edit_id, language=loc, body=body
-                ).execute()
+                exec_with_retry(
+                    lambda: service.edits().listings().update(
+                        packageName=args.package, editId=edit_id, language=loc, body=body
+                    ),
+                    label=f"update listing {loc}",
+                )
 
             if args.images:
                 slots = [
@@ -315,20 +342,29 @@ def main() -> int:
                     slots.append(("sevenInchScreenshots", p["sevenInchScreenshots"]))
 
                 for image_type, files in slots:
-                    service.edits().images().deleteall(
-                        packageName=args.package, editId=edit_id, language=loc, imageType=image_type
-                    ).execute()
+                    exec_with_retry(
+                        lambda it=image_type: service.edits().images().deleteall(
+                            packageName=args.package, editId=edit_id, language=loc, imageType=it
+                        ),
+                        label=f"deleteall {loc}/{image_type}",
+                    )
                     for img in files:
                         upload_image(service, args.package, edit_id, loc, image_type, img)
 
         print("\nValidating edit with Google Play...")
-        service.edits().validate(packageName=args.package, editId=edit_id).execute()
+        exec_with_retry(
+            lambda: service.edits().validate(packageName=args.package, editId=edit_id),
+            label="validate edit",
+        )
 
         print("Committing edit...")
         commit_kwargs = {"packageName": args.package, "editId": edit_id}
         if not args.send_for_review:
             commit_kwargs["changesNotSentForReview"] = True
-        service.edits().commit(**commit_kwargs).execute()
+        exec_with_retry(
+            lambda: service.edits().commit(**commit_kwargs),
+            label="commit edit",
+        )
         elapsed = time.monotonic() - t0
         print(f"DONE in {elapsed:.1f}s! Edit {edit_id} committed to Play Console.")
         if not args.send_for_review:
