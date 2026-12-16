@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.mode
 
+import com.sblashkov.yesnorandomizer.ui.resolveQuickSwitchTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -140,5 +141,25 @@ class WheelMechanicsTest {
     val encoded = WheelMechanics.serializeCustomWheels(records)
     val decoded = WheelMechanics.deserializeCustomWheels(encoded)
     assertEquals(records, decoded)
+  }
+
+  @Test
+  fun quickSwitchPrefersPreviousToolAndCyclesSequentially() {
+    assertEquals(
+      DecisionTool.WHEEL,
+      resolveQuickSwitchTarget(DecisionTool.DICE, previousTool = null, inRapidCycle = false)
+    )
+    assertEquals(
+      DecisionTool.DICE,
+      resolveQuickSwitchTarget(DecisionTool.WHEEL, previousTool = DecisionTool.DICE, inRapidCycle = false)
+    )
+    assertEquals(
+      DecisionTool.WHEEL,
+      resolveQuickSwitchTarget(DecisionTool.DICE, previousTool = DecisionTool.WHEEL, inRapidCycle = false)
+    )
+    assertEquals(
+      DecisionTool.DICE,
+      resolveQuickSwitchTarget(DecisionTool.WHEEL, previousTool = DecisionTool.DICE, inRapidCycle = true)
+    )
   }
 }

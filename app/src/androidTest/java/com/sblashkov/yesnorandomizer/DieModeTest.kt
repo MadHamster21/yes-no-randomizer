@@ -95,8 +95,10 @@ class DieModeTest {
     compose.onNodeWithTag("language-picker").assertDoesNotExist()
 
     assertTrue(
-      "Tool switcher must not overlap History or Settings ($switcherBounds vs $historyBounds vs $settingsBounds)",
-      switcherBounds.right <= historyBounds.left + 1.dpValue &&
+      "Top bar must order Switcher, Preset pill, History, and Settings without overlap " +
+          "($switcherBounds vs $modeBounds vs $historyBounds vs $settingsBounds)",
+      switcherBounds.right <= modeBounds.left + 1.dpValue &&
+          modeBounds.right <= historyBounds.left + 1.dpValue &&
           historyBounds.right <= settingsBounds.left + 1.dpValue
     )
     assertTrue(

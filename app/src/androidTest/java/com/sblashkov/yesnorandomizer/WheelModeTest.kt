@@ -6,7 +6,6 @@ import android.widget.TextView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -14,6 +13,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
@@ -37,6 +38,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)
 class WheelModeTest {
@@ -46,60 +48,143 @@ class WheelModeTest {
   @get:Rule(order = 1)
   val compose = createAndroidComposeRule<MainActivity>()
 
+  private fun switchToolViaMenu(targetTag: String) {
+    compose.onNodeWithTag("tool-mode-switcher").assertIsDisplayed().performClick()
+    compose.onNodeWithTag("tool-mode-menu").assertIsDisplayed()
+    compose.onNodeWithTag(targetTag).assertIsDisplayed().performClick()
+    compose.waitForIdle()
+  }
+
   @Test
-  fun modeSwitcherRemembersLastPresetPerToolAndSpinsWithElimination() {
+  fun modeSwitcherDropdownPullDownAndEliminationZeroShift() {
     compose.waitForIdle()
     val store = QuickDecisionStore(compose.activity)
 
-    // Switch to Wheel via top-bar segmented switcher
-    compose.onNodeWithTag("tool-switch-wheel").assertIsDisplayed().performClick()
-    compose.waitForIdle()
+    // Fresh launch displays the one-time Wheel discovery hint.
+    compose.onNodeWithTag("wheel-discovery-hint").assertIsDisplayed()
+
+    // Switch to Wheel via compact top-bar icon dropdown.
+    switchToolViaMenu("tool-switch-wheel")
 
     assertEquals(DecisionTool.WHEEL, store.activeTool())
     assertEquals(MODE_WHEEL_FOOD, store.activeModeId())
-    compose.onNodeWithTag("tool-switch-wheel").assertIsSelected()
+    assertEquals(DecisionTool.DICE, store.previousTool())
+    assertTrue(store.hasSeenWheelHint())
+    compose.onNodeWithTag("wheel-discovery-hint").assertDoesNotExist()
     compose.onNodeWithTag("answer-wheel").assertIsDisplayed()
     compose.onNodeWithTag("wheel-mode-button").assertIsDisplayed()
-    compose.onNodeWithTag("wheel-winner-banner").assertIsDisplayed()
+    compose.onNodeWithTag("wheel-stage-caption").assertIsDisplayed()
+    compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed()
+    compose.onNodeWithTag("question-field").assertDoesNotExist()
 
-    // Switch starter wheel to Movie night
+    // Switch starter wheel to Movie night and turn Elimination mode ON inside the Wheel Picker.
     compose.onNodeWithTag("wheel-mode-button").performClick()
     compose.onNodeWithTag("wheel-mode-dialog").assertIsDisplayed()
     compose.onNodeWithTag("select-wheel-$MODE_WHEEL_MOVIE").performClick()
     compose.waitForIdle()
     assertEquals(MODE_WHEEL_MOVIE, store.activeModeId())
 
-    // Switch back to Dice, then back to Wheel -> remembers Movie night!
-    compose.onNodeWithTag("tool-switch-dice").performClick()
+    // Pull-down gesture on the Tool icon quick-switches to Dice (MRU) without opening the menu,
+    // and pulling down again quick-switches right back to Wheel remembering Movie night!
+    compose.onNodeWithTag("tool-mode-switcher").performTouchInput {
+      swipeDown(startY = centerY, endY = bottom + 90f, durationMillis = 150)
+    }
     compose.waitForIdle()
+    assertEquals(DecisionTool.DICE, store.activeTool())
     assertEquals(MODE_YES_NO, store.activeModeId())
     compose.onNodeWithTag("answer-dice").assertIsDisplayed()
 
-    compose.onNodeWithTag("tool-switch-wheel").performClick()
+    compose.onNodeWithTag("tool-mode-switcher").performTouchInput {
+      swipeDown(startY = centerY, endY = bottom + 90f, durationMillis = 150)
+    }
     compose.waitForIdle()
+    assertEquals(DecisionTool.WHEEL, store.activeTool())
     assertEquals(MODE_WHEEL_MOVIE, store.activeModeId())
+    compose.onNodeWithTag("answer-wheel").assertIsDisplayed()
 
-    // Enable Elimination mode, spin twice, verify Restore (2) appears and clears on click
-    compose.onNodeWithTag("wheel-elimination-toggle").performScrollTo().performClick()
+    // Toggle Elimination mode ON in the Wheel Picker sheet.
+    compose.onNodeWithTag("wheel-mode-button").performClick()
+    compose.onNodeWithTag("wheel-elimination-toggle").assertIsDisplayed().performClick()
+    compose.onNodeWithTag("wheel-mode-close").performClick()
     compose.waitForIdle()
     assertTrue(store.isEliminationEnabled(MODE_WHEEL_MOVIE))
 
+    // Spin 0: fixed split ceramic dock mounts Restore from the start (disabled at 0 out).
+    val wheelBoundsBefore = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
+    val dockBoundsBefore = compose.onNodeWithTag("wheel-elimination-dock")
+      .assertIsDisplayed()
+      .getUnclippedBoundsInRoot()
+    compose.onNodeWithTag("wheel-restore-eliminated")
+      .assertIsDisplayed()
+      .assertIsNotEnabled()
+
+    // Spin 1 -> Restore becomes enabled with ZERO layout shift on wheel or dock!
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
     assertEquals(1, store.readActiveState(MODE_WHEEL_MOVIE).rollCount)
     assertEquals(1, store.readEliminatedKeys(MODE_WHEEL_MOVIE).size)
-    compose.onNodeWithTag("wheel-restore-eliminated").assertIsDisplayed()
+    compose.onNodeWithTag("wheel-restore-eliminated")
+      .assertIsDisplayed()
+      .assertIsEnabled()
+    val wheelBoundsAfter = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
+    val dockBoundsAfter = compose.onNodeWithTag("wheel-elimination-dock").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Wheel must not shift vertically during elimination ($wheelBoundsBefore vs $wheelBoundsAfter)",
+      abs(wheelBoundsBefore.top.value - wheelBoundsAfter.top.value) <= 1f &&
+          abs(wheelBoundsBefore.bottom.value - wheelBoundsAfter.bottom.value) <= 1f
+    )
+    assertTrue(
+      "Elimination dock must not shift vertically during elimination ($dockBoundsBefore vs $dockBoundsAfter)",
+      abs(dockBoundsBefore.top.value - dockBoundsAfter.top.value) <= 1f
+    )
 
+    // Spin 2 -> 2 eliminated
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
     assertEquals(2, store.readActiveState(MODE_WHEEL_MOVIE).rollCount)
     assertEquals(2, store.readEliminatedKeys(MODE_WHEEL_MOVIE).size)
 
-    // Restore brings all eliminated slices back
+    // Restore brings all slices back and returns Restore cleanly to disabled (still mounted!).
     compose.onNodeWithTag("wheel-restore-eliminated").performScrollTo().performClick()
     compose.waitForIdle()
     assertTrue(store.readEliminatedKeys(MODE_WHEEL_MOVIE).isEmpty())
-    compose.onNodeWithTag("wheel-restore-eliminated").assertDoesNotExist()
+    compose.onNodeWithTag("wheel-restore-eliminated")
+      .assertIsDisplayed()
+      .assertIsNotEnabled()
+  }
+
+  @Test
+  fun perToolQuestionsStayIsolatedAndWheelNoteExpandsAndCollapses() {
+    compose.waitForIdle()
+    val store = QuickDecisionStore(compose.activity)
+
+    // Type a question in Dice mode.
+    compose.onNodeWithTag("question-field").performTextInput("Buy headphones?")
+    compose.waitForIdle()
+    assertEquals("Buy headphones?", store.readSharedQuestion(DecisionTool.DICE))
+
+    // Switch to Wheel -> Dice question does NOT leak; quiet "+ Add a note" trigger is shown.
+    switchToolViaMenu("tool-switch-wheel")
+    compose.onNodeWithTag("question-field").assertDoesNotExist()
+    compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed().performClick()
+    compose.waitForIdle()
+
+    compose.onNodeWithTag("question-field").assertIsDisplayed().performTextInput("Friday team lunch")
+    compose.waitForIdle()
+    assertEquals("Friday team lunch", store.readSharedQuestion(DecisionTool.WHEEL))
+    assertEquals("Buy headphones?", store.readSharedQuestion(DecisionTool.DICE))
+
+    // Switch back to Dice -> Dice question is preserved intact.
+    switchToolViaMenu("tool-switch-dice")
+    compose.onNodeWithTag("question-field").assertTextContains("Buy headphones?")
+
+    // Switch back to Wheel -> Wheel note stays expanded with its own text, then collapses on Clear.
+    switchToolViaMenu("tool-switch-wheel")
+    compose.onNodeWithTag("question-field").assertIsDisplayed().assertTextContains("Friday team lunch")
+    compose.onNodeWithTag("question-clear").performClick()
+    compose.waitForIdle()
+    compose.onNodeWithTag("question-field").assertDoesNotExist()
+    compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed()
   }
 
   @Test
@@ -107,9 +192,8 @@ class WheelModeTest {
     compose.waitForIdle()
     val store = QuickDecisionStore(compose.activity)
 
-    // Switch to Wheel and duplicate Quick break starter
-    compose.onNodeWithTag("tool-switch-wheel").performClick()
-    compose.waitForIdle()
+    // Switch to Wheel and duplicate Quick break starter.
+    switchToolViaMenu("tool-switch-wheel")
     compose.onNodeWithTag("wheel-mode-button").performClick()
     compose.onNodeWithTag("custom-wheels-count").assertTextContains("0/$MAX_CUSTOM_WHEELS")
     compose.onNodeWithTag("duplicate-wheel-$MODE_WHEEL_BREAK").performClick()
@@ -119,13 +203,16 @@ class WheelModeTest {
     compose.onNodeWithTag("wheel-preview").assertIsDisplayed()
     compose.onNodeWithTag("wheel-editor-save").assertIsEnabled()
 
-    // Toggle off first option and bump weight of second option to 2x
+    // Enable Elimination mode as the custom wheel's default inside the Wheel Editor.
+    compose.onNodeWithTag("wheel-editor-elimination-toggle").performClick()
+
+    // Toggle off first option and bump weight of second option to 2x.
     compose.onNodeWithTag("wheel-slice-toggle-0").performClick()
     compose.onNodeWithTag("wheel-weight-inc-1").performClick()
     compose.onNodeWithTag("wheel-weight-val-1").assertTextContains("2×")
     compose.onNodeWithTag("wheel-slice-share-0").assertTextContains("Off")
 
-    // Bulk paste 2 extra options
+    // Bulk paste 2 extra options.
     compose.onNodeWithTag("wheel-bulk-paste-button").performClick()
     compose.onNodeWithTag("wheel-bulk-paste-dialog").assertIsDisplayed()
     compose.onNodeWithTag("wheel-bulk-paste-input").performTextInput("Tea\nYoga")
@@ -139,13 +226,14 @@ class WheelModeTest {
     assertEquals(1, savedWheels.size)
     val custom = savedWheels.first()
     assertTrue("Duplicated wheel must have distinct title, got ${custom.title}", custom.title.contains("copy", ignoreCase = true))
+    assertTrue("Custom wheel must persist Elimination toggle from editor", store.isEliminationEnabled(custom.id))
     assertEquals(8, custom.options.size)
     assertEquals(false, custom.options[0].enabled)
     assertEquals(2, custom.options[1].weight)
     assertEquals("Tea", custom.options[6].label)
     assertEquals("Yoga", custom.options[7].label)
 
-    // Fill remaining 2 custom wheel slots up to the Free cap (3/3)
+    // Fill remaining 2 custom wheel slots up to the Free cap (3/3).
     assertNotNull(
       store.saveCustomWheel(
         null,
@@ -160,7 +248,7 @@ class WheelModeTest {
         listOf(WheelSliceDraft("Dishes"), WheelSliceDraft("Laundry"))
       )
     )
-    // 4th custom wheel is rejected by the Free cap
+    // 4th custom wheel is rejected by the Free cap.
     assertEquals(
       null,
       store.saveCustomWheel(
@@ -178,18 +266,17 @@ class WheelModeTest {
   }
 
   @Test
-  fun wheelFitsSafeBoundsAndSyncsWithWidgetTileHistoryAndShareCard() {
+  fun wheelFitsSafeBoundsShowsCalloutForLongLabelsAndSyncsAllSurfaces() {
     compose.waitForIdle()
     val store = QuickDecisionStore(compose.activity)
-    compose.onNodeWithTag("tool-switch-wheel").performClick()
-    compose.waitForIdle()
+    switchToolViaMenu("tool-switch-wheel")
 
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
     assertEquals(1, store.readActiveState(MODE_WHEEL_FOOD).rollCount)
 
     val safe = compose.onNodeWithTag("safe-content").getUnclippedBoundsInRoot()
-    for (tag in listOf("tool-mode-switcher", "wheel-mode-button", "answer-wheel", "wheel-winner-banner", "decide-button")) {
+    for (tag in listOf("tool-mode-switcher", "wheel-mode-button", "answer-wheel", "wheel-stage-caption", "decision-tally-text", "decide-button")) {
       val bounds = compose.onNodeWithTag(tag).assertIsDisplayed().getUnclippedBoundsInRoot()
       assertTrue(
         "$tag must fit horizontally ($bounds within $safe)",
@@ -197,7 +284,7 @@ class WheelModeTest {
       )
     }
 
-    // Verify History recorded the Wheel spin and renders a Wheel visual share card
+    // Verify History recorded the Wheel spin and renders a Wheel visual share card.
     val history = DecisionHistoryStore(compose.activity).read()
     assertEquals(1, history.recent.size)
     val entry = history.recent.first()
@@ -215,7 +302,7 @@ class WheelModeTest {
     assertNotNull("WheelSnapshot must render a non-null bitmap", bmp)
     bmp?.recycle()
 
-    // Verify Widget & Quick Settings tile reflect the synced Wheel answer cleanly
+    // Verify Widget & Quick Settings tile reflect the synced Wheel answer cleanly.
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
       val context: Context = compose.activity.localizedAppContext()
       val state = store.readActiveState(MODE_WHEEL_FOOD)
@@ -229,5 +316,22 @@ class WheelModeTest {
       val modeTitle = inflated.findViewById<TextView>(R.id.widget_mode_title).text.toString()
       assertEquals(preset.title, modeTitle)
     }
+
+    // Verify floating callout appears automatically for truncated long labels without layout shift.
+    val longWheel = store.saveCustomWheel(
+      existingId = null,
+      rawTitle = "Long Labels",
+      rawSlices = listOf(
+        WheelSliceDraft("Extraordinarily Delicious Homemade Margherita Pizza"),
+        WheelSliceDraft("Unbelievably Fresh Spicy Salmon Avocado Poke Bowl"),
+        WheelSliceDraft("Slow-Simmered Tonkotsu Ramen With Chashu Pork")
+      )
+    )
+    assertNotNull(longWheel)
+    store.setActiveModeId(longWheel!!.id)
+    compose.waitForIdle()
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    compose.onNodeWithTag("wheel-winner-callout").assertIsDisplayed()
   }
 }
