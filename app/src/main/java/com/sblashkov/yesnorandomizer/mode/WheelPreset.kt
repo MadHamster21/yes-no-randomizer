@@ -24,6 +24,11 @@ internal data class WheelSlice(
     get() = startAngleDeg + sweepAngleDeg / 2f
 }
 
+internal data class WheelPeg(
+  val angleDeg: Float,
+  val isBoundary: Boolean
+)
+
 internal data class WheelSliceDraft(
   val label: String,
   val weight: Int = 1,
@@ -124,8 +129,9 @@ internal object WheelMechanics {
   }
 
   /**
-   * Computes clockwise wheel slice geometry starting at `0°` (12 o'clock / top pointer).
-   * Adjacent slices never share identical palette colors when wrapping around 360° if >= 2 colors exist.
+   * Computes clockwise wheel slice geometry starting at canonical `0°` (pointer angle).
+   * Guarantees adjacent slices and the 360° wrap-around seam never share identical palette colors
+   * even after options are disabled or eliminated.
    */
   fun computeSlices(
     options: List<DieOption>,
@@ -134,25 +140,61 @@ internal object WheelMechanics {
     val eligible = eligibleOptions(options, eliminatedKeys)
     if (eligible.isEmpty()) return emptyList()
     val totalWeight = eligible.sumOf { it.clampedWeight(MAX_WHEEL_WEIGHT) }.coerceAtLeast(1)
+    val resolvedSlots = ArrayList<DiePaletteSlot>(eligible.size)
     var cursor = 0f
     return eligible.mapIndexed { index, option ->
       val w = option.clampedWeight(MAX_WHEEL_WEIGHT)
       val fraction = w.toFloat() / totalWeight.toFloat()
       val sweep = if (index == eligible.lastIndex) (360f - cursor).coerceAtLeast(0.01f) else fraction * 360f
-      val adjustedOption = if (index == eligible.lastIndex && eligible.size > 2 &&
-        option.paletteSlot == eligible.first().paletteSlot
-      ) {
-        // Avoid two identical colors touching across the 12 o'clock seam.
-        val prevSlot = eligible[index - 1].paletteSlot
-        val altSlot = DiePaletteSlot.entries.firstOrNull {
-          it != eligible.first().paletteSlot && it != prevSlot
-        } ?: option.paletteSlot
-        option.copy(paletteSlot = altSlot)
+      val prevSlot = resolvedSlots.lastOrNull()
+      val wrapFirstSlot = if (index == eligible.lastIndex && eligible.size > 2) {
+        resolvedSlots.firstOrNull()
       } else {
+        null
+      }
+      var chosenSlot = option.paletteSlot
+      if ((prevSlot != null && chosenSlot == prevSlot) ||
+        (wrapFirstSlot != null && chosenSlot == wrapFirstSlot)
+      ) {
+        chosenSlot = DiePaletteSlot.entries.firstOrNull { candidate ->
+          candidate != prevSlot && candidate != wrapFirstSlot
+        } ?: chosenSlot
+      }
+      resolvedSlots.add(chosenSlot)
+      val adjustedOption = if (chosenSlot == option.paletteSlot) {
         option
+      } else {
+        option.copy(paletteSlot = chosenSlot)
       }
       val slice = WheelSlice(
         option = adjustedOption,
+        startAngleDeg = cursor,
+        sweepAngleDeg = sweep,
+        weightFraction = fraction
+      )
+      cursor += sweep
+      slice
+    }
+  }
+
+  /**
+   * Computes smoothly interpolated wheel geometry for collapse / restore animations from
+   * arbitrary non-negative float weights, preserving each option's already-resolved palette color.
+   */
+  fun computeAnimatedSlices(weightedOptions: List<Pair<DieOption, Float>>): List<WheelSlice> {
+    val visible = weightedOptions.filter { it.second > 0.0005f }
+    if (visible.isEmpty()) return emptyList()
+    val totalWeight = visible.sumOf { it.second.toDouble() }.toFloat().coerceAtLeast(0.001f)
+    var cursor = 0f
+    return visible.mapIndexed { index, (option, weight) ->
+      val fraction = weight / totalWeight
+      val sweep = if (index == visible.lastIndex) {
+        (360f - cursor).coerceAtLeast(0.01f)
+      } else {
+        (fraction * 360f).coerceAtLeast(0.01f)
+      }
+      val slice = WheelSlice(
+        option = option,
         startAngleDeg = cursor,
         sweepAngleDeg = sweep,
         weightFraction = fraction
@@ -207,24 +249,82 @@ internal object WheelMechanics {
   }
 
   /**
-   * Computes the peg positions (in degrees `[0, 360)` on the wheel rim) used for both visual pegs
-   * and tick audio/haptic triggers. Adds balanced midpoint pegs when there are fewer than 6 slices
-   * so 2- or 3-option wheels still deliver satisfying rhythmic clicks.
+   * Computes perimeter brass pegs (`[0, 360)`) with horological hierarchy:
+   * - Equal small wheels (<= 4 slices, all 1x): adds balanced midpoint pegs for rich clicks.
+   * - Weighted wheels (totalWeight <= 36): 1 peg per weight unit (uniform angular rhythm around
+   *   the full rim so a 5x wedge clicks 5 times; boundary pegs full size, unit pegs sleeker).
+   * - Ultra-dense weighted wheels (totalWeight > 36): boundary pegs + guarded sub-pegs on wide
+   *   slices so pegs never crowd into a solid brass ring.
    */
-  fun pegAngles(slices: List<WheelSlice>): List<Float> {
+  fun wheelPegs(slices: List<WheelSlice>): List<WheelPeg> {
     if (slices.isEmpty()) return emptyList()
-    val angles = mutableListOf<Float>()
-    val subdivide = when {
-      slices.size <= 2 -> 4
-      slices.size <= 4 -> 2
-      else -> 1
+    val pegs = mutableListOf<WheelPeg>()
+    val allEqualUnit = slices.all { it.option.clampedWeight(MAX_WHEEL_WEIGHT) == 1 }
+    val totalWeight = slices.sumOf { it.option.clampedWeight(MAX_WHEEL_WEIGHT) }.coerceAtLeast(1)
+
+    if (allEqualUnit && slices.size <= 4) {
+      val subdivide = if (slices.size <= 2) 4 else 2
+      for (slice in slices) {
+        for (step in 0 until subdivide) {
+          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivide)) % 360f
+          pegs.add(WheelPeg(angleDeg = angle, isBoundary = step == 0))
+        }
+      }
+      return pegs.sortedBy { it.angleDeg }
     }
+
+    if (totalWeight <= 36) {
+      for (slice in slices) {
+        val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+        for (step in 0 until weight) {
+          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / weight)) % 360f
+          pegs.add(WheelPeg(angleDeg = angle, isBoundary = step == 0))
+        }
+      }
+      return pegs.sortedBy { it.angleDeg }
+    }
+
     for (slice in slices) {
-      for (step in 0 until subdivide) {
-        angles.add((slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivide)) % 360f)
+      pegs.add(WheelPeg(angleDeg = slice.startAngleDeg % 360f, isBoundary = true))
+      val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+      if (weight > 1 && slice.sweepAngleDeg >= 20f) {
+        val subdivisions = (slice.sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
+        for (step in 1 until subdivisions) {
+          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f
+          pegs.add(WheelPeg(angleDeg = angle, isBoundary = false))
+        }
       }
     }
-    return angles.sorted()
+    return pegs.sortedBy { it.angleDeg }
+  }
+
+  /** Convenience list of peg angles in degrees `[0, 360)` for peg-crossing detection. */
+  fun pegAngles(slices: List<WheelSlice>): List<Float> =
+    wheelPegs(slices).map { it.angleDeg }
+
+  /**
+   * Returns intra-slice unit notch angles (`[0, 360)`) for weighted options (`weight > 1`)
+   * so outer-rim hairline ticks visually express weight ratios without ever crossing radial text.
+   */
+  fun unitNotchAngles(slices: List<WheelSlice>): List<Float> {
+    if (slices.isEmpty()) return emptyList()
+    val totalWeight = slices.sumOf { it.option.clampedWeight(MAX_WHEEL_WEIGHT) }.coerceAtLeast(1)
+    val notches = mutableListOf<Float>()
+    for (slice in slices) {
+      val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+      if (weight <= 1) continue
+      val subdivisions = if (totalWeight <= 36) {
+        weight
+      } else if (slice.sweepAngleDeg >= 20f) {
+        (slice.sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
+      } else {
+        1
+      }
+      for (step in 1 until subdivisions) {
+        notches.add((slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f)
+      }
+    }
+    return notches
   }
 
   /**

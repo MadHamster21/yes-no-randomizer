@@ -50,7 +50,11 @@ internal enum class DecisionAccent(val id: String) {
   EMERALD("emerald"),
   AMBER("amber"),
   ROSEWOOD("rosewood"),
-  SLATE("slate");
+  SLATE("slate"),
+  OLIVE("olive"),
+  PLUM("plum"),
+  CERULEAN("cerulean"),
+  WALNUT("walnut");
 
   companion object {
     fun fromId(id: String?): DecisionAccent = entries.firstOrNull { it.id == id } ?: NEUTRAL

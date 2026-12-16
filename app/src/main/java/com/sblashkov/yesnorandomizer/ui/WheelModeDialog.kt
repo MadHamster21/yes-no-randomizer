@@ -393,6 +393,7 @@ internal fun WheelEditorScreen(
   existingPreset: DiePreset?,
   duplicateFrom: DiePreset?,
   initialEliminationEnabled: Boolean = false,
+  hapticsEnabled: Boolean = true,
   onCancel: () -> Unit,
   onSaveWheel: (existingId: String?, title: String, slices: List<WheelSliceDraft>, eliminationEnabled: Boolean) -> Unit
 ) {
@@ -551,6 +552,7 @@ internal fun WheelEditorScreen(
           ) {
             WheelPreviewCanvas(
               slices = previewSlices,
+              hapticsEnabled = hapticsEnabled,
               modifier = Modifier
                 .size(116.dp)
                 .testTag("wheel-preview")

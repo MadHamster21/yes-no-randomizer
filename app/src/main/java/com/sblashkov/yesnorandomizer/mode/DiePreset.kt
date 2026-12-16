@@ -42,7 +42,11 @@ internal enum class DiePaletteSlot(val accent: DecisionAccent) {
   SLOT_4(DecisionAccent.EMERALD),
   SLOT_5(DecisionAccent.AMBER),
   SLOT_6(DecisionAccent.ROSEWOOD),
-  SLOT_7(DecisionAccent.SLATE);
+  SLOT_7(DecisionAccent.SLATE),
+  SLOT_8(DecisionAccent.OLIVE),
+  SLOT_9(DecisionAccent.PLUM),
+  SLOT_10(DecisionAccent.CERULEAN),
+  SLOT_11(DecisionAccent.WALNUT);
 
   fun faceColors(scheme: ColorScheme): Pair<Color, Color> {
     val isDark = scheme.background.luminance() < 0.5f
@@ -64,6 +68,18 @@ internal enum class DiePaletteSlot(val accent: DecisionAccent) {
 
       SLOT_7 -> if (isDark) Color(0xFFB8CEE8) to Color(0xFF172B44)
       else Color(0xFF3E597A) to Color.White
+
+      SLOT_8 -> if (isDark) Color(0xFFC6DB98) to Color(0xFF24350C)
+      else Color(0xFF4D6326) to Color.White
+
+      SLOT_9 -> if (isDark) Color(0xFFE6B5E2) to Color(0xFF42163F)
+      else Color(0xFF7D3B79) to Color.White
+
+      SLOT_10 -> if (isDark) Color(0xFF94CEF0) to Color(0xFF0B324A)
+      else Color(0xFF14628A) to Color.White
+
+      SLOT_11 -> if (isDark) Color(0xFFD8C0B2) to Color(0xFF39261C)
+      else Color(0xFF6B5141) to Color.White
     }
   }
 

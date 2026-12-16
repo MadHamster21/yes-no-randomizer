@@ -6,6 +6,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -17,6 +19,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -37,6 +41,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -44,6 +49,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -85,8 +91,10 @@ import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.atan2
 import kotlin.math.hypot
+import kotlin.math.sign
 
 @Composable
 internal fun AnswerWheel(
@@ -257,7 +265,8 @@ internal fun AnswerWheel(
           canvas = canvas.nativeCanvas,
           sizePx = side,
           slices = state.slices,
-          pegAngles = state.pegAngles,
+          pegs = state.pegs,
+          unitNotches = state.unitNotches,
           rotationDeg = state.rotationDegrees,
           pointerDeflectionDeg = state.pointerDeflectionDeg,
           colorScheme = colorScheme,
@@ -266,7 +275,8 @@ internal fun AnswerWheel(
           isRtl = isRtl,
           highlightSliceIndex = highlightIdx,
           spotlightProgress = spotlightAnim.value,
-          gleamProgress = gleamAnim.value
+          gleamProgress = gleamAnim.value,
+          sliceLabelAlphas = state.sliceLabelAlphas
         )
       }
     }
@@ -328,21 +338,30 @@ internal fun AnswerWheel(
 
 /**
  * Compact interactive ceramic preview wheel for the Wheel Editor: draggable 360° with
- * zero sound, haptics, or decision-store side effects.
+ * tactile peg-crossing haptics + spring bezel-pawl kick (respecting [hapticsEnabled]),
+ * and zero sound or decision-store side effects.
  */
 @Composable
 internal fun WheelPreviewCanvas(
   slices: List<WheelSlice>,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  hapticsEnabled: Boolean = true
 ) {
   val context = LocalContext.current
+  val view = LocalView.current
   val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val colorScheme = MaterialTheme.colorScheme
+  val scope = rememberCoroutineScope()
   val typeface = remember(context) {
     runCatching { ResourcesCompat.getFont(context, R.font.nunito_extra_bold) }.getOrNull()
   }
-  val pegAngles = remember(slices) { WheelMechanics.pegAngles(slices) }
+  val pegs = remember(slices) { WheelMechanics.wheelPegs(slices) }
+  val pegAngles = remember(pegs) { pegs.map { it.angleDeg } }
+  val unitNotches = remember(slices) { WheelMechanics.unitNotchAngles(slices) }
+  val currentPegAngles by rememberUpdatedState(pegAngles)
+  val currentHaptics by rememberUpdatedState(hapticsEnabled)
   var previewRotation by remember { mutableFloatStateOf(0f) }
+  val previewDeflection = remember { Animatable(0f) }
   val previewDescription = stringResource(R.string.wheel_preview_accessibility)
 
   Box(
@@ -362,7 +381,28 @@ internal fun WheelPreviewCanvas(
             if (hypot(dx, dy) > 8f) {
               val angle = polarAngleDegrees(dx, dy)
               val delta = shortestAngleDelta(lastAngle, angle)
-              previewRotation = (previewRotation + delta) % 360f
+              if (delta != 0f) {
+                val prev = previewRotation
+                val next = prev + delta
+                previewRotation = next
+                val crossings = WheelMechanics.countPegCrossings(currentPegAngles, prev, next)
+                if (crossings > 0) {
+                  if (currentHaptics) {
+                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                  }
+                  val kick = -18f * (if (sign(delta) >= 0f) 1f else -1f)
+                  scope.launch {
+                    previewDeflection.snapTo(kick)
+                    previewDeflection.animateTo(
+                      targetValue = 0f,
+                      animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
+                      )
+                    )
+                  }
+                }
+              }
               lastAngle = angle
               change.consume()
             }
@@ -379,9 +419,10 @@ internal fun WheelPreviewCanvas(
           canvas = canvas.nativeCanvas,
           sizePx = side,
           slices = slices,
-          pegAngles = pegAngles,
+          pegs = pegs,
+          unitNotches = unitNotches,
           rotationDeg = previewRotation,
-          pointerDeflectionDeg = 0f,
+          pointerDeflectionDeg = previewDeflection.value,
           colorScheme = colorScheme,
           typeface = typeface,
           isCompactPreview = true,
@@ -457,6 +498,9 @@ internal fun WheelEliminationDock(
   val canRestore = enabled && eliminatedCount > 0
   val roundFinished = remainingCount == 0 && eliminatedCount > 0
 
+  val tallyInteraction = remember { MutableInteractionSource() }
+  val restoreInteraction = remember { MutableInteractionSource() }
+
   Box(
     modifier = modifier
       .height(48.dp)
@@ -472,32 +516,46 @@ internal fun WheelEliminationDock(
         .padding(vertical = 4.dp)
     ) {}
     Row(verticalAlignment = Alignment.CenterVertically) {
-      Row(
+      Box(
         modifier = Modifier
           .height(48.dp)
-          .clickable(enabled = enabled, role = Role.Button, onClickLabel = tallyTitle) {
+          .clickable(
+            interactionSource = tallyInteraction,
+            indication = null,
+            enabled = enabled,
+            role = Role.Button,
+            onClickLabel = tallyTitle
+          ) {
             onOpenTally()
           }
-          .padding(start = 14.dp, end = 10.dp)
           .semantics { contentDescription = "$tallyTitle, $remainingLabel" }
           .testTag("decision-tally-text"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
+        contentAlignment = Alignment.Center
       ) {
-        Text(
-          text = remainingLabel,
-          style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
-          color = colors.onSurface,
-          maxLines = 1,
-          softWrap = false,
-          modifier = Modifier.clearAndSetSemantics {}
-        )
-        Icon(
-          imageVector = Icons.Default.KeyboardArrowDown,
-          contentDescription = null,
-          tint = colors.onSurfaceVariant,
-          modifier = Modifier.size(16.dp)
-        )
+        Row(
+          modifier = Modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp))
+            .indication(tallyInteraction, ripple())
+            .padding(start = 14.dp, end = 10.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+          Text(
+            text = remainingLabel,
+            style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+            color = colors.onSurface,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.clearAndSetSemantics {}
+          )
+          Icon(
+            imageVector = Icons.Default.KeyboardArrowDown,
+            contentDescription = null,
+            tint = colors.onSurfaceVariant,
+            modifier = Modifier.size(16.dp)
+          )
+        }
       }
 
       Box(
@@ -516,7 +574,13 @@ internal fun WheelEliminationDock(
       Box(
         modifier = Modifier
           .height(48.dp)
-          .clickable(enabled = canRestore, role = Role.Button, onClickLabel = restoreAccessibility) {
+          .clickable(
+            interactionSource = restoreInteraction,
+            indication = null,
+            enabled = canRestore,
+            role = Role.Button,
+            onClickLabel = restoreAccessibility
+          ) {
             onRestoreEliminated()
           }
           .semantics { contentDescription = restoreAccessibility }
@@ -528,6 +592,7 @@ internal fun WheelEliminationDock(
             .height(40.dp)
             .clip(RoundedCornerShape(topEnd = 20.dp, bottomEnd = 20.dp))
             .background(restoreContainer)
+            .indication(restoreInteraction, ripple())
             .padding(start = 10.dp, end = 14.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(4.dp)

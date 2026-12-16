@@ -22,6 +22,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withRotation
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
+import com.sblashkov.yesnorandomizer.mode.WheelPeg
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
 import kotlin.math.cos
 import kotlin.math.sin
@@ -47,7 +48,8 @@ internal data class WheelSnapshot(
       canvas = canvas,
       sizePx = SIZE.toFloat(),
       slices = slices,
-      pegAngles = WheelMechanics.pegAngles(slices),
+      pegs = WheelMechanics.wheelPegs(slices),
+      unitNotches = WheelMechanics.unitNotchAngles(slices),
       rotationDeg = rotationDegrees,
       pointerDeflectionDeg = 0f,
       colorScheme = colorScheme,
@@ -112,7 +114,8 @@ internal object WheelCanvasRenderer {
     canvas: Canvas,
     sizePx: Float,
     slices: List<WheelSlice>,
-    pegAngles: List<Float>,
+    pegs: List<WheelPeg>,
+    unitNotches: List<Float> = emptyList(),
     rotationDeg: Float,
     pointerDeflectionDeg: Float,
     colorScheme: ColorScheme,
@@ -121,7 +124,8 @@ internal object WheelCanvasRenderer {
     isRtl: Boolean = false,
     highlightSliceIndex: Int = -1,
     spotlightProgress: Float = 0f,
-    gleamProgress: Float = 0f
+    gleamProgress: Float = 0f,
+    sliceLabelAlphas: Map<String, Float> = emptyMap()
   ) {
     if (sizePx <= 4f) return
     val isDark = colorScheme.background.luminance() < 0.5f
@@ -270,6 +274,27 @@ internal object WheelCanvasRenderer {
         )
       }
 
+      // Delicate outer-rim unit notches for weighted slices (strictly outside label clearance!).
+      if (unitNotches.isNotEmpty()) {
+        paint.strokeWidth = (sizePx * 0.0032f).coerceIn(1.0f, 2.2f)
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.color = if (isDark) Color.argb(125, 36, 42, 56) else Color.argb(130, 248, 244, 237)
+        val notchStartR = sliceR * 0.930f
+        for (notchDeg in unitNotches) {
+          val rad = Math.toRadians((rotationDeg + notchDeg + baseOffsetDeg).toDouble())
+          val cosR = cos(rad).toFloat()
+          val sinR = sin(rad).toFloat()
+          canvas.drawLine(
+            cx + notchStartR * cosR,
+            cy + notchStartR * sinR,
+            cx + sliceR * cosR,
+            cy + sliceR * sinR,
+            paint
+          )
+        }
+        paint.strokeCap = Paint.Cap.BUTT
+      }
+
       // Luminous inner-arc rim & spoke framing on the winning wedge during spotlight.
       if (effectiveSpotlight > 0.005f && hasValidHighlight) {
         val winner = slices[highlightSliceIndex]
@@ -332,20 +357,22 @@ internal object WheelCanvasRenderer {
       typeface = typeface,
       isCompactPreview = isCompactPreview,
       highlightSliceIndex = highlightSliceIndex,
-      spotlightProgress = effectiveSpotlight
+      spotlightProgress = effectiveSpotlight,
+      sliceLabelAlphas = sliceLabelAlphas
     )
 
-    // 5. Perimeter brushed-brass divider pegs along the ceramic bezel track.
-    val pegRadius = when {
-      pegAngles.size > 32 -> (sizePx * 0.0075f).coerceIn(1.4f, 4.5f)
-      pegAngles.size > 18 -> (sizePx * 0.0092f).coerceIn(1.7f, 5.5f)
+    // 5. Perimeter brushed-brass pegs along the ceramic bezel track (boundary 1.0x, unit 0.78x).
+    val basePegRadius = when {
+      pegs.size > 32 -> (sizePx * 0.0075f).coerceIn(1.4f, 4.5f)
+      pegs.size > 18 -> (sizePx * 0.0092f).coerceIn(1.7f, 5.5f)
       else -> (sizePx * 0.0110f).coerceIn(2.0f, 6.6f)
     }
     val pegShadowColor = if (isDark) Color.argb(145, 8, 10, 16) else Color.argb(72, 90, 76, 56)
     val pegFillColor = if (isDark) Color.rgb(214, 188, 132) else Color.rgb(194, 157, 92)
     val pegGleamColor = Color.argb(220, 255, 250, 236)
-    for (pegDeg in pegAngles) {
-      val rad = Math.toRadians((rotationDeg + pegDeg + baseOffsetDeg).toDouble())
+    for (peg in pegs) {
+      val pegRadius = if (peg.isBoundary) basePegRadius else basePegRadius * 0.78f
+      val rad = Math.toRadians((rotationDeg + peg.angleDeg + baseOffsetDeg).toDouble())
       val px = cx + pegTrackR * cos(rad).toFloat()
       val py = cy + pegTrackR * sin(rad).toFloat()
       paint.color = pegShadowColor
@@ -522,7 +549,8 @@ internal object WheelCanvasRenderer {
     typeface: Typeface?,
     isCompactPreview: Boolean,
     highlightSliceIndex: Int,
-    spotlightProgress: Float
+    spotlightProgress: Float,
+    sliceLabelAlphas: Map<String, Float>
   ) {
     if (slices.isEmpty()) return
     if (isCompactPreview && slices.size > 14) return
@@ -531,10 +559,12 @@ internal object WheelCanvasRenderer {
 
     if (slices.size == 1) {
       val slice = slices[0]
+      val labelAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
+      if (labelAlpha <= 0.01f) return
       val fitted = fitSliceLabel(slice, 1, sliceR, hubR, sizePx, isCompactPreview, textPaint)
       if (fitted.hidden) return
       val (_, fg) = slice.option.paletteSlot.faceColors(colorScheme)
-      textPaint.color = fg.toArgb()
+      textPaint.color = ColorUtils.setAlphaComponent(fg.toArgb(), (255 * labelAlpha).toInt())
       textPaint.textSize = fitted.fontSize
       textPaint.textAlign = Paint.Align.CENTER
       val textCenterY = cy - (hubR + sliceR) * 0.48f
@@ -550,6 +580,8 @@ internal object WheelCanvasRenderer {
     val rTextCenter = rInner + availLen * 0.52f
 
     for ((index, slice) in slices.withIndex()) {
+      val morphAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
+      if (morphAlpha <= 0.01f) continue
       val fitted = fitSliceLabel(
         slice = slice,
         totalSlices = slices.size,
@@ -563,12 +595,13 @@ internal object WheelCanvasRenderer {
 
       val (_, fg) = slice.option.paletteSlot.faceColors(colorScheme)
       val baseFg = fg.toArgb()
-      textPaint.color = if (spotlightProgress > 0.005f && index != highlightSliceIndex) {
-        val alpha = (255f * (1f - 0.38f * spotlightProgress)).toInt().coerceIn(145, 255)
-        ColorUtils.setAlphaComponent(baseFg, alpha)
+      val spotlightScale = if (spotlightProgress > 0.005f && index != highlightSliceIndex) {
+        (1f - 0.38f * spotlightProgress).coerceIn(0.56f, 1f)
       } else {
-        baseFg
+        1f
       }
+      val combinedAlpha = (255f * spotlightScale * morphAlpha).toInt().coerceIn(0, 255)
+      textPaint.color = ColorUtils.setAlphaComponent(baseFg, combinedAlpha)
       textPaint.textSize = fitted.fontSize
 
       val midCanvasDeg = ((rotationDeg + slice.midAngleDeg + baseOffsetDeg) % 360f + 360f) % 360f

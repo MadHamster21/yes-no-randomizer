@@ -2,6 +2,7 @@ package com.sblashkov.yesnorandomizer.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import com.sblashkov.yesnorandomizer.history.RollMethod
 import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePreset
+import com.sblashkov.yesnorandomizer.mode.MAX_WHEEL_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
 import kotlinx.coroutines.CoroutineScope
@@ -94,22 +96,32 @@ internal class AnswerWheelState(
   var eliminatedKeys by mutableStateOf(initialEliminatedKeys)
     private set
 
-  // Keep the just-won slice visible under the top pointer until the next spin starts
-  // so Elimination mode feels grounded rather than making the winner vanish on settle.
+  // Keep the just-won slice visible under the 9 o'clock pawl until the next spin starts
+  // so Elimination mode stays truthful at rest and collapses smoothly on launch.
   private var retainedWinnerKey by mutableStateOf(
     initialOutcomeKey?.takeIf { it in initialEliminatedKeys }
   )
 
-  var slices by mutableStateOf(
+  private var targetSlices: List<WheelSlice> =
     computeDisplaySlices(initialPreset, initialEliminatedKeys, retainedWinnerKey)
-  )
+
+  var slices by mutableStateOf(targetSlices)
     private set
 
-  var pegAngles by mutableStateOf(WheelMechanics.pegAngles(slices))
+  var pegs by mutableStateOf(WheelMechanics.wheelPegs(targetSlices))
+    private set
+
+  var pegAngles by mutableStateOf(pegs.map { it.angleDeg })
+    private set
+
+  var unitNotches by mutableStateOf(WheelMechanics.unitNotchAngles(targetSlices))
+    private set
+
+  var sliceLabelAlphas by mutableStateOf<Map<String, Float>>(emptyMap())
     private set
 
   var rotationDegrees by mutableFloatStateOf(
-    initialRotationDeg ?: rotationForOptionKey(slices, initialOutcomeKey)
+    initialRotationDeg ?: rotationForOptionKey(targetSlices, initialOutcomeKey)
   )
     private set
 
@@ -117,11 +129,14 @@ internal class AnswerWheelState(
     private set
 
   var activeOption by mutableStateOf(
-    resolveOptionAtRotation(slices, rotationDegrees, initialOutcomeKey)
+    resolveOptionAtRotation(targetSlices, rotationDegrees, initialOutcomeKey)
   )
     private set
 
   var isSpinning by mutableStateOf(false)
+    private set
+
+  var isMorphing by mutableStateOf(false)
     private set
 
   var answerGeneration by mutableIntStateOf(0)
@@ -137,14 +152,37 @@ internal class AnswerWheelState(
     private set
 
   private var motionJob: Job? = null
+  private var morphJob: Job? = null
   private var deflectionJob: Job? = null
   private var motionGeneration = 0
+  private var morphGeneration = 0
   private var dragging = false
   private var pendingOption: DieOption? = null
   private var rollMethod = RollMethod.RANDOM
 
   val optionKeyForRestore: String?
     get() = pendingOption?.key ?: activeOption?.key
+
+  private fun applyRenderedSlices(rendered: List<WheelSlice>, labelAlphas: Map<String, Float> = emptyMap()) {
+    slices = rendered
+    val nextPegs = WheelMechanics.wheelPegs(rendered)
+    pegs = nextPegs
+    pegAngles = nextPegs.map { it.angleDeg }
+    unitNotches = WheelMechanics.unitNotchAngles(rendered)
+    sliceLabelAlphas = labelAlphas
+  }
+
+  private fun cancelMorph(snapToTarget: Boolean = false) {
+    morphGeneration++
+    morphJob?.cancel()
+    morphJob = null
+    isMorphing = false
+    if (snapToTarget) {
+      applyRenderedSlices(targetSlices)
+    } else {
+      sliceLabelAlphas = emptyMap()
+    }
+  }
 
   fun syncPreset(
     preset: DiePreset,
@@ -157,32 +195,36 @@ internal class AnswerWheelState(
     activePreset = preset
     eliminatedKeys = eliminated
 
-    // If all eliminations were cleared (e.g. Restore button), immediately show all slices.
+    // If all eliminations were cleared externally, immediately show all slices.
     if (eliminated.isEmpty() || presetChanged || optionsChanged) {
       retainedWinnerKey = desiredOutcomeKey?.takeIf { it in eliminated }
     } else if (retainedWinnerKey != null && retainedWinnerKey !in eliminated) {
       retainedWinnerKey = null
     }
 
-    if (isSpinning && !snapToDesiredOutcome && !presetChanged && !optionsChanged) {
+    if ((isSpinning || isMorphing) && !snapToDesiredOutcome && !presetChanged && !optionsChanged) {
       return
     }
 
     val updatedSlices = computeDisplaySlices(preset, eliminated, retainedWinnerKey)
-    slices = updatedSlices
-    pegAngles = WheelMechanics.pegAngles(updatedSlices)
+    targetSlices = updatedSlices
 
     if (!snapToDesiredOutcome && !presetChanged && !optionsChanged) {
+      if (!isMorphing) {
+        applyRenderedSlices(updatedSlices)
+      }
       val currentSlice = sliceAt(updatedSlices, rotationDegrees)
       activeOption = currentSlice?.option ?: activeOption
       return
     }
 
     cancelMotion()
+    cancelMorph(snapToTarget = false)
     isSpinning = false
     dragging = false
     pendingOption = null
     pointerDeflectionDeg = 0f
+    applyRenderedSlices(updatedSlices)
 
     val targetKey = desiredOutcomeKey ?: activeOption?.key
     val currentUnderPointer = sliceAt(updatedSlices, rotationDegrees)?.option
@@ -192,6 +234,180 @@ internal class AnswerWheelState(
       rotationDegrees = rotationForOptionKey(updatedSlices, updatedSlices.firstOrNull()?.option?.key)
     }
     activeOption = sliceAt(updatedSlices, rotationDegrees)?.option ?: updatedSlices.firstOrNull()?.option
+  }
+
+  /**
+   * Smoothly fans eliminated slices back into the 360° disc around the currently anchored option
+   * when tapping Restore in Elimination mode (calibrated to [RollSpeed]).
+   */
+  fun animateRestoreEliminated(preset: DiePreset, speed: RollSpeed) {
+    if (isSpinning) return
+    val previousSlices = slices
+    val previousKeys = previousSlices.map { it.option.key }.toSet()
+    val anchorKey = activeOption?.key
+
+    activePreset = preset
+    eliminatedKeys = emptySet()
+    retainedWinnerKey = null
+    val fullSlices = computeDisplaySlices(preset, emptySet(), retainedWinner = null)
+    targetSlices = fullSlices
+
+    val durationMs = when (speed) {
+      RollSpeed.INSTANT -> 0
+      RollSpeed.QUICK -> 200
+      RollSpeed.CLASSIC -> 320
+    }
+    val returningKeys = fullSlices.map { it.option.key }.toSet() - previousKeys
+    if (durationMs <= 0 || returningKeys.isEmpty() || previousSlices.isEmpty()) {
+      cancelMorph(snapToTarget = false)
+      applyRenderedSlices(fullSlices)
+      rotationDegrees = rotationForOptionKey(fullSlices, anchorKey)
+      activeOption = sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
+      return
+    }
+
+    cancelMorph(snapToTarget = false)
+    val generation = ++morphGeneration
+    isMorphing = true
+    val weightedBase = fullSlices.map { slice ->
+      slice.option to slice.option.clampedWeight(MAX_WHEEL_WEIGHT).toFloat()
+    }
+    val anchorOffsetRatio = anchorKey?.let { key ->
+      val prevAnchor = previousSlices.firstOrNull { it.option.key == key }
+      if (prevAnchor != null && prevAnchor.sweepAngleDeg > 0.01f) {
+        val ptrAngle = WheelMechanics.pointerWheelAngle(rotationDegrees)
+        ((ptrAngle - prevAnchor.startAngleDeg) / prevAnchor.sweepAngleDeg).coerceIn(0.15f, 0.85f)
+      } else null
+    } ?: 0.5f
+
+    morphJob = scope.launch {
+      val anim = Animatable(0f)
+      anim.animateTo(
+        targetValue = 1f,
+        animationSpec = tween(durationMillis = durationMs, easing = FastOutSlowInEasing)
+      ) {
+        if (generation != morphGeneration) return@animateTo
+        val t = value.coerceIn(0f, 1f)
+        val frameWeighted = weightedBase.map { (opt, fullWeight) ->
+          val w = if (opt.key in returningKeys) fullWeight * t else fullWeight
+          opt to w
+        }
+        val frameSlices = WheelMechanics.computeAnimatedSlices(frameWeighted)
+        val returningAlpha = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
+        val alphas = returningKeys.associateWith { returningAlpha }
+        applyRenderedSlices(frameSlices, alphas)
+        // Anchor the current slice under the pawl so restored slices bloom symmetrically around it.
+        if (anchorKey != null) {
+          val anchored = frameSlices.firstOrNull { it.option.key == anchorKey }
+          if (anchored != null) {
+            val ptrPos = anchored.startAngleDeg + anchored.sweepAngleDeg * anchorOffsetRatio
+            rotationDegrees = normalizeDegrees(360f - ptrPos)
+          }
+        }
+      }
+      if (generation == morphGeneration) {
+        isMorphing = false
+        morphJob = null
+        applyRenderedSlices(fullSlices)
+        if (anchorKey != null) {
+          val anchored = fullSlices.firstOrNull { it.option.key == anchorKey }
+          if (anchored != null) {
+            val ptrPos = anchored.startAngleDeg + anchored.sweepAngleDeg * anchorOffsetRatio
+            rotationDegrees = normalizeDegrees(360f - ptrPos)
+          }
+        }
+        activeOption = sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
+      }
+    }
+  }
+
+  private fun startLaunchMorphIfNeeded(
+    previousSlices: List<WheelSlice>,
+    nextSlices: List<WheelSlice>,
+    outgoingWinnerKey: String?,
+    collapseDurationMs: Int,
+    bloomDurationMs: Int
+  ) {
+    cancelMorph(snapToTarget = false)
+    val isEliminationCollapse = collapseDurationMs > 0 &&
+        outgoingWinnerKey != null &&
+        previousSlices.any { it.option.key == outgoingWinnerKey } &&
+        nextSlices.none { it.option.key == outgoingWinnerKey } &&
+        nextSlices.isNotEmpty()
+    val previousKeys = previousSlices.map { it.option.key }.toSet()
+    val returningKeys = nextSlices.map { it.option.key }.toSet() - previousKeys
+    val isAutoRestoreBloom = bloomDurationMs > 0 &&
+        returningKeys.isNotEmpty() &&
+        previousSlices.isNotEmpty()
+
+    if (!isEliminationCollapse && !isAutoRestoreBloom) {
+      applyRenderedSlices(nextSlices)
+      return
+    }
+
+    val generation = ++morphGeneration
+    isMorphing = true
+    if (isEliminationCollapse) {
+      val nextColorByKey = nextSlices.associate { it.option.key to it.option.paletteSlot }
+      val ordered = previousSlices.map { slice ->
+        val stableOption = nextColorByKey[slice.option.key]?.let { slot ->
+          slice.option.copy(paletteSlot = slot)
+        } ?: slice.option
+        stableOption to stableOption.clampedWeight(MAX_WHEEL_WEIGHT).toFloat()
+      }
+      morphJob = scope.launch {
+        val anim = Animatable(0f)
+        anim.animateTo(
+          targetValue = 1f,
+          animationSpec = tween(durationMillis = collapseDurationMs, easing = FastOutSlowInEasing)
+        ) {
+          if (generation != morphGeneration) return@animateTo
+          val t = value.coerceIn(0f, 1f)
+          val frameWeighted = ordered.map { (opt, fullWeight) ->
+            val w = if (opt.key == outgoingWinnerKey) fullWeight * (1f - t) else fullWeight
+            opt to w
+          }
+          val fadeAlpha = (1f - (t / 0.35f)).coerceIn(0f, 1f)
+          applyRenderedSlices(
+            WheelMechanics.computeAnimatedSlices(frameWeighted),
+            mapOf(outgoingWinnerKey to fadeAlpha)
+          )
+        }
+        if (generation == morphGeneration) {
+          isMorphing = false
+          morphJob = null
+          applyRenderedSlices(nextSlices)
+        }
+      }
+    } else {
+      val ordered = nextSlices.map { slice ->
+        slice.option to slice.option.clampedWeight(MAX_WHEEL_WEIGHT).toFloat()
+      }
+      morphJob = scope.launch {
+        val anim = Animatable(0f)
+        anim.animateTo(
+          targetValue = 1f,
+          animationSpec = tween(durationMillis = bloomDurationMs, easing = FastOutSlowInEasing)
+        ) {
+          if (generation != morphGeneration) return@animateTo
+          val t = value.coerceIn(0f, 1f)
+          val frameWeighted = ordered.map { (opt, fullWeight) ->
+            val w = if (opt.key in returningKeys) fullWeight * t else fullWeight
+            opt to w
+          }
+          val fadeInAlpha = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
+          applyRenderedSlices(
+            WheelMechanics.computeAnimatedSlices(frameWeighted),
+            returningKeys.associateWith { fadeInAlpha }
+          )
+        }
+        if (generation == morphGeneration) {
+          isMorphing = false
+          morphJob = null
+          applyRenderedSlices(nextSlices)
+        }
+      }
+    }
   }
 
   fun spinToOption(
@@ -206,18 +422,20 @@ internal class AnswerWheelState(
     rollMethod = method
     if (animate) onSpinStarted()
 
-    // Drop the previous winner cleanly at the start of the next spin.
+    val previousSlices = slices
+    val outgoingWinnerKey = retainedWinnerKey
+
     retainedWinnerKey = null
     eliminatedKeys = nextEliminatedKeys
     val activeSlices = computeDisplaySlices(activePreset, eliminatedKeys, retainedWinner = null)
-    slices = activeSlices
-    pegAngles = WheelMechanics.pegAngles(activeSlices)
+    targetSlices = activeSlices
 
     val targetSlice = activeSlices.firstOrNull { it.option.key == selectedOption.key }
       ?: activeSlices.firstOrNull()
       ?: return
 
-    val positionFraction = 0.30f + Random.nextFloat() * 0.40f
+    val weight = targetSlice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+    val positionFraction = pickSafePositionFraction(weight)
     val extraSpins = when {
       !animate || speed == RollSpeed.INSTANT -> 0
       speed == RollSpeed.QUICK -> 3 + Random.nextInt(2)
@@ -239,13 +457,24 @@ internal class AnswerWheelState(
       else -> 3250
     }
     if (durationMs <= 0) {
+      cancelMorph(snapToTarget = false)
+      applyRenderedSlices(activeSlices)
       rotationDegrees = normalizeDegrees(targetRotation)
       finishSpin(targetSlice.option, feedback = animate, recordRoll = animate)
       return
     }
 
+    val collapseMs = if (speed == RollSpeed.QUICK) 150 else 240
+    val bloomMs = if (speed == RollSpeed.QUICK) 160 else 260
+    startLaunchMorphIfNeeded(
+      previousSlices = previousSlices,
+      nextSlices = activeSlices,
+      outgoingWinnerKey = outgoingWinnerKey,
+      collapseDurationMs = collapseMs,
+      bloomDurationMs = bloomMs
+    )
+
     val startRotation = rotationDegrees
-    val currentPegs = pegAngles
     motionJob = scope.launch {
       var prevRotation = startRotation
       val anim = Animatable(startRotation)
@@ -256,7 +485,7 @@ internal class AnswerWheelState(
         if (generation != motionGeneration) return@animateTo
         val current = value
         val frameDelta = current - prevRotation
-        val crossings = WheelMechanics.countPegCrossings(currentPegs, prevRotation, current)
+        val crossings = WheelMechanics.countPegCrossings(pegAngles, prevRotation, current)
         rotationDegrees = current
         if (crossings > 0) {
           val speedFactor = (abs(frameDelta) / 14f).coerceIn(0.08f, 1f)
@@ -265,6 +494,7 @@ internal class AnswerWheelState(
         prevRotation = current
       }
       if (generation == motionGeneration) {
+        cancelMorph(snapToTarget = true)
         rotationDegrees = normalizeDegrees(targetRotation)
         finishSpin(targetSlice.option, feedback = true, recordRoll = true)
       }
@@ -278,11 +508,19 @@ internal class AnswerWheelState(
     pendingOption = null
     if (wasIdle) {
       onSpinStarted()
+      val previousSlices = slices
+      val outgoingWinnerKey = retainedWinnerKey
       retainedWinnerKey = null
       eliminatedKeys = nextEliminatedKeys
       val activeSlices = computeDisplaySlices(activePreset, eliminatedKeys, retainedWinner = null)
-      slices = activeSlices
-      pegAngles = WheelMechanics.pegAngles(activeSlices)
+      targetSlices = activeSlices
+      startLaunchMorphIfNeeded(
+        previousSlices = previousSlices,
+        nextSlices = activeSlices,
+        outgoingWinnerKey = outgoingWinnerKey,
+        collapseDurationMs = 180,
+        bloomDurationMs = 220
+      )
     }
     dragging = true
     isSpinning = true
@@ -298,7 +536,7 @@ internal class AnswerWheelState(
       val speedFactor = (abs(deltaDegrees) / 12f).coerceIn(0.12f, 1f)
       triggerPegTick(speedFactor = speedFactor, spinDirection = sign(deltaDegrees))
     }
-    activeOption = sliceAt(slices, next)?.option ?: activeOption
+    activeOption = sliceAt(targetSlices, next)?.option ?: activeOption
   }
 
   fun release(angularVelocityDegPerSec: Float) {
@@ -307,11 +545,11 @@ internal class AnswerWheelState(
     val generation = cancelMotion()
     val clampedVel = angularVelocityDegPerSec.coerceIn(-MAX_FLICK_VEL, MAX_FLICK_VEL)
     val absVel = abs(clampedVel)
-    val currentSlices = slices
-    val currentPegs = pegAngles
+    val finalSlices = targetSlices
 
     if (absVel < MIN_FLICK_VEL) {
-      val landed = sliceAt(currentSlices, rotationDegrees)?.option
+      cancelMorph(snapToTarget = true)
+      val landed = sliceAt(finalSlices, rotationDegrees)?.option
       if (landed != null) {
         rotationDegrees = normalizeDegrees(rotationDegrees)
         finishSpin(landed, feedback = true, recordRoll = true)
@@ -325,7 +563,7 @@ internal class AnswerWheelState(
     val coastDeg = clampedVel * (durationMs / 1000f) * 0.42f
     val startRotation = rotationDegrees
     val targetRotation = startRotation + coastDeg
-    val expectedLanding = sliceAt(currentSlices, targetRotation)?.option
+    val expectedLanding = sliceAt(finalSlices, targetRotation)?.option
     pendingOption = expectedLanding
 
     val direction = sign(clampedVel)
@@ -339,7 +577,7 @@ internal class AnswerWheelState(
         if (generation != motionGeneration) return@animateTo
         val current = value
         val frameDelta = current - prevRotation
-        val crossings = WheelMechanics.countPegCrossings(currentPegs, prevRotation, current)
+        val crossings = WheelMechanics.countPegCrossings(pegAngles, prevRotation, current)
         rotationDegrees = current
         if (crossings > 0) {
           val speedFactor = (abs(frameDelta) / 14f).coerceIn(0.08f, 1f)
@@ -348,8 +586,9 @@ internal class AnswerWheelState(
         prevRotation = current
       }
       if (generation == motionGeneration) {
+        cancelMorph(snapToTarget = true)
         rotationDegrees = normalizeDegrees(targetRotation)
-        val landed = sliceAt(currentSlices, rotationDegrees)?.option ?: expectedLanding
+        val landed = sliceAt(finalSlices, rotationDegrees)?.option ?: expectedLanding
         if (landed != null) {
           finishSpin(landed, feedback = true, recordRoll = true)
         } else {
@@ -359,15 +598,17 @@ internal class AnswerWheelState(
     }
   }
 
-  /** Finish any in-flight spin or drag cleanly when Android hides the UI. */
+  /** Finish any in-flight spin, morph, or drag cleanly when Android hides the UI. */
   fun settleForBackground() {
-    if (!isSpinning) return
-    val landed = pendingOption ?: sliceAt(slices, rotationDegrees)?.option
+    if (!isSpinning && !isMorphing) return
+    val wasSpinning = isSpinning
+    val landed = pendingOption ?: sliceAt(targetSlices, rotationDegrees)?.option
     cancelMotion()
+    cancelMorph(snapToTarget = true)
     dragging = false
     pointerDeflectionDeg = 0f
-    if (landed != null) {
-      rotationDegrees = rotationForOptionKey(slices, landed.key)
+    if (wasSpinning && landed != null) {
+      rotationDegrees = rotationForOptionKey(targetSlices, landed.key)
       finishSpin(landed, feedback = false, recordRoll = true)
     } else {
       isSpinning = false
@@ -422,6 +663,26 @@ internal class AnswerWheelState(
     private val FLICK_EASING = CubicBezierEasing(0.10f, 0.86f, 0.22f, 1.0f)
     private const val MIN_FLICK_VEL = 75f
     private const val MAX_FLICK_VEL = 2400f
+
+    /**
+     * Picks a landing fraction inside `[0.30, 0.70]` that avoids sitting directly on top of
+     * intra-slice unit brass pegs (`k / weight`), so the resting pawl always sits cleanly between pegs.
+     */
+    internal fun pickSafePositionFraction(
+      weight: Int,
+      nextRandomFloat: () -> Float = Random::nextFloat
+    ): Float {
+      val clampedWeight = weight.coerceIn(1, MAX_WHEEL_WEIGHT)
+      val candidate = 0.30f + nextRandomFloat().coerceIn(0f, 1f) * 0.40f
+      if (clampedWeight <= 1) return candidate
+      val pegFractions = (1 until clampedWeight).map { it.toFloat() / clampedWeight }
+      val minClearance = (0.28f / clampedWeight).coerceIn(0.03f, 0.06f)
+      val tooClose = pegFractions.any { abs(candidate - it) < minClearance }
+      if (!tooClose) return candidate
+      // Pick the midpoint of the unit sub-interval closest to 0.5f so the pawl lands centered between two pegs.
+      val midSlot = (clampedWeight / 2).coerceIn(0, clampedWeight - 1)
+      return ((midSlot + 0.5f) / clampedWeight).coerceIn(0.24f, 0.76f)
+    }
 
     internal fun computeDisplaySlices(
       preset: DiePreset,
