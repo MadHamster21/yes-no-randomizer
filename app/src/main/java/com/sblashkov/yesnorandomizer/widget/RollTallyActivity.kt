@@ -35,10 +35,19 @@ class RollTallyActivity : ComponentActivity() {
       val locales = LocalConfiguration.current.locales
       var preset by remember(locales) { mutableStateOf(store.readActivePreset(this)) }
       var tally by remember { mutableStateOf(store.readActiveState(preset.id)) }
+      var eliminationEnabled by remember {
+        mutableStateOf(preset.isWheel && store.isEliminationEnabled(preset.id))
+      }
+      var eliminatedKeys by remember {
+        mutableStateOf(if (preset.isWheel) store.readEliminatedKeys(preset.id) else emptySet())
+      }
       DisposableEffect(store) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-          preset = store.readActivePreset(this@RollTallyActivity)
-          tally = store.readActiveState(preset.id)
+          val latestPreset = store.readActivePreset(this@RollTallyActivity)
+          preset = latestPreset
+          tally = store.readActiveState(latestPreset.id)
+          eliminationEnabled = latestPreset.isWheel && store.isEliminationEnabled(latestPreset.id)
+          eliminatedKeys = if (latestPreset.isWheel) store.readEliminatedKeys(latestPreset.id) else emptySet()
         }
         store.registerChangeListener(listener)
         onDispose { store.unregisterChangeListener(listener) }
@@ -50,6 +59,17 @@ class RollTallyActivity : ComponentActivity() {
             state = tally,
             onDismiss = ::finish,
             onOpenApp = if (openedFromTile) ::openApp else null,
+            eliminatedKeys = eliminatedKeys,
+            eliminationEnabled = eliminationEnabled,
+            onToggleElimination = if (preset.isWheel) {
+              { enabled ->
+                store.setEliminationEnabled(preset.id, enabled)
+                eliminationEnabled = enabled
+                eliminatedKeys = if (enabled) store.readEliminatedKeys(preset.id) else emptySet()
+                DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)
+                DecisionTileService.requestTileRefresh(this@RollTallyActivity)
+              }
+            } else null,
             onReset = {
               tally = store.resetActiveMode(preset.id)
               DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)

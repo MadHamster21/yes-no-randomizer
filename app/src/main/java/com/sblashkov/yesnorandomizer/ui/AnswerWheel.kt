@@ -2,40 +2,41 @@ package com.sblashkov.yesnorandomizer.ui
 
 import android.os.Build
 import android.view.HapticFeedbackConstants
-import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -50,15 +51,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
@@ -70,15 +75,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sblashkov.yesnorandomizer.R
-import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
+import kotlinx.coroutines.delay
 import kotlin.math.atan2
 import kotlin.math.hypot
 
@@ -89,17 +95,21 @@ internal fun AnswerWheel(
   onDragStartEliminatedKeys: () -> Set<String>,
   modifier: Modifier = Modifier,
   hasCommittedResult: Boolean = false,
+  rollSpeed: RollSpeed = RollSpeed.CLASSIC,
   soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true
 ) {
   val context = LocalContext.current
   val view = LocalView.current
   val isInPreview = LocalInspectionMode.current
+  val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+  val fontScale = LocalDensity.current.fontScale
   val lifecycle = LocalLifecycleOwner.current.lifecycle
   val colorScheme = MaterialTheme.colorScheme
   val typeface = remember(context) {
     runCatching { ResourcesCompat.getFont(context, R.font.nunito_extra_bold) }.getOrNull()
   }
+  val displayFamily = remember { FontFamily(Font(R.font.nunito_extra_bold, FontWeight.ExtraBold)) }
   val soundPlayer = remember(context, isInPreview) {
     if (isInPreview) null else WheelSoundPlayer(context)
   }
@@ -109,6 +119,7 @@ internal fun AnswerWheel(
 
   val currentSoundEnabled by rememberUpdatedState(soundEnabled)
   val currentHapticsEnabled by rememberUpdatedState(hapticsEnabled)
+  val currentRollSpeed by rememberUpdatedState(rollSpeed)
   val currentOnHubTap by rememberUpdatedState(onHubTap)
   val currentEliminatedProvider by rememberUpdatedState(onDragStartEliminatedKeys)
 
@@ -147,6 +158,55 @@ internal fun AnswerWheel(
     }
   }
 
+  // Speed-calibrated on-wheel spotlight & glaze gleam that settles cleanly back to 100% brightness.
+  val spotlightAnim = remember(state) { Animatable(0f) }
+  val gleamAnim = remember(state) { Animatable(0f) }
+  var lastSpotlightSettle by remember(state) { mutableIntStateOf(state.settleFeedback) }
+
+  LaunchedEffect(state.settleFeedback, state.isSpinning, state.activePreset.id) {
+    if (state.isSpinning) {
+      spotlightAnim.snapTo(0f)
+      gleamAnim.snapTo(0f)
+      return@LaunchedEffect
+    }
+    if (state.settleFeedback == lastSpotlightSettle) {
+      spotlightAnim.snapTo(0f)
+      gleamAnim.snapTo(0f)
+      return@LaunchedEffect
+    }
+    lastSpotlightSettle = state.settleFeedback
+    spotlightAnim.snapTo(0f)
+    gleamAnim.snapTo(0f)
+    when (currentRollSpeed) {
+      RollSpeed.INSTANT -> {
+        spotlightAnim.animateTo(1f, tween(110, easing = FastOutSlowInEasing))
+        delay(80)
+        spotlightAnim.animateTo(0f, tween(310, easing = LinearOutSlowInEasing))
+      }
+
+      RollSpeed.QUICK -> {
+        spotlightAnim.animateTo(1f, tween(120, easing = FastOutSlowInEasing))
+        gleamAnim.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
+        gleamAnim.animateTo(0f, tween(200, easing = LinearOutSlowInEasing))
+        delay(480)
+        spotlightAnim.animateTo(0f, tween(370, easing = FastOutSlowInEasing))
+      }
+
+      RollSpeed.CLASSIC -> {
+        spotlightAnim.animateTo(1f, tween(140, easing = FastOutSlowInEasing))
+        repeat(2) {
+          gleamAnim.animateTo(1f, tween(220, easing = FastOutSlowInEasing))
+          gleamAnim.animateTo(0f, tween(220, easing = LinearOutSlowInEasing))
+        }
+        delay(740)
+        spotlightAnim.animateTo(0f, tween(440, easing = FastOutSlowInEasing))
+      }
+    }
+  }
+
+  var wheelSizePx by remember { mutableFloatStateOf(0f) }
+  var dismissedCalloutGen by remember(state) { mutableIntStateOf(-1) }
+
   val accessibilityLabel = stringResource(R.string.wheel_result_accessibility)
   val spinActionLabel = stringResource(R.string.wheel_spin_action)
   val currentAnswer = if (hasCommittedResult) state.activeOption?.label.orEmpty() else ""
@@ -156,9 +216,24 @@ internal fun AnswerWheel(
     -1
   }
 
+  val winnerOption = state.activeOption
+  val showFloatingCallout = hasCommittedResult &&
+      !state.isSpinning &&
+      winnerOption != null &&
+      winnerOption.label.isNotBlank() &&
+      dismissedCalloutGen != state.answerGeneration &&
+      wheelSizePx > 0f &&
+      (fontScale >= 1.3f || WheelCanvasRenderer.winnerLabelNeedsCallout(
+        sizePx = wheelSizePx,
+        slices = state.slices,
+        winnerIndex = highlightIdx,
+        typeface = typeface
+      ))
+
   Box(
     modifier = modifier
       .size(300.dp)
+      .onSizeChanged { wheelSizePx = minOf(it.width, it.height).toFloat() }
       .wheelGestures(
         state = state,
         onHubTap = { currentOnHubTap() },
@@ -188,8 +263,64 @@ internal fun AnswerWheel(
           colorScheme = colorScheme,
           typeface = typeface,
           isCompactPreview = false,
-          highlightSliceIndex = highlightIdx
+          isRtl = isRtl,
+          highlightSliceIndex = highlightIdx,
+          spotlightProgress = spotlightAnim.value,
+          gleamProgress = gleamAnim.value
         )
+      }
+    }
+
+    // Zero-shift floating ceramic callout only when the winning label was ellipsized/skipped or fontScale >= 1.3x.
+    AnimatedVisibility(
+      visible = showFloatingCallout,
+      enter = fadeIn(tween(180)) + scaleIn(initialScale = 0.92f, animationSpec = tween(180)),
+      exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.96f, animationSpec = tween(120)),
+      modifier = Modifier
+        .align(Alignment.BottomCenter)
+        .padding(horizontal = 16.dp, vertical = 10.dp)
+    ) {
+      if (winnerOption != null) {
+        val (swatchBg, _) = winnerOption.paletteSlot.faceColors(colorScheme)
+        Surface(
+          shape = RoundedCornerShape(18.dp),
+          color = colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
+          border = BorderStroke(1.dp, colorScheme.outline.copy(alpha = 0.24f)),
+          shadowElevation = 4.dp,
+          modifier = Modifier
+            .widthIn(max = 280.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .clickable { dismissedCalloutGen = state.answerGeneration }
+            .testTag("wheel-winner-callout")
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+          ) {
+            Box(
+              modifier = Modifier
+                .size(10.dp)
+                .clip(CircleShape)
+                .background(swatchBg)
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+              text = winnerOption.label,
+              style = MaterialTheme.typography.titleSmall.copy(
+                fontFamily = displayFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                textDirection = TextDirection.Content
+              ),
+              color = colorScheme.onSurface,
+              textAlign = TextAlign.Center,
+              maxLines = 3,
+              overflow = TextOverflow.Ellipsis,
+              modifier = Modifier.testTag("wheel-winner-callout-text")
+            )
+          }
+        }
       }
     }
   }
@@ -205,6 +336,7 @@ internal fun WheelPreviewCanvas(
   modifier: Modifier = Modifier
 ) {
   val context = LocalContext.current
+  val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val colorScheme = MaterialTheme.colorScheme
   val typeface = remember(context) {
     runCatching { ResourcesCompat.getFont(context, R.font.nunito_extra_bold) }.getOrNull()
@@ -219,7 +351,7 @@ internal fun WheelPreviewCanvas(
         awaitEachGesture {
           val down = awaitFirstDown(requireUnconsumed = false)
           val cx = size.width / 2f
-          val cy = size.height / 2f + size.height * 0.032f
+          val cy = size.height / 2f
           var lastAngle = polarAngleDegrees(down.position.x - cx, down.position.y - cy)
           while (true) {
             val event = awaitPointerEvent()
@@ -252,7 +384,8 @@ internal fun WheelPreviewCanvas(
           pointerDeflectionDeg = 0f,
           colorScheme = colorScheme,
           typeface = typeface,
-          isCompactPreview = true
+          isCompactPreview = true,
+          isRtl = isRtl
         )
       }
     }
@@ -260,201 +393,162 @@ internal fun WheelPreviewCanvas(
 }
 
 /**
- * Editorial winner readout below the ceramic wheel:
- * - Before first spin: calm neutral cue teaching direct flick/tap interaction (no false winner).
- * - After settle: borderless soft enamel-tinted capsule with Nunito ExtraBold display type so
- *   non-interactive output stays visually distinct from clickable controls.
+ * Quiet fixed-height micro-caption directly under the wheel (0px layout jump across all states):
+ * - Before spin 1: gentle flick/tap prompt.
+ * - Elimination active on a settled winner: subtle "Out next spin" cue.
+ * - Standard settled spins: clean empty air so the horizontal 9 o'clock wheel speaks for itself.
  */
 @Composable
-internal fun WheelWinnerBanner(
-  option: DieOption?,
+internal fun WheelStageCaption(
   hasCommittedResult: Boolean,
   isSpinning: Boolean,
-  answerGeneration: Int,
-  willEliminateNext: Boolean = false,
+  willEliminateNext: Boolean,
   modifier: Modifier = Modifier
 ) {
-  val colors = MaterialTheme.colorScheme
-  val isDark = colors.background.luminance() < 0.5f
-  val displayFamily = remember { FontFamily(Font(R.font.nunito_extra_bold, FontWeight.ExtraBold)) }
-
-  if (!hasCommittedResult && !isSpinning) {
-    Box(
-      modifier = modifier
-        .heightIn(min = 42.dp)
-        .padding(horizontal = 12.dp)
-        .testTag("wheel-winner-banner"),
-      contentAlignment = Alignment.Center
-    ) {
+  val captionText = when {
+    !hasCommittedResult && !isSpinning -> stringResource(R.string.wheel_idle_prompt)
+    willEliminateNext && hasCommittedResult && !isSpinning -> stringResource(R.string.wheel_out_next_badge)
+    else -> null
+  }
+  Box(
+    modifier = modifier
+      .fillMaxWidth()
+      .height(22.dp)
+      .padding(horizontal = 16.dp)
+      .testTag("wheel-stage-caption"),
+    contentAlignment = Alignment.Center
+  ) {
+    if (captionText != null) {
       Text(
-        text = stringResource(R.string.wheel_idle_prompt),
-        style = MaterialTheme.typography.bodyMedium,
-        color = colors.onSurfaceVariant,
+        text = captionText,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.testTag("wheel-winner-text")
+        overflow = TextOverflow.Ellipsis
       )
-    }
-    return
-  }
-
-  val label = option?.label?.takeIf { it.isNotBlank() } ?: return
-  val (accentBg, _) = option.paletteSlot.faceColors(colors)
-  val tintFill = accentBg.copy(alpha = if (isDark) 0.22f else 0.12f)
-
-  Surface(
-    shape = CircleShape,
-    color = if (isSpinning) colors.surfaceContainerLow else tintFill,
-    border = null,
-    modifier = modifier
-      .widthIn(min = 124.dp, max = 360.dp)
-      .heightIn(min = 44.dp)
-      .testTag("wheel-winner-banner")
-  ) {
-    AnimatedContent(
-      targetState = Triple(label, accentBg, answerGeneration),
-      transitionSpec = {
-        (fadeIn(tween(180)) + scaleIn(initialScale = 0.92f, animationSpec = tween(180))) togetherWith
-            (fadeOut(tween(120)) + scaleOut(targetScale = 1.04f, animationSpec = tween(120)))
-      },
-      label = "wheel-winner-transition"
-    ) { (displayLabel, swatch, _) ->
-      Row(
-        modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-      ) {
-        Box(
-          modifier = Modifier
-            .size(11.dp)
-            .clip(CircleShape)
-            .background(swatch)
-        )
-        Spacer(Modifier.width(10.dp))
-        Text(
-          text = displayLabel,
-          style = MaterialTheme.typography.titleMedium.copy(
-            fontFamily = displayFamily,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 19.sp,
-            textDirection = TextDirection.Content
-          ),
-          color = colors.onSurface,
-          textAlign = TextAlign.Center,
-          maxLines = 2,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.testTag("wheel-winner-text")
-        )
-        if (willEliminateNext && !isSpinning) {
-          Spacer(Modifier.width(8.dp))
-          Text(
-            text = "· ${stringResource(R.string.wheel_out_next_badge)}",
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.onSurfaceVariant,
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Ellipsis
-          )
-        }
-      }
     }
   }
 }
 
 /**
- * Unified ceramic capsule utility bar below the wheel:
- * Remove-after-spin toggle chip + conditional Restore (N) button + optional compact Spin Tally pill.
+ * Fixed-geometry split ceramic capsule for Elimination mode (`[ 4 / 6 left ▾ | ↻ Restore ]`).
+ * Always mounted from Spin 0 with tabular numerals so the stage never shifts by even 1px.
  */
 @Composable
-internal fun WheelEliminationBar(
-  eliminationEnabled: Boolean,
+internal fun WheelEliminationDock(
+  remainingCount: Int,
+  totalActiveCount: Int,
   eliminatedCount: Int,
   enabled: Boolean,
-  onToggleElimination: (Boolean) -> Unit,
+  onOpenTally: () -> Unit,
   onRestoreEliminated: () -> Unit,
-  tallySlot: (@Composable () -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
   val colors = MaterialTheme.colorScheme
-  FlowRow(
-    modifier = modifier,
-    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-    itemVerticalAlignment = Alignment.CenterVertically
+  val tallyTitle = stringResource(R.string.wheel_tally_title)
+  val remainingLabel = stringResource(R.string.wheel_remaining_left, remainingCount, totalActiveCount)
+  val restoreShort = stringResource(R.string.wheel_restore_short)
+  val restoreAccessibility = if (eliminatedCount > 0) {
+    stringResource(R.string.wheel_restore_eliminated, eliminatedCount)
+  } else {
+    restoreShort
+  }
+  val canRestore = enabled && eliminatedCount > 0
+  val roundFinished = remainingCount == 0 && eliminatedCount > 0
+
+  Box(
+    modifier = modifier
+      .height(48.dp)
+      .testTag("wheel-elimination-dock"),
+    contentAlignment = Alignment.Center
   ) {
-    FilterChip(
-      selected = eliminationEnabled,
-      enabled = enabled,
-      onClick = { onToggleElimination(!eliminationEnabled) },
+    Surface(
       shape = CircleShape,
-      leadingIcon = {
-        if (eliminationEnabled) {
-          Icon(
-            imageVector = Icons.Default.Check,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp)
-          )
-        } else {
-          Box(
-            modifier = Modifier
-              .size(14.dp)
-              .clip(CircleShape)
-              .background(Color.Transparent)
-              .padding(1.dp)
-          ) {
-            Surface(
-              shape = CircleShape,
-              color = Color.Transparent,
-              border = BorderStroke(1.5.dp, colors.onSurfaceVariant.copy(alpha = 0.65f)),
-              modifier = Modifier.fillMaxSize()
-            ) {}
-          }
-        }
-      },
-      label = {
-        Text(
-          text = stringResource(R.string.wheel_elimination_toggle),
-          style = MaterialTheme.typography.labelMedium,
-          maxLines = 1
-        )
-      },
-      colors = FilterChipDefaults.filterChipColors(
-        containerColor = colors.surfaceContainerLow,
-        labelColor = colors.onSurfaceVariant,
-        selectedContainerColor = colors.secondaryContainer,
-        selectedLabelColor = colors.onSecondaryContainer,
-        selectedLeadingIconColor = colors.onSecondaryContainer
-      ),
-      border = FilterChipDefaults.filterChipBorder(
-        enabled = enabled,
-        selected = eliminationEnabled,
-        borderColor = colors.outline.copy(alpha = 0.24f)
-      ),
-      modifier = Modifier.testTag("wheel-elimination-toggle")
-    )
-    if (eliminationEnabled && eliminatedCount > 0) {
-      TextButton(
-        enabled = enabled,
-        onClick = onRestoreEliminated,
+      color = colors.surfaceContainerLow,
+      border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.22f)),
+      modifier = Modifier
+        .matchParentSize()
+        .padding(vertical = 4.dp)
+    ) {}
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Row(
         modifier = Modifier
-          .heightIn(min = 48.dp)
-          .testTag("wheel-restore-eliminated")
+          .height(48.dp)
+          .clickable(enabled = enabled, role = Role.Button, onClickLabel = tallyTitle) {
+            onOpenTally()
+          }
+          .padding(start = 14.dp, end = 10.dp)
+          .semantics { contentDescription = "$tallyTitle, $remainingLabel" }
+          .testTag("decision-tally-text"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
       ) {
+        Text(
+          text = remainingLabel,
+          style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+          color = colors.onSurface,
+          maxLines = 1,
+          softWrap = false,
+          modifier = Modifier.clearAndSetSemantics {}
+        )
         Icon(
-          imageVector = Icons.Default.Refresh,
+          imageVector = Icons.Default.KeyboardArrowDown,
           contentDescription = null,
+          tint = colors.onSurfaceVariant,
           modifier = Modifier.size(16.dp)
         )
-        Spacer(Modifier.width(4.dp))
-        Text(
-          text = stringResource(R.string.wheel_restore_eliminated, eliminatedCount),
-          style = MaterialTheme.typography.labelMedium,
-          maxLines = 1
-        )
+      }
+
+      Box(
+        modifier = Modifier
+          .width(1.dp)
+          .height(18.dp)
+          .background(colors.outline.copy(alpha = 0.22f))
+      )
+
+      val restoreContainer = if (roundFinished) colors.primaryContainer else Color.Transparent
+      val restoreContent = when {
+        roundFinished -> colors.onPrimaryContainer
+        canRestore -> colors.onSurface
+        else -> colors.onSurfaceVariant.copy(alpha = 0.38f)
+      }
+      Box(
+        modifier = Modifier
+          .height(48.dp)
+          .clickable(enabled = canRestore, role = Role.Button, onClickLabel = restoreAccessibility) {
+            onRestoreEliminated()
+          }
+          .semantics { contentDescription = restoreAccessibility }
+          .testTag("wheel-restore-eliminated"),
+        contentAlignment = Alignment.Center
+      ) {
+        Row(
+          modifier = Modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(topEnd = 20.dp, bottomEnd = 20.dp))
+            .background(restoreContainer)
+            .padding(start = 10.dp, end = 14.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          Icon(
+            imageVector = Icons.Default.Refresh,
+            contentDescription = null,
+            tint = restoreContent,
+            modifier = Modifier.size(15.dp)
+          )
+          Text(
+            text = restoreShort,
+            style = MaterialTheme.typography.labelLarge,
+            color = restoreContent,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.clearAndSetSemantics {}
+          )
+        }
       }
     }
-    tallySlot?.invoke()
   }
 }
 
@@ -468,8 +562,8 @@ private fun Modifier.wheelGestures(
     val down = awaitFirstDown(requireUnconsumed = false)
     val side = minOf(size.width, size.height).toFloat()
     val cx = size.width / 2f
-    val cy = size.height / 2f + side * 0.032f
-    val outerR = side * 0.448f
+    val cy = size.height / 2f
+    val outerR = side * 0.452f
     val hubTapRadius = outerR * 0.25f
 
     val downDx = down.position.x - cx

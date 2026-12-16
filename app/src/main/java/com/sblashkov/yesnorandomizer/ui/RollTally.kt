@@ -10,10 +10,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
@@ -38,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -116,6 +120,32 @@ internal fun RollTallySummary(
     }
   }
 
+  if (compactCapsule) {
+    Box(
+      modifier = Modifier
+        .heightIn(min = 48.dp)
+        .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+        .semantics { contentDescription = "$title, $totalText" }
+        .testTag("decision-tally-text"),
+      contentAlignment = Alignment.Center
+    ) {
+      Surface(
+        shape = shape,
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.22f)),
+        modifier = Modifier.height(40.dp)
+      ) {
+        Box(
+          modifier = Modifier.padding(horizontal = 14.dp),
+          contentAlignment = Alignment.Center
+        ) {
+          header()
+        }
+      }
+    }
+    return
+  }
+
   Surface(
     shape = shape,
     color = colors.surfaceContainerLow,
@@ -127,14 +157,7 @@ internal fun RollTallySummary(
       .semantics { contentDescription = "$title, $totalText" }
       .testTag("decision-tally-text")
   ) {
-    if (compactCapsule) {
-      Box(
-        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center
-      ) {
-        header()
-      }
-    } else if (showLabels) {
+    if (showLabels) {
       FlowRow(
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -165,7 +188,10 @@ internal fun RollTallySheet(
   onDismiss: () -> Unit,
   onReset: () -> Unit,
   canReset: Boolean = true,
-  onOpenApp: (() -> Unit)? = null
+  onOpenApp: (() -> Unit)? = null,
+  eliminatedKeys: Set<String> = emptySet(),
+  eliminationEnabled: Boolean = false,
+  onToggleElimination: ((Boolean) -> Unit)? = null
 ) {
   val numbers = rememberTallyNumberFormat()
   val entries = preset.tallyEntries(state)
@@ -216,14 +242,65 @@ internal fun RollTallySheet(
           .padding(top = 2.dp, bottom = 12.dp)
           .testTag("roll-tally-total")
       )
+      if (preset.isWheel && onToggleElimination != null) {
+        val toggleShape = RoundedCornerShape(14.dp)
+        Surface(
+          shape = toggleShape,
+          color = colors.surfaceContainerLow,
+          border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.2f)),
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
+        ) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .clip(toggleShape)
+              .toggleable(
+                value = eliminationEnabled,
+                enabled = canReset,
+                role = Role.Switch,
+                onValueChange = onToggleElimination
+              )
+              .padding(horizontal = 14.dp, vertical = 10.dp)
+              .testTag("roll-tally-elimination-toggle"),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Column(modifier = Modifier.weight(1f)) {
+              Text(
+                text = stringResource(R.string.wheel_elimination_toggle),
+                style = MaterialTheme.typography.bodyMedium
+              )
+              Text(
+                text = stringResource(R.string.wheel_elimination_description),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant
+              )
+            }
+            Switch(
+              checked = eliminationEnabled,
+              onCheckedChange = null,
+              enabled = canReset
+            )
+          }
+        }
+      }
       entries.forEachIndexed { index, entry ->
         val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
+        val isRemoved = preset.isWheel && eliminationEnabled && entry.option.key in eliminatedKeys
         HorizontalDivider()
-        TallyDetailRow(entry.option.label, numbers.format(entry.count)) {
+        TallyDetailRow(
+          label = entry.option.label,
+          count = numbers.format(entry.count),
+          badgeText = if (isRemoved) stringResource(R.string.wheel_eliminated_badge) else null,
+          dimmed = isRemoved
+        ) {
           if (preset.isWheel) {
             Box(
               modifier = Modifier
                 .size(16.dp)
+                .alpha(if (isRemoved) 0.45f else 1f)
                 .background(bg, CircleShape)
             )
           } else {
@@ -307,7 +384,14 @@ internal fun RollTallySheet(
 }
 
 @Composable
-private fun TallyDetailRow(label: String, count: String, marker: (@Composable () -> Unit)? = null) {
+private fun TallyDetailRow(
+  label: String,
+  count: String,
+  badgeText: String? = null,
+  dimmed: Boolean = false,
+  marker: (@Composable () -> Unit)? = null
+) {
+  val colors = MaterialTheme.colorScheme
   Row(
     modifier = Modifier
       .fillMaxWidth()
@@ -317,12 +401,33 @@ private fun TallyDetailRow(label: String, count: String, marker: (@Composable ()
     verticalAlignment = Alignment.CenterVertically
   ) {
     marker?.invoke()
-    Text(
-      label,
+    Row(
       modifier = Modifier.weight(1f),
-      style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content)
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(
+        label,
+        color = if (dimmed) colors.onSurfaceVariant else colors.onSurface,
+        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+        modifier = Modifier.weight(1f, fill = false)
+      )
+      if (badgeText != null) {
+        Text(
+          text = badgeText,
+          style = MaterialTheme.typography.labelSmall,
+          color = colors.onSurfaceVariant,
+          modifier = Modifier
+            .background(colors.surfaceContainerHighest, CircleShape)
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+        )
+      }
+    }
+    Text(
+      count,
+      color = if (dimmed) colors.onSurfaceVariant else colors.onSurface,
+      style = MaterialTheme.typography.titleMedium
     )
-    Text(count, style = MaterialTheme.typography.titleMedium)
   }
 }
 

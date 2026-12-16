@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -103,6 +104,8 @@ import kotlin.math.roundToInt
 internal fun WheelModePickerDialog(
   activePresetId: String,
   wheelPresets: List<DiePreset>,
+  eliminationEnabled: Boolean,
+  onToggleElimination: (Boolean) -> Unit,
   onSelectPreset: (String) -> Unit,
   onDuplicatePreset: (String) -> Unit,
   onEditPreset: (String) -> Unit,
@@ -148,6 +151,11 @@ internal fun WheelModePickerDialog(
           Text(stringResource(R.string.close_label))
         }
       }
+      EliminationModeRow(
+        checked = eliminationEnabled,
+        onCheckedChange = onToggleElimination,
+        testTag = "wheel-elimination-toggle"
+      )
       Text(
         text = stringResource(R.string.wheel_starter_section),
         style = MaterialTheme.typography.titleSmall,
@@ -384,8 +392,9 @@ private data class EditorSliceItem(
 internal fun WheelEditorScreen(
   existingPreset: DiePreset?,
   duplicateFrom: DiePreset?,
+  initialEliminationEnabled: Boolean = false,
   onCancel: () -> Unit,
-  onSaveWheel: (existingId: String?, title: String, slices: List<WheelSliceDraft>) -> Unit
+  onSaveWheel: (existingId: String?, title: String, slices: List<WheelSliceDraft>, eliminationEnabled: Boolean) -> Unit
 ) {
   val seedPreset = existingPreset ?: duplicateFrom
   val stateKey = existingPreset?.id ?: duplicateFrom?.id?.let { "dup_$it" } ?: "new"
@@ -409,6 +418,7 @@ internal fun WheelEditorScreen(
 
   var nextSliceId by rememberSaveable(stateKey) { mutableLongStateOf(initialSlices.size + 1L) }
   var draftTitle by rememberSaveable(stateKey) { mutableStateOf(initialTitle) }
+  var draftElimination by rememberSaveable(stateKey) { mutableStateOf(initialEliminationEnabled) }
   val draftSlices = rememberSaveable(stateKey, saver = wheelSlicesSaver) {
     initialSlices.toMutableStateList()
   }
@@ -420,6 +430,7 @@ internal fun WheelEditorScreen(
   val listScope = rememberCoroutineScope()
 
   val dirty = draftTitle != initialTitle ||
+      draftElimination != initialEliminationEnabled ||
       draftSlices.map { it.toDraft() } != initialSlices.map { it.toDraft() }
   fun requestBack() {
     if (dirty) confirmDiscard = true else onCancel()
@@ -465,7 +476,7 @@ internal fun WheelEditorScreen(
     }
     quickAddText = ""
     if (targetSliceIndex >= 0) {
-      listScope.launch { listState.animateScrollToItem(3 + targetSliceIndex) }
+      listScope.launch { listState.animateScrollToItem(4 + targetSliceIndex) }
     }
   }
 
@@ -499,7 +510,12 @@ internal fun WheelEditorScreen(
       TextButton(
         enabled = canSave,
         onClick = {
-          onSaveWheel(existingPreset?.id, draftTitle, draftSlices.map { it.toDraft() })
+          onSaveWheel(
+            existingPreset?.id,
+            draftTitle,
+            draftSlices.map { it.toDraft() },
+            draftElimination
+          )
         },
         modifier = Modifier.testTag("wheel-editor-save")
       ) {
@@ -604,6 +620,14 @@ internal fun WheelEditorScreen(
           modifier = Modifier
             .fillMaxWidth()
             .testTag("wheel-name-input")
+        )
+      }
+
+      item(key = "elimination-toggle") {
+        EliminationModeRow(
+          checked = draftElimination,
+          onCheckedChange = { draftElimination = it },
+          testTag = "wheel-editor-elimination-toggle"
         )
       }
 
@@ -1042,6 +1066,53 @@ private fun BulkPasteDialog(
       }
     }
   )
+}
+
+@Composable
+private fun EliminationModeRow(
+  checked: Boolean,
+  onCheckedChange: (Boolean) -> Unit,
+  testTag: String
+) {
+  val colors = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(14.dp)
+  Surface(
+    shape = shape,
+    color = colors.surfaceContainerLow,
+    border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.2f)),
+    modifier = Modifier.fillMaxWidth()
+  ) {
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .clip(shape)
+        .toggleable(
+          value = checked,
+          role = Role.Switch,
+          onValueChange = onCheckedChange
+        )
+        .padding(horizontal = 14.dp, vertical = 10.dp)
+        .testTag(testTag),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Column(modifier = Modifier.weight(1f)) {
+        Text(
+          text = stringResource(R.string.wheel_elimination_toggle),
+          style = MaterialTheme.typography.bodyLarge
+        )
+        Text(
+          text = stringResource(R.string.wheel_elimination_description),
+          style = MaterialTheme.typography.bodySmall,
+          color = colors.onSurfaceVariant
+        )
+      }
+      Switch(
+        checked = checked,
+        onCheckedChange = null
+      )
+    }
+  }
 }
 
 private val wheelSlicesSaver = listSaver<SnapshotStateList<EditorSliceItem>, Any>(

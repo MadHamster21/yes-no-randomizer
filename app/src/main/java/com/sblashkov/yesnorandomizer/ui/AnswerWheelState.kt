@@ -217,7 +217,7 @@ internal class AnswerWheelState(
       ?: activeSlices.firstOrNull()
       ?: return
 
-    val positionFraction = 0.24f + Random.nextFloat() * 0.52f
+    val positionFraction = 0.30f + Random.nextFloat() * 0.40f
     val extraSpins = when {
       !animate || speed == RollSpeed.INSTANT -> 0
       speed == RollSpeed.QUICK -> 3 + Random.nextInt(2)
@@ -377,7 +377,8 @@ internal class AnswerWheelState(
   private fun triggerPegTick(speedFactor: Float, spinDirection: Float) {
     lastTickSpeedFactor = speedFactor
     tickFeedback++
-    // Clockwise spin pulls the bottom tip of the top pointer to the right (+deg visually -> -deg rotation around top pin).
+    // Clockwise spin moves the 9 o'clock rim upward and the RTL 3 o'clock rim downward,
+    // deflecting the bezel pawl counter-clockwise (-deg) around its outer pivot in both LTR & RTL.
     val kick = -(16f + speedFactor * 14f) * (if (spinDirection >= 0f) 1f else -1f)
     deflectionJob?.cancel()
     deflectionJob = scope.launch {

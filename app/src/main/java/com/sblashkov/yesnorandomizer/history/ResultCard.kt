@@ -15,6 +15,7 @@ import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.text.TextUtils
+import android.view.View
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
@@ -88,6 +89,7 @@ internal object ResultCard {
     preset: DiePreset?,
     scheme: ColorScheme
   ): WheelSnapshot {
+    val isRtl = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     val archivedLabel = entry.outcome.customLabel
     val archivedPalette = DiePaletteSlot.forAccent(entry.accent) ?: DiePaletteSlot.SLOT_0
     if (preset != null && preset.isWheel) {
@@ -121,7 +123,8 @@ internal object ResultCard {
         slices = slices,
         rotationDegrees = rotation,
         colorScheme = scheme,
-        presetTitle = preset.title
+        presetTitle = preset.title,
+        isRtl = isRtl
       )
     }
     // Deleted wheel: show a clean single-outcome ceramic wheel matching the archived winner.
@@ -138,7 +141,8 @@ internal object ResultCard {
       slices = slices,
       rotationDegrees = 0f,
       colorScheme = scheme,
-      presetTitle = entry.customModeTitle
+      presetTitle = entry.customModeTitle,
+      isRtl = isRtl
     )
   }
 

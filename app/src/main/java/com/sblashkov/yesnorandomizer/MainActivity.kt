@@ -97,6 +97,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
@@ -108,6 +109,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
@@ -162,10 +164,10 @@ import com.sblashkov.yesnorandomizer.ui.SettingsScreen
 import com.sblashkov.yesnorandomizer.ui.ShakeToRollEffect
 import com.sblashkov.yesnorandomizer.ui.ToolModeSwitcher
 import com.sblashkov.yesnorandomizer.ui.WheelEditorScreen
-import com.sblashkov.yesnorandomizer.ui.WheelEliminationBar
+import com.sblashkov.yesnorandomizer.ui.WheelEliminationDock
 import com.sblashkov.yesnorandomizer.ui.WheelModePickerDialog
 import com.sblashkov.yesnorandomizer.ui.WheelSnapshot
-import com.sblashkov.yesnorandomizer.ui.WheelWinnerBanner
+import com.sblashkov.yesnorandomizer.ui.WheelStageCaption
 import com.sblashkov.yesnorandomizer.ui.openDieEditor
 import com.sblashkov.yesnorandomizer.ui.openWheelEditor
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
@@ -360,6 +362,16 @@ class MainActivity : ComponentActivity() {
       }
     }
     val activeTool = activePreset.tool
+    val previousTool = remember(presetVersion, resumeSyncSequence, isInPreview) {
+      if (isInPreview) null else QuickDecisionStore(this@MainActivity).previousTool()
+    }
+    var hasSeenWheelHint by remember {
+      mutableStateOf(
+        if (isInPreview) true else QuickDecisionStore(this@MainActivity).hasSeenWheelHint()
+      )
+    }
+    var wheelNoteExpanded by rememberSaveable { mutableStateOf(false) }
+    var pendingNoteFocus by remember { mutableStateOf(false) }
     val initialGlobal = remember {
       if (isInPreview) QuickDecisionState()
       else QuickDecisionStore(this@MainActivity).readActiveState(activePreset.id)
@@ -543,6 +555,7 @@ class MainActivity : ComponentActivity() {
       if (isInPreview) return
       val store = QuickDecisionStore(this@MainActivity)
       presetVersion++
+      questionModel?.syncFromStoreIfChanged()
       val updatedPreset = store.readActivePreset(this@MainActivity)
       val updatedState = store.readActiveState(updatedPreset.id)
       tallyState = updatedState
@@ -562,6 +575,7 @@ class MainActivity : ComponentActivity() {
       } else {
         eliminationEnabled = false
         eliminatedKeys = emptySet()
+        wheelNoteExpanded = false
         diceState.syncPreset(
           preset = updatedPreset,
           desiredOutcomeKey = updatedState.outcomeKey,
@@ -570,6 +584,20 @@ class MainActivity : ComponentActivity() {
       }
       DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
       DecisionTileService.requestTileRefresh(this@MainActivity)
+    }
+
+    fun updateWheelElimination(enabled: Boolean) {
+      decisionStore?.setEliminationEnabled(activePreset.id, enabled)
+      eliminationEnabled = enabled
+      eliminatedKeys = if (enabled) {
+        decisionStore?.readEliminatedKeys(activePreset.id).orEmpty()
+      } else emptySet()
+      wheelState.syncPreset(
+        preset = activePreset,
+        eliminated = eliminatedKeys,
+        desiredOutcomeKey = tallyState.outcomeKey,
+        snapToDesiredOutcome = !enabled
+      )
     }
 
     if (!isInPreview) {
@@ -635,6 +663,21 @@ class MainActivity : ComponentActivity() {
         }
       }
       if (focusQuestion) {
+        if (activeTool == DecisionTool.WHEEL) {
+          wheelNoteExpanded = true
+          pendingNoteFocus = true
+        } else {
+          val _ = runCatching {
+            questionFocusRequester.requestFocus()
+            keyboardController?.show()
+          }
+        }
+      }
+    }
+
+    LaunchedEffect(wheelNoteExpanded, pendingNoteFocus) {
+      if (wheelNoteExpanded && pendingNoteFocus) {
+        pendingNoteFocus = false
         val _ = runCatching {
           questionFocusRequester.requestFocus()
           keyboardController?.show()
@@ -666,6 +709,13 @@ class MainActivity : ComponentActivity() {
     }
 
     fun triggerDecision(preset: DiePreset = activePreset, method: RollMethod = RollMethod.RANDOM) {
+      if (!hasSeenWheelHint) {
+        hasSeenWheelHint = true
+        decisionStore?.markWheelHintSeen()
+      }
+      if (question.isBlank()) {
+        wheelNoteExpanded = false
+      }
       if (preset.isWheel) {
         val effectiveEliminated = prepareEliminatedKeysForNextSpin(preset)
         val eligible = WheelMechanics.eligibleOptions(preset.options, effectiveEliminated)
@@ -870,6 +920,8 @@ class MainActivity : ComponentActivity() {
               WheelModePickerDialog(
                 activePresetId = activePreset.id,
                 wheelPresets = wheelPresets,
+                eliminationEnabled = eliminationEnabled,
+                onToggleElimination = ::updateWheelElimination,
                 onSelectPreset = { presetId ->
                   showWheelPicker = false
                   decisionStore?.setActiveModeId(presetId)
@@ -891,21 +943,57 @@ class MainActivity : ComponentActivity() {
             Row(
               modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 4.dp),
+                .padding(start = 16.dp, top = 4.dp, end = 8.dp, bottom = 4.dp),
               verticalAlignment = Alignment.CenterVertically
             ) {
-              Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+              Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+              ) {
                 ToolModeSwitcher(
                   activeTool = activeTool,
+                  previousTool = previousTool,
                   enabled = !isBusy,
+                  showWheelHint = !hasSeenWheelHint && !isInPreview,
+                  hapticsEnabled = appSettings.hapticsEnabled,
                   onSelectTool = { targetTool ->
                     if (!isInPreview && targetTool != activeTool) {
                       focusManager.clearFocus()
                       keyboardController?.hide()
+                      wheelNoteExpanded = false
                       decisionStore?.switchTool(targetTool)
+                      if (targetTool == DecisionTool.WHEEL) {
+                        hasSeenWheelHint = true
+                      }
                       refreshSurfacesForActiveMode(snapStage = true)
                     }
+                  },
+                  onDismissWheelHint = {
+                    hasSeenWheelHint = true
+                    decisionStore?.markWheelHintSeen()
                   }
+                )
+                ActivePresetPill(
+                  activePreset = activePreset,
+                  enabled = !isBusy,
+                  onClick = {
+                    if (!isInPreview) {
+                      focusManager.clearFocus()
+                      keyboardController?.hide()
+                      if (question.isBlank()) wheelNoteExpanded = false
+                      if (!hasSeenWheelHint) {
+                        hasSeenWheelHint = true
+                        decisionStore?.markWheelHintSeen()
+                      }
+                      if (activeTool == DecisionTool.WHEEL) {
+                        showWheelPicker = true
+                      } else {
+                        showDiePicker = true
+                      }
+                    }
+                  },
+                  modifier = Modifier.weight(1f, fill = false)
                 )
               }
               if (!isInPreview) {
@@ -913,6 +1001,7 @@ class MainActivity : ComponentActivity() {
                   onClick = {
                     focusManager.clearFocus()
                     keyboardController?.hide()
+                    if (question.isBlank()) wheelNoteExpanded = false
                     navController.navigate(HISTORY_ROUTE) { launchSingleTop = true }
                   },
                   modifier = Modifier.testTag("decision-history")
@@ -927,6 +1016,7 @@ class MainActivity : ComponentActivity() {
                 if (!isInPreview) {
                   focusManager.clearFocus()
                   keyboardController?.hide()
+                  if (question.isBlank()) wheelNoteExpanded = false
                   navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true }
                 }
               }
@@ -938,6 +1028,9 @@ class MainActivity : ComponentActivity() {
                 state = tallyState,
                 onDismiss = { showRollTally = false },
                 canReset = !isBusy,
+                eliminatedKeys = eliminatedKeys,
+                eliminationEnabled = eliminationEnabled,
+                onToggleElimination = if (activePreset.isWheel) ::updateWheelElimination else null,
                 onReset = {
                   if (decisionStore == null) {
                     tallyState = QuickDecisionState()
@@ -972,10 +1065,15 @@ class MainActivity : ComponentActivity() {
               activeTool == DecisionTool.WHEEL &&
                   tallyState.outcomeKey != null &&
                   tallyState.modeId == activePreset.id
+            val isRtlLayout = LocalLayoutDirection.current == LayoutDirection.Rtl
 
             DecisionLayout(
               question = question,
               onQuestionChange = {
+                if (!hasSeenWheelHint && it.isNotEmpty()) {
+                  hasSeenWheelHint = true
+                  decisionStore?.markWheelHintSeen()
+                }
                 if (questionModel == null) previewQuestion = it else questionModel.edit(it)
               },
               soundEnabled = appSettings.soundEnabled,
@@ -1001,22 +1099,15 @@ class MainActivity : ComponentActivity() {
               diceState = diceState,
               isBusy = isBusy,
               decideIconRes = if (activeTool == DecisionTool.WHEEL) R.drawable.ic_wheel else R.drawable.ic_qs_dice,
-              presetHeader = {
-                ActivePresetPill(
-                  activePreset = activePreset,
-                  enabled = !isBusy,
-                  onClick = {
-                    if (!isInPreview) {
-                      focusManager.clearFocus()
-                      keyboardController?.hide()
-                      if (activeTool == DecisionTool.WHEEL) {
-                        showWheelPicker = true
-                      } else {
-                        showDiePicker = true
-                      }
-                    }
-                  }
-                )
+              questionLabelRes = if (activeTool == DecisionTool.WHEEL) R.string.wheel_note_hint else R.string.question_text_hint,
+              collapsibleQuestion = activeTool == DecisionTool.WHEEL,
+              questionExpanded = activeTool != DecisionTool.WHEEL || wheelNoteExpanded || question.isNotBlank(),
+              onExpandQuestion = {
+                wheelNoteExpanded = true
+                pendingNoteFocus = true
+              },
+              onCollapseQuestion = {
+                wheelNoteExpanded = false
               },
               stageVisual = if (activeTool == DecisionTool.WHEEL) {
                 { wheelSize ->
@@ -1031,9 +1122,11 @@ class MainActivity : ComponentActivity() {
                       }
                     },
                     onDragStartEliminatedKeys = {
+                      if (question.isBlank()) wheelNoteExpanded = false
                       prepareEliminatedKeysForNextSpin(activePreset)
                     },
                     hasCommittedResult = hasCommittedWheelResult,
+                    rollSpeed = appSettings.rollSpeed,
                     modifier = stageModifier
                       .size(wheelSize)
                       .testTag("answer-wheel"),
@@ -1044,11 +1137,9 @@ class MainActivity : ComponentActivity() {
               } else null,
               stageFooter = if (activeTool == DecisionTool.WHEEL) {
                 {
-                  WheelWinnerBanner(
-                    option = wheelState.activeOption,
+                  WheelStageCaption(
                     hasCommittedResult = hasCommittedWheelResult,
                     isSpinning = wheelState.isSpinning,
-                    answerGeneration = wheelState.answerGeneration,
                     willEliminateNext = eliminationEnabled &&
                         hasCommittedWheelResult &&
                         wheelState.activeOption?.key in eliminatedKeys
@@ -1057,52 +1148,47 @@ class MainActivity : ComponentActivity() {
               } else null,
               stageUtilityBar = if (activeTool == DecisionTool.WHEEL) {
                 {
-                  WheelEliminationBar(
-                    eliminationEnabled = eliminationEnabled,
-                    eliminatedCount = eliminatedKeys.size,
-                    enabled = !isBusy,
-                    onToggleElimination = { enabled ->
-                      decisionStore?.setEliminationEnabled(activePreset.id, enabled)
-                      eliminationEnabled = enabled
-                      eliminatedKeys = if (enabled) {
-                        decisionStore?.readEliminatedKeys(activePreset.id).orEmpty()
-                      } else emptySet()
-                      wheelState.syncPreset(
-                        preset = activePreset,
-                        eliminated = eliminatedKeys,
-                        desiredOutcomeKey = tallyState.outcomeKey,
-                        snapToDesiredOutcome = !enabled
-                      )
-                    },
-                    onRestoreEliminated = {
-                      decisionStore?.clearEliminatedKeys(activePreset.id)
-                      eliminatedKeys = emptySet()
-                      wheelState.syncPreset(
-                        preset = activePreset,
-                        eliminated = emptySet(),
-                        desiredOutcomeKey = tallyState.outcomeKey,
-                        snapToDesiredOutcome = true
-                      )
-                    },
-                    tallySlot = if (tallyState.rollCount > 0) {
-                      {
-                        RollTallySummary(
-                          total = tallyState.rollCount,
-                          entries = activePreset.tallyEntries(tallyState),
-                          showLabels = false,
-                          onClick = {
-                            focusManager.clearFocus()
-                            keyboardController?.hide()
-                            showRollTally = true
-                          },
-                          isWheel = true
+                  val totalActive = activePreset.activeOptions.size
+                  val activeEliminatedCount = activePreset.activeOptions.count { it.key in eliminatedKeys }
+                  val remaining = (totalActive - activeEliminatedCount).coerceAtLeast(0)
+                  if (eliminationEnabled) {
+                    WheelEliminationDock(
+                      remainingCount = remaining,
+                      totalActiveCount = totalActive,
+                      eliminatedCount = activeEliminatedCount,
+                      enabled = !isBusy,
+                      onOpenTally = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        showRollTally = true
+                      },
+                      onRestoreEliminated = {
+                        decisionStore?.clearEliminatedKeys(activePreset.id)
+                        eliminatedKeys = emptySet()
+                        wheelState.syncPreset(
+                          preset = activePreset,
+                          eliminated = emptySet(),
+                          desiredOutcomeKey = tallyState.outcomeKey,
+                          snapToDesiredOutcome = true
                         )
                       }
-                    } else null
-                  )
+                    )
+                  } else if (tallyState.rollCount > 0) {
+                    RollTallySummary(
+                      total = tallyState.rollCount,
+                      entries = activePreset.tallyEntries(tallyState),
+                      showLabels = false,
+                      onClick = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        showRollTally = true
+                      },
+                      isWheel = true
+                    )
+                  }
                 }
               } else null,
-              extraStageHeight = if (activeTool == DecisionTool.WHEEL) 54.dp else 0.dp,
+              extraStageHeight = if (activeTool == DecisionTool.WHEEL) 26.dp else 0.dp,
               onDecide = {
                 // Before Android 9 the window can restore focus to the question when it is cleared.
                 if (!legacyFocus || !resultFocusRequester.requestFocus()) {
@@ -1164,7 +1250,8 @@ class MainActivity : ComponentActivity() {
                               slices = wheelState.slices,
                               rotationDegrees = wheelState.rotationDegrees,
                               colorScheme = diceScheme,
-                              presetTitle = activePreset.title
+                              presetTitle = activePreset.title,
+                              isRtl = isRtlLayout
                             )
                           )
                         } else {
@@ -1293,11 +1380,12 @@ class MainActivity : ComponentActivity() {
                   if (preset != null && !isBusy) {
                     navController.popBackStack()
                     focusManager.clearFocus()
-                    questionModel?.edit(entry.question)
                     if (preset.id != activePreset.id) {
                       decisionStore?.setActiveModeId(preset.id)
                       refreshSurfacesForActiveMode(snapStage = true)
                     }
+                    questionModel?.edit(entry.question)
+                    wheelNoteExpanded = preset.isWheel && entry.question.isNotBlank()
                     triggerDecision(preset)
                   }
                 },
@@ -1345,14 +1433,19 @@ class MainActivity : ComponentActivity() {
               ) {
                 LaunchedEffect(presetId, duplicateFromId) { navController.popBackStack() }
               } else {
+                val initialElimination = (existing ?: duplicate)?.let {
+                  decisionStore?.isEliminationEnabled(it.id)
+                } ?: false
                 WheelEditorScreen(
                   existingPreset = existing,
                   duplicateFrom = duplicate,
+                  initialEliminationEnabled = initialElimination,
                   onCancel = { navController.popBackStack() },
-                  onSaveWheel = { id, title, slices ->
+                  onSaveWheel = { id, title, slices, elimEnabled ->
                     decisionStore?.let { store ->
                       val saved = store.saveCustomWheel(id, title, slices)
                       if (saved != null) {
+                        store.setEliminationEnabled(saved.id, elimEnabled)
                         if (id == null) {
                           store.setActiveModeId(saved.id)
                           showWheelPicker = false
