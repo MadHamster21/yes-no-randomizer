@@ -206,4 +206,13 @@
         <item quantity="one">%d çevirme</item>
         <item quantity="other">%d çevirme</item>
     </plurals>
+    <string name="tool_switch_accessibility">Aracı değiştir</string>
+    <string name="tool_quick_switch_action">%1$s aracına geç</string>
+    <string name="tool_wheel_new_hint">Yeni: Çark</string>
+    <string name="wheel_add_note_action">Not ekle</string>
+    <string name="wheel_note_hint">Not (isteğe bağlı)</string>
+    <string name="wheel_elimination_description">Geri yüklenene kadar seçileni çarktan çıkarır</string>
+    <string name="wheel_remaining_left">%1$d / %2$d kaldı</string>
+    <string name="wheel_restore_short">Geri yükle</string>
+    <string name="wheel_eliminated_badge">Çıkarıldı</string>
 </resources>

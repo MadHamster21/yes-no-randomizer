@@ -207,4 +207,13 @@
         <item quantity="one">%d spin</item>
         <item quantity="other">%d spins</item>
     </plurals>
+    <string name="tool_switch_accessibility">Switch decision tool</string>
+    <string name="tool_quick_switch_action">Switch to %1$s</string>
+    <string name="tool_wheel_new_hint">New: Spin the Wheel</string>
+    <string name="wheel_add_note_action">Add a note</string>
+    <string name="wheel_note_hint">Note (optional)</string>
+    <string name="wheel_elimination_description">Remove each picked option until restored</string>
+    <string name="wheel_remaining_left">%1$d / %2$d left</string>
+    <string name="wheel_restore_short">Restore</string>
+    <string name="wheel_eliminated_badge">Removed</string>
 </resources>

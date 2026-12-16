@@ -35,7 +35,8 @@ internal class QuestionViewModel @JvmOverloads constructor(
   private val preferences =
     application.getSharedPreferences("question_translation", Context.MODE_PRIVATE)
   private val quickStore = QuickDecisionStore(application)
-  private var lastSyncedQuestionRevision = quickStore.readQuestionRevision()
+  private var activeTool = quickStore.activeTool()
+  private var lastSyncedQuestionRevision = quickStore.readQuestionRevision(activeTool)
 
   // A widget can edit the question after Android saves the task but before it restores it.
   // Older tasks did not save a revision. Recover their original only if the text still matches.
@@ -79,11 +80,13 @@ internal class QuestionViewModel @JvmOverloads constructor(
   }
 
   fun syncFromStoreIfChanged() {
-    val storeRevision = quickStore.readQuestionRevision()
-    if (storeRevision == lastSyncedQuestionRevision) return
+    val currentTool = quickStore.activeTool()
+    val storeRevision = quickStore.readQuestionRevision(currentTool)
+    if (currentTool == activeTool && storeRevision == lastSyncedQuestionRevision) return
+    activeTool = currentTool
     lastSyncedQuestionRevision = storeRevision
     cancel()
-    session = QuestionTranslationSession(quickStore.readQuestionSnapshot())
+    session = QuestionTranslationSession(quickStore.readQuestionSnapshot(currentTool))
     publish(syncToWidgets = false)
     identifySourceSilently()
   }
@@ -228,7 +231,7 @@ internal class QuestionViewModel @JvmOverloads constructor(
     state = QuestionUiState(question, status, preferences.getBoolean(ENABLED, true), canTranslate)
     if (syncToWidgets) {
       val app = getApplication<Application>()
-      val revision = quickStore.writeQuestionSnapshot(question)
+      val revision = quickStore.writeQuestionSnapshot(question, activeTool)
       if (revision != lastSyncedQuestionRevision) {
         lastSyncedQuestionRevision = revision
         DecisionAppWidgetProvider.updateAllWidgets(app)

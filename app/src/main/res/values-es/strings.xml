@@ -211,4 +211,13 @@
         <item quantity="many">%d giros</item>
         <item quantity="other">%d giros</item>
     </plurals>
+    <string name="tool_switch_accessibility">Cambiar herramienta</string>
+    <string name="tool_quick_switch_action">Cambiar a %1$s</string>
+    <string name="tool_wheel_new_hint">Nuevo: Ruleta</string>
+    <string name="wheel_add_note_action">Añadir nota</string>
+    <string name="wheel_note_hint">Nota (opcional)</string>
+    <string name="wheel_elimination_description">Quita cada opción elegida hasta restaurar</string>
+    <string name="wheel_remaining_left">%1$d / %2$d rest.</string>
+    <string name="wheel_restore_short">Restaurar</string>
+    <string name="wheel_eliminated_badge">Quitada</string>
 </resources>

@@ -226,4 +226,13 @@
         <item quantity="many">%d دورة</item>
         <item quantity="other">%d دورة</item>
     </plurals>
+    <string name="tool_switch_accessibility">تبديل أداة القرار</string>
+    <string name="tool_quick_switch_action">التبديل إلى %1$s</string>
+    <string name="tool_wheel_new_hint">جديد: عجلة الاختيار</string>
+    <string name="wheel_add_note_action">إضافة ملاحظة</string>
+    <string name="wheel_note_hint">ملاحظة (اختياري)</string>
+    <string name="wheel_elimination_description">إزالة كل خيار يتم اختياره حتى الاستعادة</string>
+    <string name="wheel_remaining_left">متبقي %1$d / %2$d</string>
+    <string name="wheel_restore_short">استعادة</string>
+    <string name="wheel_eliminated_badge">مُزال</string>
 </resources>

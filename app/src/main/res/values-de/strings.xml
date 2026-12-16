@@ -206,4 +206,13 @@
         <item quantity="one">%d Dreh</item>
         <item quantity="other">%d Drehs</item>
     </plurals>
+    <string name="tool_switch_accessibility">Werkzeug wechseln</string>
+    <string name="tool_quick_switch_action">Zu %1$s wechseln</string>
+    <string name="tool_wheel_new_hint">Neu: Glücksrad</string>
+    <string name="wheel_add_note_action">Notiz hinzufügen</string>
+    <string name="wheel_note_hint">Notiz (optional)</string>
+    <string name="wheel_elimination_description">Jeden Treffer bis zum Zurücksetzen entfernen</string>
+    <string name="wheel_remaining_left">%1$d / %2$d übrig</string>
+    <string name="wheel_restore_short">Zurücksetzen</string>
+    <string name="wheel_eliminated_badge">Entfernt</string>
 </resources>

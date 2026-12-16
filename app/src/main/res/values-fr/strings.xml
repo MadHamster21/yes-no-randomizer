@@ -211,4 +211,13 @@
         <item quantity="many">%d tours</item>
         <item quantity="other">%d tours</item>
     </plurals>
+    <string name="tool_switch_accessibility">Changer d’outil</string>
+    <string name="tool_quick_switch_action">Passer à %1$s</string>
+    <string name="tool_wheel_new_hint">Nouveau : Roue</string>
+    <string name="wheel_add_note_action">Ajouter une note</string>
+    <string name="wheel_note_hint">Note (facultatif)</string>
+    <string name="wheel_elimination_description">Retire chaque choix tiré jusqu’à restauration</string>
+    <string name="wheel_remaining_left">%1$d / %2$d rest.</string>
+    <string name="wheel_restore_short">Restaurer</string>
+    <string name="wheel_eliminated_badge">Retiré</string>
 </resources>

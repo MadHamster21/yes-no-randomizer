@@ -201,4 +201,13 @@
     <plurals name="wheel_tally_total">
         <item quantity="other">%d putaran</item>
     </plurals>
+    <string name="tool_switch_accessibility">Ganti alat</string>
+    <string name="tool_quick_switch_action">Beralih ke %1$s</string>
+    <string name="tool_wheel_new_hint">Baru: Roda Putar</string>
+    <string name="wheel_add_note_action">Tambah catatan</string>
+    <string name="wheel_note_hint">Catatan (opsional)</string>
+    <string name="wheel_elimination_description">Hapus pilihan terpilih hingga dipulihkan</string>
+    <string name="wheel_remaining_left">%1$d / %2$d tersisa</string>
+    <string name="wheel_restore_short">Pulihkan</string>
+    <string name="wheel_eliminated_badge">Dihapus</string>
 </resources>

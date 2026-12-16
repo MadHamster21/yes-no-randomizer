@@ -216,4 +216,13 @@
         <item quantity="many">%d вращений</item>
         <item quantity="other">%d вращения</item>
     </plurals>
+    <string name="tool_switch_accessibility">Сменить инструмент</string>
+    <string name="tool_quick_switch_action">Перейти: %1$s</string>
+    <string name="tool_wheel_new_hint">Новое: Колесо</string>
+    <string name="wheel_add_note_action">Добавить заметку</string>
+    <string name="wheel_note_hint">Заметка (необязательно)</string>
+    <string name="wheel_elimination_description">Убирает выпавшие варианты до возврата</string>
+    <string name="wheel_remaining_left">%1$d / %2$d ост.</string>
+    <string name="wheel_restore_short">Вернуть</string>
+    <string name="wheel_eliminated_badge">Убран</string>
 </resources>

@@ -260,9 +260,29 @@ internal class QuickDecisionStore(context: Context) {
   }
 
   fun switchTool(tool: DecisionTool): String {
+    val previous = activeTool()
     val target = lastModeIdForTool(tool)
+    widgetPrefs.edit {
+      if (previous != tool) {
+        putString(PREVIOUS_TOOL_PREF_KEY, previous.name)
+      }
+      if (tool == DecisionTool.WHEEL) {
+        putBoolean(SEEN_WHEEL_HINT_KEY, true)
+      }
+    }
     setActiveModeId(target)
     return target
+  }
+
+  fun previousTool(): DecisionTool? {
+    val raw = widgetPrefs.getString(PREVIOUS_TOOL_PREF_KEY, null) ?: return null
+    return DecisionTool.entries.firstOrNull { it.name == raw }
+  }
+
+  fun hasSeenWheelHint(): Boolean = widgetPrefs.getBoolean(SEEN_WHEEL_HINT_KEY, false)
+
+  fun markWheelHintSeen() {
+    widgetPrefs.edit { putBoolean(SEEN_WHEEL_HINT_KEY, true) }
   }
 
   fun setActiveModeId(modeId: String) {
@@ -586,34 +606,46 @@ internal class QuickDecisionStore(context: Context) {
       next
     }
 
-  fun readSharedQuestion(): String =
-    widgetPrefs.getString(SHARED_QUESTION_KEY, null).orEmpty()
+  fun readSharedQuestion(tool: DecisionTool = activeTool()): String =
+    widgetPrefs.getString(questionTextKey(tool), null).orEmpty()
 
-  fun readQuestionRevision(): Long =
-    widgetPrefs.getLong(SHARED_QUESTION_REVISION_KEY, 0L)
+  fun readQuestionRevision(tool: DecisionTool = activeTool()): Long =
+    widgetPrefs.getLong(questionRevisionKey(tool), 0L)
 
-  fun readQuestionSnapshot(): QuestionSnapshot {
-    val text = readSharedQuestion()
-    val original = widgetPrefs.getString(SHARED_QUESTION_ORIGINAL_KEY, null)
+  fun readQuestionSnapshot(tool: DecisionTool = activeTool()): QuestionSnapshot {
+    val text = readSharedQuestion(tool)
+    val original = widgetPrefs.getString(questionOriginalKey(tool), null)
     return QuestionSnapshot(text, original ?: text, translated = original != null)
   }
 
-  fun writeSharedQuestion(text: String): Long {
-    if (text == readSharedQuestion()) return readQuestionRevision()
-    return writeQuestionSnapshot(QuestionSnapshot(text))
+  fun writeSharedQuestion(text: String, tool: DecisionTool = activeTool()): Long {
+    if (text == readSharedQuestion(tool)) return readQuestionRevision(tool)
+    return writeQuestionSnapshot(QuestionSnapshot(text), tool)
   }
 
-  fun writeQuestionSnapshot(question: QuestionSnapshot): Long {
-    val currentRevision = readQuestionRevision()
-    if (readQuestionSnapshot() == question) return currentRevision
+  fun writeQuestionSnapshot(
+    question: QuestionSnapshot,
+    tool: DecisionTool = activeTool()
+  ): Long {
+    val currentRevision = readQuestionRevision(tool)
+    if (readQuestionSnapshot(tool) == question) return currentRevision
     val nextRevision = currentRevision + 1L
     widgetPrefs.edit {
-      putString(SHARED_QUESTION_KEY, question.text)
-      putString(SHARED_QUESTION_ORIGINAL_KEY, question.original.takeIf { question.translated })
-      putLong(SHARED_QUESTION_REVISION_KEY, nextRevision)
+      putString(questionTextKey(tool), question.text)
+      putString(questionOriginalKey(tool), question.original.takeIf { question.translated })
+      putLong(questionRevisionKey(tool), nextRevision)
     }
     return nextRevision
   }
+
+  private fun questionTextKey(tool: DecisionTool): String =
+    if (tool == DecisionTool.WHEEL) WHEEL_QUESTION_KEY else SHARED_QUESTION_KEY
+
+  private fun questionOriginalKey(tool: DecisionTool): String =
+    if (tool == DecisionTool.WHEEL) WHEEL_QUESTION_ORIGINAL_KEY else SHARED_QUESTION_ORIGINAL_KEY
+
+  private fun questionRevisionKey(tool: DecisionTool): String =
+    if (tool == DecisionTool.WHEEL) WHEEL_QUESTION_REVISION_KEY else SHARED_QUESTION_REVISION_KEY
 
   fun registerChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
     widgetPrefs.registerOnSharedPreferenceChangeListener(listener)
@@ -728,6 +760,11 @@ internal class QuickDecisionStore(context: Context) {
     private const val SHARED_QUESTION_KEY = "shared_question_text"
     private const val SHARED_QUESTION_ORIGINAL_KEY = "shared_question_original"
     private const val SHARED_QUESTION_REVISION_KEY = "shared_question_revision"
+    private const val WHEEL_QUESTION_KEY = "wheel_question_text"
+    private const val WHEEL_QUESTION_ORIGINAL_KEY = "wheel_question_original"
+    private const val WHEEL_QUESTION_REVISION_KEY = "wheel_question_revision"
+    private const val PREVIOUS_TOOL_PREF_KEY = "previous_tool_pref"
+    private const val SEEN_WHEEL_HINT_KEY = "seen_wheel_hint_v39"
     private const val CUSTOM_PRESETS_KEY = "custom_die_presets_v1"
     private const val CUSTOM_ID_SEQ_KEY = "custom_die_id_seq"
     private const val CUSTOM_WHEELS_KEY = "custom_wheel_presets_v1"

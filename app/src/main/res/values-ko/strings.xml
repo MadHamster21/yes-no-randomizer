@@ -201,4 +201,13 @@
     <plurals name="wheel_tally_total">
         <item quantity="other">%d회</item>
     </plurals>
+    <string name="tool_switch_accessibility">도구 전환</string>
+    <string name="tool_quick_switch_action">%1$s(으)로 전환</string>
+    <string name="tool_wheel_new_hint">신규: 룰렛</string>
+    <string name="wheel_add_note_action">메모 추가</string>
+    <string name="wheel_note_hint">메모 (선택 사항)</string>
+    <string name="wheel_elimination_description">복원하기 전까지 당첨 항목을 제외합니다</string>
+    <string name="wheel_remaining_left">%1$d / %2$d 남음</string>
+    <string name="wheel_restore_short">복원</string>
+    <string name="wheel_eliminated_badge">제외됨</string>
 </resources>

@@ -211,4 +211,13 @@
         <item quantity="many">%d giri</item>
         <item quantity="other">%d giri</item>
     </plurals>
+    <string name="tool_switch_accessibility">Cambia strumento</string>
+    <string name="tool_quick_switch_action">Passa a %1$s</string>
+    <string name="tool_wheel_new_hint">Novità: Ruota</string>
+    <string name="wheel_add_note_action">Aggiungi nota</string>
+    <string name="wheel_note_hint">Nota (opzionale)</string>
+    <string name="wheel_elimination_description">Rimuove ogni opzione estratta fino al ripristino</string>
+    <string name="wheel_remaining_left">%1$d / %2$d rim.</string>
+    <string name="wheel_restore_short">Ripristina</string>
+    <string name="wheel_eliminated_badge">Rimossa</string>
 </resources>

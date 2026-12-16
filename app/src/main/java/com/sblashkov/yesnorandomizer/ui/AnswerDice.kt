@@ -14,13 +14,9 @@ import android.os.Build
 import android.text.TextPaint
 import android.text.TextUtils
 import android.view.HapticFeedbackConstants
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -35,8 +31,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
@@ -177,26 +171,6 @@ fun AnswerDice(
       factory = { diceView },
       modifier = Modifier.fillMaxSize()
     )
-    // Subtle studio contact shadow grounding the ceramic cube to match AnswerWheel.
-    val isDark = colorScheme.background.luminance() < 0.5f
-    Canvas(
-      modifier = Modifier
-        .align(Alignment.BottomCenter)
-        .fillMaxWidth(0.56f)
-        .height(18.dp)
-        .padding(bottom = 2.dp)
-    ) {
-      drawOval(
-        brush = Brush.radialGradient(
-          colors = listOf(
-            androidx.compose.ui.graphics.Color(0xFF141210).copy(alpha = if (isDark) 0.30f else 0.11f),
-            androidx.compose.ui.graphics.Color.Transparent
-          ),
-          center = Offset(size.width / 2f, size.height / 2f),
-          radius = (size.width / 2f).coerceAtLeast(1f)
-        )
-      )
-    }
   }
 }
 
@@ -471,10 +445,10 @@ class Cube(
         "  gl_Position = uVPMatrix * vPosition;" +
         "  _vTexCoord = vTexCoord;" +
         "  vec3 transformedNormal = normalize(vec3(uRotationMatrix * vec4(vNormal, 0.0)));" +
-        // Match the camera's -Z direction so every landed face has full theme
-        // brightness (including its text), with subtle shading only when tilted.
-        "  vec3 lightDir = vec3(0.0, 0.0, -1.0);" +
-        "  _vLight = max(dot(transformedNormal, lightDir), 0.0) * 0.2 + 0.8;" +
+        // Subtle top-left studio key light matching the wheel's ceramic bezel while keeping
+        // landed faces at full contrast brightness.
+        "  vec3 lightDir = normalize(vec3(-0.18, 0.22, -0.96));" +
+        "  _vLight = max(dot(transformedNormal, lightDir), 0.0) * 0.18 + 0.82;" +
         "}"
 
   private val fragmentShaderCode =

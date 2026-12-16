@@ -201,4 +201,13 @@
     <plurals name="wheel_tally_total">
         <item quantity="other">หมุน %d ครั้ง</item>
     </plurals>
+    <string name="tool_switch_accessibility">สลับเครื่องมือ</string>
+    <string name="tool_quick_switch_action">สลับเป็น %1$s</string>
+    <string name="tool_wheel_new_hint">ใหม่: วงล้อสุ่ม</string>
+    <string name="wheel_add_note_action">เพิ่มโน้ต</string>
+    <string name="wheel_note_hint">โน้ต (ไม่บังคับ)</string>
+    <string name="wheel_elimination_description">ตัดตัวเลือกที่ออกแล้วจนกว่าจะกู้คืน</string>
+    <string name="wheel_remaining_left">เหลือ %1$d / %2$d</string>
+    <string name="wheel_restore_short">กู้คืน</string>
+    <string name="wheel_eliminated_badge">ตัดออกแล้ว</string>
 </resources>

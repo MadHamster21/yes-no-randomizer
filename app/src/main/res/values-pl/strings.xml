@@ -216,4 +216,13 @@
         <item quantity="many">%d obrotów</item>
         <item quantity="other">%d obrotu</item>
     </plurals>
+    <string name="tool_switch_accessibility">Zmień narzędzie</string>
+    <string name="tool_quick_switch_action">Przełącz na: %1$s</string>
+    <string name="tool_wheel_new_hint">Nowość: Koło</string>
+    <string name="wheel_add_note_action">Dodaj notatkę</string>
+    <string name="wheel_note_hint">Notatka (opcjonalnie)</string>
+    <string name="wheel_elimination_description">Usuwa wylosowane opcje do czasu przywrócenia</string>
+    <string name="wheel_remaining_left">%1$d / %2$d zost.</string>
+    <string name="wheel_restore_short">Przywróć</string>
+    <string name="wheel_eliminated_badge">Usunięto</string>
 </resources>

@@ -206,4 +206,13 @@
         <item quantity="one">%d स्पिन</item>
         <item quantity="other">%d स्पिन</item>
     </plurals>
+    <string name="tool_switch_accessibility">टूल बदलें</string>
+    <string name="tool_quick_switch_action">%1$s पर जाएँ</string>
+    <string name="tool_wheel_new_hint">नया: स्पिन व्हील</string>
+    <string name="wheel_add_note_action">नोट जोड़ें</string>
+    <string name="wheel_note_hint">नोट (वैकल्पिक)</string>
+    <string name="wheel_elimination_description">रीस्टोर करने तक चुना गया विकल्प हटाएँ</string>
+    <string name="wheel_remaining_left">%1$d / %2$d शेष</string>
+    <string name="wheel_restore_short">वापस लाएँ</string>
+    <string name="wheel_eliminated_badge">हटाया गया</string>
 </resources>
