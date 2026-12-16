@@ -1,10 +1,12 @@
 package com.sblashkov.yesnorandomizer.mode
 
+import com.sblashkov.yesnorandomizer.ui.AnswerWheelState
 import com.sblashkov.yesnorandomizer.ui.resolveQuickSwitchTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 
 class WheelMechanicsTest {
 
@@ -35,12 +37,25 @@ class WheelMechanicsTest {
   }
 
   @Test
-  fun seamAntiCollisionPreventsMatchingFirstAndLastPaletteSlot() {
-    // With 8 palette slots, a 9-option wheel naturally wraps slot 0 at both index 0 and index 8.
-    val slices = WheelMechanics.computeSlices(options(9))
-    assertEquals(9, slices.size)
+  fun seamAntiCollisionPreventsMatchingAdjacentOrWrapAroundPaletteSlots() {
+    // With 12 curated palette slots, a 13-option wheel naturally wraps slot 0 at both index 0 and index 12.
+    val slices = WheelMechanics.computeSlices(options(13))
+    assertEquals(13, slices.size)
+    assertEquals(12, DiePaletteSlot.entries.size)
     assertNotEquals(slices.first().option.paletteSlot, slices.last().option.paletteSlot)
-    assertNotEquals(slices[7].option.paletteSlot, slices.last().option.paletteSlot)
+    for (i in 1 until slices.size) {
+      assertNotEquals(slices[i - 1].option.paletteSlot, slices[i].option.paletteSlot)
+    }
+
+    // Eliminating middle options on a 14-option wheel still guarantees no touching identical colors.
+    val afterElim = WheelMechanics.computeSlices(
+      options(14),
+      eliminatedKeys = setOf("opt_2", "opt_3", "opt_4", "opt_5", "opt_6", "opt_7", "opt_8", "opt_9", "opt_10", "opt_11", "opt_12")
+    )
+    for (i in 1 until afterElim.size) {
+      assertNotEquals(afterElim[i - 1].option.paletteSlot, afterElim[i].option.paletteSlot)
+    }
+    assertNotEquals(afterElim.first().option.paletteSlot, afterElim.last().option.paletteSlot)
   }
 
   @Test
@@ -86,6 +101,27 @@ class WheelMechanicsTest {
     assertEquals(3, WheelMechanics.countPegCrossings(sixPegs, 5f, 185f))
     // Tiny movement inside a wedge crosses 0 pegs.
     assertEquals(0, WheelMechanics.countPegCrossings(sixPegs, 10f, 25f))
+  }
+
+  @Test
+  fun weightedSlicesEmitUniformUnitPegsOuterNotchesAndAvoidPegLandings() {
+    val weighted = WheelMechanics.computeSlices(options(6, listOf(5, 1, 1, 1, 1, 1)))
+    val pegs = WheelMechanics.wheelPegs(weighted)
+    assertEquals(10, pegs.size)
+    assertEquals(6, pegs.count { it.isBoundary })
+    assertEquals(4, pegs.count { !it.isBoundary })
+    // Every peg sits strictly 36° apart around the entire rim (360 / 10).
+    for (i in pegs.indices) {
+      assertEquals(i * 36f, pegs[i].angleDeg, 0.05f)
+    }
+    val notches = WheelMechanics.unitNotchAngles(weighted)
+    assertEquals(listOf(36f, 72f, 108f, 144f), notches.map { kotlin.math.round(it) })
+
+    // Safe landing fractions steer off exact intra-slice peg boundaries (e.g. 0.50 on even weights).
+    val landedEven2 = AnswerWheelState.pickSafePositionFraction(weight = 2) { 0.5f }
+    assertTrue("Must not sit on 0.50 peg boundary, got $landedEven2", abs(landedEven2 - 0.5f) >= 0.06f)
+    val landedEven4 = AnswerWheelState.pickSafePositionFraction(weight = 4) { 0.5f }
+    assertTrue("Must not sit on 0.50 peg boundary, got $landedEven4", abs(landedEven4 - 0.5f) >= 0.05f)
   }
 
   @Test

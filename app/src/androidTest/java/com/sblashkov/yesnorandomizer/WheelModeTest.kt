@@ -154,7 +154,7 @@ class WheelModeTest {
   }
 
   @Test
-  fun perToolQuestionsStayIsolatedAndWheelNoteExpandsAndCollapses() {
+  fun perToolQuestionsStayIsolatedAndWheelNoteDialogPreservesZeroWheelShift() {
     compose.waitForIdle()
     val store = QuickDecisionStore(compose.activity)
 
@@ -166,25 +166,43 @@ class WheelModeTest {
     // Switch to Wheel -> Dice question does NOT leak; quiet "+ Add a note" trigger is shown.
     switchToolViaMenu("tool-switch-wheel")
     compose.onNodeWithTag("question-field").assertDoesNotExist()
+    val wheelBoundsEmpty = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
+
+    // Tap "+ Add a note" -> opens ceramic modal note dialog without shifting the wheel!
     compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed().performClick()
     compose.waitForIdle()
-
+    compose.onNodeWithTag("wheel-note-dialog").assertIsDisplayed()
     compose.onNodeWithTag("question-field").assertIsDisplayed().performTextInput("Friday team lunch")
+    compose.onNodeWithTag("wheel-note-done").performClick()
     compose.waitForIdle()
+
     assertEquals("Friday team lunch", store.readSharedQuestion(DecisionTool.WHEEL))
     assertEquals("Buy headphones?", store.readSharedQuestion(DecisionTool.DICE))
+    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed().assertTextContains("Friday team lunch")
+    val wheelBoundsFilled = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Wheel must not shift when saving a note ($wheelBoundsEmpty vs $wheelBoundsFilled)",
+      abs(wheelBoundsEmpty.top.value - wheelBoundsFilled.top.value) <= 1f &&
+          abs(wheelBoundsEmpty.bottom.value - wheelBoundsFilled.bottom.value) <= 1f
+    )
 
     // Switch back to Dice -> Dice question is preserved intact.
     switchToolViaMenu("tool-switch-dice")
     compose.onNodeWithTag("question-field").assertTextContains("Buy headphones?")
 
-    // Switch back to Wheel -> Wheel note stays expanded with its own text, then collapses on Clear.
+    // Switch back to Wheel -> note pill stays visible, then clears cleanly with 0px shift.
     switchToolViaMenu("tool-switch-wheel")
-    compose.onNodeWithTag("question-field").assertIsDisplayed().assertTextContains("Friday team lunch")
-    compose.onNodeWithTag("question-clear").performClick()
+    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed().assertTextContains("Friday team lunch")
+    compose.onNodeWithTag("wheel-note-clear").performClick()
     compose.waitForIdle()
-    compose.onNodeWithTag("question-field").assertDoesNotExist()
+    compose.onNodeWithTag("wheel-note-pill").assertDoesNotExist()
     compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed()
+    val wheelBoundsCleared = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Wheel must not shift when clearing a note ($wheelBoundsEmpty vs $wheelBoundsCleared)",
+      abs(wheelBoundsEmpty.top.value - wheelBoundsCleared.top.value) <= 1f &&
+          abs(wheelBoundsEmpty.bottom.value - wheelBoundsCleared.bottom.value) <= 1f
+    )
   }
 
   @Test
@@ -302,19 +320,60 @@ class WheelModeTest {
     assertNotNull("WheelSnapshot must render a non-null bitmap", bmp)
     bmp?.recycle()
 
-    // Verify Widget & Quick Settings tile reflect the synced Wheel answer cleanly.
+    // Verify Widget & Quick Settings tile reflect synced Wheel spin wording & elimination counts cleanly.
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
       val context: Context = compose.activity.localizedAppContext()
       val state = store.readActiveState(MODE_WHEEL_FOOD)
       val tile = DecisionTileService.resolveTilePresentation(context, state, "", preset)
       assertTrue(tile.isActive)
       assertEquals(state.customLabel, tile.iconAnswerText)
+      assertEquals("1 spin", tile.subtitle)
 
       val inflated = DecisionAppWidgetProvider
         .buildTierViews(context, 702, state, SizeTier.WIDE, showTallyChips = true)
         .apply(context, FrameLayout(context))
       val modeTitle = inflated.findViewById<TextView>(R.id.widget_mode_title).text.toString()
+      val tallyText = inflated.findViewById<TextView>(R.id.widget_tally_text).text.toString()
       assertEquals(preset.title, modeTitle)
+      assertEquals("1 spin ▾", tallyText)
+
+      // When Elimination is enabled with 1 eliminated option, Tile, Wide, and Medium widgets show remaining counts.
+      val elimKey = state.outcomeKey!!
+      val tileElim = DecisionTileService.resolveTilePresentation(
+        context,
+        state,
+        "",
+        preset,
+        eliminationEnabled = true,
+        eliminatedKeys = setOf(elimKey)
+      )
+      assertEquals("5 / 6 left", tileElim.subtitle)
+
+      val wideElim = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          703,
+          state,
+          SizeTier.WIDE,
+          showTallyChips = true,
+          eliminationEnabled = true,
+          eliminatedKeys = setOf(elimKey)
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals("5 / 6 left ▾", wideElim.findViewById<TextView>(R.id.widget_tally_text).text.toString())
+
+      val mediumElim = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          704,
+          state,
+          SizeTier.MEDIUM,
+          eliminationEnabled = true,
+          eliminatedKeys = setOf(elimKey)
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals("5/6 ▾", mediumElim.findViewById<TextView>(R.id.widget_roll_badge).text.toString())
+      assertEquals(preset.title, mediumElim.findViewById<TextView>(R.id.widget_mode_title).text.toString())
     }
 
     // Verify floating callout appears automatically for truncated long labels without layout shift.
