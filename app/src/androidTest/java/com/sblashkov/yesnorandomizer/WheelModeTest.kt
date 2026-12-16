@@ -15,6 +15,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
@@ -175,6 +177,10 @@ class WheelModeTest {
     compose.onNodeWithTag("question-field").assertIsDisplayed().performTextInput("Friday team lunch")
     compose.onNodeWithTag("wheel-note-done").performClick()
     compose.waitForIdle()
+    compose.waitUntil(5_000) {
+      ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
+        ?.isVisible(WindowInsetsCompat.Type.ime()) != true
+    }
 
     assertEquals("Friday team lunch", store.readSharedQuestion(DecisionTool.WHEEL))
     assertEquals("Buy headphones?", store.readSharedQuestion(DecisionTool.DICE))

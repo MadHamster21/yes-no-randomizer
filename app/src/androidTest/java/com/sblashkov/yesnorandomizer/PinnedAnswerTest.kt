@@ -1,10 +1,19 @@
 package com.sblashkov.yesnorandomizer
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.sblashkov.yesnorandomizer.ui.AnswerDiceState
@@ -76,5 +85,35 @@ class PinnedAnswerTest {
           (0 until pixels.height).any { y -> pixels[x, y] == color }
         })
     }
+  }
+
+  @Test
+  fun pinnedWheelShowsCornerToolIconInStartCornerAndMirrorsInRtl() {
+    val direction = mutableStateOf(LayoutDirection.Ltr)
+    compose.setContent {
+      CompositionLocalProvider(LocalLayoutDirection provides direction.value) {
+        YesnorandomizerTheme {
+          PinnedAnswer(
+            question = "",
+            answerLabel = "Pizza",
+            answerColor = md_theme_light_primary,
+            contextLabel = "What to eat",
+            statusLabel = "4 / 6 left",
+            toolIconRes = R.drawable.ic_wheel,
+            modifier = Modifier.size(160.dp)
+          )
+        }
+      }
+    }
+    compose.onNodeWithTag("pinned-context-label").assertIsDisplayed().assertTextEquals("What to eat")
+    compose.onNodeWithTag("pinned-status-label").assertIsDisplayed().assertTextEquals("4 / 6 left")
+    val boxLtr = compose.onNodeWithTag("pinned-answer").getUnclippedBoundsInRoot()
+    val iconLtr = compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
+    assertTrue("LTR icon must sit in top-left corner", iconLtr.right < (boxLtr.left + boxLtr.right) / 2f)
+
+    compose.runOnIdle { direction.value = LayoutDirection.Rtl }
+    val boxRtl = compose.onNodeWithTag("pinned-answer").getUnclippedBoundsInRoot()
+    val iconRtl = compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
+    assertTrue("RTL icon must mirror to top-right corner", iconRtl.left > (boxRtl.left + boxRtl.right) / 2f)
   }
 }

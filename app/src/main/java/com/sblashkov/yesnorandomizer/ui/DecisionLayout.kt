@@ -1,5 +1,6 @@
 package com.sblashkov.yesnorandomizer.ui
 
+import android.view.inputmethod.InputMethodManager
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
@@ -57,6 +58,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
@@ -498,7 +500,17 @@ internal fun WheelNoteDialog(
 ) {
   val colors = MaterialTheme.colorScheme
   val focusRequester = remember { FocusRequester() }
+  val focusManager = LocalFocusManager.current
   val keyboardController = LocalSoftwareKeyboardController.current
+  val dialogView = LocalView.current
+
+  fun dismissAndHideKeyboard() {
+    focusManager.clearFocus(force = true)
+    keyboardController?.hide()
+    val imm = dialogView.context.getSystemService(InputMethodManager::class.java)
+    imm?.hideSoftInputFromWindow(dialogView.windowToken, 0)
+    onDismiss()
+  }
 
   LaunchedEffect(Unit) {
     val _ = runCatching {
@@ -508,7 +520,7 @@ internal fun WheelNoteDialog(
   }
 
   Dialog(
-    onDismissRequest = onDismiss,
+    onDismissRequest = ::dismissAndHideKeyboard,
     properties = DialogProperties(usePlatformDefaultWidth = false)
   ) {
     Surface(
@@ -570,10 +582,7 @@ internal fun WheelNoteDialog(
             imeAction = ImeAction.Done
           ),
           keyboardActions = KeyboardActions(
-            onDone = {
-              keyboardController?.hide()
-              onDismiss()
-            }
+            onDone = { dismissAndHideKeyboard() }
           ),
           modifier = Modifier
             .fillMaxWidth()
@@ -598,10 +607,7 @@ internal fun WheelNoteDialog(
           verticalAlignment = Alignment.CenterVertically
         ) {
           Button(
-            onClick = {
-              keyboardController?.hide()
-              onDismiss()
-            },
+            onClick = ::dismissAndHideKeyboard,
             modifier = Modifier.testTag("wheel-note-done")
           ) {
             Text(stringResource(android.R.string.ok))

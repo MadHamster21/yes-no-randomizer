@@ -4,6 +4,7 @@ import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -90,11 +91,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.sign
+import kotlin.random.Random
 
 @Composable
 internal fun AnswerWheel(
@@ -337,45 +341,145 @@ internal fun AnswerWheel(
 }
 
 /**
- * Compact interactive ceramic preview wheel for the Wheel Editor: draggable 360° with
- * tactile peg-crossing haptics + spring bezel-pawl kick (respecting [hapticsEnabled]),
- * and zero sound or decision-store side effects.
+ * Compact interactive ceramic preview wheel for the Wheel Editor: supports full 360° dragging,
+ * tap-to-spin, and realistic coasting inertia physics with live peg-crossing haptics, tick audio,
+ * and spring bezel-pawl kick (respecting [soundEnabled] and [hapticsEnabled]), with zero
+ * decision-store or history side effects.
  */
 @Composable
 internal fun WheelPreviewCanvas(
   slices: List<WheelSlice>,
   modifier: Modifier = Modifier,
+  soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true
 ) {
   val context = LocalContext.current
   val view = LocalView.current
+  val isInPreview = LocalInspectionMode.current
   val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val colorScheme = MaterialTheme.colorScheme
   val scope = rememberCoroutineScope()
   val typeface = remember(context) {
     runCatching { ResourcesCompat.getFont(context, R.font.nunito_extra_bold) }.getOrNull()
   }
+  val soundPlayer = remember(context, isInPreview) {
+    if (isInPreview) null else WheelSoundPlayer(context)
+  }
+  DisposableEffect(soundPlayer) {
+    onDispose { soundPlayer?.close() }
+  }
   val pegs = remember(slices) { WheelMechanics.wheelPegs(slices) }
   val pegAngles = remember(pegs) { pegs.map { it.angleDeg } }
   val unitNotches = remember(slices) { WheelMechanics.unitNotchAngles(slices) }
   val currentPegAngles by rememberUpdatedState(pegAngles)
+  val currentSound by rememberUpdatedState(soundEnabled)
   val currentHaptics by rememberUpdatedState(hapticsEnabled)
+
   var previewRotation by remember { mutableFloatStateOf(0f) }
   val previewDeflection = remember { Animatable(0f) }
+  val previewJobs = remember { arrayOfNulls<Job>(2) }
+  DisposableEffect(Unit) {
+    onDispose {
+      previewJobs[0]?.cancel()
+      previewJobs[1]?.cancel()
+    }
+  }
+
+  fun playPreviewTick(speedFactor: Float, spinDirection: Float) {
+    if (currentHaptics) {
+      view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+    }
+    if (currentSound) {
+      soundPlayer?.playTick(speedFactor)
+    }
+    val kick = -(15f + speedFactor * 13f) * (if (spinDirection >= 0f) 1f else -1f)
+    previewJobs[1]?.cancel()
+    previewJobs[1] = scope.launch {
+      previewDeflection.snapTo(kick)
+      previewDeflection.animateTo(
+        targetValue = 0f,
+        animationSpec = spring(
+          dampingRatio = Spring.DampingRatioMediumBouncy,
+          stiffness = Spring.StiffnessMedium
+        )
+      )
+    }
+  }
+
+  fun startPreviewCoast(angularVelocityDegPerSec: Float) {
+    previewJobs[0]?.cancel()
+    val clampedVel = angularVelocityDegPerSec.coerceIn(-2200f, 2200f)
+    val absVel = abs(clampedVel)
+    if (absVel < 75f) return
+    val durationMs = (800 + (absVel / 2200f * 2000f).toInt()).coerceIn(800, 2800)
+    val startRotation = previewRotation
+    val targetRotation = startRotation + clampedVel * (durationMs / 1000f) * 0.42f
+    val direction = sign(clampedVel)
+    previewJobs[0] = scope.launch {
+      var prev = startRotation
+      val anim = Animatable(startRotation)
+      anim.animateTo(
+        targetValue = targetRotation,
+        animationSpec = tween(durationMillis = durationMs, easing = PREVIEW_FLICK_EASING)
+      ) {
+        val current = value
+        val frameDelta = current - prev
+        val crossings = WheelMechanics.countPegCrossings(currentPegAngles, prev, current)
+        previewRotation = current
+        if (crossings > 0) {
+          val speedFactor = (abs(frameDelta) / 14f).coerceIn(0.10f, 1f)
+          playPreviewTick(speedFactor = speedFactor, spinDirection = direction)
+        }
+        prev = current
+      }
+      previewRotation = ((targetRotation % 360f) + 360f) % 360f
+    }
+  }
+
   val previewDescription = stringResource(R.string.wheel_preview_accessibility)
 
   Box(
     modifier = modifier
       .pointerInput(Unit) {
+        val touchSlop = viewConfiguration.touchSlop
         awaitEachGesture {
           val down = awaitFirstDown(requireUnconsumed = false)
+          previewJobs[0]?.cancel()
           val cx = size.width / 2f
           val cy = size.height / 2f
           var lastAngle = polarAngleDegrees(down.position.x - cx, down.position.y - cy)
+          var cumulativeAngle = 0f
+          var totalTravel = 0f
+          var lastPos = down.position
+
+          val timeSamples = LongArray(16)
+          val angleSamples = FloatArray(16)
+          var sampleCount = 0
+          fun pushSample(uptimeMs: Long, angle: Float) {
+            val idx = sampleCount % timeSamples.size
+            timeSamples[idx] = uptimeMs
+            angleSamples[idx] = angle
+            sampleCount++
+          }
+          pushSample(down.uptimeMillis, 0f)
+
           while (true) {
             val event = awaitPointerEvent()
             val change = event.changes.firstOrNull { it.id == down.id } ?: break
-            if (!change.pressed) break
+            if (!change.pressed) {
+              if (totalTravel <= touchSlop) {
+                // Playful tap-to-spin impulse inside the editor preview.
+                startPreviewCoast(950f + Random.nextFloat() * 450f)
+              } else {
+                val velocity = estimateAngularVelocity(timeSamples, angleSamples, sampleCount)
+                startPreviewCoast(velocity)
+              }
+              break
+            }
+            val stepDist = hypot(change.position.x - lastPos.x, change.position.y - lastPos.y)
+            totalTravel += stepDist
+            lastPos = change.position
+
             val dx = change.position.x - cx
             val dy = change.position.y - cy
             if (hypot(dx, dy) > 8f) {
@@ -385,22 +489,12 @@ internal fun WheelPreviewCanvas(
                 val prev = previewRotation
                 val next = prev + delta
                 previewRotation = next
+                cumulativeAngle += delta
+                pushSample(change.uptimeMillis, cumulativeAngle)
                 val crossings = WheelMechanics.countPegCrossings(currentPegAngles, prev, next)
                 if (crossings > 0) {
-                  if (currentHaptics) {
-                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                  }
-                  val kick = -18f * (if (sign(delta) >= 0f) 1f else -1f)
-                  scope.launch {
-                    previewDeflection.snapTo(kick)
-                    previewDeflection.animateTo(
-                      targetValue = 0f,
-                      animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessMedium
-                      )
-                    )
-                  }
+                  val speedFactor = (abs(delta) / 12f).coerceIn(0.12f, 1f)
+                  playPreviewTick(speedFactor = speedFactor, spinDirection = sign(delta))
                 }
               }
               lastAngle = angle
@@ -432,6 +526,8 @@ internal fun WheelPreviewCanvas(
     }
   }
 }
+
+private val PREVIEW_FLICK_EASING = CubicBezierEasing(0.10f, 0.86f, 0.22f, 1.0f)
 
 /**
  * Quiet fixed-height micro-caption directly under the wheel (0px layout jump across all states):

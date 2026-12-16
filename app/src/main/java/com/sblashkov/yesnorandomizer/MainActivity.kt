@@ -26,6 +26,7 @@ import android.view.HapticFeedbackConstants
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -877,6 +878,7 @@ class MainActivity : ComponentActivity() {
         translatedQuestion = questionState?.question?.translated == true,
         contextLabel = pipContextLabel,
         statusLabel = pipStatusLabel,
+        toolIconRes = if (activeTool == DecisionTool.WHEEL) R.drawable.ic_wheel else R.drawable.ic_qs_dice,
         animationKey = animKey,
         modifier = Modifier.fillMaxSize()
       )
@@ -1078,7 +1080,13 @@ class MainActivity : ComponentActivity() {
                     )
                   }
                 } else null,
-                onDismiss = { showWheelNoteDialog = false }
+                onDismiss = {
+                  showWheelNoteDialog = false
+                  focusManager.clearFocus(force = true)
+                  keyboardController?.hide()
+                  WindowCompat.getInsetsController(window, window.decorView)
+                    .hide(WindowInsetsCompat.Type.ime())
+                }
               )
             }
 
@@ -1466,6 +1474,7 @@ class MainActivity : ComponentActivity() {
                   existingPreset = existing,
                   duplicateFrom = duplicate,
                   initialEliminationEnabled = initialElimination,
+                  soundEnabled = appSettings.soundEnabled,
                   hapticsEnabled = appSettings.hapticsEnabled,
                   onCancel = { navController.popBackStack() },
                   onSaveWheel = { id, title, slices, elimEnabled ->
@@ -1618,72 +1627,90 @@ internal fun PinnedAnswer(
   animationKey: Int = 0,
   translatedQuestion: Boolean = false,
   contextLabel: String? = null,
-  statusLabel: String? = null
+  statusLabel: String? = null,
+  @DrawableRes toolIconRes: Int? = R.drawable.ic_qs_dice
 ) {
-  Column(
-    modifier = modifier
-      .padding(12.dp)
-      .testTag("pinned-answer"),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.Center
+  Box(
+    modifier = modifier.testTag("pinned-answer"),
+    contentAlignment = Alignment.Center
   ) {
-    if (question.isNotBlank()) {
-      Text(
-        text = question,
-        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
-        textAlign = TextAlign.Center,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis
+    if (toolIconRes != null) {
+      Icon(
+        painter = painterResource(toolIconRes),
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+        modifier = Modifier
+          .align(Alignment.TopStart)
+          .padding(start = 10.dp, top = 8.dp)
+          .size(14.dp)
+          .testTag("pinned-tool-icon")
       )
-      if (translatedQuestion) {
-        GoogleTranslationAttribution(Modifier.height(12.dp))
+    }
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .padding(horizontal = 12.dp, vertical = 14.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.Center
+    ) {
+      if (question.isNotBlank()) {
+        Text(
+          text = question,
+          style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
+          textAlign = TextAlign.Center,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
+        )
+        if (translatedQuestion) {
+          GoogleTranslationAttribution(Modifier.height(12.dp))
+        }
+        Spacer(Modifier.height(4.dp))
+      } else if (!contextLabel.isNullOrBlank()) {
+        Text(
+          text = contextLabel,
+          style = MaterialTheme.typography.labelMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          textAlign = TextAlign.Center,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.testTag("pinned-context-label")
+        )
+        Spacer(Modifier.height(2.dp))
       }
-      Spacer(Modifier.height(4.dp))
-    } else if (!contextLabel.isNullOrBlank()) {
-      Text(
-        text = contextLabel,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.testTag("pinned-context-label")
-      )
-      Spacer(Modifier.height(2.dp))
-    }
-    AnimatedContent(
-      targetState = Triple(answerLabel, answerColor, animationKey),
-      transitionSpec = {
-        (fadeIn(animationSpec = tween(260)) +
-            scaleIn(initialScale = 0.65f, animationSpec = tween(260)) +
-            slideInVertically(animationSpec = tween(260)) { height -> height / 2 }) togetherWith
-            (fadeOut(animationSpec = tween(180)) +
-                scaleOut(targetScale = 1.25f, animationSpec = tween(180)) +
-                slideOutVertically(animationSpec = tween(180)) { height -> -height / 3 })
-      },
-      label = "pinned-answer-change"
-    ) { [label, color, _] ->
-      Text(
-        text = label,
-        style = MaterialTheme.typography.headlineLarge,
-        color = color,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.testTag("answer-text")
-      )
-    }
-    if (!statusLabel.isNullOrBlank()) {
-      Spacer(Modifier.height(2.dp))
-      Text(
-        text = statusLabel,
-        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.testTag("pinned-status-label")
-      )
+      AnimatedContent(
+        targetState = Triple(answerLabel, answerColor, animationKey),
+        transitionSpec = {
+          (fadeIn(animationSpec = tween(260)) +
+              scaleIn(initialScale = 0.65f, animationSpec = tween(260)) +
+              slideInVertically(animationSpec = tween(260)) { height -> height / 2 }) togetherWith
+              (fadeOut(animationSpec = tween(180)) +
+                  scaleOut(targetScale = 1.25f, animationSpec = tween(180)) +
+                  slideOutVertically(animationSpec = tween(180)) { height -> -height / 3 })
+        },
+        label = "pinned-answer-change"
+      ) { [label, color, _] ->
+        Text(
+          text = label,
+          style = MaterialTheme.typography.headlineLarge,
+          color = color,
+          textAlign = TextAlign.Center,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.testTag("answer-text")
+        )
+      }
+      if (!statusLabel.isNullOrBlank()) {
+        Spacer(Modifier.height(2.dp))
+        Text(
+          text = statusLabel,
+          style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          textAlign = TextAlign.Center,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.testTag("pinned-status-label")
+        )
+      }
     }
   }
 }
