@@ -127,8 +127,18 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val store = QuickDecisionStore(context)
       val sharedQuestion = store.readSharedQuestion()
       val activePreset = store.readActivePreset(localizedContext)
+      val eliminationEnabled = activePreset.isWheel && store.isEliminationEnabled(activePreset.id)
+      val eliminatedKeys = if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
       fun build(tier: SizeTier, showTallyChips: Boolean = false) = buildTierViews(
-        localizedContext, appWidgetId, state, tier, sharedQuestion, activePreset, showTallyChips
+        localizedContext,
+        appWidgetId,
+        state,
+        tier,
+        sharedQuestion,
+        activePreset,
+        showTallyChips,
+        eliminationEnabled,
+        eliminatedKeys
       )
 
       val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -162,7 +172,12 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(
         localizedContext
       ),
-      showTallyChips: Boolean = false
+      showTallyChips: Boolean = false,
+      eliminationEnabled: Boolean = activePreset.isWheel &&
+          QuickDecisionStore(localizedContext).isEliminationEnabled(activePreset.id),
+      eliminatedKeys: Set<String> = if (eliminationEnabled) {
+        QuickDecisionStore(localizedContext).readEliminatedKeys(activePreset.id)
+      } else emptySet()
     ): RemoteViews {
       val layoutRes = when (tier) {
         SizeTier.COMPACT -> R.layout.widget_decision_compact
@@ -209,6 +224,12 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       )
       views.setOnClickPendingIntent(heroTargetId, rollPendingIntent)
 
+      val totalActiveOptions = activePreset.activeOptions.size
+      val activeEliminatedCount = if (activePreset.isWheel && eliminationEnabled) {
+        activePreset.activeOptions.count { it.key in eliminatedKeys }
+      } else 0
+      val remainingOptions = (totalActiveOptions - activeEliminatedCount).coerceAtLeast(0)
+
       when (tier) {
         SizeTier.COMPACT -> {
           if (state.rollCount > 0) {
@@ -223,25 +244,49 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
         SizeTier.MEDIUM -> {
           val hasQuestion = sharedQuestion.isNotBlank()
-          views.setTextViewText(
-            R.id.widget_mode_title,
-            if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
-          )
+          val showPresetFallback = activePreset.isWheel || !activePreset.isDefaultEqualYesNo
+          val headerText = when {
+            hasQuestion -> sharedQuestion
+            showPresetFallback -> activePreset.title
+            else -> localizedContext.getString(R.string.question_text_hint)
+          }
+          views.setTextViewText(R.id.widget_mode_title, headerText)
           views.setThemedTextColor(
             R.id.widget_mode_title,
-            if (hasQuestion) R.color.widget_on_surface else R.color.widget_on_surface_variant
+            if (hasQuestion || showPresetFallback) R.color.widget_on_surface else R.color.widget_on_surface_variant
           )
           views.setOnClickPendingIntent(
             R.id.widget_mode_title,
             editQuestionPendingIntent(localizedContext, appWidgetId)
           )
-          if (state.rollCount > 0) {
+          if (activePreset.isWheel && eliminationEnabled) {
+            val compactLeft = localizedContext.getString(
+              R.string.wheel_remaining_compact,
+              remainingOptions,
+              totalActiveOptions
+            )
+            val fullLeft = localizedContext.getString(
+              R.string.wheel_remaining_left,
+              remainingOptions,
+              totalActiveOptions
+            )
+            views.setTextViewText(R.id.widget_roll_badge, "$compactLeft ▾")
+            views.setContentDescription(
+              R.id.widget_roll_badge,
+              "${localizedContext.getString(R.string.wheel_tally_title)}, $fullLeft"
+            )
+            views.setOnClickPendingIntent(
+              R.id.widget_roll_badge,
+              tallyPendingIntent(localizedContext, appWidgetId)
+            )
+            views.setViewVisibility(R.id.widget_roll_badge, View.VISIBLE)
+          } else if (state.rollCount > 0) {
             val numbers =
               NumberFormat.getIntegerInstance(localizedContext.resources.configuration.locales[0])
             views.setTextViewText(R.id.widget_roll_badge, "#${numbers.format(state.rollCount)} ▾")
             views.setContentDescription(
               R.id.widget_roll_badge,
-              tallyDescription(localizedContext, state.rollCount)
+              tallyDescription(localizedContext, state.rollCount, activePreset.isWheel)
             )
             views.setOnClickPendingIntent(
               R.id.widget_roll_badge,
@@ -267,6 +312,10 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         }
 
         SizeTier.WIDE -> {
+          views.setImageViewResource(
+            R.id.widget_tool_icon,
+            if (activePreset.isWheel) R.drawable.ic_wheel else R.drawable.ic_qs_dice
+          )
           val modeHeader = if (activePreset.id == MODE_YES_NO) {
             localizedContext.getString(R.string.app_launcher_name)
           } else {
@@ -282,9 +331,12 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             openAppPendingIntent(localizedContext, appWidgetId)
           )
           val hasQuestion = sharedQuestion.isNotBlank()
+          val promptPlaceholder = localizedContext.getString(
+            if (activePreset.isWheel) R.string.wheel_note_hint else R.string.question_text_hint
+          )
           views.setTextViewText(
             R.id.widget_question_hint,
-            if (hasQuestion) sharedQuestion else localizedContext.getString(R.string.question_text_hint)
+            if (hasQuestion) sharedQuestion else promptPlaceholder
           )
           views.setThemedTextColor(
             R.id.widget_question_hint,
@@ -294,7 +346,16 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_question_hint,
             editQuestionPendingIntent(localizedContext, appWidgetId)
           )
-          views.bindWideTally(localizedContext, appWidgetId, state, activePreset, showTallyChips)
+          views.bindWideTally(
+            localizedContext,
+            appWidgetId,
+            state,
+            activePreset,
+            showTallyChips,
+            eliminationEnabled,
+            remainingOptions,
+            totalActiveOptions
+          )
           views.setTextViewText(
             R.id.widget_decide_button,
             localizedContext.getString(R.string.decide_button_text)
@@ -311,27 +372,47 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       appWidgetId: Int,
       state: QuickDecisionState,
       preset: DiePreset,
-      showChips: Boolean
+      showChips: Boolean,
+      eliminationEnabled: Boolean,
+      remainingOptions: Int,
+      totalActiveOptions: Int
     ) {
       val hasRolls = state.rollCount > 0
-      val total = context.resources.getQuantityString(
-        R.plurals.roll_tally_total,
-        state.rollCount,
-        state.rollCount
-      )
-      val idle = context.getString(R.string.widget_idle_hint)
-      setTextViewText(R.id.widget_tally_text, if (hasRolls) "$total ▾" else idle)
-      setContentDescription(
-        R.id.widget_tally_row,
-        if (hasRolls) tallyDescription(context, state.rollCount) else idle
-      )
-      setOnClickPendingIntent(
-        R.id.widget_tally_row,
-        if (hasRolls) tallyPendingIntent(context, appWidgetId) else null
-      )
+      val showElimination = preset.isWheel && eliminationEnabled
+      if (showElimination) {
+        val leftText = context.getString(
+          R.string.wheel_remaining_left,
+          remainingOptions,
+          totalActiveOptions
+        )
+        setTextViewText(R.id.widget_tally_text, "$leftText ▾")
+        setContentDescription(
+          R.id.widget_tally_row,
+          "${context.getString(R.string.wheel_tally_title)}, $leftText"
+        )
+        setOnClickPendingIntent(R.id.widget_tally_row, tallyPendingIntent(context, appWidgetId))
+      } else {
+        val total = context.resources.getQuantityString(
+          if (preset.isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
+          state.rollCount,
+          state.rollCount
+        )
+        val idle = context.getString(
+          if (preset.isWheel) R.string.widget_idle_hint_wheel else R.string.widget_idle_hint
+        )
+        setTextViewText(R.id.widget_tally_text, if (hasRolls) "$total ▾" else idle)
+        setContentDescription(
+          R.id.widget_tally_row,
+          if (hasRolls) tallyDescription(context, state.rollCount, preset.isWheel) else idle
+        )
+        setOnClickPendingIntent(
+          R.id.widget_tally_row,
+          if (hasRolls) tallyPendingIntent(context, appWidgetId) else null
+        )
+      }
 
       val rows = listOf(R.id.widget_tally_chips_first, R.id.widget_tally_chips_second)
-      val entries = if (hasRolls && showChips && preset.options.size <= 6) {
+      val entries = if (!preset.isWheel && hasRolls && showChips && preset.options.size <= 6) {
         preset.tallyEntries(state)
       } else {
         emptyList()
@@ -357,9 +438,13 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       }
     }
 
-    private fun tallyDescription(context: Context, count: Int): String {
-      val title = context.getString(R.string.roll_tally_title)
-      val total = context.resources.getQuantityString(R.plurals.roll_tally_total, count, count)
+    private fun tallyDescription(context: Context, count: Int, isWheel: Boolean = false): String {
+      val title = context.getString(if (isWheel) R.string.wheel_tally_title else R.string.roll_tally_title)
+      val total = context.resources.getQuantityString(
+        if (isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
+        count,
+        count
+      )
       return "$title, $total"
     }
 
@@ -382,16 +467,16 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         DecisionAccent.TERTIARY ->
           if (compact) R.drawable.widget_compact_no_bg else R.drawable.widget_hero_no_bg
 
-        DecisionAccent.SECONDARY ->
+        DecisionAccent.SECONDARY, DecisionAccent.CERULEAN ->
           if (compact) R.drawable.widget_compact_secondary_bg else R.drawable.widget_hero_secondary_bg
 
-        DecisionAccent.VIOLET ->
+        DecisionAccent.VIOLET, DecisionAccent.PLUM ->
           if (compact) R.drawable.widget_compact_violet_bg else R.drawable.widget_hero_violet_bg
 
-        DecisionAccent.EMERALD ->
+        DecisionAccent.EMERALD, DecisionAccent.OLIVE ->
           if (compact) R.drawable.widget_compact_emerald_bg else R.drawable.widget_hero_emerald_bg
 
-        DecisionAccent.AMBER ->
+        DecisionAccent.AMBER, DecisionAccent.WALNUT ->
           if (compact) R.drawable.widget_compact_amber_bg else R.drawable.widget_hero_amber_bg
 
         DecisionAccent.ROSEWOOD ->
@@ -409,10 +494,10 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       when (accent) {
         DecisionAccent.PRIMARY, DecisionAccent.SLATE -> R.color.widget_yes_text
         DecisionAccent.TERTIARY, DecisionAccent.ROSEWOOD -> R.color.widget_no_text
-        DecisionAccent.SECONDARY -> R.color.widget_secondary_text
-        DecisionAccent.VIOLET -> R.color.widget_violet_text
-        DecisionAccent.EMERALD -> R.color.widget_emerald_text
-        DecisionAccent.AMBER -> R.color.widget_amber_text
+        DecisionAccent.SECONDARY, DecisionAccent.CERULEAN -> R.color.widget_secondary_text
+        DecisionAccent.VIOLET, DecisionAccent.PLUM -> R.color.widget_violet_text
+        DecisionAccent.EMERALD, DecisionAccent.OLIVE -> R.color.widget_emerald_text
+        DecisionAccent.AMBER, DecisionAccent.WALNUT -> R.color.widget_amber_text
         DecisionAccent.NEUTRAL -> R.color.widget_neutral_text
       }
 

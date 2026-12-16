@@ -210,4 +210,8 @@
     <string name="wheel_remaining_left">残り %1$d / %2$d</string>
     <string name="wheel_restore_short">復元</string>
     <string name="wheel_eliminated_badge">除外済み</string>
+    <string name="qs_tile_subtitle_idle_wheel">タップして回す</string>
+    <string name="widget_idle_hint_wheel">タップして回す</string>
+    <string name="wheel_note_dialog_title">スピンのメモ</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>

@@ -235,4 +235,8 @@
     <string name="wheel_remaining_left">متبقي %1$d / %2$d</string>
     <string name="wheel_restore_short">استعادة</string>
     <string name="wheel_eliminated_badge">مُزال</string>
+    <string name="qs_tile_subtitle_idle_wheel">اضغط للتدوير</string>
+    <string name="widget_idle_hint_wheel">اضغط للتدوير</string>
+    <string name="wheel_note_dialog_title">ملاحظة التدوير</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>

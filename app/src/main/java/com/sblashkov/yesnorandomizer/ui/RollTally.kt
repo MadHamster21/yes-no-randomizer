@@ -4,6 +4,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -121,10 +124,17 @@ internal fun RollTallySummary(
   }
 
   if (compactCapsule) {
+    val capsuleInteraction = remember { MutableInteractionSource() }
     Box(
       modifier = Modifier
         .heightIn(min = 48.dp)
-        .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+        .clickable(
+          interactionSource = capsuleInteraction,
+          indication = null,
+          role = Role.Button,
+          onClickLabel = title,
+          onClick = onClick
+        )
         .semantics { contentDescription = "$title, $totalText" }
         .testTag("decision-tally-text"),
       contentAlignment = Alignment.Center
@@ -133,7 +143,10 @@ internal fun RollTallySummary(
         shape = shape,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.22f)),
-        modifier = Modifier.height(40.dp)
+        modifier = Modifier
+          .height(40.dp)
+          .clip(shape)
+          .indication(capsuleInteraction, ripple())
       ) {
         Box(
           modifier = Modifier.padding(horizontal = 14.dp),
@@ -191,7 +204,8 @@ internal fun RollTallySheet(
   onOpenApp: (() -> Unit)? = null,
   eliminatedKeys: Set<String> = emptySet(),
   eliminationEnabled: Boolean = false,
-  onToggleElimination: ((Boolean) -> Unit)? = null
+  onToggleElimination: ((Boolean) -> Unit)? = null,
+  onRestoreEliminated: (() -> Unit)? = null
 ) {
   val numbers = rememberTallyNumberFormat()
   val entries = preset.tallyEntries(state)
@@ -331,7 +345,8 @@ internal fun RollTallySheet(
         Modifier
           .fillMaxWidth()
           .padding(top = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
       ) {
         TextButton(
           onClick = { confirmReset = true },
@@ -341,8 +356,19 @@ internal fun RollTallySheet(
         ) {
           Text(stringResource(R.string.roll_tally_reset))
         }
-        TextButton(onClick = onDismiss, modifier = Modifier.testTag("roll-tally-close")) {
-          Text(stringResource(android.R.string.ok))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          if (preset.isWheel && eliminationEnabled && eliminatedKeys.isNotEmpty() && onRestoreEliminated != null) {
+            TextButton(
+              onClick = onRestoreEliminated,
+              enabled = canReset,
+              modifier = Modifier.testTag("roll-tally-restore")
+            ) {
+              Text(stringResource(R.string.wheel_restore_short))
+            }
+          }
+          TextButton(onClick = onDismiss, modifier = Modifier.testTag("roll-tally-close")) {
+            Text(stringResource(android.R.string.ok))
+          }
         }
       }
     }

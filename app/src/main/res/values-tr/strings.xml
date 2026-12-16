@@ -215,4 +215,8 @@
     <string name="wheel_remaining_left">%1$d / %2$d kaldı</string>
     <string name="wheel_restore_short">Geri yükle</string>
     <string name="wheel_eliminated_badge">Çıkarıldı</string>
+    <string name="qs_tile_subtitle_idle_wheel">Çevirmek için dokun</string>
+    <string name="widget_idle_hint_wheel">Çevirmek için dokun</string>
+    <string name="wheel_note_dialog_title">Çevirme notu</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>

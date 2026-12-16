@@ -22,6 +22,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Rational
+import android.view.HapticFeedbackConstants
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -99,6 +100,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -166,6 +168,7 @@ import com.sblashkov.yesnorandomizer.ui.ToolModeSwitcher
 import com.sblashkov.yesnorandomizer.ui.WheelEditorScreen
 import com.sblashkov.yesnorandomizer.ui.WheelEliminationDock
 import com.sblashkov.yesnorandomizer.ui.WheelModePickerDialog
+import com.sblashkov.yesnorandomizer.ui.WheelNoteDialog
 import com.sblashkov.yesnorandomizer.ui.WheelSnapshot
 import com.sblashkov.yesnorandomizer.ui.WheelStageCaption
 import com.sblashkov.yesnorandomizer.ui.openDieEditor
@@ -370,8 +373,7 @@ class MainActivity : ComponentActivity() {
         if (isInPreview) true else QuickDecisionStore(this@MainActivity).hasSeenWheelHint()
       )
     }
-    var wheelNoteExpanded by rememberSaveable { mutableStateOf(false) }
-    var pendingNoteFocus by remember { mutableStateOf(false) }
+    var showWheelNoteDialog by rememberSaveable { mutableStateOf(false) }
     val initialGlobal = remember {
       if (isInPreview) QuickDecisionState()
       else QuickDecisionStore(this@MainActivity).readActiveState(activePreset.id)
@@ -575,7 +577,7 @@ class MainActivity : ComponentActivity() {
       } else {
         eliminationEnabled = false
         eliminatedKeys = emptySet()
-        wheelNoteExpanded = false
+        showWheelNoteDialog = false
         diceState.syncPreset(
           preset = updatedPreset,
           desiredOutcomeKey = updatedState.outcomeKey,
@@ -598,6 +600,8 @@ class MainActivity : ComponentActivity() {
         desiredOutcomeKey = tallyState.outcomeKey,
         snapToDesiredOutcome = !enabled
       )
+      DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+      DecisionTileService.requestTileRefresh(this@MainActivity)
     }
 
     if (!isInPreview) {
@@ -636,7 +640,7 @@ class MainActivity : ComponentActivity() {
                 preset = currentPreset,
                 eliminated = latestElimKeys,
                 desiredOutcomeKey = latest.outcomeKey,
-                snapToDesiredOutcome = !wheelState.isSpinning || modeChanged
+                snapToDesiredOutcome = (!wheelState.isSpinning && !wheelState.isMorphing) || modeChanged
               )
             }
           }
@@ -664,23 +668,12 @@ class MainActivity : ComponentActivity() {
       }
       if (focusQuestion) {
         if (activeTool == DecisionTool.WHEEL) {
-          wheelNoteExpanded = true
-          pendingNoteFocus = true
+          showWheelNoteDialog = true
         } else {
           val _ = runCatching {
             questionFocusRequester.requestFocus()
             keyboardController?.show()
           }
-        }
-      }
-    }
-
-    LaunchedEffect(wheelNoteExpanded, pendingNoteFocus) {
-      if (wheelNoteExpanded && pendingNoteFocus) {
-        pendingNoteFocus = false
-        val _ = runCatching {
-          questionFocusRequester.requestFocus()
-          keyboardController?.show()
         }
       }
     }
@@ -712,9 +705,6 @@ class MainActivity : ComponentActivity() {
       if (!hasSeenWheelHint) {
         hasSeenWheelHint = true
         decisionStore?.markWheelHintSeen()
-      }
-      if (question.isBlank()) {
-        wheelNoteExpanded = false
       }
       if (preset.isWheel) {
         val effectiveEliminated = prepareEliminatedKeysForNextSpin(preset)
@@ -871,11 +861,22 @@ class MainActivity : ComponentActivity() {
       val animKey = if (activeTool == DecisionTool.WHEEL) wheelState.answerGeneration else diceState.answerGeneration
       val slot = currentOption?.paletteSlot
         ?: if (diceState.answer == R.string.yes_value) DiePaletteSlot.SLOT_0 else DiePaletteSlot.SLOT_1
+      val pipContextLabel = if (question.isBlank() && (activePreset.isWheel || !activePreset.isDefaultEqualYesNo)) {
+        activePreset.title
+      } else null
+      val pipStatusLabel = if (activeTool == DecisionTool.WHEEL && eliminationEnabled) {
+        val totalActive = activePreset.activeOptions.size
+        val activeEliminatedCount = activePreset.activeOptions.count { it.key in eliminatedKeys }
+        val remaining = (totalActive - activeEliminatedCount).coerceAtLeast(0)
+        stringResource(R.string.wheel_remaining_left, remaining, totalActive)
+      } else null
       PinnedAnswer(
         question = question,
         answerLabel = currentOption?.label ?: stringResource(diceState.answer),
         answerColor = slot.swatchColor(colorScheme),
         translatedQuestion = questionState?.question?.translated == true,
+        contextLabel = pipContextLabel,
+        statusLabel = pipStatusLabel,
         animationKey = animKey,
         modifier = Modifier.fillMaxSize()
       )
@@ -886,8 +887,25 @@ class MainActivity : ComponentActivity() {
     // and its dialogs too; when on, normal controls follow Android Touch sounds while
     // Decide! stays silent on tap and plays only the die landing click on settle.
     val platformHaptics = LocalHapticFeedback.current
+    val hostView = LocalView.current
     val effectiveHaptics = remember(appSettings.hapticsEnabled, platformHaptics) {
       if (appSettings.hapticsEnabled) platformHaptics else NoOpHapticFeedback
+    }
+
+    fun restoreWheelEliminated() {
+      decisionStore?.clearEliminatedKeys(activePreset.id)
+      eliminatedKeys = emptySet()
+      if (appSettings.hapticsEnabled) {
+        val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+          HapticFeedbackConstants.CONFIRM
+        } else {
+          HapticFeedbackConstants.CONTEXT_CLICK
+        }
+        hostView.performHapticFeedback(haptic)
+      }
+      wheelState.animateRestoreEliminated(activePreset, appSettings.rollSpeed)
+      DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+      DecisionTileService.requestTileRefresh(this@MainActivity)
     }
     CompositionLocalProvider(LocalHapticFeedback provides effectiveHaptics) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
@@ -961,7 +979,7 @@ class MainActivity : ComponentActivity() {
                     if (!isInPreview && targetTool != activeTool) {
                       focusManager.clearFocus()
                       keyboardController?.hide()
-                      wheelNoteExpanded = false
+                      showWheelNoteDialog = false
                       decisionStore?.switchTool(targetTool)
                       if (targetTool == DecisionTool.WHEEL) {
                         hasSeenWheelHint = true
@@ -981,7 +999,6 @@ class MainActivity : ComponentActivity() {
                     if (!isInPreview) {
                       focusManager.clearFocus()
                       keyboardController?.hide()
-                      if (question.isBlank()) wheelNoteExpanded = false
                       if (!hasSeenWheelHint) {
                         hasSeenWheelHint = true
                         decisionStore?.markWheelHintSeen()
@@ -1001,7 +1018,6 @@ class MainActivity : ComponentActivity() {
                   onClick = {
                     focusManager.clearFocus()
                     keyboardController?.hide()
-                    if (question.isBlank()) wheelNoteExpanded = false
                     navController.navigate(HISTORY_ROUTE) { launchSingleTop = true }
                   },
                   modifier = Modifier.testTag("decision-history")
@@ -1016,7 +1032,6 @@ class MainActivity : ComponentActivity() {
                 if (!isInPreview) {
                   focusManager.clearFocus()
                   keyboardController?.hide()
-                  if (question.isBlank()) wheelNoteExpanded = false
                   navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true }
                 }
               }
@@ -1031,6 +1046,7 @@ class MainActivity : ComponentActivity() {
                 eliminatedKeys = eliminatedKeys,
                 eliminationEnabled = eliminationEnabled,
                 onToggleElimination = if (activePreset.isWheel) ::updateWheelElimination else null,
+                onRestoreEliminated = if (activePreset.isWheel) ::restoreWheelEliminated else null,
                 onReset = {
                   if (decisionStore == null) {
                     tallyState = QuickDecisionState()
@@ -1042,6 +1058,27 @@ class MainActivity : ComponentActivity() {
                     DecisionTileService.requestTileRefresh(this@MainActivity)
                   }
                 }
+              )
+            }
+
+            if (showWheelNoteDialog && onDecisionScreen && activeTool == DecisionTool.WHEEL) {
+              WheelNoteDialog(
+                note = question,
+                presetTitle = activePreset.title,
+                onNoteChange = {
+                  if (questionModel == null) previewQuestion = it else questionModel.edit(it)
+                },
+                questionSupport = if (questionState != null) {
+                  {
+                    QuestionTranslationSupport(
+                      questionState,
+                      onShowOriginal = { questionModel.showOriginal() },
+                      onRetry = { questionModel.changeLanguage(currentLanguage) },
+                      onTranslate = questionModel::translateQuestion
+                    )
+                  }
+                } else null,
+                onDismiss = { showWheelNoteDialog = false }
               )
             }
 
@@ -1100,14 +1137,14 @@ class MainActivity : ComponentActivity() {
               isBusy = isBusy,
               decideIconRes = if (activeTool == DecisionTool.WHEEL) R.drawable.ic_wheel else R.drawable.ic_qs_dice,
               questionLabelRes = if (activeTool == DecisionTool.WHEEL) R.string.wheel_note_hint else R.string.question_text_hint,
-              collapsibleQuestion = activeTool == DecisionTool.WHEEL,
-              questionExpanded = activeTool != DecisionTool.WHEEL || wheelNoteExpanded || question.isNotBlank(),
-              onExpandQuestion = {
-                wheelNoteExpanded = true
-                pendingNoteFocus = true
+              compactNoteMode = activeTool == DecisionTool.WHEEL,
+              translatedNote = questionState?.question?.translated == true,
+              onOpenNoteEditor = {
+                focusManager.clearFocus()
+                showWheelNoteDialog = true
               },
-              onCollapseQuestion = {
-                wheelNoteExpanded = false
+              onClearNote = {
+                if (questionModel == null) previewQuestion = "" else questionModel.edit("")
               },
               stageVisual = if (activeTool == DecisionTool.WHEEL) {
                 { wheelSize ->
@@ -1122,7 +1159,6 @@ class MainActivity : ComponentActivity() {
                       }
                     },
                     onDragStartEliminatedKeys = {
-                      if (question.isBlank()) wheelNoteExpanded = false
                       prepareEliminatedKeysForNextSpin(activePreset)
                     },
                     hasCommittedResult = hasCommittedWheelResult,
@@ -1162,16 +1198,7 @@ class MainActivity : ComponentActivity() {
                         keyboardController?.hide()
                         showRollTally = true
                       },
-                      onRestoreEliminated = {
-                        decisionStore?.clearEliminatedKeys(activePreset.id)
-                        eliminatedKeys = emptySet()
-                        wheelState.syncPreset(
-                          preset = activePreset,
-                          eliminated = emptySet(),
-                          desiredOutcomeKey = tallyState.outcomeKey,
-                          snapToDesiredOutcome = true
-                        )
-                      }
+                      onRestoreEliminated = ::restoreWheelEliminated
                     )
                   } else if (tallyState.rollCount > 0) {
                     RollTallySummary(
@@ -1385,7 +1412,6 @@ class MainActivity : ComponentActivity() {
                       refreshSurfacesForActiveMode(snapStage = true)
                     }
                     questionModel?.edit(entry.question)
-                    wheelNoteExpanded = preset.isWheel && entry.question.isNotBlank()
                     triggerDecision(preset)
                   }
                 },
@@ -1440,6 +1466,7 @@ class MainActivity : ComponentActivity() {
                   existingPreset = existing,
                   duplicateFrom = duplicate,
                   initialEliminationEnabled = initialElimination,
+                  hapticsEnabled = appSettings.hapticsEnabled,
                   onCancel = { navController.popBackStack() },
                   onSaveWheel = { id, title, slices, elimEnabled ->
                     decisionStore?.let { store ->
@@ -1589,7 +1616,9 @@ internal fun PinnedAnswer(
   answerColor: Color,
   modifier: Modifier = Modifier,
   animationKey: Int = 0,
-  translatedQuestion: Boolean = false
+  translatedQuestion: Boolean = false,
+  contextLabel: String? = null,
+  statusLabel: String? = null
 ) {
   Column(
     modifier = modifier
@@ -1610,6 +1639,17 @@ internal fun PinnedAnswer(
         GoogleTranslationAttribution(Modifier.height(12.dp))
       }
       Spacer(Modifier.height(4.dp))
+    } else if (!contextLabel.isNullOrBlank()) {
+      Text(
+        text = contextLabel,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.testTag("pinned-context-label")
+      )
+      Spacer(Modifier.height(2.dp))
     }
     AnimatedContent(
       targetState = Triple(answerLabel, answerColor, animationKey),
@@ -1631,6 +1671,18 @@ internal fun PinnedAnswer(
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.testTag("answer-text")
+      )
+    }
+    if (!statusLabel.isNullOrBlank()) {
+      Spacer(Modifier.height(2.dp))
+      Text(
+        text = statusLabel,
+        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.testTag("pinned-status-label")
       )
     }
   }

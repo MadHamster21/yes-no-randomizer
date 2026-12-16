@@ -19,6 +19,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +46,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -167,12 +170,18 @@ internal fun ToolModeSwitcher(
 
   val pullTriggerPx = with(density) { 22.dp.toPx() }
   val maxPullPx = with(density) { 30.dp.toPx() }
+  val switcherInteraction = remember { MutableInteractionSource() }
 
   Box(modifier = modifier) {
     Box(
       modifier = Modifier
         .height(48.dp)
-        .clickable(enabled = enabled, role = Role.Button) {
+        .clickable(
+          interactionSource = switcherInteraction,
+          indication = null,
+          enabled = enabled,
+          role = Role.Button
+        ) {
           menuExpanded = true
         }
         .pointerInput(pullTriggerPx, maxPullPx) {
@@ -238,7 +247,10 @@ internal fun ToolModeSwitcher(
         shape = CircleShape,
         color = colors.primaryContainer,
         border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.16f)),
-        modifier = Modifier.height(40.dp)
+        modifier = Modifier
+          .height(40.dp)
+          .clip(CircleShape)
+          .indication(switcherInteraction, ripple())
       ) {
         Row(
           modifier = Modifier.padding(start = 11.dp, end = 6.dp),

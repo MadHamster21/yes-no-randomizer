@@ -2,8 +2,12 @@ package com.sblashkov.yesnorandomizer.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -17,10 +21,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -36,11 +42,18 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -49,14 +62,20 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.TallyEntry
+import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.ui.theme.DecideLabelStyle
 
 /** Size from the usable window, including keyboard insets, instead of device type. */
@@ -80,10 +99,10 @@ internal fun DecisionLayout(
   isBusy: Boolean = diceState.isRolling,
   @DrawableRes decideIconRes: Int = R.drawable.ic_qs_dice,
   @StringRes questionLabelRes: Int = R.string.question_text_hint,
-  collapsibleQuestion: Boolean = false,
-  questionExpanded: Boolean = true,
-  onExpandQuestion: () -> Unit = {},
-  onCollapseQuestion: () -> Unit = {},
+  compactNoteMode: Boolean = false,
+  translatedNote: Boolean = false,
+  onOpenNoteEditor: () -> Unit = {},
+  onClearNote: () -> Unit = {},
   stageVisual: (@Composable (Dp) -> Unit)? = null,
   stageFooter: (@Composable () -> Unit)? = null,
   stageUtilityBar: (@Composable () -> Unit)? = null,
@@ -94,7 +113,6 @@ internal fun DecisionLayout(
   val focusManager = LocalFocusManager.current
   val keyboardController = LocalSoftwareKeyboardController.current
   val pinActions = density.fontScale >= 1.3f && WindowInsets.ime.getBottom(density) == 0
-  val isNoteCollapsed = collapsibleQuestion && !questionExpanded && question.isBlank()
 
   Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
     BoxWithConstraints(
@@ -124,8 +142,8 @@ internal fun DecisionLayout(
         val maxWideSize = if (stageVisual != null) 316.dp else 300.dp
         minOf(resultHeight, maxWidth / 2 - 32.dp, maxWideSize).coerceAtLeast(minimumStageSize)
       } else {
-        // Reserve space for question/note row, optional translation bar, stage caption/tally row, and CTA dock.
-        val questionReserve = if (isNoteCollapsed) 244.dp else 300.dp
+        // In compactNoteMode (Wheel), the top slot is permanently locked to 48dp -> 0px shift & full 336dp Wheel!
+        val questionReserve = if (compactNoteMode) 244.dp else 300.dp
         val reserved = questionReserve + extraTallyHeight + extraStageHeight
         val minimumStageSize = if (stageVisual != null) 216.dp else 136.dp
         val maxPortraitSize = if (stageVisual != null) 336.dp else 300.dp
@@ -142,28 +160,37 @@ internal fun DecisionLayout(
             .fillMaxWidth(),
           horizontalAlignment = Alignment.CenterHorizontally
         ) {
-          if (isNoteCollapsed) {
+          if (compactNoteMode) {
             Box(
               modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp),
+                .height(48.dp),
               contentAlignment = Alignment.Center
             ) {
-              TextButton(
-                onClick = onExpandQuestion,
-                colors = ButtonDefaults.textButtonColors(contentColor = colors.onSurfaceVariant),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                modifier = Modifier.testTag("wheel-add-note-button")
-              ) {
-                Icon(
-                  imageVector = Icons.Default.Add,
-                  contentDescription = null,
-                  modifier = Modifier.size(17.dp)
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                  text = stringResource(R.string.wheel_add_note_action),
-                  style = MaterialTheme.typography.labelLarge
+              if (question.isBlank()) {
+                TextButton(
+                  onClick = onOpenNoteEditor,
+                  colors = ButtonDefaults.textButtonColors(contentColor = colors.onSurfaceVariant),
+                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                  modifier = Modifier.testTag("wheel-add-note-button")
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = null,
+                    modifier = Modifier.size(17.dp)
+                  )
+                  Spacer(Modifier.width(4.dp))
+                  Text(
+                    text = stringResource(R.string.wheel_add_note_action),
+                    style = MaterialTheme.typography.labelLarge
+                  )
+                }
+              } else {
+                CompactNotePill(
+                  note = question,
+                  translated = translatedNote,
+                  onEdit = onOpenNoteEditor,
+                  onClear = onClearNote
                 )
               }
             }
@@ -188,17 +215,10 @@ internal fun DecisionLayout(
                 unfocusedContainerColor = colors.surfaceContainerLowest,
                 unfocusedBorderColor = colors.outline.copy(alpha = 0.45f)
               ),
-              trailingIcon = if (question.isNotEmpty() || collapsibleQuestion) {
+              trailingIcon = if (question.isNotEmpty()) {
                 {
                   IconButton(
-                    onClick = {
-                      onQuestionChange("")
-                      if (collapsibleQuestion) {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                        onCollapseQuestion()
-                      }
-                    },
+                    onClick = { onQuestionChange("") },
                     modifier = Modifier.testTag("question-clear")
                   ) {
                     Icon(
@@ -216,19 +236,15 @@ internal fun DecisionLayout(
                 onDone = {
                   focusManager.clearFocus()
                   keyboardController?.hide()
-                  if (collapsibleQuestion && question.isBlank()) {
-                    onCollapseQuestion()
-                  }
                 }
               )
             )
             // Reserve the same compact toolbar for idle, progress, and translated
             // questions. Keep it outside the text field's variable-height supporting text.
-            val supportHeight = if (wide && hasUnifiedUtilityBar && question.isBlank()) 8.dp else 48.dp
             Box(
               Modifier
                 .fillMaxWidth()
-                .height(supportHeight),
+                .height(48.dp),
               contentAlignment = Alignment.CenterStart
             ) {
               questionSupport?.invoke()
@@ -316,7 +332,7 @@ internal fun DecisionLayout(
               horizontalAlignment = Alignment.CenterHorizontally
             ) {
               questionSection()
-              if (isNoteCollapsed) {
+              if (compactNoteMode) {
                 Spacer(Modifier.height(if (shortLandscape) 4.dp else 8.dp))
               }
               actionDock()
@@ -368,6 +384,229 @@ internal fun DecisionLayout(
         contentAlignment = Alignment.Center
       ) {
         floatingAction()
+      }
+    }
+  }
+}
+
+@Composable
+private fun CompactNotePill(
+  note: String,
+  translated: Boolean,
+  onEdit: () -> Unit,
+  onClear: () -> Unit
+) {
+  val colors = MaterialTheme.colorScheme
+  val editInteraction = remember { MutableInteractionSource() }
+  val clearInteraction = remember { MutableInteractionSource() }
+
+  Box(
+    modifier = Modifier
+      .height(48.dp)
+      .widthIn(max = 360.dp),
+    contentAlignment = Alignment.Center
+  ) {
+    Surface(
+      shape = CircleShape,
+      color = colors.surfaceContainerLow,
+      border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.22f)),
+      modifier = Modifier
+        .matchParentSize()
+        .padding(vertical = 4.dp)
+    ) {}
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Box(
+        modifier = Modifier
+          .weight(1f, fill = false)
+          .height(48.dp)
+          .clickable(
+            interactionSource = editInteraction,
+            indication = null,
+            role = Role.Button,
+            onClick = onEdit
+          )
+          .testTag("wheel-note-pill"),
+        contentAlignment = Alignment.CenterStart
+      ) {
+        Column(
+          modifier = Modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp))
+            .indication(editInteraction, ripple())
+            .padding(start = 14.dp, end = 6.dp),
+          verticalArrangement = Arrangement.Center,
+          horizontalAlignment = Alignment.Start
+        ) {
+          Text(
+            text = note,
+            style = MaterialTheme.typography.bodyMedium.copy(
+              fontSize = if (translated) 13.sp else 14.sp,
+              textDirection = TextDirection.Content
+            ),
+            color = colors.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+          if (translated) {
+            GoogleTranslationAttribution(Modifier.height(11.dp))
+          }
+        }
+      }
+      Box(
+        modifier = Modifier
+          .size(48.dp)
+          .clickable(
+            interactionSource = clearInteraction,
+            indication = null,
+            role = Role.Button,
+            onClickLabel = stringResource(R.string.question_clear_label),
+            onClick = onClear
+          )
+          .testTag("wheel-note-clear"),
+        contentAlignment = Alignment.Center
+      ) {
+        Box(
+          modifier = Modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .indication(clearInteraction, ripple()),
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(
+            imageVector = Icons.Default.Clear,
+            contentDescription = stringResource(R.string.question_clear_label),
+            tint = colors.onSurfaceVariant,
+            modifier = Modifier.size(16.dp)
+          )
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Compact ceramic modal note editor for Wheel mode so opening, editing, or translating a note
+ * never shifts or shrinks the hero wheel behind it.
+ */
+@Composable
+internal fun WheelNoteDialog(
+  note: String,
+  presetTitle: String,
+  onNoteChange: (String) -> Unit,
+  questionSupport: (@Composable () -> Unit)?,
+  onDismiss: () -> Unit
+) {
+  val colors = MaterialTheme.colorScheme
+  val focusRequester = remember { FocusRequester() }
+  val keyboardController = LocalSoftwareKeyboardController.current
+
+  LaunchedEffect(Unit) {
+    val _ = runCatching {
+      focusRequester.requestFocus()
+      keyboardController?.show()
+    }
+  }
+
+  Dialog(
+    onDismissRequest = onDismiss,
+    properties = DialogProperties(usePlatformDefaultWidth = false)
+  ) {
+    Surface(
+      shape = RoundedCornerShape(24.dp),
+      color = colors.surface,
+      tonalElevation = 6.dp,
+      shadowElevation = 8.dp,
+      modifier = Modifier
+        .widthIn(max = 420.dp)
+        .fillMaxWidth()
+        .padding(horizontal = 20.dp)
+        .imePadding()
+        .testTag("wheel-note-dialog")
+    ) {
+      Column(modifier = Modifier.padding(20.dp)) {
+        Text(
+          text = stringResource(R.string.wheel_note_dialog_title),
+          style = MaterialTheme.typography.titleMedium,
+          color = colors.onSurface
+        )
+        if (presetTitle.isNotBlank()) {
+          Text(
+            text = presetTitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+          value = note,
+          onValueChange = { onNoteChange(it.replace('\r', ' ').replace('\n', ' ')) },
+          label = { Text(stringResource(R.string.wheel_note_hint)) },
+          minLines = 1,
+          maxLines = 3,
+          shape = RoundedCornerShape(16.dp),
+          textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+          colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = colors.surfaceContainerLowest,
+            unfocusedContainerColor = colors.surfaceContainerLowest,
+            unfocusedBorderColor = colors.outline.copy(alpha = 0.45f)
+          ),
+          trailingIcon = if (note.isNotEmpty()) {
+            {
+              IconButton(
+                onClick = { onNoteChange("") },
+                modifier = Modifier.testTag("question-clear")
+              ) {
+                Icon(
+                  imageVector = Icons.Default.Clear,
+                  contentDescription = stringResource(R.string.question_clear_label)
+                )
+              }
+            }
+          } else null,
+          keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.Done
+          ),
+          keyboardActions = KeyboardActions(
+            onDone = {
+              keyboardController?.hide()
+              onDismiss()
+            }
+          ),
+          modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester)
+            .testTag("question-field")
+        )
+        if (questionSupport != null) {
+          Box(
+            modifier = Modifier
+              .fillMaxWidth()
+              .height(48.dp),
+            contentAlignment = Alignment.CenterStart
+          ) {
+            questionSupport()
+          }
+        } else {
+          Spacer(Modifier.height(12.dp))
+        }
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.End,
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Button(
+            onClick = {
+              keyboardController?.hide()
+              onDismiss()
+            },
+            modifier = Modifier.testTag("wheel-note-done")
+          ) {
+            Text(stringResource(android.R.string.ok))
+          }
+        }
       }
     }
   }

@@ -210,4 +210,8 @@
     <string name="wheel_remaining_left">Còn %1$d / %2$d</string>
     <string name="wheel_restore_short">Khôi phục</string>
     <string name="wheel_eliminated_badge">Đã loại</string>
+    <string name="qs_tile_subtitle_idle_wheel">Chạm để quay</string>
+    <string name="widget_idle_hint_wheel">Chạm để quay</string>
+    <string name="wheel_note_dialog_title">Ghi chú lượt quay</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>

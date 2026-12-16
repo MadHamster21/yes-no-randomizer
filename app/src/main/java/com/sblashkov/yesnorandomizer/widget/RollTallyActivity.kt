@@ -70,6 +70,14 @@ class RollTallyActivity : ComponentActivity() {
                 DecisionTileService.requestTileRefresh(this@RollTallyActivity)
               }
             } else null,
+            onRestoreEliminated = if (preset.isWheel) {
+              {
+                store.clearEliminatedKeys(preset.id)
+                eliminatedKeys = emptySet()
+                DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)
+                DecisionTileService.requestTileRefresh(this@RollTallyActivity)
+              }
+            } else null,
             onReset = {
               tally = store.resetActiveMode(preset.id)
               DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)

@@ -51,12 +51,17 @@ class DecisionTileService : TileService() {
   private fun renderTile(state: QuickDecisionState, sharedQuestion: String) {
     val tile = qsTile ?: return
     val localized = localizedAppContext()
-    val activePreset = QuickDecisionStore(this).readActivePreset(localized)
+    val store = QuickDecisionStore(this)
+    val activePreset = store.readActivePreset(localized)
+    val eliminationEnabled = activePreset.isWheel && store.isEliminationEnabled(activePreset.id)
+    val eliminatedKeys = if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
     (val isActive, val iconAnswerText, val label, val subtitle, val legacySingleLineLabel, val contentDescription) = resolveTilePresentation(
       localized,
       state,
       sharedQuestion,
-      activePreset
+      activePreset,
+      eliminationEnabled,
+      eliminatedKeys
     )
 
     tile.state = if (isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
@@ -89,14 +94,26 @@ class DecisionTileService : TileService() {
       sharedQuestion: String,
       activePreset: DiePreset = QuickDecisionStore(localizedContext).readActivePreset(
         localizedContext
-      )
+      ),
+      eliminationEnabled: Boolean = activePreset.isWheel &&
+          QuickDecisionStore(localizedContext).isEliminationEnabled(activePreset.id),
+      eliminatedKeys: Set<String> = if (eliminationEnabled) {
+        QuickDecisionStore(localizedContext).readEliminatedKeys(activePreset.id)
+      } else emptySet()
     ): QuickTilePresentation {
       val singleLineQuestion = sharedQuestion.replace(WHITESPACE_REGEX, " ").trim()
       val hasQuestion = singleLineQuestion.isNotEmpty()
+      val totalActive = activePreset.activeOptions.size
+      val activeEliminated = if (activePreset.isWheel && eliminationEnabled) {
+        activePreset.activeOptions.count { it.key in eliminatedKeys }
+      } else 0
+      val remaining = (totalActive - activeEliminated).coerceAtLeast(0)
 
       if (!state.hasAnswer) {
         val defaultTitle = activePreset.title
-        val idleSubtitle = localizedContext.getString(R.string.qs_tile_subtitle_idle)
+        val idleSubtitle = localizedContext.getString(
+          if (activePreset.isWheel) R.string.qs_tile_subtitle_idle_wheel else R.string.qs_tile_subtitle_idle
+        )
         val label = if (hasQuestion) singleLineQuestion else defaultTitle
         return QuickTilePresentation(
           isActive = false,
@@ -114,26 +131,34 @@ class DecisionTileService : TileService() {
         state.customLabel
       )
       val tallyText = localizedContext.resources.getQuantityString(
-        R.plurals.roll_tally_total, state.rollCount, state.rollCount
+        if (activePreset.isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
+        state.rollCount,
+        state.rollCount
       )
+      val subtitleText = if (activePreset.isWheel && eliminationEnabled) {
+        localizedContext.getString(R.string.wheel_remaining_left, remaining, totalActive)
+      } else {
+        tallyText
+      }
       val fallbackLabel = if (activePreset.id == MODE_YES_NO) {
         localizedContext.getString(R.string.app_launcher_name)
       } else {
         activePreset.title
       }
       val primaryLabel = if (hasQuestion) singleLineQuestion else fallbackLabel
-      val legacyLabel = "$answerText · $tallyText"
+      val legacyLabel = "$answerText · $subtitleText"
+      val detailSummary = if (subtitleText == tallyText) tallyText else "$subtitleText · $tallyText"
       val description = if (hasQuestion) {
-        "$answerText · $singleLineQuestion · $tallyText"
+        "$answerText · $singleLineQuestion · $detailSummary"
       } else {
-        legacyLabel
+        "$answerText · $detailSummary"
       }
 
       return QuickTilePresentation(
         isActive = true,
         iconAnswerText = answerText,
         label = primaryLabel,
-        subtitle = tallyText,
+        subtitle = subtitleText,
         legacySingleLineLabel = legacyLabel,
         contentDescription = description
       )

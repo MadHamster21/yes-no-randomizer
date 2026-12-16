@@ -58,6 +58,7 @@ import androidx.core.view.WindowCompat
 import com.sblashkov.yesnorandomizer.APP_PREFS_NAME
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.applySavedAppLanguage
+import com.sblashkov.yesnorandomizer.localizedAppContext
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 
@@ -72,7 +73,9 @@ class WidgetQuestionActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     WindowCompat.setDecorFitsSystemWindows(window, false)
 
-    val initialQuestion = QuickDecisionStore(this).readSharedQuestion()
+    val store = QuickDecisionStore(this)
+    val activePreset = store.readActivePreset(localizedAppContext())
+    val initialQuestion = store.readSharedQuestion()
     val appSettings = getSharedPreferences(APP_PREFS_NAME, MODE_PRIVATE).readAppSettings()
 
     setContent {
@@ -80,6 +83,12 @@ class WidgetQuestionActivity : ComponentActivity() {
         SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
           WidgetQuestionOverlay(
             initialQuestion = initialQuestion,
+            isWheel = activePreset.isWheel,
+            headerTitle = if (activePreset.isWheel || !activePreset.isDefaultEqualYesNo) {
+              activePreset.title
+            } else {
+              getString(R.string.app_launcher_name)
+            },
             onDismiss = ::finish,
             onSave = ::saveQuestionAndFinish
           )
@@ -101,6 +110,8 @@ class WidgetQuestionActivity : ComponentActivity() {
 @Composable
 internal fun WidgetQuestionOverlay(
   initialQuestion: String,
+  isWheel: Boolean = false,
+  headerTitle: String = "",
   onDismiss: () -> Unit,
   onSave: (String) -> Unit
 ) {
@@ -150,7 +161,7 @@ internal fun WidgetQuestionOverlay(
     ) {
       Column(modifier = Modifier.padding(20.dp)) {
         Text(
-          text = stringResource(R.string.app_launcher_name),
+          text = headerTitle.ifBlank { stringResource(R.string.app_launcher_name) },
           style = MaterialTheme.typography.labelLarge,
           color = MaterialTheme.colorScheme.primary
         )
@@ -160,7 +171,13 @@ internal fun WidgetQuestionOverlay(
           onValueChange = { updated ->
             value = updated.copy(text = updated.text.replace('\r', ' ').replace('\n', ' '))
           },
-          label = { Text(stringResource(R.string.question_text_hint)) },
+          label = {
+            Text(
+              stringResource(
+                if (isWheel) R.string.wheel_note_hint else R.string.question_text_hint
+              )
+            )
+          },
           minLines = 1,
           maxLines = 3,
           trailingIcon = if (value.text.isNotEmpty()) {

@@ -216,4 +216,8 @@
     <string name="wheel_remaining_left">%1$d / %2$d left</string>
     <string name="wheel_restore_short">Restore</string>
     <string name="wheel_eliminated_badge">Removed</string>
+    <string name="qs_tile_subtitle_idle_wheel">Tap to spin</string>
+    <string name="widget_idle_hint_wheel">Tap to spin</string>
+    <string name="wheel_note_dialog_title">Spin note</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>

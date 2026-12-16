@@ -220,4 +220,8 @@
     <string name="wheel_remaining_left">%1$d / %2$d rest.</string>
     <string name="wheel_restore_short">Restaurar</string>
     <string name="wheel_eliminated_badge">Quitada</string>
+    <string name="qs_tile_subtitle_idle_wheel">Toca para girar</string>
+    <string name="widget_idle_hint_wheel">Toca para girar</string>
+    <string name="wheel_note_dialog_title">Nota del giro</string>
+    <string name="wheel_remaining_compact">%1$d/%2$d</string>
 </resources>
