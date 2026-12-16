@@ -50,6 +50,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -75,6 +76,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.TallyEntry
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
@@ -499,16 +503,37 @@ internal fun WheelNoteDialog(
   onDismiss: () -> Unit
 ) {
   val colors = MaterialTheme.colorScheme
+  val initialNote = rememberSaveable { note }
   val focusRequester = remember { FocusRequester() }
   val focusManager = LocalFocusManager.current
   val keyboardController = LocalSoftwareKeyboardController.current
   val dialogView = LocalView.current
 
-  fun dismissAndHideKeyboard() {
+  fun hideDialogKeyboard() {
     focusManager.clearFocus(force = true)
     keyboardController?.hide()
+    (dialogView.parent as? DialogWindowProvider)?.window?.let { dialogWindow ->
+      WindowCompat.getInsetsController(dialogWindow, dialogWindow.decorView)
+        .hide(WindowInsetsCompat.Type.ime())
+    }
     val imm = dialogView.context.getSystemService(InputMethodManager::class.java)
     imm?.hideSoftInputFromWindow(dialogView.windowToken, 0)
+  }
+
+  fun cancelAndDismiss() {
+    if (note != initialNote) {
+      onNoteChange(initialNote)
+    }
+    hideDialogKeyboard()
+    onDismiss()
+  }
+
+  fun saveAndDismiss() {
+    val trimmed = note.trim()
+    if (trimmed != note) {
+      onNoteChange(trimmed)
+    }
+    hideDialogKeyboard()
     onDismiss()
   }
 
@@ -520,7 +545,7 @@ internal fun WheelNoteDialog(
   }
 
   Dialog(
-    onDismissRequest = ::dismissAndHideKeyboard,
+    onDismissRequest = ::cancelAndDismiss,
     properties = DialogProperties(usePlatformDefaultWidth = false)
   ) {
     Surface(
@@ -582,7 +607,7 @@ internal fun WheelNoteDialog(
             imeAction = ImeAction.Done
           ),
           keyboardActions = KeyboardActions(
-            onDone = { dismissAndHideKeyboard() }
+            onDone = { saveAndDismiss() }
           ),
           modifier = Modifier
             .fillMaxWidth()
@@ -606,9 +631,17 @@ internal fun WheelNoteDialog(
           horizontalArrangement = Arrangement.End,
           verticalAlignment = Alignment.CenterVertically
         ) {
+          TextButton(
+            onClick = ::cancelAndDismiss,
+            modifier = Modifier.testTag("wheel-note-cancel")
+          ) {
+            Text(stringResource(android.R.string.cancel))
+          }
           Button(
-            onClick = ::dismissAndHideKeyboard,
-            modifier = Modifier.testTag("wheel-note-done")
+            onClick = ::saveAndDismiss,
+            modifier = Modifier
+              .padding(start = 8.dp)
+              .testTag("wheel-note-done")
           ) {
             Text(stringResource(android.R.string.ok))
           }

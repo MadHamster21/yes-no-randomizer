@@ -170,7 +170,18 @@ class WheelModeTest {
     compose.onNodeWithTag("question-field").assertDoesNotExist()
     val wheelBoundsEmpty = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
 
-    // Tap "+ Add a note" -> opens ceramic modal note dialog without shifting the wheel!
+    // Tap "+ Add a note" -> typing then tapping Cancel discards the draft cleanly!
+    compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed().performClick()
+    compose.waitForIdle()
+    compose.onNodeWithTag("wheel-note-dialog").assertIsDisplayed()
+    compose.onNodeWithTag("question-field").assertIsDisplayed().performTextInput("Discard me")
+    compose.onNodeWithTag("wheel-note-cancel").assertIsDisplayed().performClick()
+    compose.waitForIdle()
+    compose.onNodeWithTag("wheel-note-dialog").assertDoesNotExist()
+    compose.onNodeWithTag("wheel-note-pill").assertDoesNotExist()
+    assertEquals("", store.readSharedQuestion(DecisionTool.WHEEL))
+
+    // Tap "+ Add a note" again -> save with OK without shifting the wheel and hide IME!
     compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed().performClick()
     compose.waitForIdle()
     compose.onNodeWithTag("wheel-note-dialog").assertIsDisplayed()

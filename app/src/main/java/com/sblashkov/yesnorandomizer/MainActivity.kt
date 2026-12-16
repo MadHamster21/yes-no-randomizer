@@ -23,6 +23,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Rational
 import android.view.HapticFeedbackConstants
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -202,6 +203,7 @@ class MainActivity : ComponentActivity() {
   private var refreshActionBitmap: Bitmap? = null
   private var resumeSyncSequence by mutableIntStateOf(0)
   private var pendingFocusQuestion = false
+  private var pendingHideImeOnFocus = false
   private var dieWindowFocused by mutableStateOf(false)
 
   private fun supportsPictureInPicture(): Boolean =
@@ -304,7 +306,24 @@ class MainActivity : ComponentActivity() {
     dieWindowFocused = hasFocus
     if (hasFocus) {
       resumeSyncSequence++
+      if (pendingHideImeOnFocus) {
+        pendingHideImeOnFocus = false
+        hideSoftKeyboardNow()
+      }
     }
+  }
+
+  private fun hideSoftKeyboardNow() {
+    val decor = window.decorView
+    WindowCompat.getInsetsController(window, decor).hide(WindowInsetsCompat.Type.ime())
+    getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(decor.windowToken, 0)
+  }
+
+  private fun scheduleHideSoftKeyboardAfterDialog() {
+    pendingHideImeOnFocus = true
+    hideSoftKeyboardNow()
+    window.decorView.post { hideSoftKeyboardNow() }
+    window.decorView.postDelayed({ hideSoftKeyboardNow() }, 90L)
   }
 
   private fun consumeExternalLaunchIntent(launchIntent: Intent?) {
@@ -1084,8 +1103,7 @@ class MainActivity : ComponentActivity() {
                   showWheelNoteDialog = false
                   focusManager.clearFocus(force = true)
                   keyboardController?.hide()
-                  WindowCompat.getInsetsController(window, window.decorView)
-                    .hide(WindowInsetsCompat.Type.ime())
+                  scheduleHideSoftKeyboardAfterDialog()
                 }
               )
             }
