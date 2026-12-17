@@ -53,6 +53,8 @@ android {
   }
   androidResources {
     // A library-only locale can otherwise mask the next supported device language.
+    // AGP still marks AndroidResources.localeFilters as incubating.
+    @Suppress("UnstableApiUsage")
     localeFilters += listOf(
       "en", "ar", "de", "es", "b+es+419", "fr", "hi", "in", "it",
       "ja", "ko", "pl", "pt", "ru", "th", "tr", "vi", "zh-rCN"

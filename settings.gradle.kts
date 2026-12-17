@@ -1,3 +1,6 @@
+// Gradle still marks dependencyResolutionManagement and repository-mode APIs as incubating.
+@file:Suppress("UnstableApiUsage")
+
 pluginManagement {
     repositories {
         google {
