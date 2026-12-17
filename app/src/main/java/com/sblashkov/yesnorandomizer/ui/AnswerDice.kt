@@ -298,7 +298,7 @@ data class DiceLabels(
     ): DiceLabels {
       val locale = context.resources.configuration.locales[0] ?: Locale.ROOT
       val specs = DieMechanics.allocateSixFaces(preset).map { option ->
-        val (bgColor, textColor) = option.paletteSlot.faceColors(colorScheme)
+        val [bgColor, textColor] = option.paletteSlot.faceColors(colorScheme)
         DiceFaceSpec(
           label = option.cubeDisplayLabel(locale),
           backgroundColor = bgColor.toArgb(),
@@ -324,7 +324,7 @@ data class DiceLabels(
         if (option == null) {
           DiceFaceSpec(label = "?", backgroundColor = openBg, textColor = openFg)
         } else {
-          val (bgColor, textColor) = option.paletteSlot.faceColors(colorScheme)
+          val [bgColor, textColor] = option.paletteSlot.faceColors(colorScheme)
           DiceFaceSpec(
             label = option.cubeDisplayLabel(locale).ifBlank { "?" },
             backgroundColor = bgColor.toArgb(),

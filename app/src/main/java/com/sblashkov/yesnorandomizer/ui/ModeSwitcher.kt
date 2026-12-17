@@ -83,7 +83,6 @@ import com.sblashkov.yesnorandomizer.mode.DecisionTool
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 @DrawableRes
 internal fun DecisionTool.iconRes(): Int = when (this) {

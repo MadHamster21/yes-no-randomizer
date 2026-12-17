@@ -105,15 +105,19 @@ class PinnedAnswerTest {
         }
       }
     }
-    compose.onNodeWithTag("pinned-context-label").assertIsDisplayed().assertTextEquals("What to eat")
+    compose.onNodeWithTag("pinned-context-label").assertIsDisplayed()
+      .assertTextEquals("What to eat")
     compose.onNodeWithTag("pinned-status-label").assertIsDisplayed().assertTextEquals("4 / 6 left")
-    val boxLtr = compose.onNodeWithTag("pinned-answer").getUnclippedBoundsInRoot()
-    val iconLtr = compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
-    assertTrue("LTR icon must sit in top-left corner", iconLtr.right < (boxLtr.left + boxLtr.right) / 2f)
+    (val left, val right) = compose.onNodeWithTag("pinned-answer").getUnclippedBoundsInRoot()
+    val iconLtr =
+      compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
+    assertTrue("LTR icon must sit in top-left corner", iconLtr.right < (left + right) / 2f)
 
     compose.runOnIdle { direction.value = LayoutDirection.Rtl }
-    val boxRtl = compose.onNodeWithTag("pinned-answer").getUnclippedBoundsInRoot()
-    val iconRtl = compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
-    assertTrue("RTL icon must mirror to top-right corner", iconRtl.left > (boxRtl.left + boxRtl.right) / 2f)
+    (val left1 = left, val right1 = right) = compose.onNodeWithTag("pinned-answer")
+      .getUnclippedBoundsInRoot()
+    val iconRtl =
+      compose.onNodeWithTag("pinned-tool-icon").assertIsDisplayed().getUnclippedBoundsInRoot()
+    assertTrue("RTL icon must mirror to top-right corner", iconRtl.left > (left1 + right1) / 2f)
   }
 }

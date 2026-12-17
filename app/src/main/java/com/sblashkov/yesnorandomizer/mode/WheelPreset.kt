@@ -145,7 +145,8 @@ internal object WheelMechanics {
     return eligible.mapIndexed { index, option ->
       val w = option.clampedWeight(MAX_WHEEL_WEIGHT)
       val fraction = w.toFloat() / totalWeight.toFloat()
-      val sweep = if (index == eligible.lastIndex) (360f - cursor).coerceAtLeast(0.01f) else fraction * 360f
+      val sweep =
+        if (index == eligible.lastIndex) (360f - cursor).coerceAtLeast(0.01f) else fraction * 360f
       val prevSlot = resolvedSlots.lastOrNull()
       val wrapFirstSlot = if (index == eligible.lastIndex && eligible.size > 2) {
         resolvedSlots.firstOrNull()
@@ -186,7 +187,7 @@ internal object WheelMechanics {
     if (visible.isEmpty()) return emptyList()
     val totalWeight = visible.sumOf { it.second.toDouble() }.toFloat().coerceAtLeast(0.001f)
     var cursor = 0f
-    return visible.mapIndexed { index, (option, weight) ->
+    return visible.mapIndexed { index, [option, weight] ->
       val fraction = weight / totalWeight
       val sweep = if (index == visible.lastIndex) {
         (360f - cursor).coerceAtLeast(0.01f)
@@ -220,8 +221,8 @@ internal object WheelMechanics {
     if (slices.isEmpty()) return -1
     val angle = pointerWheelAngle(wheelRotationDeg)
     for (i in slices.indices) {
-      val s = slices[i]
-      if (angle >= s.startAngleDeg && angle < s.startAngleDeg + s.sweepAngleDeg) {
+      (val startAngleDeg, val sweepAngleDeg) = slices[i]
+      if (angle >= startAngleDeg && angle < startAngleDeg + sweepAngleDeg) {
         return i
       }
     }
@@ -264,9 +265,9 @@ internal object WheelMechanics {
 
     if (allEqualUnit && slices.size <= 4) {
       val subdivide = if (slices.size <= 2) 4 else 2
-      for (slice in slices) {
+      for ((val startAngleDeg, val sweepAngleDeg) in slices) {
         for (step in 0 until subdivide) {
-          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivide)) % 360f
+          val angle = (startAngleDeg + sweepAngleDeg * (step.toFloat() / subdivide)) % 360f
           pegs.add(WheelPeg(angleDeg = angle, isBoundary = step == 0))
         }
       }
@@ -274,23 +275,23 @@ internal object WheelMechanics {
     }
 
     if (totalWeight <= 36) {
-      for (slice in slices) {
-        val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+      for ((val option, val startAngleDeg, val sweepAngleDeg) in slices) {
+        val weight = option.clampedWeight(MAX_WHEEL_WEIGHT)
         for (step in 0 until weight) {
-          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / weight)) % 360f
+          val angle = (startAngleDeg + sweepAngleDeg * (step.toFloat() / weight)) % 360f
           pegs.add(WheelPeg(angleDeg = angle, isBoundary = step == 0))
         }
       }
       return pegs.sortedBy { it.angleDeg }
     }
 
-    for (slice in slices) {
-      pegs.add(WheelPeg(angleDeg = slice.startAngleDeg % 360f, isBoundary = true))
-      val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
-      if (weight > 1 && slice.sweepAngleDeg >= 20f) {
-        val subdivisions = (slice.sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
+    for ((val option, val startAngleDeg, val sweepAngleDeg) in slices) {
+      pegs.add(WheelPeg(angleDeg = startAngleDeg % 360f, isBoundary = true))
+      val weight = option.clampedWeight(MAX_WHEEL_WEIGHT)
+      if (weight > 1 && sweepAngleDeg >= 20f) {
+        val subdivisions = (sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
         for (step in 1 until subdivisions) {
-          val angle = (slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f
+          val angle = (startAngleDeg + sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f
           pegs.add(WheelPeg(angleDeg = angle, isBoundary = false))
         }
       }
@@ -310,18 +311,18 @@ internal object WheelMechanics {
     if (slices.isEmpty()) return emptyList()
     val totalWeight = slices.sumOf { it.option.clampedWeight(MAX_WHEEL_WEIGHT) }.coerceAtLeast(1)
     val notches = mutableListOf<Float>()
-    for (slice in slices) {
-      val weight = slice.option.clampedWeight(MAX_WHEEL_WEIGHT)
+    for ((val option, val startAngleDeg, val sweepAngleDeg) in slices) {
+      val weight = option.clampedWeight(MAX_WHEEL_WEIGHT)
       if (weight <= 1) continue
       val subdivisions = if (totalWeight <= 36) {
         weight
-      } else if (slice.sweepAngleDeg >= 20f) {
-        (slice.sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
+      } else if (sweepAngleDeg >= 20f) {
+        (sweepAngleDeg / 12f).toInt().coerceIn(2, weight)
       } else {
         1
       }
       for (step in 1 until subdivisions) {
-        notches.add((slice.startAngleDeg + slice.sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f)
+        notches.add((startAngleDeg + sweepAngleDeg * (step.toFloat() / subdivisions)) % 360f)
       }
     }
     return notches
@@ -375,9 +376,9 @@ internal object WheelMechanics {
   }
 
   fun serializeCustomWheels(records: List<CustomWheelRecord>): String =
-    records.joinToString("\n") { record ->
-      val header = "${escapeField(record.id)}|${escapeField(record.title)}"
-      val encodedOptions = record.options.joinToString(";") { opt ->
+    records.joinToString("\n") { (val id, val title, val options) ->
+      val header = "${escapeField(id)}|${escapeField(title)}"
+      val encodedOptions = options.joinToString(";") { opt ->
         val enabledFlag = if (opt.enabled) 1 else 0
         "${escapeField(opt.key)}|${escapeField(opt.label)}|${opt.clampedWeight(MAX_WHEEL_WEIGHT)}|${opt.paletteSlot.ordinal}|$enabledFlag"
       }

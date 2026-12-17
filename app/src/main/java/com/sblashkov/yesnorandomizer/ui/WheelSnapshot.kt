@@ -20,6 +20,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withRotation
+import androidx.core.graphics.withSave
 import com.sblashkov.yesnorandomizer.R
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelPeg
@@ -98,7 +99,7 @@ internal object WheelCanvasRenderer {
     val sliceR = outerR * SLICE_RADIUS_FRACTION
     val hubR = outerR * HUB_RADIUS_FRACTION
     val textPaint = createLabelPaint(typeface)
-    val fitted = fitSliceLabel(
+    (val hidden, val truncated) = fitSliceLabel(
       slice = slices[winnerIndex],
       totalSlices = slices.size,
       sliceR = sliceR,
@@ -107,7 +108,7 @@ internal object WheelCanvasRenderer {
       isCompactPreview = false,
       textPaint = textPaint
     )
-    return fitted.hidden || fitted.truncated
+    return hidden || truncated
   }
 
   fun drawWheel(
@@ -199,14 +200,14 @@ internal object WheelCanvasRenderer {
       paint.color = colorScheme.surfaceContainerHighest.toArgb()
       canvas.drawCircle(cx, cy, sliceR, paint)
     } else if (slices.size == 1) {
-      val (bg, _) = slices[0].option.paletteSlot.faceColors(colorScheme)
+      val [bg, _] = slices[0].option.paletteSlot.faceColors(colorScheme)
       paint.color = bg.toArgb()
       canvas.drawCircle(cx, cy, sliceR, paint)
     } else {
       val veilColor = if (isDark) Color.rgb(14, 20, 34) else Color.rgb(251, 248, 242)
       val veilRatio = (if (isDark) 0.46f else 0.34f) * effectiveSpotlight
-      for ((index, slice) in slices.withIndex()) {
-        val (bg, _) = slice.option.paletteSlot.faceColors(colorScheme)
+      for ([index, slice] in slices.withIndex()) {
+        val [bg, _] = slice.option.paletteSlot.faceColors(colorScheme)
         val baseArgb = bg.toArgb()
         paint.color = if (effectiveSpotlight > 0.005f && index != highlightSliceIndex) {
           ColorUtils.colorToHSL(baseArgb, hsl)
@@ -230,7 +231,7 @@ internal object WheelCanvasRenderer {
       intArrayOf(
         Color.argb(if (isDark) 10 else 15, 255, 255, 255),
         Color.TRANSPARENT,
-        Color.argb(if (isDark) 20 else 20, 0, 0, 0)
+        Color.argb(20, 0, 0, 0)
       ),
       floatArrayOf(0f, 0.70f, 1.0f),
       Shader.TileMode.CLAMP
@@ -239,16 +240,16 @@ internal object WheelCanvasRenderer {
     paint.shader = null
 
     // Soft ceramic glaze gleam wash over the winning wedge during its speed-calibrated spotlight.
-    if (effectiveGleam > 0.005f && hasValidHighlight) {
-      val winner = slices[highlightSliceIndex]
-      val startCanvasDeg = rotationDeg + winner.startAngleDeg + baseOffsetDeg
+    if (effectiveGleam > 0.005f) {
+      (val startAngleDeg, val sweepAngleDeg) = slices[highlightSliceIndex]
+      val startCanvasDeg = rotationDeg + startAngleDeg + baseOffsetDeg
       paint.style = Paint.Style.FILL
       paint.color = if (isDark) {
         Color.argb((74 * effectiveGleam).toInt(), 255, 246, 224)
       } else {
         Color.argb((64 * effectiveGleam).toInt(), 255, 252, 244)
       }
-      canvas.drawArc(arcRect, startCanvasDeg, winner.sweepAngleDeg, true, paint)
+      canvas.drawArc(arcRect, startCanvasDeg, sweepAngleDeg, true, paint)
     }
 
     // Crisp cloisonné ceramic spoke dividers starting cleanly outside the center hub.
@@ -296,10 +297,10 @@ internal object WheelCanvasRenderer {
       }
 
       // Luminous inner-arc rim & spoke framing on the winning wedge during spotlight.
-      if (effectiveSpotlight > 0.005f && hasValidHighlight) {
-        val winner = slices[highlightSliceIndex]
-        val startCanvasDeg = rotationDeg + winner.startAngleDeg + baseOffsetDeg
-        val endCanvasDeg = startCanvasDeg + winner.sweepAngleDeg
+      if (effectiveSpotlight > 0.005f) {
+        (val startAngleDeg, val sweepAngleDeg) = slices[highlightSliceIndex]
+        val startCanvasDeg = rotationDeg + startAngleDeg + baseOffsetDeg
+        val endCanvasDeg = startCanvasDeg + sweepAngleDeg
         val rimStroke = (sizePx * 0.0085f).coerceIn(2.2f, 6.0f)
         val inset = rimStroke * 0.55f
         val rimRect = RectF(
@@ -316,7 +317,13 @@ internal object WheelCanvasRenderer {
         } else {
           Color.argb((215 * effectiveSpotlight).toInt(), 255, 249, 238)
         }
-        canvas.drawArc(rimRect, startCanvasDeg + 0.4f, (winner.sweepAngleDeg - 0.8f).coerceAtLeast(0.5f), false, paint)
+        canvas.drawArc(
+          rimRect,
+          startCanvasDeg + 0.4f,
+          (sweepAngleDeg - 0.8f).coerceAtLeast(0.5f),
+          false,
+          paint
+        )
 
         // Subtle luminous side-edge framing along the winning wedge's two spokes.
         paint.strokeWidth = (sizePx * 0.0048f).coerceIn(1.4f, 3.4f)
@@ -370,9 +377,9 @@ internal object WheelCanvasRenderer {
     val pegShadowColor = if (isDark) Color.argb(145, 8, 10, 16) else Color.argb(72, 90, 76, 56)
     val pegFillColor = if (isDark) Color.rgb(214, 188, 132) else Color.rgb(194, 157, 92)
     val pegGleamColor = Color.argb(220, 255, 250, 236)
-    for (peg in pegs) {
-      val pegRadius = if (peg.isBoundary) basePegRadius else basePegRadius * 0.78f
-      val rad = Math.toRadians((rotationDeg + peg.angleDeg + baseOffsetDeg).toDouble())
+    for ((val angleDeg, val isBoundary) in pegs) {
+      val pegRadius = if (isBoundary) basePegRadius else basePegRadius * 0.78f
+      val rad = Math.toRadians((rotationDeg + angleDeg + baseOffsetDeg).toDouble())
       val px = cx + pegTrackR * cos(rad).toFloat()
       val py = cy + pegTrackR * sin(rad).toFloat()
       paint.color = pegShadowColor
@@ -561,15 +568,23 @@ internal object WheelCanvasRenderer {
       val slice = slices[0]
       val labelAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
       if (labelAlpha <= 0.01f) return
-      val fitted = fitSliceLabel(slice, 1, sliceR, hubR, sizePx, isCompactPreview, textPaint)
-      if (fitted.hidden) return
-      val (_, fg) = slice.option.paletteSlot.faceColors(colorScheme)
+      (val text, val fontSize, val hidden) = fitSliceLabel(
+        slice,
+        1,
+        sliceR,
+        hubR,
+        sizePx,
+        isCompactPreview,
+        textPaint
+      )
+      if (hidden) return
+      val [_, fg] = slice.option.paletteSlot.faceColors(colorScheme)
       textPaint.color = ColorUtils.setAlphaComponent(fg.toArgb(), (255 * labelAlpha).toInt())
-      textPaint.textSize = fitted.fontSize
+      textPaint.textSize = fontSize
       textPaint.textAlign = Paint.Align.CENTER
       val textCenterY = cy - (hubR + sliceR) * 0.48f
       val baseline = textCenterY - (textPaint.ascent() + textPaint.descent()) / 2f
-      canvas.drawText(fitted.text, cx, baseline, textPaint)
+      canvas.drawText(text, cx, baseline, textPaint)
       return
     }
 
@@ -579,10 +594,10 @@ internal object WheelCanvasRenderer {
     val availLen = (rOuter - rInner).coerceAtLeast(10f)
     val rTextCenter = rInner + availLen * 0.52f
 
-    for ((index, slice) in slices.withIndex()) {
+    for ([index, slice] in slices.withIndex()) {
       val morphAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
       if (morphAlpha <= 0.01f) continue
-      val fitted = fitSliceLabel(
+      (val text, val fontSize, val hidden) = fitSliceLabel(
         slice = slice,
         totalSlices = slices.size,
         sliceR = sliceR,
@@ -591,9 +606,9 @@ internal object WheelCanvasRenderer {
         isCompactPreview = isCompactPreview,
         textPaint = textPaint
       )
-      if (fitted.hidden) continue
+      if (hidden) continue
 
-      val (_, fg) = slice.option.paletteSlot.faceColors(colorScheme)
+      val [_, fg] = slice.option.paletteSlot.faceColors(colorScheme)
       val baseFg = fg.toArgb()
       val spotlightScale = if (spotlightProgress > 0.005f && index != highlightSliceIndex) {
         (1f - 0.38f * spotlightProgress).coerceIn(0.56f, 1f)
@@ -602,7 +617,7 @@ internal object WheelCanvasRenderer {
       }
       val combinedAlpha = (255f * spotlightScale * morphAlpha).toInt().coerceIn(0, 255)
       textPaint.color = ColorUtils.setAlphaComponent(baseFg, combinedAlpha)
-      textPaint.textSize = fitted.fontSize
+      textPaint.textSize = fontSize
 
       val midCanvasDeg = ((rotationDeg + slice.midAngleDeg + baseOffsetDeg) % 360f + 360f) % 360f
       // Left-side 9 o'clock (180°) and right-side 3 o'clock (0°) both resolve dead-horizontal (drawDeg = 0°)!
@@ -621,7 +636,7 @@ internal object WheelCanvasRenderer {
       }
 
       canvas.withRotation(degrees = drawDeg, pivotX = cx, pivotY = cy) {
-        drawText(fitted.text, cx + drawX, cy + baselineY, textPaint)
+        drawText(text, cx + drawX, cy + baselineY, textPaint)
       }
     }
   }
@@ -693,12 +708,12 @@ internal object WheelCanvasRenderer {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     canvas.withRotation(degrees = deflectionDeg, pivotX = pivotX, pivotY = cy) {
       // Directional studio drop shadow.
-      save()
-      translate(dir * sizePx * 0.002f, sizePx * 0.0075f)
-      paint.style = Paint.Style.FILL
-      paint.color = Color.argb(if (isDark) 140 else 70, 12, 12, 16)
-      drawPath(path, paint)
-      restore()
+      withSave {
+        translate(dir * sizePx * 0.002f, sizePx * 0.0075f)
+        paint.style = Paint.Style.FILL
+        paint.color = Color.argb(if (isDark) 140 else 70, 12, 12, 16)
+        drawPath(path, paint)
+      }
 
       // High-contrast sculpted dial clasp body.
       val topColor = if (isDark) Color.rgb(252, 248, 240) else Color.rgb(46, 52, 65)

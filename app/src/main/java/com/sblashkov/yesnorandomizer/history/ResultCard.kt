@@ -315,7 +315,10 @@ internal object ResultCard {
         if (showSubtitle) 86f else 104f,
         936,
         32f,
-        ColorUtils.setAlphaComponent(palette.onSurfaceVariant.toArgb(), if (darkTheme) 215 else 210),
+        ColorUtils.setAlphaComponent(
+          palette.onSurfaceVariant.toArgb(),
+          if (darkTheme) 215 else 210
+        ),
         maxLines = 1,
         bold = true,
         customTypeface = displayTypeface
@@ -361,7 +364,7 @@ internal object ResultCard {
         paint
       )
       // Content-fit winner pill width instead of an overstretched full-width bar.
-      val (pillBg, pillFg) = slot?.faceColors(palette) ?: (palette.primary to palette.onPrimary)
+      val [pillBg, pillFg] = slot?.faceColors(palette) ?: (palette.primary to palette.onPrimary)
       val outcomeTextSize = if (hasQuestion) 46f else 56f
       val measurePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = outcomeTextSize
@@ -407,7 +410,7 @@ internal object ResultCard {
       )
     } else {
       val centerY = if (hasQuestion) 442f else 541f
-      val (pillBg, pillFg) = slot?.faceColors(palette) ?: (palette.primary to palette.onPrimary)
+      val [pillBg, pillFg] = slot?.faceColors(palette) ?: (palette.primary to palette.onPrimary)
       paint.color = pillBg.toArgb()
       canvas.drawRoundRect(272f, centerY - 124f, 808f, centerY + 124f, 40f, 40f, paint)
       drawText(

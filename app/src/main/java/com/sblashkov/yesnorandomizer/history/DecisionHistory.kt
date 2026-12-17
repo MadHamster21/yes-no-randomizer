@@ -45,14 +45,15 @@ internal data class DecisionHistory(
     copy(recent = (listOf(entry) + recent).take(RECENT_ROLL_LIMIT))
 
   fun questionFor(decision: QuickDecisionState): String {
-    val recorded = (recent.asSequence() + favorites.asSequence()).firstOrNull {
-      it.modeId == decision.modeId && it.revision == decision.revision &&
-          it.outcome.key == decision.outcomeKey
-    }
+    val recorded =
+      (recent.asSequence() + favorites.asSequence()).firstOrNull { (val modeId, val outcome, val revision) ->
+        modeId == decision.modeId && revision == decision.revision &&
+            outcome.key == decision.outcomeKey
+      }
     if (recorded != null) return recorded.question
     // Earlier versions wrote history without a revision. Match the latest roll for this die.
     return recent.firstOrNull { it.modeId == decision.modeId }
-      ?.takeIf { it.revision == null && it.outcome.key == decision.outcomeKey }
+      ?.takeIf { (val outcome, val revision) -> revision == null && outcome.key == decision.outcomeKey }
       ?.question.orEmpty()
   }
 
@@ -66,9 +67,10 @@ internal data class DecisionHistory(
   }
 
   fun statsFor(preset: DiePreset): RollStats {
-    val randomRolls = recent.filter { it.modeId == preset.id && it.method.isRandom }
-    val currentOutcomes = preset.options.map { option ->
-      HistoryOutcome(option.key, option.label.takeUnless { option.isBuiltInLabel })
+    val randomRolls =
+      recent.filter { (val modeId, val method) -> modeId == preset.id && method.isRandom }
+    val currentOutcomes = preset.options.map { (val key, val label, val isBuiltInLabel) ->
+      HistoryOutcome(key, label.takeUnless { isBuiltInLabel })
     }
     val counts = randomRolls.groupingBy { it.outcome }.eachCount()
     val streakOutcome = randomRolls.firstOrNull()?.outcome
@@ -169,18 +171,18 @@ internal class DecisionHistoryStore(context: Context) {
   }
 
   private fun encodeEntries(entries: List<DecisionHistoryEntry>): String = JSONArray().apply {
-    entries.forEach { entry ->
+    entries.forEach { (val id, val timeMillis, val modeId, val customModeTitle, val question, val outcome, val accent, val method, val revision) ->
       put(JSONObject().apply {
-        put("id", entry.id)
-        put("time", entry.timeMillis)
-        put("mode", entry.modeId)
-        put("title", entry.customModeTitle)
-        put("question", entry.question)
-        put("outcome", entry.outcome.key)
-        put("label", entry.outcome.customLabel)
-        put("accent", entry.accent.id)
-        put("method", entry.method.id)
-        put("revision", entry.revision)
+        put("id", id)
+        put("time", timeMillis)
+        put("mode", modeId)
+        put("title", customModeTitle)
+        put("question", question)
+        put("outcome", outcome.key)
+        put("label", outcome.customLabel)
+        put("accent", accent.id)
+        put("method", method.id)
+        put("revision", revision)
       })
     }
   }.toString()

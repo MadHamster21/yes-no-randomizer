@@ -21,11 +21,11 @@ class AppColorContrastTest {
         "Settings and menu text" to (scheme.onSurface to scheme.surfaceContainer),
         "Selected weight label" to (scheme.onSecondaryContainer to scheme.secondaryContainer)
       )
-      for ((use, colors) in pairs) {
+      for ([use, colors] in pairs) {
         assertContrast("$theme $use", colors.first, colors.second)
       }
       for (slot in DiePaletteSlot.entries) {
-        val (face, text) = slot.faceColors(scheme)
+        val [face, text] = slot.faceColors(scheme)
         assertContrast("$theme die face ${slot.name}", text, face)
         assertContrast("$theme floating answer ${slot.name}", face, scheme.background)
       }

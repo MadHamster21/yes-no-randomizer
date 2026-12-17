@@ -211,18 +211,18 @@ class DieMechanicsTest {
       }
       val faces = DieMechanics.allocateSixFaces(DiePreset("p", "P", opts, isBuiltIn = false))
       assertEquals(6, faces.size)
-      for ((i, w) in weights.withIndex()) {
+      for ([i, w] in weights.withIndex()) {
         val key = "opt_$i"
         val indices = faces.indices.filter { faces[it].key == key }
         assertEquals("Exact face count for $weights[$i]", w, indices.size)
         if (w == 2) {
           assertTrue(
             "2-face option must sit on opposite cube faces for $weights (got $indices)",
-            oppositePairs.any { (a, b) -> indices.contains(a) && indices.contains(b) }
+            oppositePairs.any { [a, b] -> indices.contains(a) && indices.contains(b) }
           )
         }
         if (w == 4) {
-          val fullOppositePairs = oppositePairs.count { (a, b) ->
+          val fullOppositePairs = oppositePairs.count { [a, b] ->
             indices.contains(a) && indices.contains(b)
           }
           assertEquals(
@@ -241,7 +241,7 @@ class DieMechanicsTest {
     assertEquals(2, open4.size)
     assertTrue(
       "2 open preview slots should be opposite poles (got $open4)",
-      oppositePairs.any { (a, b) -> open4.contains(a) && open4.contains(b) }
+      oppositePairs.any { [a, b] -> open4.contains(a) && open4.contains(b) }
     )
     val fiveEqual = (0..4).map { DieOption("o$it", "O$it", weight = 1) }
     assertEquals(1, DieMechanics.previewSixFaces(fiveEqual).count { it == null })

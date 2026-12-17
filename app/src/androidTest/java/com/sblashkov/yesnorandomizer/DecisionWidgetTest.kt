@@ -214,7 +214,7 @@ class DecisionWidgetTest {
 
     val light = themedContext(Configuration.UI_MODE_NIGHT_NO)
     val dark = themedContext(Configuration.UI_MODE_NIGHT_YES)
-    for ((darkTheme, host) in listOf(false to light, true to dark)) {
+    for ([darkTheme, host] in listOf(false to light, true to dark)) {
       val container = host.getColor(R.color.decide_button_container)
       val content = host.getColor(R.color.decide_button_content)
       val scheme = appColorScheme(darkTheme)
@@ -356,8 +356,8 @@ class DecisionWidgetTest {
         if (resolved == SizeTier.ROW) {
           assertTrue("The row answer gets the full card width", answerView.width >= dp(widthDp - 8))
           assertEquals(0, answerView.layout.getEllipsisCount(0))
-          assertNull(root.findViewById<View>(R.id.widget_decide_button))
-          assertNull(root.findViewById<View>(R.id.widget_open_app))
+          assertNull(root.findViewById(R.id.widget_decide_button))
+          assertNull(root.findViewById(R.id.widget_open_app))
         }
       }
     }

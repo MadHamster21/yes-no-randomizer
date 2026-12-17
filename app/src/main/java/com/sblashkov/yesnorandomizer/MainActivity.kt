@@ -475,7 +475,8 @@ class MainActivity : ComponentActivity() {
       onOptionCommitted = ::handleCommittedDecision
     )
 
-    val isBusy = if (activeTool == DecisionTool.WHEEL) wheelState.isSpinning else diceState.isRolling
+    val isBusy =
+      if (activeTool == DecisionTool.WHEEL) wheelState.isSpinning else diceState.isRolling
 
     if (!isInPreview) {
       DisposableEffect(diceState, wheelState) {
@@ -496,8 +497,8 @@ class MainActivity : ComponentActivity() {
         val storeElimKeys = decisionStore?.readEliminatedKeys(activePreset.id).orEmpty()
         eliminationEnabled = storeElimEnabled
         eliminatedKeys = storeElimKeys
-        val existing = wheelState.activePreset
-        val structureUnchanged = existing.id == activePreset.id && existing.options == activePreset.options
+        (val id, val options) = wheelState.activePreset
+        val structureUnchanged = id == activePreset.id && options == activePreset.options
         wheelState.syncPreset(
           preset = activePreset,
           eliminated = storeElimKeys,
@@ -649,7 +650,8 @@ class MainActivity : ComponentActivity() {
         if (currentPreset.isWheel) {
           val latestElimEnabled = store.isEliminationEnabled(currentModeId)
           val latestElimKeys = store.readEliminatedKeys(currentModeId)
-          val elimChanged = latestElimEnabled != eliminationEnabled || latestElimKeys != eliminatedKeys
+          val elimChanged =
+            latestElimEnabled != eliminationEnabled || latestElimKeys != eliminatedKeys
           eliminationEnabled = latestElimEnabled
           eliminatedKeys = latestElimKeys
           if (modeChanged || latest.revision != lastSyncedRevision || elimChanged) {
@@ -828,7 +830,12 @@ class MainActivity : ComponentActivity() {
                   options = WheelMechanics.eligibleOptions(preset.options, currentElim),
                   maxWeight = preset.maxOptionWeight
                 )
-                wheelState.syncPreset(preset, currentElim, desiredOutcomeKey = null, snapToDesiredOutcome = true)
+                wheelState.syncPreset(
+                  preset,
+                  currentElim,
+                  desiredOutcomeKey = null,
+                  snapToDesiredOutcome = true
+                )
                 wheelState.spinToOption(
                   selectedOption = chosen,
                   speed = appSettings.rollSpeed,
@@ -843,7 +850,11 @@ class MainActivity : ComponentActivity() {
                 val chosen = DieMechanics.chooseWeightedOption(preset.options)
                 // Update the shared result and landing immediately; the cube is hidden.
                 if (diceState.activePreset != preset) {
-                  diceState.syncPreset(preset, desiredOutcomeKey = null, snapToDesiredOutcome = true)
+                  diceState.syncPreset(
+                    preset,
+                    desiredOutcomeKey = null,
+                    snapToDesiredOutcome = true
+                  )
                 }
                 diceState.rollToOption(chosen, animate = false)
                 chosen
@@ -877,13 +888,16 @@ class MainActivity : ComponentActivity() {
     }
     if (showPictureInPicture && !isInPreview) {
       val colorScheme = MaterialTheme.colorScheme
-      val currentOption = if (activeTool == DecisionTool.WHEEL) wheelState.activeOption else diceState.activeOption
-      val animKey = if (activeTool == DecisionTool.WHEEL) wheelState.answerGeneration else diceState.answerGeneration
+      val currentOption =
+        if (activeTool == DecisionTool.WHEEL) wheelState.activeOption else diceState.activeOption
+      val animKey =
+        if (activeTool == DecisionTool.WHEEL) wheelState.answerGeneration else diceState.answerGeneration
       val slot = currentOption?.paletteSlot
         ?: if (diceState.answer == R.string.yes_value) DiePaletteSlot.SLOT_0 else DiePaletteSlot.SLOT_1
-      val pipContextLabel = if (question.isBlank() && (activePreset.isWheel || !activePreset.isDefaultEqualYesNo)) {
-        activePreset.title
-      } else null
+      val pipContextLabel =
+        if (question.isBlank() && (activePreset.isWheel || !activePreset.isDefaultEqualYesNo)) {
+          activePreset.title
+        } else null
       val pipStatusLabel = if (activeTool == DecisionTool.WHEEL && eliminationEnabled) {
         val totalActive = activePreset.activeOptions.size
         val activeEliminatedCount = activePreset.activeOptions.count { it.key in eliminatedKeys }
@@ -1211,7 +1225,8 @@ class MainActivity : ComponentActivity() {
               stageUtilityBar = if (activeTool == DecisionTool.WHEEL) {
                 {
                   val totalActive = activePreset.activeOptions.size
-                  val activeEliminatedCount = activePreset.activeOptions.count { it.key in eliminatedKeys }
+                  val activeEliminatedCount =
+                    activePreset.activeOptions.count { it.key in eliminatedKeys }
                   val remaining = (totalActive - activeEliminatedCount).coerceAtLeast(0)
                   if (eliminationEnabled) {
                     WheelEliminationDock(
@@ -1428,8 +1443,8 @@ class MainActivity : ComponentActivity() {
                   }
                   history = updated
                 },
-                onReroll = { entry ->
-                  val preset = allPresets.firstOrNull { it.id == entry.modeId }
+                onReroll = { (val modeId, val question1 = question) ->
+                  val preset = allPresets.firstOrNull { it.id == modeId }
                   if (preset != null && !isBusy) {
                     navController.popBackStack()
                     focusManager.clearFocus()
@@ -1437,7 +1452,7 @@ class MainActivity : ComponentActivity() {
                       decisionStore?.setActiveModeId(preset.id)
                       refreshSurfacesForActiveMode(snapStage = true)
                     }
-                    questionModel?.edit(entry.question)
+                    questionModel?.edit(question1)
                     triggerDecision(preset)
                   }
                 },
@@ -1523,7 +1538,7 @@ class MainActivity : ComponentActivity() {
     val image = ImageBitmap(size, size)
     CanvasDrawScope().draw(
       density = androidx.compose.ui.unit.Density(1f),
-      layoutDirection = androidx.compose.ui.unit.LayoutDirection.Ltr,
+      layoutDirection = LayoutDirection.Ltr,
       canvas = Canvas(image),
       size = Size(size.toFloat(), size.toFloat())
     ) {

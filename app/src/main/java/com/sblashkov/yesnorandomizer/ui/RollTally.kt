@@ -103,8 +103,8 @@ internal fun RollTallySummary(
       verticalArrangement = Arrangement.spacedBy(4.dp),
       itemVerticalAlignment = Alignment.CenterVertically
     ) {
-      entries.forEachIndexed { index, entry ->
-        val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
+      entries.forEachIndexed { index, (val option, val count) ->
+        val [bg, fg] = option.paletteSlot.faceColors(colors)
         Row(
           modifier = Modifier
             .background(bg, CircleShape)
@@ -113,11 +113,11 @@ internal fun RollTallySummary(
           verticalAlignment = Alignment.CenterVertically
         ) {
           if (showLabels) {
-            Text(entry.option.label, color = fg, style = MaterialTheme.typography.labelMedium)
+            Text(option.label, color = fg, style = MaterialTheme.typography.labelMedium)
           } else {
             TallyIndex(numbers.format(index + 1), fg)
           }
-          Text(numbers.format(entry.count), color = fg, style = MaterialTheme.typography.labelLarge)
+          Text(numbers.format(count), color = fg, style = MaterialTheme.typography.labelLarge)
         }
       }
     }
@@ -300,13 +300,13 @@ internal fun RollTallySheet(
           }
         }
       }
-      entries.forEachIndexed { index, entry ->
-        val [bg, fg] = entry.option.paletteSlot.faceColors(colors)
-        val isRemoved = preset.isWheel && eliminationEnabled && entry.option.key in eliminatedKeys
+      entries.forEachIndexed { index, (val option, val count) ->
+        val [bg, fg] = option.paletteSlot.faceColors(colors)
+        val isRemoved = preset.isWheel && eliminationEnabled && option.key in eliminatedKeys
         HorizontalDivider()
         TallyDetailRow(
-          label = entry.option.label,
-          count = numbers.format(entry.count),
+          label = option.label,
+          count = numbers.format(count),
           badgeText = if (isRemoved) stringResource(R.string.wheel_eliminated_badge) else null,
           dimmed = isRemoved
         ) {

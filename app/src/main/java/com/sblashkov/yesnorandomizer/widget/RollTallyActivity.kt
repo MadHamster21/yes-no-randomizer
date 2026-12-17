@@ -47,7 +47,8 @@ class RollTallyActivity : ComponentActivity() {
           preset = latestPreset
           tally = store.readActiveState(latestPreset.id)
           eliminationEnabled = latestPreset.isWheel && store.isEliminationEnabled(latestPreset.id)
-          eliminatedKeys = if (latestPreset.isWheel) store.readEliminatedKeys(latestPreset.id) else emptySet()
+          eliminatedKeys =
+            if (latestPreset.isWheel) store.readEliminatedKeys(latestPreset.id) else emptySet()
         }
         store.registerChangeListener(listener)
         onDispose { store.unregisterChangeListener(listener) }

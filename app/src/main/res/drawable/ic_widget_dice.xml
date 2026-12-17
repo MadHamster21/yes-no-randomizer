@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="@color/widget_on_surface_variant"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Launcher-themed isometric 3D die icon for home screen widget headers -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2L21,7V17L12,22L3,17V7ZM12,3.9L5.7,7.4L12,10.9L18.3,7.4ZM4.7,9V15.9L11.1,19.45V12.55ZM12.9,19.45L19.3,15.9V9L12.9,12.55ZM12,6.25a1.15,1.15 0 1,0 0,2.3a1.15,1.15 0 1,0 0,-2.3ZM6.7,11.25a0.95,0.95 0 1,0 0,1.9a0.95,0.95 0 1,0 0,-1.9ZM9.1,15.25a0.95,0.95 0 1,0 0,1.9a0.95,0.95 0 1,0 0,-1.9ZM14.4,16.1a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8ZM16.1,13.3a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8ZM17.8,10.5a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8Z" />
+</vector>

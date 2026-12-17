@@ -262,7 +262,7 @@ private fun RollStatsPanel(
             } else {
               stats.counts.entries.toList()
             }
-            displayCounts.forEach { (outcome, count) ->
+            displayCounts.forEach { [outcome, count] ->
               val label = outcome.displayLabel(context)
               val fraction = count.toFloat() / stats.total
               val barColor = paletteSlotForOutcome(preset, outcome).swatchColor(colors)

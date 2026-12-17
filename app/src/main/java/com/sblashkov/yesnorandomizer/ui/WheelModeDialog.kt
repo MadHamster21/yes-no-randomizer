@@ -64,7 +64,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -97,6 +96,7 @@ import com.sblashkov.yesnorandomizer.mode.MIN_WHEEL_OPTIONS
 import com.sblashkov.yesnorandomizer.mode.MIN_WHEEL_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
 import com.sblashkov.yesnorandomizer.mode.WheelSliceDraft
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -241,11 +241,11 @@ internal fun WheelModePickerDialog(
       }
     }
 
-    pendingDelete?.let { target ->
+    pendingDelete?.let { (val id, val title) ->
       AlertDialog(
         onDismissRequest = { pendingDelete = null },
         title = { Text(stringResource(R.string.wheel_delete_label)) },
-        text = { Text(stringResource(R.string.wheel_delete_confirm_message, target.title)) },
+        text = { Text(stringResource(R.string.wheel_delete_confirm_message, title)) },
         dismissButton = {
           TextButton(
             onClick = { pendingDelete = null },
@@ -258,7 +258,7 @@ internal fun WheelModePickerDialog(
           TextButton(
             onClick = {
               pendingDelete = null
-              onDeleteCustomWheel(target.id)
+              onDeleteCustomWheel(id)
             },
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier.testTag("delete-wheel-confirm")
@@ -385,7 +385,8 @@ private data class EditorSliceItem(
   val weight: Int = 1,
   val enabled: Boolean = true
 ) {
-  fun toDraft(): WheelSliceDraft = WheelSliceDraft(label = label, weight = weight, enabled = enabled)
+  fun toDraft(): WheelSliceDraft =
+    WheelSliceDraft(label = label, weight = weight, enabled = enabled)
 }
 
 @Composable
@@ -402,7 +403,11 @@ internal fun WheelEditorScreen(
   val stateKey = existingPreset?.id ?: duplicateFrom?.id?.let { "dup_$it" } ?: "new"
   val initialTitle = when {
     existingPreset != null -> existingPreset.title
-    duplicateFrom != null -> stringResource(R.string.wheel_duplicate_name_format, duplicateFrom.title)
+    duplicateFrom != null -> stringResource(
+      R.string.wheel_duplicate_name_format,
+      duplicateFrom.title
+    )
+
     else -> ""
   }
   val initialSlices = remember(stateKey) {
@@ -434,6 +439,7 @@ internal fun WheelEditorScreen(
   val dirty = draftTitle != initialTitle ||
       draftElimination != initialEliminationEnabled ||
       draftSlices.map { it.toDraft() } != initialSlices.map { it.toDraft() }
+
   fun requestBack() {
     if (dirty) confirmDiscard = true else onCancel()
   }
@@ -443,21 +449,24 @@ internal fun WheelEditorScreen(
   val focusManager = LocalFocusManager.current
   val keyboardController = LocalSoftwareKeyboardController.current
 
-  val activeNonBlank = draftSlices.filter { it.enabled && it.label.isNotBlank() }
-  val totalActiveWeight = activeNonBlank.sumOf { it.weight.coerceIn(MIN_WHEEL_WEIGHT, MAX_WHEEL_WEIGHT) }
+  val activeNonBlank =
+    draftSlices.filter { (val label, val enabled) -> enabled && label.isNotBlank() }
+  val totalActiveWeight =
+    activeNonBlank.sumOf { it.weight.coerceIn(MIN_WHEEL_WEIGHT, MAX_WHEEL_WEIGHT) }
   val canSave = activeNonBlank.size >= MIN_WHEEL_OPTIONS
 
-  val previewOptions = draftSlices.mapIndexedNotNull { idx, slice ->
-    if (!slice.enabled) return@mapIndexedNotNull null
-    DieOption(
-      key = "wprev_${slice.stableId}",
-      label = slice.label.trim().ifEmpty { "${idx + 1}" },
-      weight = slice.weight.coerceIn(MIN_WHEEL_WEIGHT, MAX_WHEEL_WEIGHT),
-      paletteSlot = DiePaletteSlot.fromIndex(idx),
-      isBuiltInLabel = false,
-      enabled = true
-    )
-  }
+  val previewOptions =
+    draftSlices.mapIndexedNotNull { idx, (val stableId, val label, val weight, val enabled) ->
+      if (!enabled) return@mapIndexedNotNull null
+      DieOption(
+        key = "wprev_$stableId",
+        label = label.trim().ifEmpty { "${idx + 1}" },
+        weight = weight.coerceIn(MIN_WHEEL_WEIGHT, MAX_WHEEL_WEIGHT),
+        paletteSlot = DiePaletteSlot.fromIndex(idx),
+        isBuiltInLabel = false,
+        enabled = true
+      )
+    }
   val previewSlices = remember(previewOptions) {
     WheelMechanics.computeSlices(previewOptions)
   }
@@ -636,7 +645,8 @@ internal fun WheelEditorScreen(
       }
 
       item(key = "quick-add") {
-        val canAddMore = draftSlices.size < MAX_WHEEL_OPTIONS || draftSlices.any { it.label.isBlank() }
+        val canAddMore =
+          draftSlices.size < MAX_WHEEL_OPTIONS || draftSlices.any { it.label.isBlank() }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -732,7 +742,7 @@ internal fun WheelEditorScreen(
 
       itemsIndexed(draftSlices, key = { _, item -> item.stableId }) { index, slice ->
         val slot = DiePaletteSlot.fromIndex(index)
-        val (swatchBg, _) = slot.faceColors(colorScheme)
+        val [swatchBg, _] = slot.faceColors(colorScheme)
         val isCounted = slice.enabled && slice.label.isNotBlank()
         val sharePercent = if (isCounted && totalActiveWeight > 0) {
           (slice.weight * 100f / totalActiveWeight).roundToInt()
@@ -742,7 +752,8 @@ internal fun WheelEditorScreen(
         val optionName = slice.label.trim().ifEmpty {
           stringResource(R.string.die_option_hint, index + 1)
         }
-        val toggleDescription = stringResource(R.string.wheel_slice_toggle_accessibility, optionName)
+        val toggleDescription =
+          stringResource(R.string.wheel_slice_toggle_accessibility, optionName)
 
         Surface(
           shape = RoundedCornerShape(14.dp),
@@ -848,8 +859,10 @@ internal fun WheelEditorScreen(
               ) {
                 val decEnabled = slice.enabled && slice.weight > MIN_WHEEL_WEIGHT
                 val incEnabled = slice.enabled && slice.weight < MAX_WHEEL_WEIGHT
-                val decDesc = stringResource(R.string.wheel_weight_decrease_accessibility, optionName)
-                val incDesc = stringResource(R.string.wheel_weight_increase_accessibility, optionName)
+                val decDesc =
+                  stringResource(R.string.wheel_weight_decrease_accessibility, optionName)
+                val incDesc =
+                  stringResource(R.string.wheel_weight_increase_accessibility, optionName)
                 IconButton(
                   onClick = {
                     if (decEnabled) draftSlices[index] = slice.copy(weight = slice.weight - 1)
@@ -959,7 +972,14 @@ internal fun WheelEditorScreen(
           OutlinedButton(
             onClick = {
               val id = nextSliceId++
-              draftSlices.add(EditorSliceItem(stableId = id, label = "", weight = 1, enabled = true))
+              draftSlices.add(
+                EditorSliceItem(
+                  stableId = id,
+                  label = "",
+                  weight = 1,
+                  enabled = true
+                )
+              )
             },
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier
@@ -1120,9 +1140,18 @@ private fun EliminationModeRow(
 }
 
 private val wheelSlicesSaver = listSaver<SnapshotStateList<EditorSliceItem>, Any>(
-  save = { slices -> slices.flatMap { listOf(it.stableId, it.label, it.weight, it.enabled) } },
+  save = { slices ->
+    slices.flatMap { (val stableId, val label, val weight, val enabled) ->
+      listOf(
+        stableId,
+        label,
+        weight,
+        enabled
+      )
+    }
+  },
   restore = { fields ->
-    fields.chunked(4).map { (id, label, weight, enabled) ->
+    fields.chunked(4).map { [id, label, weight, enabled] ->
       EditorSliceItem(
         stableId = id as Long,
         label = label as String,

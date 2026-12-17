@@ -128,7 +128,9 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       val sharedQuestion = store.readSharedQuestion()
       val activePreset = store.readActivePreset(localizedContext)
       val eliminationEnabled = activePreset.isWheel && store.isEliminationEnabled(activePreset.id)
-      val eliminatedKeys = if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
+      val eliminatedKeys =
+        if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
+
       fun build(tier: SizeTier, showTallyChips: Boolean = false) = buildTierViews(
         localizedContext,
         appWidgetId,
@@ -218,9 +220,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
       val rollPendingIntent = broadcastPendingIntent(
         localizedContext,
-        appWidgetId,
-        ACTION_ROLL_WIDGET,
-        ACTION_ORDINAL_ROLL
+        appWidgetId
       )
       views.setOnClickPendingIntent(heroTargetId, rollPendingIntent)
 
@@ -314,7 +314,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         SizeTier.WIDE -> {
           views.setImageViewResource(
             R.id.widget_tool_icon,
-            if (activePreset.isWheel) R.drawable.ic_wheel else R.drawable.ic_qs_dice
+            if (activePreset.isWheel) R.drawable.ic_widget_wheel else R.drawable.ic_widget_dice
           )
           val modeHeader = if (activePreset.id == MODE_YES_NO) {
             localizedContext.getString(R.string.app_launcher_name)
@@ -403,7 +403,7 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         setTextViewText(R.id.widget_tally_text, if (hasRolls) "$total ▾" else idle)
         setContentDescription(
           R.id.widget_tally_row,
-          if (hasRolls) tallyDescription(context, state.rollCount, preset.isWheel) else idle
+          if (hasRolls) tallyDescription(context, state.rollCount, preset.isWheel) else null
         )
         setOnClickPendingIntent(
           R.id.widget_tally_row,
@@ -418,11 +418,11 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         emptyList()
       }
       val numbers = NumberFormat.getIntegerInstance(context.resources.configuration.locales[0])
-      for ((rowIndex, rowId) in rows.withIndex()) {
+      for ([rowIndex, rowId] in rows.withIndex()) {
         removeAllViews(rowId)
         val rowEntries = entries.drop(rowIndex * 3).take(3)
         setViewVisibility(rowId, if (rowEntries.isEmpty()) View.GONE else View.VISIBLE)
-        for ((column, entry) in rowEntries.withIndex()) {
+        for ([column, entry] in rowEntries.withIndex()) {
           val index = ('①'.code + rowIndex * 3 + column).toChar()
           val accent = entry.option.paletteSlot.accent
           val chip = RemoteViews(context.packageName, R.layout.widget_tally_chip)
@@ -439,7 +439,8 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
     }
 
     private fun tallyDescription(context: Context, count: Int, isWheel: Boolean = false): String {
-      val title = context.getString(if (isWheel) R.string.wheel_tally_title else R.string.roll_tally_title)
+      val title =
+        context.getString(if (isWheel) R.string.wheel_tally_title else R.string.roll_tally_title)
       val total = context.resources.getQuantityString(
         if (isWheel) R.plurals.wheel_tally_total else R.plurals.roll_tally_total,
         count,
@@ -511,18 +512,17 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
     private fun broadcastPendingIntent(
       context: Context,
-      appWidgetId: Int,
-      action: String,
-      actionOrdinal: Int
+      appWidgetId: Int
     ): PendingIntent {
       val intent = Intent(context, DecisionAppWidgetProvider::class.java).apply {
-        this.action = action
+        this.action = ACTION_ROLL_WIDGET
+
         putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
-        data = "yesnorandomizer://widget/$appWidgetId/$actionOrdinal".toUri()
+        data = "yesnorandomizer://widget/$appWidgetId/$ACTION_ORDINAL_ROLL".toUri()
       }
       return PendingIntent.getBroadcast(
         context,
-        (appWidgetId shl 3) or actionOrdinal,
+        (appWidgetId shl 3) or ACTION_ORDINAL_ROLL,
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
       )

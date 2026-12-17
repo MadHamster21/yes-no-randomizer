@@ -199,7 +199,7 @@ class StoreListingCapture {
         val state = decisions.readActiveState()
         val sharedQuestion = decisions.readSharedQuestion()
         val preset = decisions.readActivePreset(localized)
-        val presentation = DecisionTileService.resolveTilePresentation(
+        (val iconAnswerText, val label, val subtitle) = DecisionTileService.resolveTilePresentation(
           localized, state, sharedQuestion, preset
         )
         val w = 888
@@ -223,7 +223,7 @@ class StoreListingCapture {
           val iconSize = 156f
           val iconLeft = if (isRtl) w - 52f - iconSize else 52f
           val iconTop = (h - iconSize) / 2f
-          val answerText = presentation.iconAnswerText ?: "?"
+          val answerText = iconAnswerText ?: "?"
           val tileBmp = DecisionTileService.createAnswerTileBitmap(answerText, state.rollCount)
           try {
             val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
@@ -255,10 +255,10 @@ class StoreListingCapture {
             textAlign = if (isRtl) Paint.Align.RIGHT else Paint.Align.LEFT
           }
           val fittedLabel = TextUtils.ellipsize(
-            presentation.label, labelPaint, textWidth, TextUtils.TruncateAt.END
+            label, labelPaint, textWidth, TextUtils.TruncateAt.END
           ).toString()
           val fittedSub = TextUtils.ellipsize(
-            presentation.subtitle, subPaint, textWidth, TextUtils.TruncateAt.END
+            subtitle, subPaint, textWidth, TextUtils.TruncateAt.END
           ).toString()
           val textX = if (isRtl) w - 52f - iconSize - 36f else textStart
           canvas.drawText(fittedLabel, textX, 134f, labelPaint)
@@ -313,7 +313,7 @@ class StoreListingCapture {
           decisions.resetActiveMode(MODE_CLASSIC_D6)
           DecisionHistoryStore(context).clear()
           val existingCustom = decisions.readAllPresets()
-            .firstOrNull { it.options.map { option -> option.label } == sampleOptions.map { it.first } }
+            .firstOrNull { preset -> preset.options.map { option -> option.label } == sampleOptions.map { it.first } }
           val savedCustom = checkNotNull(
             decisions.saveCustomPreset(existingCustom?.id, "", sampleOptions)
           )

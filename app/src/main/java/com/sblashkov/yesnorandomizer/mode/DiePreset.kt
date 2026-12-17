@@ -28,10 +28,6 @@ internal const val OUTCOME_D6_PREFIX = "d6_"
 internal enum class DecisionTool(val id: String) {
   DICE("dice"),
   WHEEL("wheel");
-
-  companion object {
-    fun fromId(id: String?): DecisionTool = entries.firstOrNull { it.id == id } ?: DICE
-  }
 }
 
 internal enum class DiePaletteSlot(val accent: DecisionAccent) {
@@ -126,9 +122,6 @@ internal data class DiePreset(
 
   val activeOptions: List<DieOption>
     get() = options.filter { it.enabled }.ifEmpty { options }
-
-  val hasCustomWeights: Boolean
-    get() = options.any { it.clampedWeight(maxOptionWeight) != 1 }
 
   val isDefaultEqualYesNo: Boolean
     get() = !isWheel && id == MODE_YES_NO && options.size == 2 &&
@@ -317,7 +310,7 @@ internal object DieMechanics {
 
     val exact = exactFaceCounts(options.map { it.clampedWeight })?.toIntArray()
     val counts = exact ?: proportionalFaceCounts(options)
-    return placeFairlyOnSixFaces(options, counts).map { checkNotNull(it) }
+    return placeFairlyOnSixFaces(options, counts)
   }
 
   private fun proportionalFaceCounts(options: List<DieOption>): IntArray {

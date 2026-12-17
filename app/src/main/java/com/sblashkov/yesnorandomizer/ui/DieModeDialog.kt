@@ -224,11 +224,11 @@ internal fun DieModePickerDialog(
       }
     }
 
-    pendingDelete?.let { target ->
+    pendingDelete?.let { (val id, val title) ->
       AlertDialog(
         onDismissRequest = { pendingDelete = null },
         title = { Text(stringResource(R.string.die_delete_label)) },
-        text = { Text(stringResource(R.string.die_delete_confirm_message, target.title)) },
+        text = { Text(stringResource(R.string.die_delete_confirm_message, title)) },
         dismissButton = {
           TextButton(
             onClick = { pendingDelete = null },
@@ -241,7 +241,7 @@ internal fun DieModePickerDialog(
           TextButton(
             onClick = {
               pendingDelete = null
-              onDeleteCustomPreset(target.id)
+              onDeleteCustomPreset(id)
             },
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier.testTag("delete-die-confirm")
@@ -391,11 +391,11 @@ internal fun DieEditorScreen(
   val canSave = nonBlankOptions.size >= MIN_DIE_OPTIONS &&
       DieMechanics.isValidWeightTotal(nonBlankOptions.sumOf { it.weight })
 
-  val previewDieOptions = draftOptions.mapIndexed { idx, draft ->
+  val previewDieOptions = draftOptions.mapIndexed { idx, (val label, val weight) ->
     DieOption(
       key = "preview_$idx",
-      label = draft.label.trim().ifEmpty { "?" },
-      weight = draft.weight.coerceIn(MIN_OPTION_WEIGHT, maxWeight),
+      label = label.trim().ifEmpty { "?" },
+      weight = weight.coerceIn(MIN_OPTION_WEIGHT, maxWeight),
       paletteSlot = DiePaletteSlot.fromIndex(idx)
     )
   }
@@ -419,7 +419,10 @@ internal fun DieEditorScreen(
       TextButton(
         enabled = canSave,
         onClick = {
-          onSaveCustom(existingPreset?.id, draftTitle, draftOptions.map { it.label to it.weight })
+          onSaveCustom(
+            existingPreset?.id,
+            draftTitle,
+            draftOptions.map { (val label, val weight) -> label to weight })
         },
         modifier = Modifier.testTag("die-editor-save")
       ) {
@@ -745,9 +748,9 @@ internal fun DieEditorScreen(
 }
 
 private val dieOptionsSaver = listSaver<SnapshotStateList<DraftDieOption>, Any>(
-  save = { options -> options.flatMap { listOf(it.label, it.weight) } },
+  save = { options -> options.flatMap { (val label, val weight) -> listOf(label, weight) } },
   restore = { fields ->
-    fields.chunked(2).map { (label, weight) -> DraftDieOption(label as String, weight as Int) }
+    fields.chunked(2).map { [label, weight] -> DraftDieOption(label as String, weight as Int) }
       .toMutableStateList()
   }
 )

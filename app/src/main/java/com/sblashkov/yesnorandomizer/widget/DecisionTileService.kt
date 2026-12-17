@@ -54,7 +54,8 @@ class DecisionTileService : TileService() {
     val store = QuickDecisionStore(this)
     val activePreset = store.readActivePreset(localized)
     val eliminationEnabled = activePreset.isWheel && store.isEliminationEnabled(activePreset.id)
-    val eliminatedKeys = if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
+    val eliminatedKeys =
+      if (eliminationEnabled) store.readEliminatedKeys(activePreset.id) else emptySet()
     (val isActive, val iconAnswerText, val label, val subtitle, val legacySingleLineLabel, val contentDescription) = resolveTilePresentation(
       localized,
       state,

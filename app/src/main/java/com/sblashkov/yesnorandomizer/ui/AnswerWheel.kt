@@ -99,6 +99,7 @@ import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.sign
 import kotlin.random.Random
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun AnswerWheel(
@@ -192,7 +193,7 @@ internal fun AnswerWheel(
     when (currentRollSpeed) {
       RollSpeed.INSTANT -> {
         spotlightAnim.animateTo(1f, tween(110, easing = FastOutSlowInEasing))
-        delay(80)
+        delay(80.milliseconds)
         spotlightAnim.animateTo(0f, tween(310, easing = LinearOutSlowInEasing))
       }
 
@@ -200,7 +201,7 @@ internal fun AnswerWheel(
         spotlightAnim.animateTo(1f, tween(120, easing = FastOutSlowInEasing))
         gleamAnim.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
         gleamAnim.animateTo(0f, tween(200, easing = LinearOutSlowInEasing))
-        delay(480)
+        delay(480.milliseconds)
         spotlightAnim.animateTo(0f, tween(370, easing = FastOutSlowInEasing))
       }
 
@@ -210,7 +211,7 @@ internal fun AnswerWheel(
           gleamAnim.animateTo(1f, tween(220, easing = FastOutSlowInEasing))
           gleamAnim.animateTo(0f, tween(220, easing = LinearOutSlowInEasing))
         }
-        delay(740)
+        delay(740.milliseconds)
         spotlightAnim.animateTo(0f, tween(440, easing = FastOutSlowInEasing))
       }
     }
@@ -295,7 +296,7 @@ internal fun AnswerWheel(
         .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
       if (winnerOption != null) {
-        val (swatchBg, _) = winnerOption.paletteSlot.faceColors(colorScheme)
+        val [swatchBg, _] = winnerOption.paletteSlot.faceColors(colorScheme)
         Surface(
           shape = RoundedCornerShape(18.dp),
           color = colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
@@ -584,7 +585,8 @@ internal fun WheelEliminationDock(
 ) {
   val colors = MaterialTheme.colorScheme
   val tallyTitle = stringResource(R.string.wheel_tally_title)
-  val remainingLabel = stringResource(R.string.wheel_remaining_left, remainingCount, totalActiveCount)
+  val remainingLabel =
+    stringResource(R.string.wheel_remaining_left, remainingCount, totalActiveCount)
   val restoreShort = stringResource(R.string.wheel_restore_short)
   val restoreAccessibility = if (eliminatedCount > 0) {
     stringResource(R.string.wheel_restore_eliminated, eliminatedCount)

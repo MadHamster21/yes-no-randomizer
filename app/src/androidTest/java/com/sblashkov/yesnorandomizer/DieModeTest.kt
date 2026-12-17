@@ -309,7 +309,8 @@ class DieModeTest {
     val store = QuickDecisionStore(compose.activity)
 
     compose.onNodeWithTag("die-mode-button").performClick()
-    compose.onNodeWithTag("custom-dice-count").performScrollTo().assertTextEquals("0/$MAX_CUSTOM_DICE")
+    compose.onNodeWithTag("custom-dice-count").performScrollTo()
+      .assertTextEquals("0/$MAX_CUSTOM_DICE")
     compose.onNodeWithTag("new-custom-die-button").performScrollTo().assertIsEnabled()
     compose.onNodeWithTag("custom-dice-limit-note").assertDoesNotExist()
     compose.onNodeWithTag("die-mode-close").performClick()

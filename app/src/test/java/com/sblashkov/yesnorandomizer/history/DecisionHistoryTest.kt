@@ -79,11 +79,11 @@ class DecisionHistoryTest {
       ),
       favorites = listOf(entry(1, notRolled, preset.id))
     )
-    val stats = history.statsFor(preset)
-    assertEquals(3, stats.total)
-    assertEquals(mapOf(newest to 2, notRolled to 0, renamed to 1), stats.counts)
-    assertEquals(newest, stats.streakOutcome)
-    assertEquals(2, stats.streakCount)
+    (val total, val counts, val streakOutcome, val streakCount) = history.statsFor(preset)
+    assertEquals(3, total)
+    assertEquals(mapOf(newest to 2, notRolled to 0, renamed to 1), counts)
+    assertEquals(newest, streakOutcome)
+    assertEquals(2, streakCount)
     assertEquals(
       mapOf(yes to 0, no to 1),
       history.statsFor(DieMechanics.previewYesNoPreset()).counts

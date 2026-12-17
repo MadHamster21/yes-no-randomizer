@@ -381,15 +381,15 @@ internal class QuickDecisionStore(context: Context) {
     val existingRecord = currentRecords.getOrNull(existingIndex)
 
     val id = existingRecord?.id ?: nextCustomWheelId()
-    val options = cleaned.mapIndexed { index, slice ->
+    val options = cleaned.mapIndexed { index, (val label, val weight, val enabled) ->
       val preservedKey = existingRecord?.options?.getOrNull(index)?.key ?: "wopt_${index + 1}"
       DieOption(
         key = preservedKey,
-        label = slice.label,
-        weight = slice.weight,
+        label = label,
+        weight = weight,
         paletteSlot = DiePaletteSlot.fromIndex(index),
         isBuiltInLabel = false,
-        enabled = slice.enabled
+        enabled = enabled
       )
     }
     val title = rawTitle.trim().ifEmpty {
@@ -572,14 +572,6 @@ internal class QuickDecisionStore(context: Context) {
     recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
   }
 
-  fun recordAppOutcome(
-    outcomeKey: String,
-    modeId: String = activeModeId()
-  ): QuickDecisionState = synchronized(rollLock) {
-    val next = QuickDecisionEngine.recordOutcome(readActiveState(modeId), outcomeKey, modeId)
-    recordCompletedRoll(next, readQuestionSnapshot().original, RollMethod.RANDOM)
-  }
-
   fun recordAppOptionOutcome(
     option: DieOption,
     modeId: String = activeModeId(),
@@ -674,9 +666,6 @@ internal class QuickDecisionStore(context: Context) {
 
   private fun readCustomWheelRecords(): List<CustomWheelRecord> =
     WheelMechanics.deserializeCustomWheels(widgetPrefs.getString(CUSTOM_WHEELS_KEY, null))
-
-  private fun readBuiltInWeights(modeId: String): List<Int> =
-    DieMechanics.deserializeWeights(widgetPrefs.getString("$BUILTIN_WEIGHTS_PREFIX$modeId", null))
 
   private fun nextCustomPresetId(): String {
     val next = widgetPrefs.getInt(CUSTOM_ID_SEQ_KEY, 0) + 1

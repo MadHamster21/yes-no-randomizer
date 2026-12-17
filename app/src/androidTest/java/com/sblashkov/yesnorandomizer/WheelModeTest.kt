@@ -185,7 +185,8 @@ class WheelModeTest {
     compose.onNodeWithTag("wheel-add-note-button").assertIsDisplayed().performClick()
     compose.waitForIdle()
     compose.onNodeWithTag("wheel-note-dialog").assertIsDisplayed()
-    compose.onNodeWithTag("question-field").assertIsDisplayed().performTextInput("Friday team lunch")
+    compose.onNodeWithTag("question-field").assertIsDisplayed()
+      .performTextInput("Friday team lunch")
     compose.onNodeWithTag("wheel-note-done").performClick()
     compose.waitForIdle()
     compose.waitUntil(5_000) {
@@ -195,7 +196,8 @@ class WheelModeTest {
 
     assertEquals("Friday team lunch", store.readSharedQuestion(DecisionTool.WHEEL))
     assertEquals("Buy headphones?", store.readSharedQuestion(DecisionTool.DICE))
-    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed().assertTextContains("Friday team lunch")
+    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed()
+      .assertTextContains("Friday team lunch")
     val wheelBoundsFilled = compose.onNodeWithTag("answer-wheel").getUnclippedBoundsInRoot()
     assertTrue(
       "Wheel must not shift when saving a note ($wheelBoundsEmpty vs $wheelBoundsFilled)",
@@ -209,7 +211,8 @@ class WheelModeTest {
 
     // Switch back to Wheel -> note pill stays visible, then clears cleanly with 0px shift.
     switchToolViaMenu("tool-switch-wheel")
-    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed().assertTextContains("Friday team lunch")
+    compose.onNodeWithTag("wheel-note-pill").assertIsDisplayed()
+      .assertTextContains("Friday team lunch")
     compose.onNodeWithTag("wheel-note-clear").performClick()
     compose.waitForIdle()
     compose.onNodeWithTag("wheel-note-pill").assertDoesNotExist()
@@ -259,14 +262,21 @@ class WheelModeTest {
 
     val savedWheels = store.readWheelPresets(compose.activity).filterNot { it.isBuiltIn }
     assertEquals(1, savedWheels.size)
-    val custom = savedWheels.first()
-    assertTrue("Duplicated wheel must have distinct title, got ${custom.title}", custom.title.contains("copy", ignoreCase = true))
-    assertTrue("Custom wheel must persist Elimination toggle from editor", store.isEliminationEnabled(custom.id))
-    assertEquals(8, custom.options.size)
-    assertEquals(false, custom.options[0].enabled)
-    assertEquals(2, custom.options[1].weight)
-    assertEquals("Tea", custom.options[6].label)
-    assertEquals("Yoga", custom.options[7].label)
+    (val id, val title, val options) = savedWheels.first()
+    assertTrue(
+      "Duplicated wheel must have distinct title, got $title",
+      title.contains("copy", ignoreCase = true)
+    )
+    assertTrue(
+      "Custom wheel must persist Elimination toggle from editor", store.isEliminationEnabled(
+        id
+      )
+    )
+    assertEquals(8, options.size)
+    assertEquals(false, options[0].enabled)
+    assertEquals(2, options[1].weight)
+    assertEquals("Tea", options[6].label)
+    assertEquals("Yoga", options[7].label)
 
     // Fill remaining 2 custom wheel slots up to the Free cap (3/3).
     assertNotNull(
@@ -295,7 +305,8 @@ class WheelModeTest {
 
     compose.onNodeWithTag("wheel-mode-button").performClick()
     compose.waitForIdle()
-    compose.onNodeWithTag("custom-wheels-count").assertTextContains("$MAX_CUSTOM_WHEELS/$MAX_CUSTOM_WHEELS")
+    compose.onNodeWithTag("custom-wheels-count")
+      .assertTextContains("$MAX_CUSTOM_WHEELS/$MAX_CUSTOM_WHEELS")
     compose.onNodeWithTag("new-custom-wheel-button").assertIsNotEnabled()
     compose.onNodeWithTag("custom-wheels-limit-note").assertIsDisplayed()
   }
@@ -311,7 +322,14 @@ class WheelModeTest {
     assertEquals(1, store.readActiveState(MODE_WHEEL_FOOD).rollCount)
 
     val safe = compose.onNodeWithTag("safe-content").getUnclippedBoundsInRoot()
-    for (tag in listOf("tool-mode-switcher", "wheel-mode-button", "answer-wheel", "wheel-stage-caption", "decision-tally-text", "decide-button")) {
+    for (tag in listOf(
+      "tool-mode-switcher",
+      "wheel-mode-button",
+      "answer-wheel",
+      "wheel-stage-caption",
+      "decision-tally-text",
+      "decide-button"
+    )) {
       val bounds = compose.onNodeWithTag(tag).assertIsDisplayed().getUnclippedBoundsInRoot()
       assertTrue(
         "$tag must fit horizontally ($bounds within $safe)",
@@ -341,10 +359,15 @@ class WheelModeTest {
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
       val context: Context = compose.activity.localizedAppContext()
       val state = store.readActiveState(MODE_WHEEL_FOOD)
-      val tile = DecisionTileService.resolveTilePresentation(context, state, "", preset)
-      assertTrue(tile.isActive)
-      assertEquals(state.customLabel, tile.iconAnswerText)
-      assertEquals("1 spin", tile.subtitle)
+      (val isActive, val iconAnswerText, val subtitle) = DecisionTileService.resolveTilePresentation(
+        context,
+        state,
+        "",
+        preset
+      )
+      assertTrue(isActive)
+      assertEquals(state.customLabel, iconAnswerText)
+      assertEquals("1 spin", subtitle)
 
       val inflated = DecisionAppWidgetProvider
         .buildTierViews(context, 702, state, SizeTier.WIDE, showTallyChips = true)
@@ -377,7 +400,10 @@ class WheelModeTest {
           eliminatedKeys = setOf(elimKey)
         )
         .apply(context, FrameLayout(context))
-      assertEquals("5 / 6 left ▾", wideElim.findViewById<TextView>(R.id.widget_tally_text).text.toString())
+      assertEquals(
+        "5 / 6 left ▾",
+        wideElim.findViewById<TextView>(R.id.widget_tally_text).text.toString()
+      )
 
       val mediumElim = DecisionAppWidgetProvider
         .buildTierViews(
@@ -389,8 +415,14 @@ class WheelModeTest {
           eliminatedKeys = setOf(elimKey)
         )
         .apply(context, FrameLayout(context))
-      assertEquals("5/6 ▾", mediumElim.findViewById<TextView>(R.id.widget_roll_badge).text.toString())
-      assertEquals(preset.title, mediumElim.findViewById<TextView>(R.id.widget_mode_title).text.toString())
+      assertEquals(
+        "5/6 ▾",
+        mediumElim.findViewById<TextView>(R.id.widget_roll_badge).text.toString()
+      )
+      assertEquals(
+        preset.title,
+        mediumElim.findViewById<TextView>(R.id.widget_mode_title).text.toString()
+      )
     }
 
     // Verify floating callout appears automatically for truncated long labels without layout shift.

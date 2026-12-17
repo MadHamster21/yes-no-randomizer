@@ -163,7 +163,10 @@ internal class AnswerWheelState(
   val optionKeyForRestore: String?
     get() = pendingOption?.key ?: activeOption?.key
 
-  private fun applyRenderedSlices(rendered: List<WheelSlice>, labelAlphas: Map<String, Float> = emptyMap()) {
+  private fun applyRenderedSlices(
+    rendered: List<WheelSlice>,
+    labelAlphas: Map<String, Float> = emptyMap()
+  ) {
     slices = rendered
     val nextPegs = WheelMechanics.wheelPegs(rendered)
     pegs = nextPegs
@@ -231,9 +234,11 @@ internal class AnswerWheelState(
     if (targetKey != null && currentUnderPointer?.key != targetKey) {
       rotationDegrees = rotationForOptionKey(updatedSlices, targetKey)
     } else if (targetKey == null && presetChanged) {
-      rotationDegrees = rotationForOptionKey(updatedSlices, updatedSlices.firstOrNull()?.option?.key)
+      rotationDegrees =
+        rotationForOptionKey(updatedSlices, updatedSlices.firstOrNull()?.option?.key)
     }
-    activeOption = sliceAt(updatedSlices, rotationDegrees)?.option ?: updatedSlices.firstOrNull()?.option
+    activeOption =
+      sliceAt(updatedSlices, rotationDegrees)?.option ?: updatedSlices.firstOrNull()?.option
   }
 
   /**
@@ -262,7 +267,8 @@ internal class AnswerWheelState(
       cancelMorph(snapToTarget = false)
       applyRenderedSlices(fullSlices)
       rotationDegrees = rotationForOptionKey(fullSlices, anchorKey)
-      activeOption = sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
+      activeOption =
+        sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
       return
     }
 
@@ -288,7 +294,7 @@ internal class AnswerWheelState(
       ) {
         if (generation != morphGeneration) return@animateTo
         val t = value.coerceIn(0f, 1f)
-        val frameWeighted = weightedBase.map { (opt, fullWeight) ->
+        val frameWeighted = weightedBase.map { [opt, fullWeight] ->
           val w = if (opt.key in returningKeys) fullWeight * t else fullWeight
           opt to w
         }
@@ -316,7 +322,8 @@ internal class AnswerWheelState(
             rotationDegrees = normalizeDegrees(360f - ptrPos)
           }
         }
-        activeOption = sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
+        activeOption =
+          sliceAt(fullSlices, rotationDegrees)?.option ?: fullSlices.firstOrNull()?.option
       }
     }
   }
@@ -363,7 +370,7 @@ internal class AnswerWheelState(
         ) {
           if (generation != morphGeneration) return@animateTo
           val t = value.coerceIn(0f, 1f)
-          val frameWeighted = ordered.map { (opt, fullWeight) ->
+          val frameWeighted = ordered.map { [opt, fullWeight] ->
             val w = if (opt.key == outgoingWinnerKey) fullWeight * (1f - t) else fullWeight
             opt to w
           }
@@ -391,7 +398,7 @@ internal class AnswerWheelState(
         ) {
           if (generation != morphGeneration) return@animateTo
           val t = value.coerceIn(0f, 1f)
-          val frameWeighted = ordered.map { (opt, fullWeight) ->
+          val frameWeighted = ordered.map { [opt, fullWeight] ->
             val w = if (opt.key in returningKeys) fullWeight * t else fullWeight
             opt to w
           }

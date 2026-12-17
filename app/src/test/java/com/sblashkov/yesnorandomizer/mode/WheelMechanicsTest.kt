@@ -50,7 +50,19 @@ class WheelMechanicsTest {
     // Eliminating middle options on a 14-option wheel still guarantees no touching identical colors.
     val afterElim = WheelMechanics.computeSlices(
       options(14),
-      eliminatedKeys = setOf("opt_2", "opt_3", "opt_4", "opt_5", "opt_6", "opt_7", "opt_8", "opt_9", "opt_10", "opt_11", "opt_12")
+      eliminatedKeys = setOf(
+        "opt_2",
+        "opt_3",
+        "opt_4",
+        "opt_5",
+        "opt_6",
+        "opt_7",
+        "opt_8",
+        "opt_9",
+        "opt_10",
+        "opt_11",
+        "opt_12"
+      )
     )
     for (i in 1 until afterElim.size) {
       assertNotEquals(afterElim[i - 1].option.paletteSlot, afterElim[i].option.paletteSlot)
@@ -69,14 +81,17 @@ class WheelMechanicsTest {
     )
     for (opts in testCases) {
       val slices = WheelMechanics.computeSlices(opts)
-      for ((idx, slice) in slices.withIndex()) {
+      for ([idx, slice] in slices.withIndex()) {
         val rot = WheelMechanics.targetRotationForSlice(
           currentRotationDeg = 137.5f,
           slice = slice,
           extraSpins = 4,
           positionFraction = 0.5f
         )
-        assertTrue("Target rotation must advance clockwise by at least 4 turns", rot > 137.5f + 4 * 360f)
+        assertTrue(
+          "Target rotation must advance clockwise by at least 4 turns",
+          rot > 137.5f + 4 * 360f
+        )
         val landedIdx = WheelMechanics.sliceIndexAtRotation(slices, rot)
         assertEquals("Size=${opts.size} slice=$idx landed on $landedIdx", idx, landedIdx)
       }
@@ -119,9 +134,15 @@ class WheelMechanicsTest {
 
     // Safe landing fractions steer off exact intra-slice peg boundaries (e.g. 0.50 on even weights).
     val landedEven2 = AnswerWheelState.pickSafePositionFraction(weight = 2) { 0.5f }
-    assertTrue("Must not sit on 0.50 peg boundary, got $landedEven2", abs(landedEven2 - 0.5f) >= 0.06f)
+    assertTrue(
+      "Must not sit on 0.50 peg boundary, got $landedEven2",
+      abs(landedEven2 - 0.5f) >= 0.06f
+    )
     val landedEven4 = AnswerWheelState.pickSafePositionFraction(weight = 4) { 0.5f }
-    assertTrue("Must not sit on 0.50 peg boundary, got $landedEven4", abs(landedEven4 - 0.5f) >= 0.05f)
+    assertTrue(
+      "Must not sit on 0.50 peg boundary, got $landedEven4",
+      abs(landedEven4 - 0.5f) >= 0.05f
+    )
   }
 
   @Test
@@ -187,15 +208,27 @@ class WheelMechanicsTest {
     )
     assertEquals(
       DecisionTool.DICE,
-      resolveQuickSwitchTarget(DecisionTool.WHEEL, previousTool = DecisionTool.DICE, inRapidCycle = false)
+      resolveQuickSwitchTarget(
+        DecisionTool.WHEEL,
+        previousTool = DecisionTool.DICE,
+        inRapidCycle = false
+      )
     )
     assertEquals(
       DecisionTool.WHEEL,
-      resolveQuickSwitchTarget(DecisionTool.DICE, previousTool = DecisionTool.WHEEL, inRapidCycle = false)
+      resolveQuickSwitchTarget(
+        DecisionTool.DICE,
+        previousTool = DecisionTool.WHEEL,
+        inRapidCycle = false
+      )
     )
     assertEquals(
       DecisionTool.DICE,
-      resolveQuickSwitchTarget(DecisionTool.WHEEL, previousTool = DecisionTool.DICE, inRapidCycle = true)
+      resolveQuickSwitchTarget(
+        DecisionTool.WHEEL,
+        previousTool = DecisionTool.DICE,
+        inRapidCycle = true
+      )
     )
   }
 }
