@@ -57,8 +57,38 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
           AppWidgetManager.INVALID_APPWIDGET_ID
         )
         if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-          QuickDecisionStore(context).rollActiveMode()
+          val store = QuickDecisionStore(context)
+          val activePreset = store.readActivePreset(context.localizedAppContext())
+          if (store.isEliminationRoundComplete(activePreset)) {
+            updateAllWidgets(context)
+            DecisionTileService.requestTileRefresh(context)
+            return
+          }
+          store.rollActiveMode()
           ReviewPromptController(context).onBackgroundRollCompleted()
+          val needsWarmup = QuickFeedbackPlayer.playRollFeedback(context)
+          updateAllWidgets(context)
+          DecisionTileService.requestTileRefresh(context)
+          if (needsWarmup) {
+            val pending = goAsync()
+            Handler(Looper.getMainLooper()).postDelayed({
+              val _ = runCatching { pending.finish() }
+            }, COLD_SOUND_KEEPALIVE_MS)
+          }
+        }
+      }
+
+      ACTION_RESTORE_WIDGET -> {
+        val appWidgetId = intent.getIntExtra(
+          AppWidgetManager.EXTRA_APPWIDGET_ID,
+          AppWidgetManager.INVALID_APPWIDGET_ID
+        )
+        if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+          val store = QuickDecisionStore(context)
+          val activePreset = store.readActivePreset(context.localizedAppContext())
+          if (activePreset.isWheel) {
+            store.clearEliminatedKeys(activePreset.id)
+          }
           val needsWarmup = QuickFeedbackPlayer.playRollFeedback(context)
           updateAllWidgets(context)
           DecisionTileService.requestTileRefresh(context)
@@ -89,12 +119,15 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
 
   companion object {
     internal const val ACTION_ROLL_WIDGET = "com.sblashkov.yesnorandomizer.ACTION_ROLL_WIDGET"
+    internal const val ACTION_RESTORE_WIDGET = "com.sblashkov.yesnorandomizer.ACTION_RESTORE_WIDGET"
 
     private const val COLD_SOUND_KEEPALIVE_MS = 160L
     private const val ACTION_ORDINAL_ROLL = 1
     private const val ACTION_ORDINAL_OPEN = 3
     private const val ACTION_ORDINAL_ASK = 4
     private const val ACTION_ORDINAL_TALLY = 5
+    private const val ACTION_ORDINAL_RESTORE = 6
+    private const val ACTION_ORDINAL_TALLY_OPEN = 7
     private const val TALL_WIDGET_MIN_HEIGHT_DP = 185
 
     internal fun resolveSizeTier(minWidthDp: Int, minHeightDp: Int): SizeTier = when {
@@ -218,21 +251,51 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
         if (fullWidget) android.R.id.background else R.id.widget_answer_flipper
       views.setInt(heroTargetId, "setBackgroundResource", heroBg)
 
-      val rollPendingIntent = broadcastPendingIntent(
-        localizedContext,
-        appWidgetId
-      )
-      views.setOnClickPendingIntent(heroTargetId, rollPendingIntent)
-
       val totalActiveOptions = activePreset.activeOptions.size
       val activeEliminatedCount = if (activePreset.isWheel && eliminationEnabled) {
         activePreset.activeOptions.count { it.key in eliminatedKeys }
       } else 0
       val remainingOptions = (totalActiveOptions - activeEliminatedCount).coerceAtLeast(0)
+      val isRoundComplete =
+        activePreset.isWheel && eliminationEnabled && totalActiveOptions > 0 && remainingOptions == 0
+      val isFinalPick =
+        activePreset.isWheel && eliminationEnabled && remainingOptions == 1 && totalActiveOptions > 1
+      val decideButtonLabel = localizedContext.getString(
+        when {
+          isRoundComplete -> R.string.wheel_restore_short
+          isFinalPick -> R.string.wheel_pick_last
+          else -> R.string.decide_button_text
+        }
+      )
+
+      val rollPendingIntent = broadcastPendingIntent(
+        localizedContext,
+        appWidgetId
+      )
+      val restorePendingIntent = restorePendingIntent(
+        localizedContext,
+        appWidgetId
+      )
+      val heroClickIntent = when {
+        !isRoundComplete -> rollPendingIntent
+        fullWidget -> tallyPendingIntent(localizedContext, appWidgetId, showOpenApp = true)
+        else -> tallyPendingIntent(localizedContext, appWidgetId)
+      }
+      views.setOnClickPendingIntent(heroTargetId, heroClickIntent)
 
       when (tier) {
         SizeTier.COMPACT -> {
-          if (state.rollCount > 0) {
+          if (activePreset.isWheel && eliminationEnabled) {
+            views.setTextViewText(
+              R.id.widget_roll_badge,
+              localizedContext.getString(
+                R.string.wheel_remaining_compact,
+                remainingOptions,
+                totalActiveOptions
+              )
+            )
+            views.setViewVisibility(R.id.widget_roll_badge, View.VISIBLE)
+          } else if (state.rollCount > 0) {
             views.setTextViewText(R.id.widget_roll_badge, "#${state.rollCount}")
             views.setViewVisibility(R.id.widget_roll_badge, View.VISIBLE)
           } else {
@@ -304,11 +367,11 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             R.id.widget_open_app,
             openAppPendingIntent(localizedContext, appWidgetId)
           )
-          views.setTextViewText(
+          views.setTextViewText(R.id.widget_decide_button, decideButtonLabel)
+          views.setOnClickPendingIntent(
             R.id.widget_decide_button,
-            localizedContext.getString(R.string.decide_button_text)
+            if (isRoundComplete) restorePendingIntent else rollPendingIntent
           )
-          views.setOnClickPendingIntent(R.id.widget_decide_button, rollPendingIntent)
         }
 
         SizeTier.WIDE -> {
@@ -356,11 +419,11 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
             remainingOptions,
             totalActiveOptions
           )
-          views.setTextViewText(
+          views.setTextViewText(R.id.widget_decide_button, decideButtonLabel)
+          views.setOnClickPendingIntent(
             R.id.widget_decide_button,
-            localizedContext.getString(R.string.decide_button_text)
+            if (isRoundComplete) restorePendingIntent else rollPendingIntent
           )
-          views.setOnClickPendingIntent(R.id.widget_decide_button, rollPendingIntent)
         }
       }
 
@@ -449,13 +512,21 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       return "$title, $total"
     }
 
-    private fun tallyPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
+    private fun tallyPendingIntent(
+      context: Context,
+      appWidgetId: Int,
+      showOpenApp: Boolean = false
+    ): PendingIntent {
+      val ordinal = if (showOpenApp) ACTION_ORDINAL_TALLY_OPEN else ACTION_ORDINAL_TALLY
       val intent = Intent(context, RollTallyActivity::class.java).apply {
         flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        data = "yesnorandomizer://widget/$appWidgetId/$ACTION_ORDINAL_TALLY".toUri()
+        if (showOpenApp) {
+          putExtra(EXTRA_SHOW_OPEN_APP, true)
+        }
+        data = "yesnorandomizer://widget/$appWidgetId/$ordinal".toUri()
       }
       return PendingIntent.getActivity(
-        context, (appWidgetId shl 3) or ACTION_ORDINAL_TALLY, intent,
+        context, (appWidgetId shl 3) or ordinal, intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
       )
     }
@@ -523,6 +594,23 @@ class DecisionAppWidgetProvider : AppWidgetProvider() {
       return PendingIntent.getBroadcast(
         context,
         (appWidgetId shl 3) or ACTION_ORDINAL_ROLL,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+      )
+    }
+
+    private fun restorePendingIntent(
+      context: Context,
+      appWidgetId: Int
+    ): PendingIntent {
+      val intent = Intent(context, DecisionAppWidgetProvider::class.java).apply {
+        this.action = ACTION_RESTORE_WIDGET
+        putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+        data = "yesnorandomizer://widget/$appWidgetId/$ACTION_ORDINAL_RESTORE".toUri()
+      }
+      return PendingIntent.getBroadcast(
+        context,
+        (appWidgetId shl 3) or ACTION_ORDINAL_RESTORE,
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
       )

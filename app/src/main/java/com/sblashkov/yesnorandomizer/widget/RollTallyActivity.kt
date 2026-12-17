@@ -21,13 +21,16 @@ import com.sblashkov.yesnorandomizer.ui.RollTallySheet
 import com.sblashkov.yesnorandomizer.ui.readAppSettings
 import com.sblashkov.yesnorandomizer.ui.theme.YesnorandomizerTheme
 
+internal const val EXTRA_SHOW_OPEN_APP = "com.sblashkov.yesnorandomizer.EXTRA_SHOW_OPEN_APP"
+
 class RollTallyActivity : ComponentActivity() {
-  private var openedFromTile by mutableStateOf(false)
+  private var showOpenApp by mutableStateOf(false)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     applySavedAppLanguage()
     super.onCreate(savedInstanceState)
-    openedFromTile = intent.action == TileService.ACTION_QS_TILE_PREFERENCES
+    showOpenApp = intent.action == TileService.ACTION_QS_TILE_PREFERENCES ||
+        intent.getBooleanExtra(EXTRA_SHOW_OPEN_APP, false)
     WindowCompat.setDecorFitsSystemWindows(window, false)
     val store = QuickDecisionStore(this)
     val settings = getSharedPreferences(APP_PREFS_NAME, MODE_PRIVATE).readAppSettings()
@@ -59,7 +62,7 @@ class RollTallyActivity : ComponentActivity() {
             preset = preset,
             state = tally,
             onDismiss = ::finish,
-            onOpenApp = if (openedFromTile) ::openApp else null,
+            onOpenApp = if (showOpenApp) ::openApp else null,
             eliminatedKeys = eliminatedKeys,
             eliminationEnabled = eliminationEnabled,
             onToggleElimination = if (preset.isWheel) {
@@ -81,6 +84,7 @@ class RollTallyActivity : ComponentActivity() {
             } else null,
             onReset = {
               tally = store.resetActiveMode(preset.id)
+              eliminatedKeys = emptySet()
               DecisionAppWidgetProvider.updateAllWidgets(this@RollTallyActivity)
               DecisionTileService.requestTileRefresh(this@RollTallyActivity)
             }
@@ -93,7 +97,8 @@ class RollTallyActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
-    openedFromTile = intent.action == TileService.ACTION_QS_TILE_PREFERENCES
+    showOpenApp = intent.action == TileService.ACTION_QS_TILE_PREFERENCES ||
+        intent.getBooleanExtra(EXTRA_SHOW_OPEN_APP, false)
   }
 
   private fun openApp() {

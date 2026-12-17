@@ -41,8 +41,15 @@ class DecisionTileService : TileService() {
   override fun onClick() {
     super.onClick()
     val store = QuickDecisionStore(this)
-    val updated = store.rollActiveMode()
-    ReviewPromptController(this).onBackgroundRollCompleted()
+    val activePreset = store.readActivePreset(localizedAppContext())
+    val updated = if (store.isEliminationRoundComplete(activePreset)) {
+      store.clearEliminatedKeys(activePreset.id)
+      store.readActiveState(activePreset.id)
+    } else {
+      val rolled = store.rollActiveMode()
+      ReviewPromptController(this).onBackgroundRollCompleted()
+      rolled
+    }
     val _ = QuickFeedbackPlayer.playRollFeedback(this)
     renderTile(updated, store.readSharedQuestion())
     DecisionAppWidgetProvider.updateAllWidgets(this)
@@ -137,7 +144,11 @@ class DecisionTileService : TileService() {
         state.rollCount
       )
       val subtitleText = if (activePreset.isWheel && eliminationEnabled) {
-        localizedContext.getString(R.string.wheel_remaining_left, remaining, totalActive)
+        if (totalActive > 0 && remaining == 0) {
+          localizedContext.getString(R.string.qs_tile_subtitle_restore_wheel)
+        } else {
+          localizedContext.getString(R.string.wheel_remaining_left, remaining, totalActive)
+        }
       } else {
         tallyText
       }
