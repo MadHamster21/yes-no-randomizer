@@ -21,6 +21,7 @@ import com.sblashkov.yesnorandomizer.mode.DieOption
 import com.sblashkov.yesnorandomizer.mode.DiePreset
 import com.sblashkov.yesnorandomizer.mode.MAX_WHEEL_WEIGHT
 import com.sblashkov.yesnorandomizer.mode.WheelMechanics
+import com.sblashkov.yesnorandomizer.mode.WheelPeg
 import com.sblashkov.yesnorandomizer.mode.WheelSlice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -120,6 +121,15 @@ internal class AnswerWheelState(
   var sliceLabelAlphas by mutableStateOf<Map<String, Float>>(emptyMap())
     private set
 
+  var spokeAlpha by mutableFloatStateOf(1f)
+    private set
+
+  var finaleHeroSlice by mutableStateOf<WheelSlice?>(null)
+    private set
+
+  var finaleHeroProgress by mutableFloatStateOf(0f)
+    private set
+
   var rotationDegrees by mutableFloatStateOf(
     initialRotationDeg ?: rotationForOptionKey(targetSlices, initialOutcomeKey)
   )
@@ -165,10 +175,11 @@ internal class AnswerWheelState(
 
   private fun applyRenderedSlices(
     rendered: List<WheelSlice>,
-    labelAlphas: Map<String, Float> = emptyMap()
+    labelAlphas: Map<String, Float> = emptyMap(),
+    overridePegs: List<WheelPeg>? = null
   ) {
     slices = rendered
-    val nextPegs = WheelMechanics.wheelPegs(rendered)
+    val nextPegs = overridePegs ?: WheelMechanics.wheelPegs(rendered)
     pegs = nextPegs
     pegAngles = nextPegs.map { it.angleDeg }
     unitNotches = WheelMechanics.unitNotchAngles(rendered)
@@ -180,6 +191,9 @@ internal class AnswerWheelState(
     morphJob?.cancel()
     morphJob = null
     isMorphing = false
+    spokeAlpha = 1f
+    finaleHeroSlice = null
+    finaleHeroProgress = 0f
     if (snapToTarget) {
       applyRenderedSlices(targetSlices)
     } else {
@@ -198,8 +212,8 @@ internal class AnswerWheelState(
     activePreset = preset
     eliminatedKeys = eliminated
 
-    // If all eliminations were cleared externally, immediately show all slices.
-    if (eliminated.isEmpty() || presetChanged || optionsChanged) {
+    // Keep the latest committed eliminated winner anchored at rest (including external Widget/Tile/PiP spins).
+    if (eliminated.isEmpty() || presetChanged || optionsChanged || snapToDesiredOutcome) {
       retainedWinnerKey = desiredOutcomeKey?.takeIf { it in eliminated }
     } else if (retainedWinnerKey != null && retainedWinnerKey !in eliminated) {
       retainedWinnerKey = null
@@ -441,8 +455,121 @@ internal class AnswerWheelState(
       ?: activeSlices.firstOrNull()
       ?: return
 
+    val isFinalSurvivorSpin = activeSlices.size == 1
+    if (isFinalSurvivorSpin) {
+      pendingOption = targetSlice.option
+      isSpinning = true
+      val revealMs = when {
+        !animate || speed == RollSpeed.INSTANT -> 0
+        speed == RollSpeed.QUICK -> 340
+        else -> 480
+      }
+      if (revealMs <= 0) {
+        cancelMorph(snapToTarget = false)
+        applyRenderedSlices(activeSlices)
+        rotationDegrees =
+          normalizeDegrees(rotationForOptionKey(activeSlices, targetSlice.option.key))
+        finishSpin(targetSlice.option, feedback = animate, recordRoll = animate)
+        return
+      }
+
+      // Curtain Close -> Crowned Bloom: zero wheel spinning, zero radial-to-top teleport!
+      cancelMorph(snapToTarget = false)
+      val finalPegs = WheelMechanics.wheelPegs(activeSlices)
+      val outgoingSlice = outgoingWinnerKey?.let { key ->
+        previousSlices.firstOrNull { it.option.key == key }
+      }
+      val hasCurtainCollapse = outgoingSlice != null && previousSlices.size >= 2
+      val anchorMidCanvasDeg =
+        outgoingSlice?.let { rotationDegrees + it.midAngleDeg } ?: rotationDegrees
+      val ordered = if (hasCurtainCollapse) {
+        previousSlices.map { slice ->
+          val stableOpt = if (slice.option.key == targetSlice.option.key) {
+            slice.option.copy(paletteSlot = targetSlice.option.paletteSlot)
+          } else {
+            slice.option
+          }
+          stableOpt to stableOpt.clampedWeight(MAX_WHEEL_WEIGHT).toFloat()
+        }
+      } else {
+        emptyList()
+      }
+
+      val morphGen = ++morphGeneration
+      isMorphing = true
+      motionJob = scope.launch {
+        val anim = Animatable(0f)
+        anim.animateTo(
+          targetValue = 1f,
+          animationSpec = tween(durationMillis = revealMs, easing = FastOutSlowInEasing)
+        ) {
+          if (generation != motionGeneration || morphGen != morphGeneration) return@animateTo
+          val t = value.coerceIn(0f, 1f)
+          if (hasCurtainCollapse) {
+            val outKey = checkNotNull(outgoingWinnerKey)
+            val remainingWeight = (1f - t).coerceAtLeast(0.0005f)
+            val frameWeighted = ordered.map { [opt, fullWeight] ->
+              val w = if (opt.key == outKey) fullWeight * remainingWeight else fullWeight
+              opt to w
+            }
+            val frameSlices = WheelMechanics.computeAnimatedSlices(frameWeighted)
+            val curOut = frameSlices.firstOrNull { it.option.key == outKey }
+            if (curOut != null) {
+              // Pin outgoing slice midpoint in place so both spokes close symmetrically into the pawl
+              // while the surviving slice stays 100% stationary (zero spinning text).
+              rotationDegrees = normalizeDegrees(anchorMidCanvasDeg - curOut.midAngleDeg)
+            }
+            val outLabelAlpha = (1f - (t / 0.25f)).coerceIn(0f, 1f)
+            val survivorRadialAlpha = (1f - (t / 0.35f)).coerceIn(0f, 1f)
+            val alphas = mapOf(
+              outKey to outLabelAlpha,
+              targetSlice.option.key to survivorRadialAlpha
+            )
+            applyRenderedSlices(frameSlices, labelAlphas = alphas, overridePegs = finalPegs)
+            spokeAlpha = (1f - ((t - 0.70f) / 0.25f)).coerceIn(0f, 1f)
+            val heroRaw = ((t - 0.48f) / 0.52f).coerceIn(0f, 1f)
+            if (heroRaw > 0.001f) {
+              finaleHeroSlice = targetSlice
+              finaleHeroProgress = FastOutSlowInEasing.transform(heroRaw)
+            } else {
+              finaleHeroSlice = null
+              finaleHeroProgress = 0f
+            }
+          } else {
+            applyRenderedSlices(
+              activeSlices,
+              labelAlphas = mapOf(targetSlice.option.key to 0f),
+              overridePegs = finalPegs
+            )
+            spokeAlpha = 0f
+            finaleHeroSlice = targetSlice
+            finaleHeroProgress = FastOutSlowInEasing.transform(t)
+          }
+        }
+        if (generation == motionGeneration) {
+          isMorphing = false
+          morphJob = null
+          spokeAlpha = 1f
+          finaleHeroSlice = null
+          finaleHeroProgress = 0f
+          applyRenderedSlices(activeSlices)
+          rotationDegrees =
+            normalizeDegrees(rotationForOptionKey(activeSlices, targetSlice.option.key))
+          finishSpin(targetSlice.option, feedback = true, recordRoll = true)
+        }
+      }
+      return
+    }
+
     val weight = targetSlice.option.clampedWeight(MAX_WHEEL_WEIGHT)
-    val positionFraction = pickSafePositionFraction(weight)
+    val allEqualUnit = activeSlices.all { it.option.clampedWeight(MAX_WHEEL_WEIGHT) == 1 }
+    val pegSubdivisions = when {
+      weight > 1 -> weight
+      allEqualUnit && activeSlices.size <= 2 -> 4
+      allEqualUnit && activeSlices.size <= 4 -> 2
+      else -> 1
+    }
+    val positionFraction = pickSafePositionFraction(pegSubdivisions)
     val extraSpins = when {
       !animate || speed == RollSpeed.INSTANT -> 0
       speed == RollSpeed.QUICK -> 3 + Random.nextInt(2)
@@ -672,23 +799,25 @@ internal class AnswerWheelState(
     private const val MAX_FLICK_VEL = 2400f
 
     /**
-     * Picks a landing fraction inside `[0.30, 0.70]` that avoids sitting directly on top of
-     * intra-slice unit brass pegs (`k / weight`), so the resting pawl always sits cleanly between pegs.
+     * Picks an organic landing fraction across the wide interior of a slice (up to ~84–95% of
+     * slice width) while keeping clear of both outer boundary pegs and intra-slice unit pegs
+     * (`k / weight`), so button spins feel as natural as hand flicks without resting on a peg.
      */
     internal fun pickSafePositionFraction(
       weight: Int,
       nextRandomFloat: () -> Float = Random::nextFloat
     ): Float {
       val clampedWeight = weight.coerceIn(1, MAX_WHEEL_WEIGHT)
-      val candidate = 0.30f + nextRandomFloat().coerceIn(0f, 1f) * 0.40f
-      if (clampedWeight <= 1) return candidate
-      val pegFractions = (1 until clampedWeight).map { it.toFloat() / clampedWeight }
-      val minClearance = (0.28f / clampedWeight).coerceIn(0.03f, 0.06f)
-      val tooClose = pegFractions.any { abs(candidate - it) < minClearance }
-      if (!tooClose) return candidate
-      // Pick the midpoint of the unit sub-interval closest to 0.5f so the pawl lands centered between two pegs.
-      val midSlot = (clampedWeight / 2).coerceIn(0, clampedWeight - 1)
-      return ((midSlot + 0.5f) / clampedWeight).coerceIn(0.24f, 0.76f)
+      val sample = nextRandomFloat().coerceIn(0f, 0.999999f)
+      if (clampedWeight <= 1) {
+        return 0.08f + sample * 0.84f
+      }
+      val scaled = sample * clampedWeight
+      val slot = scaled.toInt().coerceIn(0, clampedWeight - 1)
+      val local = scaled - slot
+      val slotMargin = (0.065f * clampedWeight).coerceIn(0.13f, 0.22f)
+      val safeLocal = slotMargin + local * (1f - 2f * slotMargin)
+      return (slot + safeLocal) / clampedWeight
     }
 
     internal fun computeDisplaySlices(

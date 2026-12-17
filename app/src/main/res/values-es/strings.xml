@@ -224,4 +224,7 @@
     <string name="widget_idle_hint_wheel">Toca para girar</string>
     <string name="wheel_note_dialog_title">Nota del giro</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">Ronda completada</string>
+    <string name="qs_tile_subtitle_restore_wheel">Toca para restaurar</string>
+    <string name="wheel_pick_last">El ganador es…</string>
 </resources>

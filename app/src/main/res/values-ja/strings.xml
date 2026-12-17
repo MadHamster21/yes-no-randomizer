@@ -214,4 +214,7 @@
     <string name="widget_idle_hint_wheel">タップして回す</string>
     <string name="wheel_note_dialog_title">スピンのメモ</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">ラウンド終了</string>
+    <string name="qs_tile_subtitle_restore_wheel">タップして復元</string>
+    <string name="wheel_pick_last">勝者は…</string>
 </resources>

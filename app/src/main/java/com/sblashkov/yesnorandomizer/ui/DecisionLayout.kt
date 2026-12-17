@@ -35,6 +35,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -84,6 +86,12 @@ import com.sblashkov.yesnorandomizer.mode.TallyEntry
 import com.sblashkov.yesnorandomizer.translation.GoogleTranslationAttribution
 import com.sblashkov.yesnorandomizer.ui.theme.DecideLabelStyle
 
+internal enum class DecideButtonMode {
+  DECIDE,
+  PICK_LAST,
+  RESTORE
+}
+
 /** Size from the usable window, including keyboard insets, instead of device type. */
 @Composable
 internal fun DecisionLayout(
@@ -103,6 +111,7 @@ internal fun DecisionLayout(
   onShowTally: () -> Unit = {},
   questionSupport: (@Composable () -> Unit)? = null,
   isBusy: Boolean = diceState.isRolling,
+  decideButtonMode: DecideButtonMode = DecideButtonMode.DECIDE,
   @DrawableRes decideIconRes: Int = R.drawable.ic_qs_dice,
   @StringRes questionLabelRes: Int = R.string.question_text_hint,
   compactNoteMode: Boolean = false,
@@ -303,6 +312,7 @@ internal fun DecisionLayout(
           DecideButton(
             enabled = !isBusy,
             iconRes = decideIconRes,
+            mode = decideButtonMode,
             onClick = onDecide
           )
           if (!pinActions) {
@@ -655,10 +665,11 @@ internal fun WheelNoteDialog(
 private fun DecideButton(
   enabled: Boolean,
   @DrawableRes iconRes: Int,
+  mode: DecideButtonMode = DecideButtonMode.DECIDE,
   onClick: () -> Unit
 ) {
-  // The die or wheel plays tactile feedback when it settles.
-  SoundEffectOnInteraction(enabled = false) {
+  // The die or wheel plays tactile feedback when it settles; Restore plays subtle confirmation haptic.
+  SoundEffectOnInteraction(enabled = mode == DecideButtonMode.RESTORE) {
     Button(
       enabled = enabled,
       onClick = onClick,
@@ -682,11 +693,21 @@ private fun DecideButton(
           .background(LocalContentColor.current.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center
       ) {
-        Icon(painterResource(iconRes), null, Modifier.size(21.dp))
+        when (mode) {
+          DecideButtonMode.RESTORE -> Icon(Icons.Default.Refresh, null, Modifier.size(21.dp))
+          DecideButtonMode.PICK_LAST -> Icon(Icons.Default.Star, null, Modifier.size(21.dp))
+          DecideButtonMode.DECIDE -> Icon(painterResource(iconRes), null, Modifier.size(21.dp))
+        }
       }
       Spacer(Modifier.size(10.dp))
       Text(
-        stringResource(R.string.decide_button_text),
+        text = stringResource(
+          when (mode) {
+            DecideButtonMode.RESTORE -> R.string.wheel_restore_short
+            DecideButtonMode.PICK_LAST -> R.string.wheel_pick_last
+            DecideButtonMode.DECIDE -> R.string.decide_button_text
+          }
+        ),
         style = DecideLabelStyle,
         textAlign = TextAlign.Center
       )

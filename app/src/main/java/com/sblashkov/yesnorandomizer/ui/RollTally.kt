@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -358,12 +359,26 @@ internal fun RollTallySheet(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
           if (preset.isWheel && eliminationEnabled && eliminatedKeys.isNotEmpty() && onRestoreEliminated != null) {
-            TextButton(
-              onClick = onRestoreEliminated,
-              enabled = canReset,
-              modifier = Modifier.testTag("roll-tally-restore")
-            ) {
-              Text(stringResource(R.string.wheel_restore_short))
+            val roundFinished = preset.activeOptions.isNotEmpty() &&
+                preset.activeOptions.all { it.key in eliminatedKeys }
+            if (roundFinished) {
+              FilledTonalButton(
+                onClick = onRestoreEliminated,
+                enabled = canReset,
+                modifier = Modifier
+                  .padding(end = 4.dp)
+                  .testTag("roll-tally-restore")
+              ) {
+                Text(stringResource(R.string.wheel_restore_short))
+              }
+            } else {
+              TextButton(
+                onClick = onRestoreEliminated,
+                enabled = canReset,
+                modifier = Modifier.testTag("roll-tally-restore")
+              ) {
+                Text(stringResource(R.string.wheel_restore_short))
+              }
             }
           }
           TextButton(onClick = onDismiss, modifier = Modifier.testTag("roll-tally-close")) {

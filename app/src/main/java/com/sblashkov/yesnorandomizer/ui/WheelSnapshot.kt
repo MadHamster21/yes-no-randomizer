@@ -126,7 +126,10 @@ internal object WheelCanvasRenderer {
     highlightSliceIndex: Int = -1,
     spotlightProgress: Float = 0f,
     gleamProgress: Float = 0f,
-    sliceLabelAlphas: Map<String, Float> = emptyMap()
+    sliceLabelAlphas: Map<String, Float> = emptyMap(),
+    spokeAlpha: Float = 1f,
+    finaleHeroSlice: WheelSlice? = null,
+    finaleHeroProgress: Float = 0f
   ) {
     if (sizePx <= 4f) return
     val isDark = colorScheme.background.luminance() < 0.5f
@@ -139,9 +142,12 @@ internal object WheelCanvasRenderer {
     // Canonical 0° lands at 9 o'clock (180°) in LTR and mirrors cleanly to 3 o'clock (0°) in RTL.
     val baseOffsetDeg = if (isRtl) 0f else 180f
 
-    val hasValidHighlight = highlightSliceIndex in slices.indices && slices.size > 1
+    val hasValidSlice = highlightSliceIndex in slices.indices
+    val hasValidHighlight = hasValidSlice && slices.size > 1
     val effectiveSpotlight = if (hasValidHighlight) spotlightProgress.coerceIn(0f, 1f) else 0f
-    val effectiveGleam = if (hasValidHighlight) gleamProgress.coerceIn(0f, 1f) else 0f
+    val effectiveFinalRim =
+      if (hasValidSlice && slices.size == 1) spotlightProgress.coerceIn(0f, 1f) else 0f
+    val effectiveGleam = if (hasValidSlice) gleamProgress.coerceIn(0f, 1f) else 0f
 
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -239,28 +245,52 @@ internal object WheelCanvasRenderer {
     canvas.drawCircle(cx, cy, sliceR, paint)
     paint.shader = null
 
-    // Soft ceramic glaze gleam wash over the winning wedge during its speed-calibrated spotlight.
+    // Soft ceramic glaze gleam wash over the winning wedge (or full 360° final winner disc).
     if (effectiveGleam > 0.005f) {
-      (val startAngleDeg, val sweepAngleDeg) = slices[highlightSliceIndex]
-      val startCanvasDeg = rotationDeg + startAngleDeg + baseOffsetDeg
       paint.style = Paint.Style.FILL
       paint.color = if (isDark) {
         Color.argb((74 * effectiveGleam).toInt(), 255, 246, 224)
       } else {
         Color.argb((64 * effectiveGleam).toInt(), 255, 252, 244)
       }
-      canvas.drawArc(arcRect, startCanvasDeg, sweepAngleDeg, true, paint)
+      if (slices.size == 1) {
+        canvas.drawCircle(cx, cy, sliceR, paint)
+      } else {
+        (val startAngleDeg, val sweepAngleDeg) = slices[highlightSliceIndex]
+        val startCanvasDeg = rotationDeg + startAngleDeg + baseOffsetDeg
+        canvas.drawArc(arcRect, startCanvasDeg, sweepAngleDeg, true, paint)
+      }
+    }
+
+    // Celebratory luminous inner rim around the full 360° final winner disc during settle.
+    if (effectiveFinalRim > 0.005f) {
+      val rimStroke = (sizePx * 0.0085f).coerceIn(2.2f, 6.0f)
+      val inset = rimStroke * 0.55f
+      paint.style = Paint.Style.STROKE
+      paint.strokeWidth = rimStroke
+      paint.color = if (isDark) {
+        Color.argb((225 * effectiveFinalRim).toInt(), 246, 230, 188)
+      } else {
+        Color.argb((215 * effectiveFinalRim).toInt(), 255, 249, 238)
+      }
+      canvas.drawCircle(cx, cy, sliceR - inset, paint)
+      paint.style = Paint.Style.FILL
     }
 
     // Crisp cloisonné ceramic spoke dividers starting cleanly outside the center hub.
-    if (slices.size > 1) {
+    val clampedSpokeAlpha = spokeAlpha.coerceIn(0f, 1f)
+    if (slices.size > 1 && clampedSpokeAlpha > 0.005f) {
       paint.style = Paint.Style.STROKE
       paint.strokeWidth = when {
         slices.size > 36 -> (sizePx * 0.0022f).coerceIn(0.8f, 1.6f)
         slices.size > 20 -> (sizePx * 0.0035f).coerceIn(1.0f, 2.4f)
         else -> (sizePx * 0.0052f).coerceIn(1.3f, 3.4f)
       }
-      paint.color = if (isDark) Color.argb(225, 36, 42, 56) else Color.argb(235, 248, 244, 237)
+      paint.color = if (isDark) {
+        Color.argb((225 * clampedSpokeAlpha).toInt(), 36, 42, 56)
+      } else {
+        Color.argb((235 * clampedSpokeAlpha).toInt(), 248, 244, 237)
+      }
       val spokeStartR = hubR * 0.92f
       for (slice in slices) {
         val rad = Math.toRadians((rotationDeg + slice.startAngleDeg + baseOffsetDeg).toDouble())
@@ -275,12 +305,20 @@ internal object WheelCanvasRenderer {
         )
       }
 
-      // Delicate outer-rim unit notches for weighted slices (strictly outside label clearance!).
+      // Sculpted outer-rim unit notches for weighted slices (prominent rim ticks, strictly outside label clearance).
       if (unitNotches.isNotEmpty()) {
-        paint.strokeWidth = (sizePx * 0.0032f).coerceIn(1.0f, 2.2f)
+        paint.strokeWidth = if (unitNotches.size > 18) {
+          (sizePx * 0.0050f).coerceIn(1.6f, 3.6f)
+        } else {
+          (sizePx * 0.0068f).coerceIn(2.2f, 5.0f)
+        }
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = if (isDark) Color.argb(125, 36, 42, 56) else Color.argb(130, 248, 244, 237)
-        val notchStartR = sliceR * 0.930f
+        paint.color = if (isDark) {
+          Color.argb((205 * clampedSpokeAlpha).toInt(), 36, 42, 56)
+        } else {
+          Color.argb((215 * clampedSpokeAlpha).toInt(), 248, 244, 237)
+        }
+        val notchStartR = sliceR * 0.892f
         for (notchDeg in unitNotches) {
           val rad = Math.toRadians((rotationDeg + notchDeg + baseOffsetDeg).toDouble())
           val cosR = cos(rad).toFloat()
@@ -349,7 +387,7 @@ internal object WheelCanvasRenderer {
       paint.style = Paint.Style.FILL
     }
 
-    // 4. Smart horizontal-at-pointer radial typography inside wedges.
+    // 4. Smart horizontal-at-pointer radial typography inside wedges (plus crowned hero bloom on 2->1 finale).
     drawSliceLabels(
       canvas = canvas,
       cx = cx,
@@ -365,7 +403,9 @@ internal object WheelCanvasRenderer {
       isCompactPreview = isCompactPreview,
       highlightSliceIndex = highlightSliceIndex,
       spotlightProgress = effectiveSpotlight,
-      sliceLabelAlphas = sliceLabelAlphas
+      sliceLabelAlphas = sliceLabelAlphas,
+      finaleHeroSlice = finaleHeroSlice,
+      finaleHeroProgress = finaleHeroProgress
     )
 
     // 5. Perimeter brushed-brass pegs along the ceramic bezel track (boundary 1.0x, unit 0.78x).
@@ -557,17 +597,18 @@ internal object WheelCanvasRenderer {
     isCompactPreview: Boolean,
     highlightSliceIndex: Int,
     spotlightProgress: Float,
-    sliceLabelAlphas: Map<String, Float>
+    sliceLabelAlphas: Map<String, Float>,
+    finaleHeroSlice: WheelSlice? = null,
+    finaleHeroProgress: Float = 0f
   ) {
-    if (slices.isEmpty()) return
+    if (slices.isEmpty() && finaleHeroSlice == null) return
     if (isCompactPreview && slices.size > 14) return
 
     val textPaint = createLabelPaint(typeface)
 
-    if (slices.size == 1) {
-      val slice = slices[0]
-      val labelAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
-      if (labelAlpha <= 0.01f) return
+    fun drawCrownedHeroLabel(slice: WheelSlice, progress: Float) {
+      val clamped = progress.coerceIn(0f, 1f)
+      if (clamped <= 0.01f) return
       (val text, val fontSize, val hidden) = fitSliceLabel(
         slice,
         1,
@@ -579,12 +620,24 @@ internal object WheelCanvasRenderer {
       )
       if (hidden) return
       val [_, fg] = slice.option.paletteSlot.faceColors(colorScheme)
-      textPaint.color = ColorUtils.setAlphaComponent(fg.toArgb(), (255 * labelAlpha).toInt())
+      textPaint.color = ColorUtils.setAlphaComponent(fg.toArgb(), (255 * clamped).toInt())
       textPaint.textSize = fontSize
       textPaint.textAlign = Paint.Align.CENTER
       val textCenterY = cy - (hubR + sliceR) * 0.48f
+      val riseOffset = (1f - clamped) * (sizePx * 0.020f)
+      val scale = 0.92f + 0.08f * clamped
       val baseline = textCenterY - (textPaint.ascent() + textPaint.descent()) / 2f
-      canvas.drawText(text, cx, baseline, textPaint)
+      canvas.withSave {
+        translate(0f, riseOffset)
+        scale(scale, scale, cx, textCenterY)
+        drawText(text, cx, baseline, textPaint)
+      }
+    }
+
+    if (slices.size == 1 && finaleHeroSlice == null) {
+      val slice = slices[0]
+      val labelAlpha = (sliceLabelAlphas[slice.option.key] ?: 1f).coerceIn(0f, 1f)
+      drawCrownedHeroLabel(slice, labelAlpha)
       return
     }
 
@@ -638,6 +691,9 @@ internal object WheelCanvasRenderer {
       canvas.withRotation(degrees = drawDeg, pivotX = cx, pivotY = cy) {
         drawText(text, cx + drawX, cy + baselineY, textPaint)
       }
+    }
+    if (finaleHeroSlice != null && finaleHeroProgress > 0.01f) {
+      drawCrownedHeroLabel(finaleHeroSlice, finaleHeroProgress)
     }
   }
 

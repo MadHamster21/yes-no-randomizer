@@ -214,4 +214,7 @@
     <string name="widget_idle_hint_wheel">탭하여 돌리기</string>
     <string name="wheel_note_dialog_title">회전 메모</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">라운드 완료</string>
+    <string name="qs_tile_subtitle_restore_wheel">탭하여 복원</string>
+    <string name="wheel_pick_last">우승자는…</string>
 </resources>

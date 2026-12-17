@@ -219,4 +219,7 @@
     <string name="widget_idle_hint_wheel">Çevirmek için dokun</string>
     <string name="wheel_note_dialog_title">Çevirme notu</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">Tur tamamlandı</string>
+    <string name="qs_tile_subtitle_restore_wheel">Geri yüklemek için dokunun</string>
+    <string name="wheel_pick_last">Kazanan…</string>
 </resources>

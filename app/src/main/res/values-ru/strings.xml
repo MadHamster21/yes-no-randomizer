@@ -229,4 +229,7 @@
     <string name="widget_idle_hint_wheel">Нажмите, чтобы крутить</string>
     <string name="wheel_note_dialog_title">Заметка</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">Раунд завершён</string>
+    <string name="qs_tile_subtitle_restore_wheel">Нажмите для восстановления</string>
+    <string name="wheel_pick_last">И победитель…</string>
 </resources>

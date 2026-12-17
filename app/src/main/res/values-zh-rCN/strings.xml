@@ -214,4 +214,7 @@
     <string name="widget_idle_hint_wheel">点击旋转</string>
     <string name="wheel_note_dialog_title">旋转备注</string>
     <string name="wheel_remaining_compact">%1$d/%2$d</string>
+    <string name="wheel_round_complete">本轮已完成</string>
+    <string name="qs_tile_subtitle_restore_wheel">轻触以恢复</string>
+    <string name="wheel_pick_last">胜出者是…</string>
 </resources>

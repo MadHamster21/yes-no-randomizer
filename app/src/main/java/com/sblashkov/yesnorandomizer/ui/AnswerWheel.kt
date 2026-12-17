@@ -58,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -108,6 +109,9 @@ internal fun AnswerWheel(
   onDragStartEliminatedKeys: () -> Set<String>,
   modifier: Modifier = Modifier,
   hasCommittedResult: Boolean = false,
+  interactionLocked: Boolean = false,
+  finalPickMode: Boolean = false,
+  onLockedAttempt: () -> Unit = {},
   rollSpeed: RollSpeed = RollSpeed.CLASSIC,
   soundEnabled: Boolean = true,
   hapticsEnabled: Boolean = true
@@ -133,6 +137,9 @@ internal fun AnswerWheel(
   val currentSoundEnabled by rememberUpdatedState(soundEnabled)
   val currentHapticsEnabled by rememberUpdatedState(hapticsEnabled)
   val currentRollSpeed by rememberUpdatedState(rollSpeed)
+  val currentInteractionLocked by rememberUpdatedState(interactionLocked)
+  val currentFinalPickMode by rememberUpdatedState(finalPickMode)
+  val currentOnLockedAttempt by rememberUpdatedState(onLockedAttempt)
   val currentOnHubTap by rememberUpdatedState(onHubTap)
   val currentEliminatedProvider by rememberUpdatedState(onDragStartEliminatedKeys)
 
@@ -221,7 +228,9 @@ internal fun AnswerWheel(
   var dismissedCalloutGen by remember(state) { mutableIntStateOf(-1) }
 
   val accessibilityLabel = stringResource(R.string.wheel_result_accessibility)
-  val spinActionLabel = stringResource(R.string.wheel_spin_action)
+  val spinActionLabel = stringResource(
+    if (finalPickMode) R.string.wheel_pick_last else R.string.wheel_spin_action
+  )
   val currentAnswer = if (hasCommittedResult) state.activeOption?.label.orEmpty() else ""
   val highlightIdx = if (hasCommittedResult && !state.isSpinning) {
     WheelMechanics.sliceIndexAtRotation(state.slices, state.rotationDegrees)
@@ -249,6 +258,9 @@ internal fun AnswerWheel(
       .onSizeChanged { wheelSizePx = minOf(it.width, it.height).toFloat() }
       .wheelGestures(
         state = state,
+        isLocked = { currentInteractionLocked },
+        isFinalPick = { currentFinalPickMode },
+        onLockedAttempt = { currentOnLockedAttempt() },
         onHubTap = { currentOnHubTap() },
         onDragStartEliminatedKeys = { currentEliminatedProvider() }
       )
@@ -257,7 +269,11 @@ internal fun AnswerWheel(
         if (currentAnswer.isNotEmpty()) stateDescription = currentAnswer
         liveRegion = LiveRegionMode.Polite
         onClick(label = spinActionLabel) {
-          currentOnHubTap()
+          if (currentInteractionLocked) {
+            currentOnLockedAttempt()
+          } else {
+            currentOnHubTap()
+          }
           true
         }
       },
@@ -281,7 +297,10 @@ internal fun AnswerWheel(
           highlightSliceIndex = highlightIdx,
           spotlightProgress = spotlightAnim.value,
           gleamProgress = gleamAnim.value,
-          sliceLabelAlphas = state.sliceLabelAlphas
+          sliceLabelAlphas = state.sliceLabelAlphas,
+          spokeAlpha = state.spokeAlpha,
+          finaleHeroSlice = state.finaleHeroSlice,
+          finaleHeroProgress = state.finaleHeroProgress
         )
       }
     }
@@ -541,18 +560,26 @@ internal fun WheelStageCaption(
   hasCommittedResult: Boolean,
   isSpinning: Boolean,
   willEliminateNext: Boolean,
+  roundFinished: Boolean = false,
   modifier: Modifier = Modifier
 ) {
   val captionText = when {
     !hasCommittedResult && !isSpinning -> stringResource(R.string.wheel_idle_prompt)
+    roundFinished && hasCommittedResult && !isSpinning -> stringResource(R.string.wheel_round_complete)
     willEliminateNext && hasCommittedResult && !isSpinning -> stringResource(R.string.wheel_out_next_badge)
     else -> null
+  }
+  val captionColor = if (roundFinished && hasCommittedResult && !isSpinning) {
+    MaterialTheme.colorScheme.primary
+  } else {
+    MaterialTheme.colorScheme.onSurfaceVariant
   }
   Box(
     modifier = modifier
       .fillMaxWidth()
       .height(22.dp)
       .padding(horizontal = 16.dp)
+      .semantics(mergeDescendants = true) {}
       .testTag("wheel-stage-caption"),
     contentAlignment = Alignment.Center
   ) {
@@ -560,7 +587,7 @@ internal fun WheelStageCaption(
       Text(
         text = captionText,
         style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = captionColor,
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
@@ -581,9 +608,18 @@ internal fun WheelEliminationDock(
   enabled: Boolean,
   onOpenTally: () -> Unit,
   onRestoreEliminated: () -> Unit,
+  pulseRestoreTrigger: Int = 0,
   modifier: Modifier = Modifier
 ) {
   val colors = MaterialTheme.colorScheme
+  val restorePulseScale = remember { Animatable(1f) }
+  LaunchedEffect(pulseRestoreTrigger) {
+    if (pulseRestoreTrigger > 0) {
+      restorePulseScale.snapTo(1f)
+      restorePulseScale.animateTo(1.08f, tween(90, easing = FastOutSlowInEasing))
+      restorePulseScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+    }
+  }
   val tallyTitle = stringResource(R.string.wheel_tally_title)
   val remainingLabel =
     stringResource(R.string.wheel_remaining_left, remainingCount, totalActiveCount)
@@ -688,6 +724,10 @@ internal fun WheelEliminationDock(
         Row(
           modifier = Modifier
             .height(40.dp)
+            .graphicsLayer {
+              scaleX = restorePulseScale.value
+              scaleY = restorePulseScale.value
+            }
             .clip(RoundedCornerShape(topEnd = 20.dp, bottomEnd = 20.dp))
             .background(restoreContainer)
             .indication(restoreInteraction, ripple())
@@ -717,6 +757,9 @@ internal fun WheelEliminationDock(
 
 private fun Modifier.wheelGestures(
   state: AnswerWheelState,
+  isLocked: () -> Boolean,
+  isFinalPick: () -> Boolean,
+  onLockedAttempt: () -> Unit,
   onHubTap: () -> Unit,
   onDragStartEliminatedKeys: () -> Set<String>
 ): Modifier = pointerInput(state) {
@@ -732,6 +775,30 @@ private fun Modifier.wheelGestures(
     val downDx = down.position.x - cx
     val downDy = down.position.y - cy
     val downDist = hypot(downDx, downDy)
+    if (isLocked() || isFinalPick()) {
+      val locked = isLocked()
+      var notified = false
+      var totalTravel = 0f
+      var lastPos = down.position
+      while (true) {
+        val event = awaitPointerEvent()
+        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+        if (!change.pressed) {
+          if (!notified && downDist <= outerR * 1.04f) {
+            if (locked) onLockedAttempt() else onHubTap()
+          }
+          break
+        }
+        totalTravel += hypot(change.position.x - lastPos.x, change.position.y - lastPos.y)
+        lastPos = change.position
+        if (!notified && totalTravel > touchSlop && downDist <= outerR * 1.04f) {
+          notified = true
+          if (locked) onLockedAttempt() else onHubTap()
+          change.consume()
+        }
+      }
+      return@awaitEachGesture
+    }
     val wasAlreadySpinning = state.isSpinning
     val startedOnHub = downDist <= hubTapRadius
 

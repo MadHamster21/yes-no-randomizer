@@ -358,6 +358,14 @@ internal class QuickDecisionStore(context: Context) {
     widgetPrefs.edit { remove("$WHEEL_ELIM_KEYS_PREFIX$modeId") }
   }
 
+  fun isEliminationRoundComplete(
+    preset: DiePreset,
+    eliminated: Set<String> = readEliminatedKeys(preset.id)
+  ): Boolean = preset.isWheel &&
+      isEliminationEnabled(preset.id) &&
+      preset.activeOptions.isNotEmpty() &&
+      preset.activeOptions.all { it.key in eliminated }
+
   fun saveCustomWheel(
     existingId: String?,
     rawTitle: String,
@@ -549,13 +557,9 @@ internal class QuickDecisionStore(context: Context) {
     synchronized(rollLock) {
       val preset = readActivePreset()
       val current = readActiveState(preset.id)
-      var eliminated = if (preset.isWheel) readEliminatedKeys(preset.id) else emptySet()
-      if (preset.isWheel && isEliminationEnabled(preset.id) &&
-        preset.activeOptions.isNotEmpty() &&
-        preset.activeOptions.all { it.key in eliminated }
-      ) {
-        clearEliminatedKeys(preset.id)
-        eliminated = emptySet()
+      val eliminated = if (preset.isWheel) readEliminatedKeys(preset.id) else emptySet()
+      if (isEliminationRoundComplete(preset, eliminated)) {
+        return@synchronized current
       }
       val next = QuickDecisionEngine.rollNextPreset(current, preset, nextRandomInt, eliminated)
       if (preset.isWheel && isEliminationEnabled(preset.id) && next.outcomeKey != null) {
@@ -598,6 +602,7 @@ internal class QuickDecisionStore(context: Context) {
   fun resetActiveMode(modeId: String = activeModeId()): QuickDecisionState =
     synchronized(rollLock) {
       val next = QuickDecisionEngine.reset(readActiveState(modeId), modeId)
+      widgetPrefs.edit { remove("$WHEEL_ELIM_KEYS_PREFIX$modeId") }
       writeSlot(modeSlot(modeId), next)
       next
     }

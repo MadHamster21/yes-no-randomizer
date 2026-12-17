@@ -28,6 +28,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
+import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -148,6 +149,7 @@ import com.sblashkov.yesnorandomizer.ui.AnswerWheel
 import com.sblashkov.yesnorandomizer.ui.AppNavigation
 import com.sblashkov.yesnorandomizer.ui.AppSettings
 import com.sblashkov.yesnorandomizer.ui.DECISION_ROUTE
+import com.sblashkov.yesnorandomizer.ui.DecideButtonMode
 import com.sblashkov.yesnorandomizer.ui.DecisionHistoryScreen
 import com.sblashkov.yesnorandomizer.ui.DecisionLayout
 import com.sblashkov.yesnorandomizer.ui.DiceColors
@@ -210,20 +212,28 @@ class MainActivity : ComponentActivity() {
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
         packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
 
-  private fun pinAnswer() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !supportsPictureInPicture()) return
-
+  @RequiresApi(Build.VERSION_CODES.O)
+  private fun buildPictureInPictureParams(actionMode: DecideButtonMode): PictureInPictureParams {
     val params = PictureInPictureParams.Builder().setAspectRatio(Rational(1, 1))
-    val newAnswerIntent = PendingIntent.getBroadcast(
-      this, 0, Intent(ACTION_NEW_ANSWER).setPackage(packageName),
+    val isRestore = actionMode == DecideButtonMode.RESTORE
+    val actionName = if (isRestore) ACTION_RESTORE_WHEEL else ACTION_NEW_ANSWER
+    val requestCode = if (isRestore) 1 else 0
+    val actionIntent = PendingIntent.getBroadcast(
+      this, requestCode, Intent(actionName).setPackage(packageName),
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
-    val newAnswerLabel = getString(R.string.pip_new_answer)
+    val actionLabel = getString(
+      when (actionMode) {
+        DecideButtonMode.RESTORE -> R.string.wheel_restore_short
+        DecideButtonMode.PICK_LAST -> R.string.wheel_pick_last
+        DecideButtonMode.DECIDE -> R.string.pip_new_answer
+      }
+    )
     refreshActionBitmap?.let { bitmap ->
       params.setActions(
         listOf(
           RemoteAction(
-            AndroidIcon.createWithBitmap(bitmap), newAnswerLabel, newAnswerLabel, newAnswerIntent
+            AndroidIcon.createWithBitmap(bitmap), actionLabel, actionLabel, actionIntent
           )
         )
       )
@@ -233,11 +243,17 @@ class MainActivity : ComponentActivity() {
       // A static answer is pinned only on request; use a crossfade when resizing text.
       params.setAutoEnterEnabled(false).setSeamlessResizeEnabled(false)
     }
+    return params.build()
+  }
+
+  private fun pinAnswer(actionMode: DecideButtonMode = DecideButtonMode.DECIDE) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !supportsPictureInPicture()) return
+
     // Hide the answer during the system's crop/resize animation, including on
     // versions without the early onPictureInPictureUiStateChanged callback.
     isEnteringPictureInPicture = true
     val entered = try {
-      enterPictureInPictureMode(params.build())
+      enterPictureInPictureMode(buildPictureInPictureParams(actionMode))
     } catch (_: IllegalStateException) {
       false
     }
@@ -710,17 +726,31 @@ class MainActivity : ComponentActivity() {
       )
     }
 
+    val wheelTotalActive =
+      if (activeTool == DecisionTool.WHEEL) activePreset.activeOptions.size else 0
+    val wheelEliminatedCount = if (activeTool == DecisionTool.WHEEL && eliminationEnabled) {
+      activePreset.activeOptions.count { it.key in eliminatedKeys }
+    } else 0
+    val wheelRemaining = (wheelTotalActive - wheelEliminatedCount).coerceAtLeast(0)
+    val isWheelRoundComplete = activeTool == DecisionTool.WHEEL &&
+        eliminationEnabled &&
+        wheelTotalActive > 0 &&
+        wheelRemaining == 0
+    val isWheelFinalPick = activeTool == DecisionTool.WHEEL &&
+        eliminationEnabled &&
+        wheelRemaining == 1 &&
+        wheelTotalActive > 1
+    val primaryActionMode = when {
+      isWheelRoundComplete -> DecideButtonMode.RESTORE
+      isWheelFinalPick -> DecideButtonMode.PICK_LAST
+      else -> DecideButtonMode.DECIDE
+    }
+
     fun prepareEliminatedKeysForNextSpin(preset: DiePreset): Set<String> {
       if (!preset.isWheel || decisionStore == null || !decisionStore.isEliminationEnabled(preset.id)) {
         return emptySet()
       }
-      val current = decisionStore.readEliminatedKeys(preset.id)
-      if (preset.activeOptions.isNotEmpty() && preset.activeOptions.all { it.key in current }) {
-        decisionStore.clearEliminatedKeys(preset.id)
-        eliminatedKeys = emptySet()
-        return emptySet()
-      }
-      return current
+      return decisionStore.readEliminatedKeys(preset.id)
     }
 
     fun triggerDecision(preset: DiePreset = activePreset, method: RollMethod = RollMethod.RANDOM) {
@@ -729,6 +759,7 @@ class MainActivity : ComponentActivity() {
         decisionStore?.markWheelHintSeen()
       }
       if (preset.isWheel) {
+        if (decisionStore?.isEliminationRoundComplete(preset) == true) return
         val effectiveEliminated = prepareEliminatedKeysForNextSpin(preset)
         val eligible = WheelMechanics.eligibleOptions(preset.options, effectiveEliminated)
         val selectedOption = DieMechanics.chooseWeightedOption(
@@ -762,10 +793,12 @@ class MainActivity : ComponentActivity() {
       accelerometer = accelerometer,
       lifecycle = lifecycle,
       enabled = onDecisionScreen && appSettings.shakeEnabled && dieWindowFocused && !keyboardOpen &&
-          !showPictureInPicture && !isEnteringPictureInPicture,
+          !showPictureInPicture && !isEnteringPictureInPicture && !isWheelRoundComplete,
       sensitivity = appSettings.shakeSensitivity
     ) {
-      if (onDecisionScreen && hasWindowFocus() && !showPictureInPicture && !isEnteringPictureInPicture && !isBusy) {
+      if (onDecisionScreen && hasWindowFocus() && !showPictureInPicture &&
+        !isEnteringPictureInPicture && !isBusy && !isWheelRoundComplete
+      ) {
         focusManager.clearFocus()
         triggerDecision(method = RollMethod.SHAKE)
       }
@@ -804,73 +837,100 @@ class MainActivity : ComponentActivity() {
     val refreshBitmap = remember(refreshPainter) { renderActionIcon(refreshPainter) }
     SideEffect { refreshActionBitmap = refreshBitmap }
 
+    // Keep PiP RemoteAction synced between "New answer", "Pick last", and "Restore" during Elimination mode.
+    LaunchedEffect(showPictureInPicture, primaryActionMode, refreshBitmap) {
+      if (!isInPreview && showPictureInPicture && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val _ = runCatching {
+          setPictureInPictureParams(buildPictureInPictureParams(primaryActionMode))
+        }
+      }
+    }
+
     // Keep the receiver alive while the activity is paused in PiP, and release
     // it with this screen. The PendingIntent lets System UI invoke this private action.
     if (!isInPreview) {
       DisposableEffect(diceState, wheelState) {
         val receiver = object : BroadcastReceiver() {
           override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == ACTION_NEW_ANSWER && isInPictureInPictureMode &&
-              !isEnteringPictureInPicture
-            ) {
-              val store = QuickDecisionStore(this@MainActivity)
-              val preset = store.readActivePreset(this@MainActivity)
-              val selectedOption = if (preset.isWheel) {
-                var currentElim = if (store.isEliminationEnabled(preset.id)) {
-                  store.readEliminatedKeys(preset.id)
-                } else emptySet()
-                if (store.isEliminationEnabled(preset.id) &&
-                  preset.activeOptions.isNotEmpty() &&
-                  preset.activeOptions.all { it.key in currentElim }
-                ) {
+            if (!isInPictureInPictureMode || isEnteringPictureInPicture) return
+            when (intent.action) {
+              ACTION_RESTORE_WHEEL -> {
+                val store = QuickDecisionStore(this@MainActivity)
+                val preset = store.readActivePreset(this@MainActivity)
+                if (preset.isWheel) {
                   store.clearEliminatedKeys(preset.id)
-                  currentElim = emptySet()
+                  eliminatedKeys = emptySet()
+                  val currentState = store.readActiveState(preset.id)
+                  wheelState.syncPreset(
+                    preset = preset,
+                    eliminated = emptySet(),
+                    desiredOutcomeKey = currentState.outcomeKey,
+                    snapToDesiredOutcome = true
+                  )
+                  DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                  DecisionTileService.requestTileRefresh(this@MainActivity)
                 }
-                val chosen = DieMechanics.chooseWeightedOption(
-                  options = WheelMechanics.eligibleOptions(preset.options, currentElim),
-                  maxWeight = preset.maxOptionWeight
-                )
-                wheelState.syncPreset(
-                  preset,
-                  currentElim,
-                  desiredOutcomeKey = null,
-                  snapToDesiredOutcome = true
-                )
-                wheelState.spinToOption(
-                  selectedOption = chosen,
-                  speed = appSettings.rollSpeed,
-                  animate = false,
-                  nextEliminatedKeys = currentElim
-                )
-                if (store.isEliminationEnabled(preset.id)) {
-                  eliminatedKeys = store.recordEliminatedKey(preset.id, chosen.key)
-                }
-                chosen
-              } else {
-                val chosen = DieMechanics.chooseWeightedOption(preset.options)
-                // Update the shared result and landing immediately; the cube is hidden.
-                if (diceState.activePreset != preset) {
-                  diceState.syncPreset(
+              }
+
+              ACTION_NEW_ANSWER -> {
+                val store = QuickDecisionStore(this@MainActivity)
+                val preset = store.readActivePreset(this@MainActivity)
+                if (store.isEliminationRoundComplete(preset)) return
+                val selectedOption = if (preset.isWheel) {
+                  val currentElim = if (store.isEliminationEnabled(preset.id)) {
+                    store.readEliminatedKeys(preset.id)
+                  } else emptySet()
+                  val chosen = DieMechanics.chooseWeightedOption(
+                    options = WheelMechanics.eligibleOptions(preset.options, currentElim),
+                    maxWeight = preset.maxOptionWeight
+                  )
+                  wheelState.syncPreset(
                     preset,
+                    currentElim,
                     desiredOutcomeKey = null,
                     snapToDesiredOutcome = true
                   )
+                  wheelState.spinToOption(
+                    selectedOption = chosen,
+                    speed = appSettings.rollSpeed,
+                    animate = false,
+                    nextEliminatedKeys = currentElim
+                  )
+                  if (store.isEliminationEnabled(preset.id)) {
+                    eliminatedKeys = store.recordEliminatedKey(preset.id, chosen.key)
+                  }
+                  chosen
+                } else {
+                  val chosen = DieMechanics.chooseWeightedOption(preset.options)
+                  // Update the shared result and landing immediately; the cube is hidden.
+                  if (diceState.activePreset != preset) {
+                    diceState.syncPreset(
+                      preset,
+                      desiredOutcomeKey = null,
+                      snapToDesiredOutcome = true
+                    )
+                  }
+                  diceState.rollToOption(chosen, animate = false)
+                  chosen
                 }
-                diceState.rollToOption(chosen, animate = false)
-                chosen
+                val updated = store.recordAppOptionOutcome(selectedOption, preset.id)
+                reviewController?.onBackgroundRollCompleted()
+                tallyState = updated
+                lastSyncedRevision = updated.revision
+                lastSyncedModeId = updated.modeId
+                DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
+                DecisionTileService.requestTileRefresh(this@MainActivity)
               }
-              val updated = store.recordAppOptionOutcome(selectedOption, preset.id)
-              reviewController?.onBackgroundRollCompleted()
-              tallyState = updated
-              lastSyncedRevision = updated.revision
-              lastSyncedModeId = updated.modeId
-              DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
-              DecisionTileService.requestTileRefresh(this@MainActivity)
             }
           }
         }
         ContextCompat.registerReceiver(
-          this@MainActivity, receiver, IntentFilter(ACTION_NEW_ANSWER),
+          this@MainActivity,
+          receiver,
+          IntentFilter().apply {
+            addAction(ACTION_NEW_ANSWER)
+            addAction(ACTION_RESTORE_WHEEL)
+          },
           ContextCompat.RECEIVER_NOT_EXPORTED
         )
         onDispose { unregisterReceiver(receiver) }
@@ -927,6 +987,8 @@ class MainActivity : ComponentActivity() {
       if (appSettings.hapticsEnabled) platformHaptics else NoOpHapticFeedback
     }
 
+    var restorePulseTrigger by remember { mutableIntStateOf(0) }
+
     fun restoreWheelEliminated() {
       decisionStore?.clearEliminatedKeys(activePreset.id)
       eliminatedKeys = emptySet()
@@ -941,6 +1003,18 @@ class MainActivity : ComponentActivity() {
       wheelState.animateRestoreEliminated(activePreset, appSettings.rollSpeed)
       DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
       DecisionTileService.requestTileRefresh(this@MainActivity)
+    }
+
+    fun signalRoundCompleteLocked() {
+      restorePulseTrigger++
+      if (appSettings.hapticsEnabled) {
+        val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+          HapticFeedbackConstants.REJECT
+        } else {
+          HapticFeedbackConstants.CLOCK_TICK
+        }
+        hostView.performHapticFeedback(haptic)
+      }
     }
     CompositionLocalProvider(LocalHapticFeedback provides effectiveHaptics) {
       SoundEffectOnInteraction(enabled = appSettings.soundEnabled) {
@@ -1085,10 +1159,20 @@ class MainActivity : ComponentActivity() {
                 onReset = {
                   if (decisionStore == null) {
                     tallyState = QuickDecisionState()
+                    eliminatedKeys = emptySet()
                   } else {
                     val updated = decisionStore.resetActiveMode(activePreset.id)
                     tallyState = updated
+                    eliminatedKeys = emptySet()
                     lastSyncedRevision = updated.revision
+                    if (activePreset.isWheel) {
+                      wheelState.syncPreset(
+                        preset = activePreset,
+                        eliminated = emptySet(),
+                        desiredOutcomeKey = null,
+                        snapToDesiredOutcome = true
+                      )
+                    }
                     DecisionAppWidgetProvider.updateAllWidgets(this@MainActivity)
                     DecisionTileService.requestTileRefresh(this@MainActivity)
                   }
@@ -1175,6 +1259,7 @@ class MainActivity : ComponentActivity() {
               } else null,
               diceState = diceState,
               isBusy = isBusy,
+              decideButtonMode = primaryActionMode,
               decideIconRes = if (activeTool == DecisionTool.WHEEL) R.drawable.ic_wheel else R.drawable.ic_qs_dice,
               questionLabelRes = if (activeTool == DecisionTool.WHEEL) R.string.wheel_note_hint else R.string.question_text_hint,
               compactNoteMode = activeTool == DecisionTool.WHEEL,
@@ -1195,13 +1280,20 @@ class MainActivity : ComponentActivity() {
                         focusManager.clearFocus()
                         WindowCompat.getInsetsController(window, window.decorView)
                           .hide(WindowInsetsCompat.Type.ime())
-                        triggerDecision()
+                        if (isWheelRoundComplete) {
+                          signalRoundCompleteLocked()
+                        } else {
+                          triggerDecision()
+                        }
                       }
                     },
                     onDragStartEliminatedKeys = {
                       prepareEliminatedKeysForNextSpin(activePreset)
                     },
                     hasCommittedResult = hasCommittedWheelResult,
+                    interactionLocked = isWheelRoundComplete,
+                    finalPickMode = isWheelFinalPick,
+                    onLockedAttempt = ::signalRoundCompleteLocked,
                     rollSpeed = appSettings.rollSpeed,
                     modifier = stageModifier
                       .size(wheelSize)
@@ -1218,28 +1310,27 @@ class MainActivity : ComponentActivity() {
                     isSpinning = wheelState.isSpinning,
                     willEliminateNext = eliminationEnabled &&
                         hasCommittedWheelResult &&
-                        wheelState.activeOption?.key in eliminatedKeys
+                        !isWheelFinalPick &&
+                        wheelState.activeOption?.key in eliminatedKeys,
+                    roundFinished = isWheelRoundComplete
                   )
                 }
               } else null,
               stageUtilityBar = if (activeTool == DecisionTool.WHEEL) {
                 {
-                  val totalActive = activePreset.activeOptions.size
-                  val activeEliminatedCount =
-                    activePreset.activeOptions.count { it.key in eliminatedKeys }
-                  val remaining = (totalActive - activeEliminatedCount).coerceAtLeast(0)
                   if (eliminationEnabled) {
                     WheelEliminationDock(
-                      remainingCount = remaining,
-                      totalActiveCount = totalActive,
-                      eliminatedCount = activeEliminatedCount,
+                      remainingCount = wheelRemaining,
+                      totalActiveCount = wheelTotalActive,
+                      eliminatedCount = wheelEliminatedCount,
                       enabled = !isBusy,
                       onOpenTally = {
                         focusManager.clearFocus()
                         keyboardController?.hide()
                         showRollTally = true
                       },
-                      onRestoreEliminated = ::restoreWheelEliminated
+                      onRestoreEliminated = ::restoreWheelEliminated,
+                      pulseRestoreTrigger = restorePulseTrigger
                     )
                   } else if (tallyState.rollCount > 0) {
                     RollTallySummary(
@@ -1264,7 +1355,11 @@ class MainActivity : ComponentActivity() {
                 }
                 WindowCompat.getInsetsController(window, window.decorView)
                   .hide(WindowInsetsCompat.Type.ime())
-                triggerDecision()
+                if (isWheelRoundComplete) {
+                  restoreWheelEliminated()
+                } else {
+                  triggerDecision()
+                }
               },
               scrollState = scrollState,
               modifier = Modifier.weight(1f),
@@ -1284,7 +1379,7 @@ class MainActivity : ComponentActivity() {
                       enabled = !isBusy,
                       onClick = {
                         focusManager.clearFocus()
-                        pinAnswer()
+                        pinAnswer(actionMode = primaryActionMode)
                       },
                       modifier = Modifier.testTag("pin-answer")
                     ) {
@@ -1451,6 +1546,10 @@ class MainActivity : ComponentActivity() {
                     if (preset.id != activePreset.id) {
                       decisionStore?.setActiveModeId(preset.id)
                       refreshSurfacesForActiveMode(snapStage = true)
+                    }
+                    if (preset.isWheel && decisionStore?.isEliminationRoundComplete(preset) == true) {
+                      decisionStore.clearEliminatedKeys(preset.id)
+                      eliminatedKeys = emptySet()
                     }
                     questionModel?.edit(question1)
                     triggerDecision(preset)
@@ -1624,6 +1723,7 @@ class MainActivity : ComponentActivity() {
 
   private companion object {
     const val ACTION_NEW_ANSWER = "com.sblashkov.yesnorandomizer.NEW_ANSWER"
+    const val ACTION_RESTORE_WHEEL = "com.sblashkov.yesnorandomizer.RESTORE_WHEEL"
     const val PREFS_NAME = APP_PREFS_NAME
     val languageNames = SUPPORTED_LANGUAGES
   }
