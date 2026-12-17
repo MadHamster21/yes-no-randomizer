@@ -132,7 +132,20 @@ class WheelMechanicsTest {
     val notches = WheelMechanics.unitNotchAngles(weighted)
     assertEquals(listOf(36f, 72f, 108f, 144f), notches.map { kotlin.math.round(it) })
 
-    // Safe landing fractions steer off exact intra-slice peg boundaries (e.g. 0.50 on even weights).
+    // Safe landing fractions span widely toward both edges while steering off peg boundaries.
+    val lowEdge1 = AnswerWheelState.pickSafePositionFraction(weight = 1) { 0.0f }
+    val highEdge1 = AnswerWheelState.pickSafePositionFraction(weight = 1) { 1.0f }
+    assertTrue("Unit slice must allow near-start landings, got $lowEdge1", lowEdge1 <= 0.10f)
+    assertTrue("Unit slice must allow near-end landings, got $highEdge1", highEdge1 >= 0.90f)
+
+    val lowEdge4 = AnswerWheelState.pickSafePositionFraction(weight = 4) { 0.0f }
+    val highEdge4 = AnswerWheelState.pickSafePositionFraction(weight = 4) { 0.999f }
+    assertTrue("Weighted slice must reach outer slots cleanly, got $lowEdge4", lowEdge4 <= 0.08f)
+    assertTrue(
+      "Weighted slice must reach far outer slot cleanly, got $highEdge4",
+      highEdge4 >= 0.92f
+    )
+
     val landedEven2 = AnswerWheelState.pickSafePositionFraction(weight = 2) { 0.5f }
     assertTrue(
       "Must not sit on 0.50 peg boundary, got $landedEven2",

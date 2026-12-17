@@ -35,6 +35,7 @@ import com.sblashkov.yesnorandomizer.widget.DecisionTileService
 import com.sblashkov.yesnorandomizer.widget.MODE_YES_NO
 import com.sblashkov.yesnorandomizer.widget.QuickDecisionStore
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -441,5 +442,171 @@ class WheelModeTest {
     compose.onNodeWithTag("decide-button").performScrollTo().performClick()
     compose.waitForIdle()
     compose.onNodeWithTag("wheel-winner-callout").assertIsDisplayed()
+  }
+
+  @Test
+  fun eliminationRoundLocksOnFinalWinnerAndRequiresManualRestoreAcrossSurfaces() {
+    compose.waitForIdle()
+    val store = QuickDecisionStore(compose.activity)
+
+    // Create a crisp 2-option wheel with Elimination enabled so we reach 0/2 left cleanly.
+    val twoOptionWheel = checkNotNull(
+      store.saveCustomWheel(
+        existingId = null,
+        rawTitle = "Final Duel",
+        rawSlices = listOf(
+          WheelSliceDraft("Alpha"),
+          WheelSliceDraft("Beta")
+        )
+      )
+    )
+    store.setEliminationEnabled(twoOptionWheel.id, true)
+    store.setActiveModeId(twoOptionWheel.id)
+    compose.waitForIdle()
+
+    val decideBoundsBefore = compose.onNodeWithTag("decide-button").getUnclippedBoundsInRoot()
+
+    // Spin 1 -> 1 / 2 left: primary CTA & widgets truthfully morph to "The winner is…" with 0px shift!
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    assertEquals(1, store.readActiveState(twoOptionWheel.id).rollCount)
+    assertEquals(1, store.readEliminatedKeys(twoOptionWheel.id).size)
+    assertFalse(store.isEliminationRoundComplete(twoOptionWheel))
+    compose.onNodeWithTag("decide-button").assertTextContains("The winner is…")
+    val pickLastBounds = compose.onNodeWithTag("decide-button").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Primary CTA must not shift when morphing Decide! -> The winner is… ($decideBoundsBefore vs $pickLastBounds)",
+      abs(decideBoundsBefore.top.value - pickLastBounds.top.value) <= 1f &&
+          abs(decideBoundsBefore.bottom.value - pickLastBounds.bottom.value) <= 1f
+    )
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val context: Context = compose.activity.localizedAppContext()
+      val state = store.readActiveState(twoOptionWheel.id)
+      val oneElim = store.readEliminatedKeys(twoOptionWheel.id)
+      val wideFinalPick = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          708,
+          state,
+          SizeTier.WIDE,
+          activePreset = twoOptionWheel,
+          eliminationEnabled = true,
+          eliminatedKeys = oneElim
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals(
+        "The winner is…",
+        wideFinalPick.findViewById<TextView>(R.id.widget_decide_button).text.toString()
+      )
+    }
+
+    // Spin 2 ("The winner is…" Curtain Close -> Crowned Bloom) -> 0 / 2 left, locked on sole winner!
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    assertEquals(2, store.readActiveState(twoOptionWheel.id).rollCount)
+    assertEquals(2, store.readEliminatedKeys(twoOptionWheel.id).size)
+    assertTrue(store.isEliminationRoundComplete(twoOptionWheel))
+
+    // Stage caption switches to "Round complete" and berry Decide! button morphs to "Restore" with 0px shift.
+    compose.onNodeWithTag("wheel-stage-caption").assertTextContains("Round complete")
+    compose.onNodeWithTag("decide-button").assertTextContains("Restore")
+    val decideBoundsAfter = compose.onNodeWithTag("decide-button").getUnclippedBoundsInRoot()
+    assertTrue(
+      "Primary CTA must not shift when morphing Decide! -> Restore ($decideBoundsBefore vs $decideBoundsAfter)",
+      abs(decideBoundsBefore.top.value - decideBoundsAfter.top.value) <= 1f &&
+          abs(decideBoundsBefore.bottom.value - decideBoundsAfter.bottom.value) <= 1f
+    )
+
+    // Tapping the locked wheel must NOT auto-reset or spin.
+    compose.onNodeWithTag("answer-wheel").performClick()
+    compose.waitForIdle()
+    assertEquals(2, store.readActiveState(twoOptionWheel.id).rollCount)
+    assertEquals(2, store.readEliminatedKeys(twoOptionWheel.id).size)
+
+    // Headless surfaces must NOT auto-reset at 0/2 left, and must expose Restore actions cleanly.
+    val beforeHeadlessRoll = store.readActiveState(twoOptionWheel.id)
+    val afterBlockedRoll = store.rollActivePreset()
+    assertEquals(beforeHeadlessRoll.rollCount, afterBlockedRoll.rollCount)
+    assertEquals(2, store.readEliminatedKeys(twoOptionWheel.id).size)
+
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+      val context: Context = compose.activity.localizedAppContext()
+      val state = store.readActiveState(twoOptionWheel.id)
+      val allElimKeys = store.readEliminatedKeys(twoOptionWheel.id)
+      val tileDone = DecisionTileService.resolveTilePresentation(
+        context,
+        state,
+        "",
+        twoOptionWheel,
+        eliminationEnabled = true,
+        eliminatedKeys = allElimKeys
+      )
+      assertEquals("Tap to restore", tileDone.subtitle)
+
+      val wideDone = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          705,
+          state,
+          SizeTier.WIDE,
+          activePreset = twoOptionWheel,
+          eliminationEnabled = true,
+          eliminatedKeys = allElimKeys
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals(
+        "Restore",
+        wideDone.findViewById<TextView>(R.id.widget_decide_button).text.toString()
+      )
+
+      val mediumDone = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          706,
+          state,
+          SizeTier.MEDIUM,
+          activePreset = twoOptionWheel,
+          eliminationEnabled = true,
+          eliminatedKeys = allElimKeys
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals(
+        "Restore",
+        mediumDone.findViewById<TextView>(R.id.widget_decide_button).text.toString()
+      )
+
+      val compactDone = DecisionAppWidgetProvider
+        .buildTierViews(
+          context,
+          707,
+          state,
+          SizeTier.COMPACT,
+          activePreset = twoOptionWheel,
+          eliminationEnabled = true,
+          eliminatedKeys = allElimKeys
+        )
+        .apply(context, FrameLayout(context))
+      assertEquals(
+        "0/2",
+        compactDone.findViewById<TextView>(R.id.widget_roll_badge).text.toString()
+      )
+    }
+
+    // Tapping the morphed primary "Restore" button restores slices WITHOUT auto-spinning!
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    assertTrue(store.readEliminatedKeys(twoOptionWheel.id).isEmpty())
+    assertEquals(2, store.readActiveState(twoOptionWheel.id).rollCount)
+    compose.onNodeWithTag("decide-button").assertTextContains("Decide!")
+
+    // The next deliberate tap spins cleanly again!
+    compose.onNodeWithTag("decide-button").performScrollTo().performClick()
+    compose.waitForIdle()
+    assertEquals(3, store.readActiveState(twoOptionWheel.id).rollCount)
+    assertEquals(1, store.readEliminatedKeys(twoOptionWheel.id).size)
+
+    // Resetting tally also clears eliminated keys so state never desyncs.
+    store.resetActiveMode(twoOptionWheel.id)
+    assertTrue(store.readEliminatedKeys(twoOptionWheel.id).isEmpty())
   }
 }
