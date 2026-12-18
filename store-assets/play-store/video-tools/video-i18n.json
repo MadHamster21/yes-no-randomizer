@@ -1,0 +1,812 @@
+{
+  "en-US": {
+    "dinnerQuestion": "Dinner tonight?",
+    "badges": [
+      "SPIN THE WHEEL",
+      "3D DECISION DICE",
+      "ELIMINATION MODE",
+      "CUSTOM WEIGHTS"
+    ],
+    "headlines": [
+      "Flick, spin, decide.",
+      "Swipe, catch, or shake.",
+      "Narrow down to one.",
+      "Build your own odds."
+    ],
+    "subtitles": [
+      "Real wheel inertia with crisp brass-peg clicks.",
+      "Switch from wheel to 3D dice anytime — Light or Dark.",
+      "Remove picked slices until one final winner stands.",
+      "Spin live previews and tune weights up to 50 options."
+    ],
+    "pills": [
+      [
+        "Smooth inertia",
+        "No ads",
+        "Works offline"
+      ],
+      [
+        "Direct 3D spin",
+        "Dark mode",
+        "Shake to roll"
+      ],
+      [
+        "Playoff rounds",
+        "Manual restore",
+        "Live tally"
+      ],
+      [
+        "Weighted wheels",
+        "Live preview",
+        "Custom emojis"
+      ]
+    ],
+    "endSub": "Spin the Wheel · 3D Dice · Elimination · Widgets · No ads",
+    "endCta": "Get it on Google Play"
+  },
+  "es-ES": {
+    "dinnerQuestion": "¿Cena esta noche?",
+    "badges": [
+      "RULETA DE DECISIÓN",
+      "DADO 3D",
+      "MODO ELIMINACIÓN",
+      "PESOS A MEDIDA"
+    ],
+    "headlines": [
+      "Gira y decide.",
+      "Desliza, frena o agita.",
+      "Elimina hasta uno.",
+      "Ajusta tus opciones."
+    ],
+    "subtitles": [
+      "Inercia realista con clics nítidos en cada clavija.",
+      "Cambia entre ruleta y dado 3D en claro u oscuro.",
+      "Quita cada sector elegido hasta el ganador final.",
+      "Prueba la vista previa y ajusta hasta 50 opciones."
+    ],
+    "pills": [
+      [
+        "Giro fluido",
+        "Sin anuncios",
+        "Sin conexión"
+      ],
+      [
+        "Giro 3D manual",
+        "Modo oscuro",
+        "Agita para tirar"
+      ],
+      [
+        "Rondas K. O.",
+        "Restauración manual",
+        "Recuento vivo"
+      ],
+      [
+        "Ruletas con peso",
+        "Vista previa",
+        "Emojis propios"
+      ]
+    ],
+    "endSub": "Ruleta · Dado 3D · Eliminación · Widgets · Sin anuncios",
+    "endCta": "Disponible en Google Play"
+  },
+  "fr-FR": {
+    "dinnerQuestion": "Dîner ce soir ?",
+    "badges": [
+      "ROUE DE DÉCISION",
+      "DÉ 3D",
+      "MODE ÉLIMINATION",
+      "POIDS SUR MESURE"
+    ],
+    "headlines": [
+      "Lance, tourne, décide.",
+      "Glisse, arrête ou secoue.",
+      "Élimine jusqu’au dernier.",
+      "Crée tes propres cotes."
+    ],
+    "subtitles": [
+      "Inertie réaliste et clics nets sur chaque taquet.",
+      "Passe de la roue au dé 3D en thème clair ou sombre.",
+      "Retire chaque choix tiré jusqu’au gagnant final.",
+      "Teste l’aperçu en direct jusqu’à 50 options."
+    ],
+    "pills": [
+      [
+        "Inertie fluide",
+        "Sans pub",
+        "Hors ligne"
+      ],
+      [
+        "Rotation 3D",
+        "Mode sombre",
+        "Secoue pour lancer"
+      ],
+      [
+        "Manches K.-O.",
+        "Remise manuelle",
+        "Compteur direct"
+      ],
+      [
+        "Roues pondérées",
+        "Aperçu interactif",
+        "Émojis perso"
+      ]
+    ],
+    "endSub": "Roue · Dé 3D · Élimination · Widgets · Sans pub",
+    "endCta": "Disponible sur Google Play"
+  },
+  "ar": {
+    "dinnerQuestion": "العشاء الليلة؟",
+    "badges": [
+      "عجلة القرار",
+      "نرد ثلاثي الأبعاد",
+      "وضع الإقصاء",
+      "أوزان مخصصة"
+    ],
+    "headlines": [
+      "أدِر العجلة وقرّر.",
+      "اسحب أو أوقف أو هزّ.",
+      "إقصاء حتى فائز واحد.",
+      "صمّم احتمالاتك بنفسك."
+    ],
+    "subtitles": [
+      "دوران سلس بإيقاع نقرات واضح عند كل فاصل.",
+      "بدّل بين العجلة والنرد في الوضع الفاتح أو الداكن.",
+      "استبعد كل خيار يظهر حتى يتبقّى الفائز الأخير.",
+      "جرّب المعاينة التفاعلية وعدّل حتى ٥٠ خيارًا."
+    ],
+    "pills": [
+      [
+        "دوران سلس",
+        "بلا إعلانات",
+        "دون إنترنت"
+      ],
+      [
+        "تدوير باللمس",
+        "الوضع الداكن",
+        "هزّ للرمي"
+      ],
+      [
+        "جولات إقصاء",
+        "استعادة يدوية",
+        "عدّاد فوري"
+      ],
+      [
+        "عجلات بأوزان",
+        "معاينة مباشرة",
+        "رموز تعبيرية"
+      ]
+    ],
+    "endSub": "عجلة قرار · نرد 3D · وضع إقصاء · أدوات · بلا إعلانات",
+    "endCta": "احصل عليه من Google Play"
+  },
+  "es-419": {
+    "dinnerQuestion": "¿Cena esta noche?",
+    "badges": [
+      "RULETA DE DECISIÓN",
+      "DADO 3D",
+      "MODO ELIMINACIÓN",
+      "PESOS A MEDIDA"
+    ],
+    "headlines": [
+      "Gira y decide.",
+      "Desliza, frena o agita.",
+      "Elimina hasta uno.",
+      "Ajusta tus opciones."
+    ],
+    "subtitles": [
+      "Inercia real con clics claros en cada clavija.",
+      "Cambia entre ruleta y dado 3D en tema claro u oscuro.",
+      "Quita cada sector elegido hasta el ganador final.",
+      "Prueba la vista previa y ajusta hasta 50 opciones."
+    ],
+    "pills": [
+      [
+        "Giro suave",
+        "Sin anuncios",
+        "Sin conexión"
+      ],
+      [
+        "Giro 3D manual",
+        "Modo oscuro",
+        "Agita para lanzar"
+      ],
+      [
+        "Eliminación",
+        "Restauración manual",
+        "Conteo en vivo"
+      ],
+      [
+        "Ruletas con peso",
+        "Vista previa",
+        "Emojis propios"
+      ]
+    ],
+    "endSub": "Ruleta · Dado 3D · Eliminación · Widgets · Sin anuncios",
+    "endCta": "Disponible en Google Play"
+  },
+  "de-DE": {
+    "dinnerQuestion": "Was essen wir heute?",
+    "badges": [
+      "GLÜCKSRAD",
+      "3D-ENTSCHEIDUNGSWÜRFEL",
+      "K.-O.-MODUS",
+      "EIGENE GEWICHTE"
+    ],
+    "headlines": [
+      "Anschubsen, drehen, wählen.",
+      "Drehen, fangen, schütteln.",
+      "Bis einer übrig bleibt.",
+      "Deine eigenen Chancen."
+    ],
+    "subtitles": [
+      "Echte Trägheit mit feinen Klicks an jedem Stift.",
+      "Jederzeit zwischen Rad und 3D-Würfel wechseln — hell oder dunkel.",
+      "Gezogene Felder verschwinden bis zum finalen Gewinner.",
+      "Live-Vorschau drehen und bis zu 50 Optionen gewichten."
+    ],
+    "pills": [
+      [
+        "Sanfte Trägheit",
+        "Ohne Werbung",
+        "Offline nutzbar"
+      ],
+      [
+        "3D-Drehung",
+        "Dunkelmodus",
+        "Schütteln"
+      ],
+      [
+        "K.-o.-Runden",
+        "Manuell zurücksetzen",
+        "Live-Zähler"
+      ],
+      [
+        "Gewichtete Räder",
+        "Live-Vorschau",
+        "Eigene Emojis"
+      ]
+    ],
+    "endSub": "Glücksrad · 3D-Würfel · K.-o.-Modus · Widgets · Ohne Werbung",
+    "endCta": "Jetzt bei Google Play"
+  },
+  "hi-IN": {
+    "dinnerQuestion": "आज रात क्या खाएँ?",
+    "badges": [
+      "स्पिन व्हील",
+      "3D फ़ैसला पासा",
+      "एलिमिनेशन मोड",
+      "कस्टम वज़न"
+    ],
+    "headlines": [
+      "घुमाएँ और चुनें।",
+      "स्वाइप करें या हिलाएँ।",
+      "आख़िरी विजेता तक।",
+      "अपनी संभावना तय करें।"
+    ],
+    "subtitles": [
+      "असली गति और हर पिन पर साफ़ क्लिक की आवाज़।",
+      "व्हील और 3D पासे में कभी भी बदलें — लाइट या डार्क।",
+      "हर चुना गया विकल्प हटता जाए जब तक एक विजेता न बचे।",
+      "लाइव प्रीव्यू घुमाएँ और 50 विकल्पों तक वज़न सेट करें।"
+    ],
+    "pills": [
+      [
+        "सहज घुमाव",
+        "बिना विज्ञापन",
+        "ऑफ़लाइन चलता है"
+      ],
+      [
+        "उँगली से घुमाएँ",
+        "डार्क मोड",
+        "हिलाकर फेंकें"
+      ],
+      [
+        "नॉकआउट राउंड",
+        "मैनुअल रीस्टोर",
+        "लाइव गिनती"
+      ],
+      [
+        "वज़न वाले व्हील",
+        "लाइव प्रीव्यू",
+        "इमोजी विकल्प"
+      ]
+    ],
+    "endSub": "स्पिन व्हील · 3D पासा · एलिमिनेशन · विजेट · बिना विज्ञापन",
+    "endCta": "Google Play पर पाएँ"
+  },
+  "id": {
+    "dinnerQuestion": "Makan malam apa?",
+    "badges": [
+      "RODA PUTAR",
+      "DADU 3D KEPUTUSAN",
+      "MODE ELIMINASI",
+      "BOBOT KUSTOM"
+    ],
+    "headlines": [
+      "Putar dan tentukan.",
+      "Geser, tahan, atau goyang.",
+      "Saring hingga satu.",
+      "Atur peluangmu sendiri."
+    ],
+    "subtitles": [
+      "Putaran halus dengan bunyi klik pasak yang renyah.",
+      "Beralih antara roda dan dadu 3D — tema terang atau gelap.",
+      "Hapus pilihan yang keluar hingga tersisa satu pemenang.",
+      "Coba pratinjau langsung dan atur bobot hingga 50 pilihan."
+    ],
+    "pills": [
+      [
+        "Putaran mulus",
+        "Tanpa iklan",
+        "Bisa luring"
+      ],
+      [
+        "Putar 3D langsung",
+        "Mode gelap",
+        "Goyang & lempar"
+      ],
+      [
+        "Babak gugur",
+        "Pulihkan manual",
+        "Rekap langsung"
+      ],
+      [
+        "Roda berbobot",
+        "Pratinjau hidup",
+        "Emoji kustom"
+      ]
+    ],
+    "endSub": "Roda Putar · Dadu 3D · Eliminasi · Widget · Tanpa iklan",
+    "endCta": "Temukan di Google Play"
+  },
+  "it-IT": {
+    "dinnerQuestion": "Cena stasera?",
+    "badges": [
+      "RUOTA DECISIONALE",
+      "DADO 3D",
+      "MODALITÀ ELIMINAZIONE",
+      "PESI SU MISURA"
+    ],
+    "headlines": [
+      "Gira e decidi.",
+      "Ruota, ferma o agita.",
+      "Elimina fino all’ultimo.",
+      "Scegli le tue probabilità."
+    ],
+    "subtitles": [
+      "Inerzia fluida con scatti precisi su ogni perno.",
+      "Passa da ruota a dado 3D in tema chiaro o scuro.",
+      "Rimuovi ogni spicchio scelto fino al vincitore finale.",
+      "Prova l’anteprima girevole e regola fino a 50 opzioni."
+    ],
+    "pills": [
+      [
+        "Inerzia fluida",
+        "Senza pubblicità",
+        "Funziona offline"
+      ],
+      [
+        "Giro 3D diretto",
+        "Tema scuro",
+        "Agita per lanciare"
+      ],
+      [
+        "Turni a eliminazione",
+        "Ripristino manuale",
+        "Conteggio live"
+      ],
+      [
+        "Ruote con pesi",
+        "Anteprima live",
+        "Emoji personalizzate"
+      ]
+    ],
+    "endSub": "Ruota · Dado 3D · Eliminazione · Widget · Senza pubblicità",
+    "endCta": "Disponibile su Google Play"
+  },
+  "ja-JP": {
+    "dinnerQuestion": "今夜の晩ごはんは？",
+    "badges": [
+      "ルーレット",
+      "3D 決定サイコロ",
+      "除外モード",
+      "重み付けカスタム"
+    ],
+    "headlines": [
+      "回して、サッと決定。",
+      "回す・止める・振って決定。",
+      "最後の1つまで絞り込む。",
+      "確率も思いのまま。"
+    ],
+    "subtitles": [
+      "滑らかな慣性回転と心地よいピンのクリック音。",
+      "ルーレットと3Dサイコロをいつでも切り替え。",
+      "当たった項目を外して、最後の勝者を発表。",
+      "最大50項目の重み付けをプレビューしながら調整。"
+    ],
+    "pills": [
+      [
+        "滑らかな回転",
+        "広告なし",
+        "オフライン対応"
+      ],
+      [
+        "指で直接回転",
+        "ダークモード",
+        "振ってロール"
+      ],
+      [
+        "勝ち抜き戦",
+        "手動リセット",
+        "リアルタイム集計"
+      ],
+      [
+        "重み付きルーレット",
+        "ライブプレビュー",
+        "絵文字カスタム"
+      ]
+    ],
+    "endSub": "ルーレット · 3Dサイコロ · 除外モード · ウィジェット · 広告なし",
+    "endCta": "Google Play で手に入れよう"
+  },
+  "ko-KR": {
+    "dinnerQuestion": "오늘 저녁 메뉴는?",
+    "badges": [
+      "룰렛 돌리기",
+      "3D 결정 주사위",
+      "제외 모드",
+      "맞춤 가중치"
+    ],
+    "headlines": [
+      "돌리고 바로 결정.",
+      "밀고, 잡고, 흔들기.",
+      "마지막 하나까지.",
+      "나만의 확률 설정."
+    ],
+    "subtitles": [
+      "자연스러운 관성 회전과 경쾌한 핀 클릭감.",
+      "라이트·다크 모드에서 룰렛과 3D 주사위를 자유롭게 전환.",
+      "뽑힌 칸을 하나씩 빼며 최종 승자를 가려 보세요.",
+      "최대 50개 항목과 가중치를 실시간 미리보기로 테스트."
+    ],
+    "pills": [
+      [
+        "부드러운 관성",
+        "광고 없음",
+        "오프라인 사용"
+      ],
+      [
+        "직접 3D 회전",
+        "다크 모드",
+        "흔들어 굴리기"
+      ],
+      [
+        "토너먼트 제외",
+        "수동 복원",
+        "실시간 집계"
+      ],
+      [
+        "가중치 룰렛",
+        "실시간 미리보기",
+        "이모지 선택지"
+      ]
+    ],
+    "endSub": "룰렛 · 3D 주사위 · 제외 모드 · 위젯 · 광고 없음",
+    "endCta": "Google Play에서 다운로드"
+  },
+  "pl-PL": {
+    "dinnerQuestion": "Co na kolację?",
+    "badges": [
+      "KOŁO LOSOWANIA",
+      "KOSTKA 3D",
+      "TRYB ELIMINACJI",
+      "WŁASNE WAGI"
+    ],
+    "headlines": [
+      "Zakręć i zdecyduj.",
+      "Obróć, złap lub potrząśnij.",
+      "Wyłoń jednego zwycięzcę.",
+      "Ustaw własne szanse."
+    ],
+    "subtitles": [
+      "Płynna bezwładność i wyraźne kliknięcia kołków.",
+      "Przełączaj koło i kostkę 3D w jasnym lub ciemnym motywie.",
+      "Usuwaj wylosowane pola aż do ostatecznego zwycięzcy.",
+      "Kręć podglądem na żywo i dodaj do 50 opcji z wagami."
+    ],
+    "pills": [
+      [
+        "Płynny obrót",
+        "Bez reklam",
+        "Działa offline"
+      ],
+      [
+        "Obrót 3D palcem",
+        "Tryb ciemny",
+        "Potrząśnij"
+      ],
+      [
+        "Rundy pucharowe",
+        "Ręczny reset",
+        "Licznik na żywo"
+      ],
+      [
+        "Koła z wagami",
+        "Podgląd na żywo",
+        "Własne emoji"
+      ]
+    ],
+    "endSub": "Koło · Kostka 3D · Eliminacja · Widżety · Bez reklam",
+    "endCta": "Pobierz z Google Play"
+  },
+  "pt-BR": {
+    "dinnerQuestion": "Jantar hoje à noite?",
+    "badges": [
+      "ROLETA DE DECISÃO",
+      "DADO 3D",
+      "MODO ELIMINAÇÃO",
+      "PESOS SOB MEDIDA"
+    ],
+    "headlines": [
+      "Gire e decida.",
+      "Gire, pare ou agite.",
+      "Elimine até sobrar um.",
+      "Monte suas chances."
+    ],
+    "subtitles": [
+      "Inércia fluida com cliques nítidos a cada pino.",
+      "Alterne entre roleta e dado 3D no tema claro ou escuro.",
+      "Remova cada fatia sorteada até revelar o vencedor final.",
+      "Gire a prévia ao vivo e ajuste pesos em até 50 opções."
+    ],
+    "pills": [
+      [
+        "Inércia suave",
+        "Sem anúncios",
+        "Funciona offline"
+      ],
+      [
+        "Giro 3D manual",
+        "Tema escuro",
+        "Agite para lançar"
+      ],
+      [
+        "Rodadas mata-mata",
+        "Restaurar manual",
+        "Placar ao vivo"
+      ],
+      [
+        "Roletas com peso",
+        "Prévia interativa",
+        "Emojis próprios"
+      ]
+    ],
+    "endSub": "Roleta · Dado 3D · Eliminação · Widgets · Sem anúncios",
+    "endCta": "Disponível no Google Play"
+  },
+  "ru-RU": {
+    "dinnerQuestion": "Что на ужин?",
+    "badges": [
+      "КОЛЕСО РЕШЕНИЙ",
+      "3D-КУБИК",
+      "РЕЖИМ ВЫБЫВАНИЯ",
+      "СВОИ ВЕСА"
+    ],
+    "headlines": [
+      "Крути и решай.",
+      "Крути, лови, встряхивай.",
+      "Оставь одного победителя.",
+      "Настрой свои шансы."
+    ],
+    "subtitles": [
+      "Плавная инерция колеса и чёткие щелчки штифтов.",
+      "Переключайся между колесом и 3D-кубиком в светлой или тёмной теме.",
+      "Убирай выпавшие сектора раунд за раундом до финала.",
+      "Крути живое превью и задавай веса до 50 вариантов."
+    ],
+    "pills": [
+      [
+        "Плавная инерция",
+        "Без рекламы",
+        "Работает офлайн"
+      ],
+      [
+        "Вращение пальцем",
+        "Тёмная тема",
+        "Встряхни"
+      ],
+      [
+        "Раунды на выбывание",
+        "Ручной сброс",
+        "Счётчик онлайн"
+      ],
+      [
+        "Колёса с весами",
+        "Живое превью",
+        "Свои эмодзи"
+      ]
+    ],
+    "endSub": "Колесо · 3D-кубик · Выбывание · Виджеты · Без рекламы",
+    "endCta": "Доступно в Google Play"
+  },
+  "th": {
+    "dinnerQuestion": "เย็นนี้กินอะไรดี?",
+    "badges": [
+      "วงล้อสุ่ม",
+      "ลูกเต๋า 3 มิติ",
+      "โหมดคัดออก",
+      "กำหนดน้ำหนักเอง"
+    ],
+    "headlines": [
+      "ปัด หมุน แล้วตัดสินใจ",
+      "ปัด หยุด หรือเขย่า",
+      "คัดออกจนเหลือหนึ่ง",
+      "ปรับโอกาสออกได้เอง"
+    ],
+    "subtitles": [
+      "แรงเฉื่อยสมจริงพร้อมเสียงคลิกหมุดคมชัดทุกช่อง",
+      "สลับวงล้อกับลูกเต๋า 3 มิติได้ตลอด ทั้งธีมสว่างและมืด",
+      "นำช่องที่สุ่มได้ออกทีละรอบจนเหลือผู้ชนะเพียงหนึ่งเดียว",
+      "ลองหมุนดูตัวอย่างสดและตั้งน้ำหนักได้ถึง 50 ตัวเลือก"
+    ],
+    "pills": [
+      [
+        "หมุนลื่นสมจริง",
+        "ไม่มีโฆษณา",
+        "ใช้ออฟไลน์ได้"
+      ],
+      [
+        "หมุน 3 มิติด้วยนิ้ว",
+        "โหมดมืด",
+        "เขย่าเพื่อทอย"
+      ],
+      [
+        "รอบแพ้คัดออก",
+        "คืนค่าด้วยตัวเอง",
+        "สรุปผลสด"
+      ],
+      [
+        "วงล้อปรับน้ำหนัก",
+        "ตัวอย่างหมุนได้จริง",
+        "อีโมจิกำหนดเอง"
+      ]
+    ],
+    "endSub": "วงล้อสุ่ม · ลูกเต๋า 3 มิติ · โหมดคัดออก · วิดเจ็ต · ไม่มีโฆษณา",
+    "endCta": "ดาวน์โหลดได้บน Google Play"
+  },
+  "tr-TR": {
+    "dinnerQuestion": "Akşam yemeğinde ne var?",
+    "badges": [
+      "KARAR ÇARKI",
+      "3D KARAR ZARI",
+      "ELEME MODU",
+      "ÖZEL AĞIRLIKLAR"
+    ],
+    "headlines": [
+      "Çevir, döndür, karar ver.",
+      "Çevir, durdur veya salla.",
+      "Tek kazanana kadar ele.",
+      "Olasılıkları sen belirle."
+    ],
+    "subtitles": [
+      "Akıcı çark ivmesi ve her pimde net tıklama hissi.",
+      "Açık ya da koyu temada çark ile 3D zar arasında geç.",
+      "Seçilen dilimleri kaldır, son kazanan tek başına kalsın.",
+      "Canlı önizlemeyi çevir ve 50 seçeneğe kadar ağırlık ver."
+    ],
+    "pills": [
+      [
+        "Akıcı ivme",
+        "Reklamsız",
+        "Çevrimdışı"
+      ],
+      [
+        "Elle 3D çevir",
+        "Koyu tema",
+        "Sallayarak at"
+      ],
+      [
+        "Eleme turları",
+        "Manuel geri yükleme",
+        "Canlı sayaç"
+      ],
+      [
+        "Ağırlıklı çarklar",
+        "Canlı önizleme",
+        "Özel emojiler"
+      ]
+    ],
+    "endSub": "Karar Çarkı · 3D Zar · Eleme Modu · Widget’lar · Reklamsız",
+    "endCta": "Google Play’den edinin"
+  },
+  "vi": {
+    "dinnerQuestion": "Tối nay ăn gì?",
+    "badges": [
+      "VÒNG QUAY QUYẾT ĐỊNH",
+      "XÚC XẮC 3D",
+      "CHẾ ĐỘ LOẠI TRỪ",
+      "TRỌNG SỐ TÙY CHỈNH"
+    ],
+    "headlines": [
+      "Gạt, quay và quyết định.",
+      "Vuốt, giữ hoặc lắc.",
+      "Loại dần còn một.",
+      "Tự chỉnh tỷ lệ của bạn."
+    ],
+    "subtitles": [
+      "Quán tính mượt mà cùng tiếng chốt nảy rõ nét.",
+      "Đổi giữa vòng quay và xúc xắc 3D ở giao diện sáng hoặc tối.",
+      "Loại từng mục đã chọn cho đến khi lộ diện người thắng cuối.",
+      "Xoay thử trực tiếp và chỉnh trọng số tới 50 lựa chọn."
+    ],
+    "pills": [
+      [
+        "Quán tính mượt",
+        "Không quảng cáo",
+        "Dùng ngoại tuyến"
+      ],
+      [
+        "Xoay 3D trực tiếp",
+        "Chế độ tối",
+        "Lắc để gieo"
+      ],
+      [
+        "Vòng loại trực tiếp",
+        "Khôi phục thủ công",
+        "Bảng đếm trực tiếp"
+      ],
+      [
+        "Vòng quay trọng số",
+        "Xem trước trực tiếp",
+        "Emoji tùy chọn"
+      ]
+    ],
+    "endSub": "Vòng quay · Xúc xắc 3D · Loại trừ · Tiện ích · Không quảng cáo",
+    "endCta": "Tải trên Google Play"
+  },
+  "zh-CN": {
+    "dinnerQuestion": "今晚吃什么？",
+    "badges": [
+      "幸运转盘",
+      "3D 决策骰子",
+      "淘汰模式",
+      "自定义权重"
+    ],
+    "headlines": [
+      "轻拨旋转，立刻决定。",
+      "滑动、按停或摇一摇。",
+      "层层淘汰，决出唯一。",
+      "概率由你亲手设定。"
+    ],
+    "subtitles": [
+      "自然顺滑的惯性转动，伴随清脆拨钉声。",
+      "浅色或深色模式下，随时在转盘与 3D 骰子间切换。",
+      "每轮移除已抽中扇区，直至揭晓最终赢家。",
+      "最多 50 个选项与权重调节，编辑时就能直接试转。"
+    ],
+    "pills": [
+      [
+        "顺滑惯性",
+        "无广告",
+        "离线可用"
+      ],
+      [
+        "手势直转",
+        "深色模式",
+        "摇一摇掷骰"
+      ],
+      [
+        "淘汰回合",
+        "手动恢复",
+        "实时计数"
+      ],
+      [
+        "权重转盘",
+        "实时试转",
+        "自定义表情"
+      ]
+    ],
+    "endSub": "幸运转盘 · 3D 骰子 · 淘汰模式 · 小组件 · 无广告",
+    "endCta": "立即前往 Google Play 下载"
+  }
+}

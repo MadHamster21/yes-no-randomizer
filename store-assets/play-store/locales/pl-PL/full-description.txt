@@ -1,0 +1,15 @@
+Co na obiad? Jaki film? Kto zaczyna? Zakręć kołem losowania albo rzuć kostką 3D, żeby szybko rozstrzygnąć codzienne dylematy, spory w grupie i kolejność w grach.
+
+Przełączaj się czysto między Kołem a Kostką 3D na górnym pasku (dotknij, aby wybrać, lub pociągnij w dół, żeby szybko zamienić narzędzie). Zakręć kołem palcem albo dotknij „Zdecyduj!” — czeka płynna bezwładność, kliknięcia kołków i wyniki zgodne z wagami. Korzystaj z gotowych kół (Co zjeść?, Wieczór filmowy, Krótka przerwa) albo twórz własne do 50 opcji, z wagami od 1× do 10×, wklejaniem listy naraz i obrotowym podglądem na żywo.
+
+Włącz tryb eliminacji, aby w każdej rundzie usuwać wylosowane pole, aż zostanie jeden zwycięzca — ze spokojnym ogłoszeniem wygranej i ręcznym przywracaniem jednym dotknięciem, gdy znów zechcesz zagrać.
+
+W trybie Kostki 3D wpisz opcjonalne pytanie (do trzech linii) i wybierz Tak/Nie, Tak/Nie/Może, klasyczną kostkę z oczkami (1–6) albo własne kostki z dwoma do sześciu polami z tekstu lub emoji i wagami 1×–5×. Obracaj kostkę palcem w dowolną stronę, zatrzymaj ją w ruchu albo włącz w Ustawieniach rzut przez potrząśnięcie (niska, średnia lub wysoka czułość). Dobierz tempo (Natychmiast, Szybko, Klasycznie), dźwięk i wibracje.
+
+Kręć lub rzucaj w aplikacji, na jasnych i ciemnych widżetach (w tym na kompaktowej karcie 1×2), w kafelku szybkich ustawień albo w pływającym oknie — wszystko pozostaje zsynchronizowane, razem z licznikiem eliminacji i szybkim przywracaniem.
+
+Dotknij paska licznika, żeby sprawdzić liczbę trafień każdej opcji lub przywrócić usunięte pola koła. Otwórz Historię, by przejrzeć ostatnie 20 decyzji, statystyki i serie, dodać ulubione, powtórzyć losowanie jednym dotknięciem albo udostępnić jasną lub ciemną kartę koła lub kostki 3D.
+
+Na zgodnych urządzeniach dotknij „Pływająca odpowiedź”, aby trzymać narzędzie i ostatni wynik nad innymi aplikacjami, a potem dotknij „Nowa odpowiedź” wprost w pływającym oknie.
+
+Działa w motywie jasnym i ciemnym, na telefonach i 10-calowych tabletach oraz w 18 językach. Podstawowe losowanie działa offline, bez reklam i bez konta. Po zmianie języka aplikacji możesz przetłumaczyć pytanie lokalnie przez Tłumacza Google (https://translate.google.com/), a przed pobraniem pakietu przez Wi-Fi aplikacja zawsze pyta o zgodę.

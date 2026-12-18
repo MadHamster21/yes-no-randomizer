@@ -1,0 +1,272 @@
+[
+  {
+    "locale": "en-US",
+    "title": {
+      "characters": 27,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2178,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "es-ES",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 73,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2363,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "fr-FR",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 73,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2452,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ar",
+    "title": {
+      "characters": 27,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 67,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2068,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "es-419",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 73,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2383,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "de-DE",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2423,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "hi-IN",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 74,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2033,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "id",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2397,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "it-IT",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 72,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2380,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ja-JP",
+    "title": {
+      "characters": 19,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 40,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1050,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ko-KR",
+    "title": {
+      "characters": 18,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 39,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1175,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "pl-PL",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 70,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2280,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "pt-BR",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 75,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2370,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "ru-RU",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 73,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2318,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "th",
+    "title": {
+      "characters": 29,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 69,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1906,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "tr-TR",
+    "title": {
+      "characters": 28,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 68,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2361,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "vi",
+    "title": {
+      "characters": 30,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 78,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 2209,
+      "limit": 4000
+    }
+  },
+  {
+    "locale": "zh-CN",
+    "title": {
+      "characters": 14,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 35,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 828,
+      "limit": 4000
+    }
+  }
+]

@@ -1,0 +1,15 @@
+On mange quoi ? Quel film ce soir ? Qui commence ? Fais tourner une roue de décision ou lance un dé 3D pour trancher les petits choix du quotidien, les débats entre amis et les soirées jeux.
+
+Passe simplement de la Roue au Dé 3D depuis la barre supérieure (appuie pour choisir ou glisse vers le bas pour basculer vite). Lance la roue au doigt ou appuie sur « Décider&#160;! » pour profiter d’une inertie fluide, de clics nets sur les taquets et de tirages pondérés. Choisis parmi les roues intégrées (On mange quoi ?, Soirée ciné, Petite pause) ou crée tes propres roues jusqu’à 50 options, avec poids de 1× à 10×, collage de liste en lot et aperçu interactif.
+
+Active le mode élimination pour retirer chaque choix tiré manche après manche jusqu’au gagnant final, avec une révélation soignée et une remise à zéro manuelle en un geste quand tu veux rejouer.
+
+En mode Dé 3D, écris une question facultative (jusqu’à trois lignes) et choisis Oui/Non, Oui/Non/Peut-être, un dé classique (1–6) ou des dés personnalisés de deux à six faces en texte ou émojis, avec des poids de 1× à 5×. Fais tourner le dé du doigt, arrête-le en plein mouvement ou active le lancer en secouant ton appareil (sensibilité faible, moyenne ou élevée). Choisis la vitesse (Instantanée, Rapide ou Classique), le son et les vibrations.
+
+Lance ou tourne depuis l’app, les widgets clairs et sombres redimensionnables (dont le widget compact 1×2), la tuile des réglages rapides ou la fenêtre flottante : tout reste synchronisé, y compris le décompte d’élimination et la restauration en un tap.
+
+Touche le compteur pour voir le détail des résultats ou restaurer les parts retirées. Ouvre l’Historique pour consulter tes 20 dernières décisions, suivre tes stats et séries, garder tes favoris, relancer en un geste ou partager une carte claire ou sombre de ta roue ou de ton dé 3D.
+
+Sur les appareils compatibles image dans l’image, appuie sur « Réponse flottante » pour garder ton outil et ta dernière réponse visibles au-dessus d’autres apps, puis touche « Nouvelle réponse » directement dans la fenêtre flottante.
+
+Fonctionne en thème clair et sombre, sur téléphone et tablette 10 pouces, dans 18 langues. Les tirages marchent hors ligne, sans publicité et sans compte. Si tu changes la langue de l’app, la traduction facultative de ta question sur l’appareil s’appuie sur Google Traduction (https://translate.google.com/), avec confirmation avant tout téléchargement de pack par Wi-Fi.

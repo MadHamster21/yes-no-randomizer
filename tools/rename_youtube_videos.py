@@ -13,7 +13,7 @@ import sys
 import urllib.parse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ASSETS_DIR = REPO_ROOT / "store-assets" / "2026-09" / "localized"
+ASSETS_DIR = REPO_ROOT / "store-assets" / "play-store"
 DEFAULT_VIDEO_URLS = ASSETS_DIR / "video-urls.json"
 DEFAULT_I18N = ASSETS_DIR / "i18n.json"
 DEFAULT_CLIENT = REPO_ROOT / "youtube-oauth-client.json"

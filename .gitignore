@@ -45,5 +45,9 @@ tools/*api-key*.json
 tools/.venv-play/
 *.p12
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Reproducible localized promo video exports (generated locally by video-tools/)
-store-assets/2026-09/localized/video/locales/
+store-assets/play-store/video/locales/

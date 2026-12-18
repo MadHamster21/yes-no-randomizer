@@ -26,7 +26,7 @@ Google Play uses a **Google Cloud Service Account** (a local JSON key file, giti
 ### 3. Invite the Service Account in Google Play Console
 1. Open [Google Play Console](https://play.google.com/console/) → **Users and permissions → Invite new users**.
 2. Paste the service account email address.
-3. Under **App permissions**, add **Random Decision Picker: Dice** (`com.sblashkov.yesnorandomizer`) and grant:
+3. Under **App permissions**, add **Random Picker: Dice & Wheel** (`com.sblashkov.yesnorandomizer`) and grant:
    - **View app information and download bulk reports (read-only)**
    - **Manage store presence** *(for titles, descriptions, screenshots, feature graphics, icon, and promo video URLs)*
    - **Release to production, exclude devices, and use Play App Signing** *(and **Release apps to testing tracks** if uploading `.aab` bundles)*
@@ -55,11 +55,11 @@ Verify authentication (creates and immediately deletes an empty test edit — ma
 
 Google Play Console accepts a separate YouTube URL per localized store listing. To avoid cluttering your channel and stay compliant with Play Store policies:
 
-1. Upload each 16:9 (`1920×1080`) video from `store-assets/2026-09/localized/video/` to YouTube as **Unlisted** (or **Public**).
+1. Upload each 16:9 (`1920×1080`) video from `store-assets/play-store/video/locales/` to YouTube as **Unlisted** (or **Public**).
    - Keep **Allow embedding** enabled.
    - Keep **monetization / ads OFF** (Google Play requires promo videos to be ad-free).
    - Use standard `https://www.youtube.com/watch?v=...` URLs (not `/shorts/` URLs).
-2. Paste each locale's URL into [video-urls.json](../store-assets/2026-09/localized/video-urls.json). Any locale left blank (`""`) keeps whatever video URL is already set in Play Console.
+2. Paste each locale's URL into [video-urls.json](../store-assets/play-store/video-urls.json). Any locale left blank (`""`) keeps whatever video URL is already set in Play Console.
 
 ---
 
@@ -110,6 +110,6 @@ Or publish a 20% staged rollout directly (sending for review):
 
 ## What the API handles vs. Play Console UI notes
 
-- **Automated by `play_store_sync.py`:** All 18 titles, short descriptions, full descriptions, YouTube video URLs, 18 feature graphics, 144 phone screenshots, 144 ten-inch tablet screenshots, 144 seven-inch tablet screenshots, the 512×512 app icon, `.aab` bundle upload, track assignment, staged rollout fraction, and all 18 release notes from `release-notes-3.8.xml`.
-- **Not exposed by Google Play's API yet:** Screenshot alt-text fields (optional in Play Console — still available with 1-click Copy buttons in [index.html](../store-assets/2026-09/localized/index.html) if you want them).
+- **Automated by `play_store_sync.py`:** All 18 titles, short descriptions, full descriptions, YouTube video URLs, 18 feature graphics, 144 phone screenshots, 144 ten-inch tablet screenshots, 144 seven-inch tablet screenshots, the 512×512 app icon, `.aab` bundle upload, track assignment, staged rollout fraction, and all 18 release notes from `release-notes.xml`.
+- **Not exposed by Google Play's API yet:** Screenshot alt-text fields (optional in Play Console — still available with 1-click Copy buttons in [index.html](../store-assets/play-store/index.html) if you want them).
 - **Atomic safety:** If any upload or validation step fails, the script automatically deletes the open Play Console edit so your live store listing is never left half-updated.

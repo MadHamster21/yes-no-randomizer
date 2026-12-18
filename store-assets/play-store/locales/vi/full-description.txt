@@ -1,0 +1,15 @@
+Hôm nay ăn gì? Xem phim nào? Ai đi trước? Gạt vòng quay quyết định hoặc gieo xúc xắc 3D để chốt nhanh các lựa chọn hằng ngày, cuộc tranh luận nhóm hay lượt chơi cùng bạn bè.
+
+Chuyển gọn gàng giữa Vòng quay và Xúc xắc 3D ngay trên thanh đầu màn hình (chạm để chọn hoặc kéo xuống để đổi nhanh). Gạt vòng quay bằng tay hoặc chạm “Quyết định!” để cảm nhận quán tính mượt mà, tiếng chốt rõ nét và kết quả đúng trọng số. Dùng vòng quay có sẵn (Hôm nay ăn gì?, Đêm phim, Nghỉ ngắn) hoặc tự tạo tới 50 lựa chọn, trọng số 1× đến 10×, dán danh sách hàng loạt và xoay thử ngay trong bản xem trước.
+
+Bật chế độ Loại trừ để bỏ dần từng lựa chọn đã quay qua mỗi vòng cho đến khi còn duy nhất một người thắng, kèm màn công bố gọn đẹp và nút khôi phục thủ công một chạm bất cứ lúc nào bạn muốn chơi lại.
+
+Ở chế độ Xúc xắc 3D, bạn có thể nhập câu hỏi tối đa ba dòng rồi chọn Có/Không, Có/Không/Có thể, xúc xắc cổ điển có chấm (1–6) hoặc xúc xắc tùy chỉnh gồm 2–6 mặt chữ hay emoji với trọng số 1×–5×. Vuốt xoay theo mọi hướng, giữ dừng giữa chừng hoặc bật “Lắc để gieo” với độ nhạy Thấp, Trung bình hay Cao trong Cài đặt. Tự do chọn tốc độ (Tức thì, Nhanh, Cổ điển), âm thanh và rung.
+
+Quay hoặc gieo từ ứng dụng, tiện ích sáng và tối đổi được kích thước trên màn hình chính (gồm thẻ gọn 1×2), ô Cài đặt nhanh hay cửa sổ nổi — mọi nơi đều đồng bộ, kể cả bộ đếm loại trừ và khôi phục một chạm.
+
+Chạm thanh tổng hợp để xem số lần xuất hiện của từng lựa chọn hoặc khôi phục các mục đã bị loại. Mở Lịch sử để xem 20 quyết định gần nhất, theo dõi thống kê và chuỗi kết quả, đánh dấu yêu thích, quay lại chỉ với một chạm hoặc chia sẻ thẻ kết quả Vòng quay hay Xúc xắc 3D nền sáng hoặc tối.
+
+Trên thiết bị hỗ trợ hình trong hình, chạm “Hiển thị câu trả lời nổi” để giữ công cụ cùng kết quả mới nhất nổi trên ứng dụng khác, rồi chạm “Câu trả lời mới” ngay trong cửa sổ nổi.
+
+Hỗ trợ giao diện sáng và tối, điện thoại lẫn máy tính bảng 10 inch và 18 ngôn ngữ. Quay và gieo hoạt động ngoại tuyến, không quảng cáo và không cần tài khoản. Khi bạn đổi ngôn ngữ ứng dụng, tính năng dịch câu hỏi tùy chọn ngay trên thiết bị do Google Dịch (https://translate.google.com/) hỗ trợ, và ứng dụng luôn xin phép trước khi tải gói ngôn ngữ qua Wi-Fi.

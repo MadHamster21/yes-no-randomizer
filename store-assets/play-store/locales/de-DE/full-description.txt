@@ -1,0 +1,15 @@
+Was gibt’s zu essen? Welcher Film? Wer fängt an? Dreh ein fühlbares Glücksrad oder wirf einen 3D-Würfel für kleine Alltagsentscheidungen, Gruppenabstimmungen und Spieleabende.
+
+Wechsle direkt in der oberen Leiste zwischen Glücksrad und 3D-Würfel (tippen zum Auswählen oder kurz nach unten ziehen für den schnellen Wechsel). Schubs das Rad von Hand an oder tippe auf „Entscheiden!“ für sanfte Trägheit, feine Klicks an den Stiften und gewichtete Ergebnisse. Nutze fertige Räder (Was essen?, Filmabend, Kurze Pause) oder bau eigene Räder mit bis zu 50 Optionen, 1×- bis 10×-Gewichten, Listen-Einfügen und einer drehbaren Live-Vorschau.
+
+Im K.-o.-Modus verschwindet jedes gezogene Feld Runde für Runde, bis ein einziger Gewinner übrig bleibt — mit ruhiger Siegeranzeige und manuellem Zurücksetzen per Tipp, sobald ihr erneut spielen wollt.
+
+Im 3D-Würfel-Modus gibst du optional eine Frage ein (bis zu drei Zeilen) und wählst zwischen Ja/Nein, Ja/Nein/Vielleicht, dem klassischen Punktwürfel (1–6) oder eigenen Würfeln mit zwei bis sechs Text- oder Emoji-Seiten und 1×- bis 5×-Gewichten. Dreh den Würfel mit dem Finger in jede Richtung, fang ihn mitten im Flug auf oder schalte „Zum Würfeln schütteln“ (Niedrig, Mittel, Hoch) in den Einstellungen ein. Tempo (Sofort, Schnell, Klassisch), Ton und Haptik legst du frei fest.
+
+Drehe oder würfle in der App, über helle und dunkle Widgets (inklusive kompaktem 1×2-Widget), in den Schnelleinstellungen oder im schwebenden Fenster — alle Ansichten bleiben synchron, samt K.-o.-Zähler und Zurücksetzen per Tipp.
+
+Tippe auf die Zähler-Leiste, um die Häufigkeit jeder Option zu prüfen oder entfernte Radfelder wiederherzustellen. Im Verlauf findest du deine letzten 20 Entscheidungen, Zufalls-Statistiken und Serien, Favoriten, Neu-Würfeln per Tipp sowie helle und dunkle Ergebniskarten für Rad oder 3D-Würfel zum Teilen.
+
+Auf Geräten mit Bild-in-Bild-Unterstützung hält „Schwebende Antwort“ dein Werkzeug samt letztem Ergebnis über anderen Apps sichtbar; mit „Neue Antwort“ entscheidest du direkt im schwebenden Fenster erneut.
+
+Läuft im hellen und dunklen Design, auf Smartphones und 10-Zoll-Tablets sowie in 18 Sprachen. Drehen und Würfeln funktionieren offline, ohne Werbung und ohne Konto. Beim Sprachwechsel übersetzt Google Übersetzer (https://translate.google.com/) deine Frage optional direkt auf dem Gerät; vor dem Download von Sprachpaketen über WLAN fragt die App immer nach.

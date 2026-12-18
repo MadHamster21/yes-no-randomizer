@@ -1,0 +1,867 @@
+[
+  {
+    "locale": "en-US",
+    "appLocale": "en",
+    "resource": "values",
+    "label": "🇺🇸 English (US)",
+    "nativeName": "English (US)",
+    "title": "Random Picker: Dice & Wheel",
+    "question": "Pizza tonight?",
+    "d6Question": "Pick a player (1–6)",
+    "short": "Spin a custom wheel or roll 3D dice. Elimination mode, widgets, and no ads.",
+    "headlines": [
+      "Spin a wheel or roll 3D dice.",
+      "Build your own wheel.",
+      "Eliminate down to one.",
+      "Roll 3D & custom dice.",
+      "Decide from anywhere.",
+      "Swipe, spin, or float.",
+      "Track stats & share cards.",
+      "Made for your language."
+    ],
+    "subtitles": [
+      "Flick the ceramic wheel or toss a 3D die. Offline and ad-free.",
+      "Add up to 50 options, tune slice weights, and test-spin live.",
+      "Remove each picked slice until one winner stands, then restore.",
+      "Yes/No, Maybe, Classic 1–6, or weighted custom emoji dice.",
+      "Home screen widgets and a Quick Settings tile stay in sync.",
+      "Spin by hand in Dark mode or float your answer over any app.",
+      "Review recent rolls, star favorites, and share custom cards.",
+      "18 app languages, Light and Dark themes, and custom speeds."
+    ],
+    "labels": [
+      "1×2 widget",
+      "Quick Settings",
+      "Floating answer",
+      "Shareable card",
+      "Picture-in-picture on supported devices"
+    ],
+    "paragraphs": [
+      "What to eat? Movie night? Who goes first? Spin a tactile decision wheel or roll a 3D die to settle everyday choices, group debates, and game-night turns.",
+      "Switch cleanly between Spin the Wheel and 3D Dice from the top bar (tap to choose or pull down to swap tools fast). Flick the wheel by hand or tap “{decide}” for smooth inertia, brass-peg clicks, and weighted outcomes. Pick from built-in wheels (What to eat?, Movie night, Quick break) or build custom wheels with up to 50 options, 1× to 10× slice weights, bulk-paste lists, and a live interactive preview.",
+      "Turn on Elimination mode to remove each picked slice round by round until one final winner stands, complete with a calm winner reveal and one-tap manual restore whenever you are ready to play again.",
+      "In 3D Dice mode, type an optional question (up to three lines) and choose between Yes/No, Yes/No/Maybe, a dotted Classic die (1–6), or custom dice with two to six text or emoji faces and 1× to 5× weights. Swipe the 3D die in any direction, catch it mid-spin, or turn on Shake to roll with Low, Medium, or High sensitivity in Settings. Choose Instant, Quick, or Classic speed and toggle sound or haptics.",
+      "Roll or spin from the app, resizable Light and Dark home screen widgets (including a compact 1×2 tap-to-roll card), the Quick Settings tile, or a floating window—every surface stays in sync, including elimination counts and one-tap restore.",
+      "Tap the tally bar to inspect option counts or restore removed wheel slices. Open History to view your last 20 decisions, check random stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed Wheel or 3D Die result card.",
+      "On supported devices, tap “{float}” to keep your tool and latest answer visible over other apps, then tap “{new}” right inside the floating window.",
+      "Works in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Core spinning and rolling work offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading language packs over Wi-Fi."
+    ]
+  },
+  {
+    "locale": "es-ES",
+    "appLocale": "es",
+    "resource": "values-es",
+    "label": "🇪🇸 Español",
+    "nativeName": "Español (España)",
+    "title": "Selector al azar: Ruleta, Dado",
+    "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
+    "short": "Ruleta personalizada y dado 3D. Modo eliminación, widgets y sin anuncios.",
+    "headlines": [
+      "Gira la ruleta o tira el dado.",
+      "Crea tu propia ruleta.",
+      "Elimina hasta uno.",
+      "Dado 3D y dados propios.",
+      "Decide desde cualquier sitio.",
+      "Gira, frena o flota.",
+      "Estadísticas y tarjetas.",
+      "En tu idioma."
+    ],
+    "subtitles": [
+      "Ruleta táctil y dado 3D. Sin anuncios y sin conexión.",
+      "Añade hasta 50 opciones, ajusta pesos y pruébala girando.",
+      "Quita cada sector elegido hasta el ganador y restaura después.",
+      "Sí/No, Quizá, clásico 1–6 o dados propios con emojis y pesos.",
+      "Widgets de inicio y ajustes rápidos siempre sincronizados.",
+      "Gira a mano en modo oscuro o flota la respuesta sobre tus apps.",
+      "Consulta el historial, guarda favoritos y comparte tarjetas.",
+      "18 idiomas, tema claro u oscuro y velocidad a tu gusto."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Ajustes rápidos",
+      "Respuesta flotante",
+      "Tarjeta para compartir",
+      "Imagen en imagen en dispositivos compatibles"
+    ],
+    "paragraphs": [
+      "¿Qué cenamos? ¿Qué película vemos? ¿Quién empieza? Gira una ruleta táctil o tira un dado 3D para resolver dudas del día a día, debates en grupo o turnos de juego.",
+      "Cambia fácilmente entre Ruleta y Dado 3D desde la barra superior (toca para elegir o desliza hacia abajo para alternar al instante). Impulsa la ruleta con el dedo o pulsa «{decide}» para disfrutar de inercia realista, clics en cada clavija y resultados ponderados. Usa las ruletas listas (¿Qué comemos?, Noche de cine, Pausa rápida) o crea tus propias ruletas con hasta 50 opciones, pesos de 1× a 10×, pegado en bloque y una vista previa que puedes girar en directo.",
+      "Activa el modo eliminación para ir quitando cada opción elegida ronda tras ronda hasta que quede un único ganador, con un cierre limpio y restauración manual en un toque cuando quieras volver a empezar.",
+      "En modo Dado 3D, escribe una pregunta opcional (hasta tres líneas) y elige entre Sí/No, Sí/No/Quizá, el dado clásico (1–6) o dados propios con dos a seis caras de texto o emojis y pesos de 1× a 5×. Gira el dado con el dedo en cualquier dirección, frénalo en pleno giro o activa «Agitar para tirar» con sensibilidad baja, media o alta en Ajustes. Escoge velocidad instantánea, rápida o clásica y regula sonido y vibración.",
+      "Gira o tira desde la app, los widgets claros y oscuros (incluida la tarjeta compacta 1×2), los ajustes rápidos o la ventana flotante: todo permanece sincronizado, incluidos los contadores de eliminación y la restauración en un toque.",
+      "Pulsa el recuento para ver cuántas veces salió cada opción o restaurar sectores eliminados. Abre el Historial para revisar tus últimas 20 decisiones, consultar estadísticas y rachas, marcar favoritos, repetir en un toque o compartir una tarjeta clara u oscura de tu ruleta o dado 3D.",
+      "En dispositivos compatibles con imagen en imagen, pulsa «{float}» para mantener la herramienta y el último resultado visibles sobre otras apps, y toca «{new}» sin salir de la ventana flotante.",
+      "Funciona en tema claro y oscuro, en teléfonos y tabletas de 10 pulgadas, y en 18 idiomas. Girar y tirar funciona sin conexión, sin anuncios y sin cuenta. Al cambiar el idioma de la app, puedes traducir tu pregunta en el dispositivo con el Traductor de Google (https://translate.google.com/); la app siempre pide permiso antes de descargar paquetes de idioma por Wi-Fi."
+    ]
+  },
+  {
+    "locale": "fr-FR",
+    "appLocale": "fr",
+    "resource": "values-fr",
+    "label": "🇫🇷 Français",
+    "nativeName": "Français",
+    "title": "Choix aléatoire : Roue et Dé",
+    "question": "Pizza ce soir ?",
+    "d6Question": "Choisir un joueur (1–6)",
+    "short": "Roue personnalisée et dé 3D. Mode élimination, widgets et sans publicité.",
+    "headlines": [
+      "Tourne la roue ou lance le dé.",
+      "Crée ta propre roue.",
+      "Élimine jusqu’au dernier.",
+      "Dé 3D et dés sur mesure.",
+      "Décide depuis partout.",
+      "Glisse, tourne ou flotte.",
+      "Stats et cartes à partager.",
+      "Dans ta langue."
+    ],
+    "subtitles": [
+      "Une roue tactile ou un dé 3D. Hors ligne et sans publicité.",
+      "Jusqu’à 50 choix, poids réglables et aperçu interactif en direct.",
+      "Retire chaque part tirée jusqu’au gagnant, puis restaure.",
+      "Oui/Non, Peut-être, dé 1–6 ou dés émojis pondérés.",
+      "Widgets d’accueil et réglages rapides toujours synchronisés.",
+      "Tourne au doigt en mode sombre ou flotte sur tes autres apps.",
+      "Retrouve tes lancers, tes favoris et partage des cartes.",
+      "18 langues, thèmes clair et sombre, et vitesses au choix."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Réglages rapides",
+      "Réponse flottante",
+      "Carte à partager",
+      "Image dans l’image sur les appareils compatibles"
+    ],
+    "paragraphs": [
+      "On mange quoi ? Quel film ce soir ? Qui commence ? Fais tourner une roue de décision ou lance un dé 3D pour trancher les petits choix du quotidien, les débats entre amis et les soirées jeux.",
+      "Passe simplement de la Roue au Dé 3D depuis la barre supérieure (appuie pour choisir ou glisse vers le bas pour basculer vite). Lance la roue au doigt ou appuie sur « {decide} » pour profiter d’une inertie fluide, de clics nets sur les taquets et de tirages pondérés. Choisis parmi les roues intégrées (On mange quoi ?, Soirée ciné, Petite pause) ou crée tes propres roues jusqu’à 50 options, avec poids de 1× à 10×, collage de liste en lot et aperçu interactif.",
+      "Active le mode élimination pour retirer chaque choix tiré manche après manche jusqu’au gagnant final, avec une révélation soignée et une remise à zéro manuelle en un geste quand tu veux rejouer.",
+      "En mode Dé 3D, écris une question facultative (jusqu’à trois lignes) et choisis Oui/Non, Oui/Non/Peut-être, un dé classique (1–6) ou des dés personnalisés de deux à six faces en texte ou émojis, avec des poids de 1× à 5×. Fais tourner le dé du doigt, arrête-le en plein mouvement ou active le lancer en secouant ton appareil (sensibilité faible, moyenne ou élevée). Choisis la vitesse (Instantanée, Rapide ou Classique), le son et les vibrations.",
+      "Lance ou tourne depuis l’app, les widgets clairs et sombres redimensionnables (dont le widget compact 1×2), la tuile des réglages rapides ou la fenêtre flottante : tout reste synchronisé, y compris le décompte d’élimination et la restauration en un tap.",
+      "Touche le compteur pour voir le détail des résultats ou restaurer les parts retirées. Ouvre l’Historique pour consulter tes 20 dernières décisions, suivre tes stats et séries, garder tes favoris, relancer en un geste ou partager une carte claire ou sombre de ta roue ou de ton dé 3D.",
+      "Sur les appareils compatibles image dans l’image, appuie sur « {float} » pour garder ton outil et ta dernière réponse visibles au-dessus d’autres apps, puis touche « {new} » directement dans la fenêtre flottante.",
+      "Fonctionne en thème clair et sombre, sur téléphone et tablette 10 pouces, dans 18 langues. Les tirages marchent hors ligne, sans publicité et sans compte. Si tu changes la langue de l’app, la traduction facultative de ta question sur l’appareil s’appuie sur Google Traduction (https://translate.google.com/), avec confirmation avant tout téléchargement de pack par Wi-Fi."
+    ]
+  },
+  {
+    "locale": "ar",
+    "appLocale": "ar",
+    "resource": "values-ar",
+    "label": "🇸🇦 العربية",
+    "nativeName": "العربية",
+    "dir": "rtl",
+    "title": "اختيار عشوائي: عجلة ونرد 3D",
+    "question": "بيتزا الليلة؟",
+    "d6Question": "اختر لاعبًا (1–6)",
+    "short": "عجلة قرار مخصصة ونرد 3D. وضع إقصاء وأدوات شاشة رئيسية، بلا إعلانات.",
+    "headlines": [
+      "أدِر العجلة أو ارمِ النرد.",
+      "صمّم عجلتك بنفسك.",
+      "إقصاء حتى فائز واحد.",
+      "نرد 3D ونرد مخصّص.",
+      "قرّر من أي مكان.",
+      "اسحب أو أدِر أو عوّم.",
+      "إحصاءات وبطاقات مشاركة.",
+      "بلغتك."
+    ],
+    "subtitles": [
+      "عجلة ملموسة ونرد ثلاثي الأبعاد. دون إنترنت وبلا إعلانات.",
+      "أضف حتى ٥٠ خيارًا، عدّل الأوزان وجرّب الدوران مباشرة.",
+      "استبعد كل خيار يظهر حتى يتبقّى فائز واحد ثم استعدها.",
+      "نعم/لا، ربما، كلاسيكي ١–٦ أو نرد إيموجي بأوزان مخصصة.",
+      "أدوات الشاشة الرئيسية والإعدادات السريعة متزامنة دائمًا.",
+      "أدِر بيدك في الوضع الداكن أو اعرض النتيجة عائمة فوق التطبيقات.",
+      "راجع السجل واحفظ المفضلة وشارك بطاقات نتيجة مخصّصة.",
+      "١٨ لغة ومظهران فاتح وداكن وسرعات دوران قابلة للتخصيص."
+    ],
+    "labels": [
+      "أداة 1×2",
+      "الإعدادات السريعة",
+      "إجابة عائمة",
+      "بطاقة للمشاركة",
+      "صورة داخل صورة على الأجهزة المتوافقة"
+    ],
+    "paragraphs": [
+      "ماذا نأكل الليلة؟ أي فيلم نشاهد؟ من يبدأ أولًا؟ أدِر عجلة القرار أو ارمِ النرد ثلاثي الأبعاد لحسم الخيارات اليومية ونقاشات الأصدقاء وجولات اللعب.",
+      "بدّل بسلاسة بين عجلة القرار والنرد ثلاثي الأبعاد من الشريط العلوي (اضغط للاختيار أو اسحب للأسفل للتبديل السريع). حرّك العجلة بيدك أو اضغط على «{decide}» للاستمتاع بدوران سلس ونقرات واضحة ونتائج موزونة. اختر من العجلات الجاهزة (ماذا نأكل؟، ليلة فيلم، استراحة سريعة) أو أنشئ عجلات مخصّصة تضم حتى ٥٠ خيارًا بأوزان من 1× إلى 10× ولصق قوائم دفعة واحدة ومعاينة تفاعلية يمكنك تدويرها فورًا.",
+      "فعّل وضع الإقصاء لاستبعاد كل خيار يُختار جولة بعد جولة حتى يتبقّى فائز واحد فقط، مع عرض هادئ للفائز واستعادة يدوية بلمسة واحدة متى أردت البدء من جديد.",
+      "في وضع النرد ثلاثي الأبعاد، اكتب سؤالًا اختياريًا (حتى ثلاثة أسطر) واختر بين نعم/لا أو نعم/لا/ربما أو النرد الكلاسيكي (١–٦) أو نردًا مخصّصًا من خيارين إلى ستة خيارات بالنص أو الرموز التعبيرية وبأوزان من 1× إلى 5×. دوّر النرد بإصبعك في أي اتجاه، أوقفه أثناء الدوران أو فعّل الرمي بهزّ الجهاز بحساسية منخفضة أو متوسطة أو عالية من الإعدادات. اختر السرعة (فوري أو سريع أو كلاسيكي) وتحكّم في الصوت والاهتزاز.",
+      "ارمِ النرد أو أدِر العجلة من التطبيق أو أدوات الشاشة الرئيسية الفاتحة والداكنة القابلة لتغيير الحجم (بما فيها أداة 1×2 المدمجة) أو زر الإعدادات السريعة أو النافذة العائمة؛ كل الواجهات تبقى متزامنة بما في ذلك عدّاد الإقصاء والاستعادة بلمسة واحدة.",
+      "اضغط على شريط العدّاد لمراجعة عدد مرات ظهور كل خيار أو استعادة شرائح العجلة المحذوفة. افتح السجل لعرض آخر ٢٠ قرارًا ومتابعة الإحصاءات والسلاسل وحفظ المفضلة وإعادة الرمي بلمسة أو مشاركة بطاقة نتيجة فاتحة أو داكنة للعجلة أو النرد.",
+      "على الأجهزة التي تدعم ميزة «صورة داخل صورة»، اضغط على «{float}» لإبقاء الأداة وآخر نتيجة أمامك فوق التطبيقات الأخرى، ثم اضغط على «{new}» من داخل النافذة العائمة مباشرة.",
+      "يعمل التطبيق بالمظهر الفاتح والداكن على الهواتف والأجهزة اللوحية مقاس ١٠ بوصات ويدعم ١٨ لغة. يعمل الدوران والرمي دون إنترنت وبلا إعلانات ودون الحاجة إلى حساب. وعند تغيير لغة التطبيق تتوفر ترجمة اختيارية للسؤال على جهازك عبر ترجمة Google (https://translate.google.com/)، ويستأذنك التطبيق دائمًا قبل تنزيل حزم اللغات عبر Wi‑Fi."
+    ]
+  },
+  {
+    "locale": "es-419",
+    "appLocale": "es-419",
+    "resource": "values-b+es+419",
+    "label": "🇲🇽 Español (Latinoamérica)",
+    "nativeName": "Español (Latinoamérica)",
+    "title": "Selector al azar: Ruleta, Dado",
+    "question": "¿Pizza esta noche?",
+    "d6Question": "Elige un jugador (1–6)",
+    "short": "Ruleta personalizada y dado 3D. Modo eliminación, widgets y sin anuncios.",
+    "headlines": [
+      "Gira la ruleta o lanza el dado.",
+      "Crea tu propia ruleta.",
+      "Elimina hasta uno.",
+      "Dado 3D y dados propios.",
+      "Decide desde cualquier lugar.",
+      "Gira, frena o flota.",
+      "Estadísticas y tarjetas.",
+      "En tu idioma."
+    ],
+    "subtitles": [
+      "Ruleta táctil y dado 3D. Sin anuncios y sin conexión.",
+      "Agrega hasta 50 opciones, ajusta pesos y pruébala girando.",
+      "Quita cada sector elegido hasta el ganador y restaura luego.",
+      "Sí/No, Tal vez, clásico 1–6 o dados propios con emojis y pesos.",
+      "Widgets de inicio y configuración rápida en sincronía.",
+      "Gira con el dedo en modo oscuro o flota la respuesta sobre apps.",
+      "Revisa tu historial, guarda favoritos y comparte tarjetas.",
+      "18 idiomas, tema claro u oscuro y velocidad a tu gusto."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Configuración rápida",
+      "Respuesta flotante",
+      "Tarjeta para compartir",
+      "Imagen en imagen en dispositivos compatibles"
+    ],
+    "paragraphs": [
+      "¿Qué cenamos? ¿Qué película vemos? ¿Quién empieza? Gira una ruleta táctil o lanza un dado 3D para resolver dudas cotidianas, debates en grupo y turnos de juego.",
+      "Cambia fácilmente entre Ruleta y Dado 3D desde la barra superior (toca para elegir o desliza hacia abajo para alternar rápido). Impulsa la ruleta con el dedo o toca «{decide}» para sentir una inercia fluida, clics claros en cada clavija y resultados con pesos. Usa las ruletas listas (¿Qué comemos?, Noche de cine, Pausa rápida) o crea tus propias ruletas con hasta 50 opciones, pesos de 1× a 10×, pegado en bloque y una vista previa giratoria en vivo.",
+      "Activa el modo eliminación para quitar cada opción elegida ronda tras ronda hasta que quede un solo ganador, con revelación limpia y restauración manual en un toque cuando quieras volver a jugar.",
+      "En modo Dado 3D, escribe una pregunta opcional (hasta tres líneas) y elige entre Sí/No, Sí/No/Tal vez, el dado clásico (1–6) o dados personalizados con dos a seis caras de texto o emojis y pesos de 1× a 5×. Gira el dado con el dedo en cualquier dirección, detenlo al vuelo o activa «Agitar para lanzar» con sensibilidad baja, media o alta en Configuración. Elige velocidad instantánea, rápida o clásica y ajusta el sonido y la vibración.",
+      "Gira o lanza desde la app, los widgets claros y oscuros ajustables (incluida la tarjeta compacta 1×2), la configuración rápida o la ventana flotante: todo se mantiene sincronizado, incluidos los conteos de eliminación y la restauración en un toque.",
+      "Toca la barra de conteo para ver cuántas veces salió cada opción o restaurar los sectores eliminados. Abre el Historial para ver tus últimas 20 decisiones, revisar estadísticas y rachas, guardar favoritos, volver a lanzar en un toque o compartir una tarjeta clara u oscura de tu ruleta o dado 3D.",
+      "En dispositivos compatibles con imagen en imagen, toca «{float}» para mantener la herramienta y tu última respuesta visibles sobre otras apps, y toca «{new}» directamente desde la ventana flotante.",
+      "Funciona en tema claro y oscuro, en teléfonos y tablets de 10 pulgadas, y en 18 idiomas. Girar y lanzar funciona sin conexión, sin anuncios y sin cuenta. Al cambiar el idioma de la app, puedes traducir tu pregunta en el dispositivo con Google Translate (https://translate.google.com/); la app siempre pide permiso antes de descargar paquetes de idioma por Wi-Fi."
+    ]
+  },
+  {
+    "locale": "de-DE",
+    "appLocale": "de",
+    "resource": "values-de",
+    "label": "🇩🇪 Deutsch",
+    "nativeName": "Deutsch",
+    "title": "Zufallswahl: Glücksrad, Würfel",
+    "question": "Heute Abend Pizza?",
+    "d6Question": "Spieler wählen (1–6)",
+    "short": "Glücksrad & 3D-Würfel. K.-o.-Modus, eigene Gewichte, Widgets, ohne Werbung.",
+    "headlines": [
+      "Glücksrad & 3D-Würfel.",
+      "Dein eigenes Glücksrad.",
+      "Bis einer übrig bleibt.",
+      "3D- & eigene Würfel.",
+      "Von überall entscheiden.",
+      "Drehen, fangen, schweben.",
+      "Statistik & Ergebniskarten.",
+      "In deiner Sprache."
+    ],
+    "subtitles": [
+      "Dreh das Rad oder wirf den 3D-Würfel. Offline, ohne Werbung.",
+      "Bis zu 50 Optionen, Gewichte einstellen und live testen.",
+      "Gezogene Felder verschwinden bis zum Sieger — manuell zurück.",
+      "Ja/Nein, Vielleicht, klassisch 1–6 oder Emoji-Würfel.",
+      "Startbildschirm-Widgets und Schnelleinstellungen bleiben synchron.",
+      "Im Dunkelmodus per Hand drehen oder über anderen Apps schweben.",
+      "Verlauf prüfen, Favoriten merken und Karten teilen.",
+      "18 App-Sprachen, helles & dunkles Design, freie Tempowahl."
+    ],
+    "labels": [
+      "1×2-Widget",
+      "Schnelleinstellungen",
+      "Schwebende Antwort",
+      "Ergebniskarte",
+      "Bild-in-Bild auf unterstützten Geräten"
+    ],
+    "paragraphs": [
+      "Was gibt’s zu essen? Welcher Film? Wer fängt an? Dreh ein fühlbares Glücksrad oder wirf einen 3D-Würfel für kleine Alltagsentscheidungen, Gruppenabstimmungen und Spieleabende.",
+      "Wechsle direkt in der oberen Leiste zwischen Glücksrad und 3D-Würfel (tippen zum Auswählen oder kurz nach unten ziehen für den schnellen Wechsel). Schubs das Rad von Hand an oder tippe auf „{decide}“ für sanfte Trägheit, feine Klicks an den Stiften und gewichtete Ergebnisse. Nutze fertige Räder (Was essen?, Filmabend, Kurze Pause) oder bau eigene Räder mit bis zu 50 Optionen, 1×- bis 10×-Gewichten, Listen-Einfügen und einer drehbaren Live-Vorschau.",
+      "Im K.-o.-Modus verschwindet jedes gezogene Feld Runde für Runde, bis ein einziger Gewinner übrig bleibt — mit ruhiger Siegeranzeige und manuellem Zurücksetzen per Tipp, sobald ihr erneut spielen wollt.",
+      "Im 3D-Würfel-Modus gibst du optional eine Frage ein (bis zu drei Zeilen) und wählst zwischen Ja/Nein, Ja/Nein/Vielleicht, dem klassischen Punktwürfel (1–6) oder eigenen Würfeln mit zwei bis sechs Text- oder Emoji-Seiten und 1×- bis 5×-Gewichten. Dreh den Würfel mit dem Finger in jede Richtung, fang ihn mitten im Flug auf oder schalte „Zum Würfeln schütteln“ (Niedrig, Mittel, Hoch) in den Einstellungen ein. Tempo (Sofort, Schnell, Klassisch), Ton und Haptik legst du frei fest.",
+      "Drehe oder würfle in der App, über helle und dunkle Widgets (inklusive kompaktem 1×2-Widget), in den Schnelleinstellungen oder im schwebenden Fenster — alle Ansichten bleiben synchron, samt K.-o.-Zähler und Zurücksetzen per Tipp.",
+      "Tippe auf die Zähler-Leiste, um die Häufigkeit jeder Option zu prüfen oder entfernte Radfelder wiederherzustellen. Im Verlauf findest du deine letzten 20 Entscheidungen, Zufalls-Statistiken und Serien, Favoriten, Neu-Würfeln per Tipp sowie helle und dunkle Ergebniskarten für Rad oder 3D-Würfel zum Teilen.",
+      "Auf Geräten mit Bild-in-Bild-Unterstützung hält „{float}“ dein Werkzeug samt letztem Ergebnis über anderen Apps sichtbar; mit „{new}“ entscheidest du direkt im schwebenden Fenster erneut.",
+      "Läuft im hellen und dunklen Design, auf Smartphones und 10-Zoll-Tablets sowie in 18 Sprachen. Drehen und Würfeln funktionieren offline, ohne Werbung und ohne Konto. Beim Sprachwechsel übersetzt Google Übersetzer (https://translate.google.com/) deine Frage optional direkt auf dem Gerät; vor dem Download von Sprachpaketen über WLAN fragt die App immer nach."
+    ]
+  },
+  {
+    "locale": "hi-IN",
+    "appLocale": "hi",
+    "resource": "values-hi",
+    "label": "🇮🇳 हिन्दी",
+    "nativeName": "हिन्दी",
+    "title": "रैंडम पिकर: व्हील और 3D पासा",
+    "question": "आज रात पिज़्ज़ा?",
+    "d6Question": "खिलाड़ी चुनें (1–6)",
+    "short": "कस्टम व्हील घुमाएँ या 3D पासा फेंकें। एलिमिनेशन मोड, विजेट, बिना विज्ञापन।",
+    "headlines": [
+      "व्हील घुमाएँ या 3D पासा फेंकें।",
+      "अपना व्हील खुद बनाएँ।",
+      "आख़िरी विजेता तक हटाएँ।",
+      "3D और कस्टम पासे फेंकें।",
+      "कहीं से भी फ़ैसला लें।",
+      "स्वाइप करें, घुमाएँ या फ़्लोट करें।",
+      "आँकड़े देखें और कार्ड शेयर करें।",
+      "आपकी भाषा में बना।"
+    ],
+    "subtitles": [
+      "स्पिन व्हील या 3D पासा। ऑफ़लाइन चलता है, विज्ञापन नहीं।",
+      "50 विकल्प जोड़ें, वज़न तय करें और लाइव घुमाकर परखें।",
+      "हर चुना विकल्प हटाते जाएँ जब तक एक विजेता बचे, फिर रीस्टोर करें।",
+      "हाँ/नहीं, शायद, क्लासिक 1–6 या वज़न वाले इमोजी पासे।",
+      "होम स्क्रीन विजेट और क्विक सेटिंग टाइल हमेशा सिंक रहते हैं।",
+      "डार्क मोड में हाथ से घुमाएँ या जवाब हर ऐप के ऊपर रखें।",
+      "हाल के नतीजे देखें, पसंदीदा सहेजें और कार्ड शेयर करें।",
+      "18 भाषाएँ, लाइट व डार्क थीम और अपनी पसंद की गति।"
+    ],
+    "labels": [
+      "1×2 विजेट",
+      "क्विक सेटिंग",
+      "फ़्लोटिंग जवाब",
+      "शेयर करने योग्य कार्ड",
+      "समर्थित डिवाइस पर पिक्चर-इन-पिक्चर"
+    ],
+    "paragraphs": [
+      "आज क्या खाएँ? कौन-सी फ़िल्म देखें? पहले किसकी बारी? रोज़मर्रा के फ़ैसले, दोस्तों के बीच बहस और गेम नाइट की बारी तय करने के लिए स्पिन व्हील घुमाएँ या 3D पासा फेंकें।",
+      "ऊपर के बार से स्पिन व्हील और 3D पासे के बीच आसानी से बदलें (चुनने के लिए टैप करें या तुरंत बदलने के लिए नीचे खींचें)। हाथ से व्हील घुमाएँ या “{decide}” पर टैप करें — असली गति, हर पिन पर साफ़ क्लिक और वज़न के मुताबिक़ नतीजे। तैयार व्हील चुनें (क्या खाएँ?, मूवी नाइट, छोटा ब्रेक) या 50 विकल्पों, 1× से 10× वज़न, एक साथ सूची पेस्ट करने और लाइव घुमाव वाले प्रीव्यू के साथ अपना व्हील बनाएँ।",
+      "एलिमिनेशन मोड चालू करें ताकि हर राउंड में चुना गया विकल्प हटता जाए और अंत में एक विजेता बचे — विजेता के स्पष्ट प्रदर्शन और जब चाहें एक टैप में रीस्टोर की सुविधा के साथ।",
+      "3D पासा मोड में चाहें तो सवाल लिखें (तीन पंक्तियों तक) और हाँ/नहीं, हाँ/नहीं/शायद, क्लासिक पासा (1–6), या 2 से 6 टेक्स्ट या इमोजी विकल्पों व 1× से 5× वज़न वाले अपने पासे चुनें। उँगली से पासा किसी भी दिशा में घुमाएँ, चलते हुए रोकें या सेटिंग में कम, मध्यम या अधिक संवेदनशीलता के साथ “हिलाकर फेंकें” चालू करें। गति (तुरंत, तेज़, क्लासिक), आवाज़ और हैप्टिक अपनी पसंद से तय करें।",
+      "ऐप, लाइट और डार्क होम स्क्रीन विजेट (कॉम्पैक्ट 1×2 टैप-टू-रोल कार्ड सहित), क्विक सेटिंग टाइल या फ़्लोटिंग विंडो से घुमाएँ या फेंकें — एलिमिनेशन गिनती और एक-टैप रीस्टोर समेत हर जगह सब कुछ सिंक रहता है।",
+      "हर विकल्प की गिनती देखने या हटाए गए व्हील विकल्प वापस लाने के लिए गिनती बार पर टैप करें। पिछले 20 फ़ैसले, रैंडम आँकड़े और स्ट्रीक देखने, पसंदीदा सहेजने, एक टैप में दोहराने या लाइट/डार्क व्हील व 3D पासा कार्ड शेयर करने के लिए इतिहास खोलें।",
+      "समर्थित डिवाइस पर “{float}” टैप करके अपने टूल और ताज़ा नतीजे को दूसरे ऐप के ऊपर खुला रखें, और वहीं “{new}” पर टैप करके तुरंत अगला नतीजा पाएँ।",
+      "लाइट और डार्क थीम, फ़ोन व 10-इंच टैबलेट और 18 भाषाओं में काम करता है। मुख्य स्पिन व रोल ऑफ़लाइन चलते हैं — बिना विज्ञापन और बिना किसी खाते के। ऐप की भाषा बदलने पर Google Translate (https://translate.google.com/) की मदद से डिवाइस पर सवाल का वैकल्पिक अनुवाद उपलब्ध है, और ऐप Wi‑Fi से भाषा पैक डाउनलोड करने से पहले हमेशा अनुमति माँगता है।"
+    ]
+  },
+  {
+    "locale": "id",
+    "appLocale": "id",
+    "resource": "values-in",
+    "label": "🇮🇩 Indonesia",
+    "nativeName": "Bahasa Indonesia",
+    "title": "Pemilih Acak: Roda & Dadu 3D",
+    "question": "Pizza malam ini?",
+    "d6Question": "Pilih pemain (1–6)",
+    "short": "Putar roda kustom atau lempar dadu 3D. Mode eliminasi, widget, tanpa iklan.",
+    "headlines": [
+      "Putar roda atau dadu 3D.",
+      "Buat rodamu sendiri.",
+      "Saring hingga satu.",
+      "Lempar dadu 3D & kustom.",
+      "Putuskan dari mana saja.",
+      "Geser, putar, atau mengambang.",
+      "Lihat statistik & kartu.",
+      "Dalam bahasamu."
+    ],
+    "subtitles": [
+      "Putar roda keramik atau lempar dadu 3D. Luring, tanpa iklan.",
+      "Tambah hingga 50 pilihan, atur bobot, dan uji putar langsung.",
+      "Hapus pilihan yang keluar sampai tersisa satu pemenang.",
+      "Ya/Tidak, Mungkin, klasik 1–6, atau dadu emoji berbobot.",
+      "Widget layar utama dan Setelan Cepat selalu sinkron.",
+      "Putar langsung di mode gelap atau tampilkan mengambang.",
+      "Cek riwayat, simpan favorit, dan bagikan kartu hasil.",
+      "18 bahasa aplikasi, tema terang & gelap, kecepatan fleksibel."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Setelan Cepat",
+      "Jawaban mengambang",
+      "Kartu berbagi",
+      "Picture-in-picture pada perangkat yang mendukung"
+    ],
+    "paragraphs": [
+      "Makan apa malam ini? Nonton film apa? Siapa duluan? Putar roda keputusan atau lempar dadu 3D untuk menyelesaikan pilihan harian, diskusi bersama, dan giliran bermain.",
+      "Beralih mulus antara Roda Putar dan Dadu 3D dari bilah atas (ketuk untuk memilih atau tarik ke bawah untuk tukar cepat). Putar roda dengan jari atau ketuk “{decide}” untuk inersia halus, klik pasak yang jelas, dan hasil sesuai bobot. Pilih roda bawaan (Makan apa?, Malam film, Istirahat sejenak) atau buat roda kustom hingga 50 pilihan, bobot 1× hingga 10×, tempel daftar massal, serta pratinjau interaktif yang bisa langsung diputar.",
+      "Aktifkan mode Eliminasi untuk menghapus tiap pilihan yang keluar babak demi babak sampai tinggal satu pemenang akhir, lengkap dengan tampilan pemenang yang rapi dan pemulihan manual satu ketukan kapan pun siap bermain lagi.",
+      "Di mode Dadu 3D, ketik pertanyaan opsional (hingga tiga baris) lalu pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu klasik (1–6), atau dadu kustom berisi dua hingga enam sisi teks atau emoji dengan bobot 1× hingga 5×. Usap dadu ke arah mana pun, tahan saat berputar, atau aktifkan “Goyang untuk melempar” dengan sensitivitas Rendah, Sedang, atau Tinggi di Setelan. Pilih kecepatan Instan, Cepat, atau Klasik serta atur bunyi dan getaran.",
+      "Putar atau lempar dari aplikasi, widget layar utama terang dan gelap yang bisa diubah ukurannya (termasuk kartu ringkas 1×2), ubin Setelan Cepat, atau jendela mengambang — semuanya tetap sinkron, termasuk hitungan eliminasi dan pemulihan satu ketukan.",
+      "Ketuk bilah rekap untuk melihat jumlah tiap pilihan atau memulihkan potongan roda yang dihapus. Buka Riwayat untuk melihat 20 keputusan terakhir, memantau statistik dan rentetan acak, menyimpan favorit, mengulang dalam satu ketukan, atau membagikan kartu hasil Roda maupun Dadu 3D bertema terang atau gelap.",
+      "Di perangkat yang mendukung picture-in-picture, ketuk “{float}” agar alat dan hasil terbaru tetap tampil di atas aplikasi lain, lalu ketuk “{new}” langsung dari jendela mengambang.",
+      "Mendukung tema terang dan gelap, ponsel serta tablet 10 inci, dan 18 bahasa. Putar dan lempar bekerja secara luring, tanpa iklan dan tanpa akun. Saat mengganti bahasa aplikasi, tersedia terjemahan pertanyaan opsional di perangkat melalui Google Terjemahan (https://translate.google.com/), dan aplikasi selalu meminta izin sebelum mengunduh paket bahasa lewat Wi-Fi."
+    ]
+  },
+  {
+    "locale": "it-IT",
+    "appLocale": "it",
+    "resource": "values-it",
+    "label": "🇮🇹 Italiano",
+    "nativeName": "Italiano",
+    "title": "Scelta casuale: Ruota e Dado",
+    "question": "Pizza stasera?",
+    "d6Question": "Scegli un giocatore (1–6)",
+    "short": "Ruota personalizzata e dado 3D. Eliminazione, widget e senza pubblicità.",
+    "headlines": [
+      "Gira la ruota o lancia il dado.",
+      "Crea la tua ruota.",
+      "Elimina fino all’ultimo.",
+      "Dado 3D e dadi propri.",
+      "Decidi da ovunque.",
+      "Ruota, ferma o fluttua.",
+      "Statistiche e schede.",
+      "Nella tua lingua."
+    ],
+    "subtitles": [
+      "Ruota tattile o dado 3D. Offline e senza pubblicità.",
+      "Fino a 50 opzioni, pesi regolabili e anteprima girevole.",
+      "Rimuovi ogni spicchio scelto fino al vincitore, poi ripristina.",
+      "Sì/No, Forse, classico 1–6 o dadi con emoji e pesi.",
+      "Widget Home e Impostazioni rapide sempre sincronizzati.",
+      "Gira con un dito in tema scuro o resta sopra le altre app.",
+      "Rivedi gli ultimi lanci, i preferiti e condividi schede.",
+      "18 lingue, tema chiaro e scuro e velocità personalizzabili."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Impostazioni rapide",
+      "Risposta mobile",
+      "Scheda condivisibile",
+      "Picture-in-picture sui dispositivi compatibili"
+    ],
+    "paragraphs": [
+      "Cosa mangiamo? Che film guardiamo? Chi inizia? Gira una ruota decisionale o lancia un dado 3D per risolvere i piccoli dubbi quotidiani, le scelte di gruppo e i turni di gioco.",
+      "Passa in un attimo da Ruota a Dado 3D dalla barra in alto (tocca per scegliere o trascina verso il basso per cambiare strumento). Dai la spinta alla ruota a mano o tocca «{decide}» per un’inerzia fluida, scatti netti sui perni e risultati ponderati. Scegli tra le ruote pronte (Cosa mangiamo?, Serata film, Pausa veloce) o crea ruote con fino a 50 opzioni, pesi da 1× a 10×, elenchi incollati in blocco e anteprima interattiva dal vivo.",
+      "Attiva la modalità eliminazione per rimuovere ogni spicchio estratto turno dopo turno finché non resta un solo vincitore, con annuncio pulito e ripristino manuale in un tocco quando vuoi ricominciare.",
+      "In modalità Dado 3D, scrivi una domanda facoltativa (fino a tre righe) e scegli tra Sì/No, Sì/No/Forse, il dado classico (1–6) o dadi personalizzati con due a sei facce in testo o emoji e pesi da 1× a 5×. Fai girare il dado con un dito in qualsiasi direzione, fermalo al volo o attiva «Agita per lanciare» con sensibilità bassa, media o alta nelle Impostazioni. Scegli velocità istantanea, rapida o classica e regola suoni e vibrazione.",
+      "Gira o lancia dall’app, dai widget chiari e scuri ridimensionabili (inclusa la scheda compatta 1×2), dal riquadro Impostazioni rapide o dalla finestra mobile: tutto rimane sincronizzato, inclusi i conteggi di eliminazione e il ripristino in un tocco.",
+      "Tocca la barra del conteggio per vedere quante volte è uscita ogni opzione o ripristinare gli spicchi rimossi. Apri la Cronologia per rivedere le ultime 20 decisioni, controllare statistiche e serie, salvare i preferiti, rilanciare in un tocco o condividere una scheda chiara o scura della ruota o del dado 3D.",
+      "Sui dispositivi compatibili con il picture-in-picture, tocca «{float}» per tenere strumento e ultima risposta visibili sopra altre app, poi tocca «{new}» direttamente nella finestra mobile.",
+      "Funziona con tema chiaro e scuro, su smartphone e tablet da 10 pollici, in 18 lingue. Ruota e dado lavorano offline, senza pubblicità e senza account. Se cambi lingua nell’app, puoi tradurre la domanda sul dispositivo con Google Traduttore (https://translate.google.com/); l’app chiede sempre il consenso prima di scaricare pacchetti lingua via Wi-Fi."
+    ]
+  },
+  {
+    "locale": "ja-JP",
+    "appLocale": "ja",
+    "resource": "values-ja",
+    "label": "🇯🇵 日本語",
+    "nativeName": "日本語",
+    "title": "ランダム決定：ルーレット＆3Dサイコロ",
+    "question": "今夜はピザにする？",
+    "d6Question": "プレイヤーを選ぶ (1–6)",
+    "short": "カスタムルーレットと3Dサイコロで即決。除外モード・ウィジェット対応、広告なし。",
+    "headlines": [
+      "ルーレットも3Dサイコロも。",
+      "自分だけのルーレット。",
+      "最後の1つまで絞り込む。",
+      "3D＆カスタムサイコロ。",
+      "どこからでも決定。",
+      "回す・止める・小窓表示。",
+      "統計と共有カード。",
+      "使いやすい言語で。"
+    ],
+    "subtitles": [
+      "指で回せるルーレットと3Dサイコロ。オフライン・広告なし。",
+      "最大50項目と重みを設定し、ライブで試しながら作成。",
+      "当たった項目を1つずつ除外して勝者を決定、いつでも復元。",
+      "はい/いいえ、たぶん、標準1–6、絵文字カスタムサイコロ。",
+      "ホーム画面ウィジェットとクイック設定が常に同期。",
+      "ダークモードで手回し操作、他のアプリ上に小窓表示も。",
+      "最近の履歴やお気に入りを確認し、結果カードを共有。",
+      "18言語、ライト／ダークテーマ、回転速度の調整に対応。"
+    ],
+    "labels": [
+      "1×2 ウィジェット",
+      "クイック設定",
+      "フローティング表示",
+      "共有カード",
+      "対応端末でピクチャーインピクチャーを利用可能"
+    ],
+    "paragraphs": [
+      "今夜は何を食べる？映画は何を見る？順番は誰から？手触りのよいルーレットや3Dサイコロで、毎日のちょっとした迷いからグループでの相談、ボードゲームの順番決めまでスッキリ決まります。",
+      "上部バーからルーレットと3Dサイコロを軽快に切り替え可能（タップで選択、下に引けば素早く切替）。指ではじくか「{decide}」をタップすると、自然な慣性と心地よいピンのクリック感で重み付けどおりに止まります。定番ルーレット（何食べる？、映画ナイト、ちょっと休憩）に加え、最大50項目・1×〜10×の重み・リスト一括貼り付け・回して試せるライブプレビュー付きのカスタムルーレットも作れます。",
+      "除外モードをオンにすると、当たった項目を1ラウンドずつ外しながら最後の1つまで絞り込めます。落ち着いた勝者発表のあと、次に遊ぶときはワンタップで手動リセットできます。",
+      "3Dサイコロモードでは任意の質問（最大3行）を入力でき、「はい／いいえ」「はい／いいえ／たぶん」「標準サイコロ（1–6）」、または文字・絵文字で2〜6面と1×〜5×の重みを設定したカスタムサイコロを選べます。指で好きな方向に回して途中で止める操作や、設定から感度を3段階で選べる「振ってロール」、速度（即時・速い・標準）、効果音・触覚のオン／オフにも対応しています。",
+      "アプリ本体、サイズ変更できるライト／ダークのホーム画面ウィジェット（幅いっぱいの1×2カードを含む）、クイック設定タイル、フローティング小窓のどこからでも操作でき、除外カウントやワンタップ復元まですべて同期されます。",
+      "集計バーをタップすると各選択肢の回数確認や除外項目の復元ができます。履歴では直近20件の結果、ランダム統計と連続記録、お気に入り保存、ワンタップ再抽選のほか、ライト／ダーク仕様のルーレットまたは3Dサイコロ結果カードの共有が可能です。",
+      "ピクチャー イン ピクチャー対応端末では、「{float}」をタップするとツールと最新の結果を他のアプリ上に重ねて表示でき、小窓内の「{new}」からそのまま再抽選できます。",
+      "ライト／ダークテーマ、スマートフォンと10インチタブレット、18言語に対応。基本の抽選はオフライン・広告なし・アカウント不要で使えます。アプリ言語を切り替えた際は、Google 翻訳（https://translate.google.com/）による端末内の質問翻訳も任意で利用でき、言語パックをWi-Fiでダウンロードする前には必ず確認が表示されます。"
+    ]
+  },
+  {
+    "locale": "ko-KR",
+    "appLocale": "ko",
+    "resource": "values-ko",
+    "label": "🇰🇷 한국어",
+    "nativeName": "한국어",
+    "title": "랜덤 결정: 룰렛 & 3D 주사위",
+    "question": "오늘 저녁은 피자?",
+    "d6Question": "플레이어 뽑기 (1–6)",
+    "short": "맞춤 룰렛 돌리기와 3D 주사위. 제외 모드, 위젯 지원, 광고 없음.",
+    "headlines": [
+      "룰렛도, 3D 주사위도.",
+      "나만의 룰렛 만들기.",
+      "마지막 하나까지 제외.",
+      "3D & 맞춤 주사위.",
+      "어디서나 바로 결정.",
+      "돌리고, 잡고, 띄워 두기.",
+      "통계 확인과 카드 공유.",
+      "원하는 언어로."
+    ],
+    "subtitles": [
+      "손맛 좋은 룰렛과 3D 주사위. 오프라인 사용, 광고 없음.",
+      "최대 50개 항목과 가중치를 실시간 미리보기로 테스트.",
+      "뽑힌 칸을 하나씩 빼며 최종 승자를 가린 뒤 원할 때 복원.",
+      "예/아니요, 아마도, 클래식 1–6, 가중치 이모지 주사위.",
+      "홈 화면 위젯과 빠른 설정 타일이 항상 동기화됩니다.",
+      "다크 모드 손가락 회전과 다른 앱 위 플로팅 창 지원.",
+      "최근 기록과 즐겨찾기를 보고 맞춤 결과 카드를 공유.",
+      "18개 언어, 라이트·다크 테마, 속도 맞춤 설정 지원."
+    ],
+    "labels": [
+      "1×2 위젯",
+      "빠른 설정",
+      "플로팅 답변",
+      "공유 카드",
+      "지원 기기에서 PIP 모드 사용 가능"
+    ],
+    "paragraphs": [
+      "오늘 뭐 먹지? 영화는 뭐 볼까? 누가 먼저 할까? 손맛 있는 결정 룰렛이나 3D 주사위로 일상의 고민, 모임 의견 조율, 보드게임 순서 정하기를 깔끔하게 끝내 보세요.",
+      "상단 바에서 룰렛과 3D 주사위를 간편하게 오갈 수 있습니다(탭해서 선택하거나 아래로 당겨 바로 전환). 손으로 룰렛을 밀거나 ‘{decide}’를 누르면 자연스러운 관성과 경쾌한 핀 클릭감으로 가중치에 맞춰 멈춥니다. 기본 룰렛(오늘 뭐 먹지?, 영화의 밤, 잠깐 휴식)을 쓰거나 최대 50개 항목, 1×~10× 가중치, 목록 일괄 붙여넣기, 직접 돌려 보는 실시간 미리보기로 나만의 룰렛을 만들어 보세요.",
+      "제외 모드를 켜면 라운드마다 뽑힌 항목이 하나씩 빠지면서 마지막 최종 승자가 남습니다. 깔끔한 승자 공개 후 다시 시작할 때는 탭 한 번으로 직접 복원할 수 있습니다.",
+      "3D 주사위 모드에서는 원하는 질문(최대 3줄)을 적고 ‘예/아니요’, ‘예/아니요/아마도’, ‘클래식 주사위(1–6)’, 또는 텍스트·이모지 2~6면과 1×~5× 가중치를 담은 맞춤 주사위를 고르세요. 손가락으로 어느 방향이든 굴리고 회전 중에 잡아 멈추거나, 설정에서 낮음·보통·높음 감도로 ‘흔들어서 굴리기’를 켤 수 있습니다. 즉시·빠르게·기본 속도와 소리·햅틱도 자유롭게 조절하세요.",
+      "앱, 크기 조절이 가능한 라이트·다크 홈 화면 위젯(콤팩트 1×2 카드 포함), 빠른 설정 타일, 플로팅 창 어디서나 굴리고 돌릴 수 있으며 제외 카운트와 원탭 복원까지 모두 동기화됩니다.",
+      "집계 막대를 눌러 항목별 횟수를 보거나 제외된 룰렛 칸을 복원하세요. 기록에서 최근 20건의 결정, 무작위 통계와 연속 기록, 즐겨찾기, 원탭 다시 뽑기를 이용하고, 라이트·다크 테마의 룰렛 또는 3D 주사위 결과 카드를 공유할 수 있습니다.",
+      "PIP 모드를 지원하는 기기에서는 ‘{float}’을 눌러 도구와 최신 결과를 다른 앱 위에 띄워 두고, 플로팅 창 안에서 ‘{new}’을 눌러 바로 다시 뽑을 수 있습니다.",
+      "라이트·다크 테마, 스마트폰과 10인치 태블릿, 18개 언어를 지원합니다. 핵심 룰렛과 주사위 기능은 오프라인에서 광고나 계정 없이 작동합니다. 앱 언어를 바꾸면 Google 번역(https://translate.google.com/)을 통한 기기 내 질문 번역도 선택할 수 있으며, Wi-Fi로 언어 팩을 받기 전에 항상 동의를 구합니다."
+    ]
+  },
+  {
+    "locale": "pl-PL",
+    "appLocale": "pl",
+    "resource": "values-pl",
+    "label": "🇵🇱 Polski",
+    "nativeName": "Polski",
+    "title": "Losowy wybór: Koło i Kostka 3D",
+    "question": "Pizza dziś wieczorem?",
+    "d6Question": "Wybierz gracza (1–6)",
+    "short": "Własne koło losowania lub kostka 3D. Eliminacja, widżety i bez reklam.",
+    "headlines": [
+      "Zakręć kołem lub rzuć kostką.",
+      "Stwórz własne koło.",
+      "Eliminuj do jednego.",
+      "Kostka 3D i własne kostki.",
+      "Decyduj z każdego miejsca.",
+      "Obróć, złap lub przypnij.",
+      "Statystyki i karty wyników.",
+      "W Twoim języku."
+    ],
+    "subtitles": [
+      "Dotykowe koło i kostka 3D. Działa offline i bez reklam.",
+      "Dodaj do 50 opcji, ustaw wagi pól i przetestuj na żywo.",
+      "Usuwaj wylosowane pola aż do zwycięzcy, potem przywróć.",
+      "Tak/Nie, Może, klasyczna 1–6 lub kostki z emoji i wagami.",
+      "Widżety na ekranie głównym i szybkie ustawienia w synchronizacji.",
+      "Kręć ręką w trybie ciemnym albo miej wynik nad innymi apkami.",
+      "Przeglądaj historię, ulubione i udostępniaj własne karty.",
+      "18 języków, jasny i ciemny motyw oraz wybór szybkości."
+    ],
+    "labels": [
+      "Widżet 1×2",
+      "Szybkie ustawienia",
+      "Pływająca odpowiedź",
+      "Karta do udostępnienia",
+      "Obraz w obrazie na zgodnych urządzeniach"
+    ],
+    "paragraphs": [
+      "Co na obiad? Jaki film? Kto zaczyna? Zakręć kołem losowania albo rzuć kostką 3D, żeby szybko rozstrzygnąć codzienne dylematy, spory w grupie i kolejność w grach.",
+      "Przełączaj się czysto między Kołem a Kostką 3D na górnym pasku (dotknij, aby wybrać, lub pociągnij w dół, żeby szybko zamienić narzędzie). Zakręć kołem palcem albo dotknij „{decide}” — czeka płynna bezwładność, kliknięcia kołków i wyniki zgodne z wagami. Korzystaj z gotowych kół (Co zjeść?, Wieczór filmowy, Krótka przerwa) albo twórz własne do 50 opcji, z wagami od 1× do 10×, wklejaniem listy naraz i obrotowym podglądem na żywo.",
+      "Włącz tryb eliminacji, aby w każdej rundzie usuwać wylosowane pole, aż zostanie jeden zwycięzca — ze spokojnym ogłoszeniem wygranej i ręcznym przywracaniem jednym dotknięciem, gdy znów zechcesz zagrać.",
+      "W trybie Kostki 3D wpisz opcjonalne pytanie (do trzech linii) i wybierz Tak/Nie, Tak/Nie/Może, klasyczną kostkę z oczkami (1–6) albo własne kostki z dwoma do sześciu polami z tekstu lub emoji i wagami 1×–5×. Obracaj kostkę palcem w dowolną stronę, zatrzymaj ją w ruchu albo włącz w Ustawieniach rzut przez potrząśnięcie (niska, średnia lub wysoka czułość). Dobierz tempo (Natychmiast, Szybko, Klasycznie), dźwięk i wibracje.",
+      "Kręć lub rzucaj w aplikacji, na jasnych i ciemnych widżetach (w tym na kompaktowej karcie 1×2), w kafelku szybkich ustawień albo w pływającym oknie — wszystko pozostaje zsynchronizowane, razem z licznikiem eliminacji i szybkim przywracaniem.",
+      "Dotknij paska licznika, żeby sprawdzić liczbę trafień każdej opcji lub przywrócić usunięte pola koła. Otwórz Historię, by przejrzeć ostatnie 20 decyzji, statystyki i serie, dodać ulubione, powtórzyć losowanie jednym dotknięciem albo udostępnić jasną lub ciemną kartę koła lub kostki 3D.",
+      "Na zgodnych urządzeniach dotknij „{float}”, aby trzymać narzędzie i ostatni wynik nad innymi aplikacjami, a potem dotknij „{new}” wprost w pływającym oknie.",
+      "Działa w motywie jasnym i ciemnym, na telefonach i 10-calowych tabletach oraz w 18 językach. Podstawowe losowanie działa offline, bez reklam i bez konta. Po zmianie języka aplikacji możesz przetłumaczyć pytanie lokalnie przez Tłumacza Google (https://translate.google.com/), a przed pobraniem pakietu przez Wi-Fi aplikacja zawsze pyta o zgodę."
+    ]
+  },
+  {
+    "locale": "pt-BR",
+    "appLocale": "pt",
+    "resource": "values-pt",
+    "label": "🇵🇹 Português",
+    "nativeName": "Português (Brasil)",
+    "title": "Seletor Aleatório: Roleta/Dado",
+    "question": "Pizza hoje à noite?",
+    "d6Question": "Escolha um jogador (1–6)",
+    "short": "Gire uma roleta ou lance dados 3D. Modo eliminação, widgets e sem anúncios.",
+    "headlines": [
+      "Gire a roleta ou o dado 3D.",
+      "Crie sua própria roleta.",
+      "Elimine até sobrar um.",
+      "Dado 3D e dados próprios.",
+      "Decida de qualquer lugar.",
+      "Gire, pare ou flutue.",
+      "Estatísticas e cartões.",
+      "No seu idioma."
+    ],
+    "subtitles": [
+      "Gire a roleta ou lance o dado 3D. Offline e sem anúncios.",
+      "Até 50 opções, pesos ajustáveis e teste ao vivo girando.",
+      "Remova cada fatia sorteada até o vencedor, depois restaure.",
+      "Sim/Não, Talvez, clássico 1–6 ou dados com emojis e pesos.",
+      "Widgets da tela inicial e configurações rápidas em sincronia.",
+      "Gire com o dedo no tema escuro ou flutue sobre outros apps.",
+      "Veja o histórico, salve favoritos e compartilhe cartões.",
+      "18 idiomas, temas claro e escuro e velocidades sob medida."
+    ],
+    "labels": [
+      "Widget 1×2",
+      "Config. rápidas",
+      "Resposta flutuante",
+      "Cartão compartilhável",
+      "Picture-in-picture em dispositivos compatíveis"
+    ],
+    "paragraphs": [
+      "O que comer hoje? Qual filme assistir? Quem começa? Gire uma roleta tátil ou lance um dado 3D para resolver escolhas do dia a dia, debates em grupo e turnos de jogos.",
+      "Alterne sem esforço entre Roleta e Dado 3D na barra superior (toque para escolher ou puxe para baixo para trocar rápido). Impulsione a roleta com o dedo ou toque em “{decide}” para curtir inércia suave, cliques nítidos nos pinos e resultados com pesos. Escolha roletas prontas (O que comer?, Noite de filme, Pausa rápida) ou monte as suas com até 50 opções, pesos de 1× a 10×, colagem de listas em lote e prévia interativa que gira ao vivo.",
+      "Ative o modo Eliminação para retirar cada fatia sorteada rodada a rodada até sobrar um único vencedor, com anúncio tranquilo do campeão e restauração manual em um toque quando quiser jogar de novo.",
+      "No modo Dado 3D, digite uma pergunta opcional (até três linhas) e escolha Sim/Não, Sim/Não/Talvez, o dado clássico (1–6) ou dados personalizados com duas a seis faces de texto ou emojis e pesos de 1× a 5×. Gire o dado com o dedo em qualquer direção, pare no meio do giro ou ative “Agitar para lançar” com sensibilidade Baixa, Média ou Alta nas Configurações. Escolha velocidade Instantânea, Rápida ou Clássica e ajuste som e vibração.",
+      "Gire ou lance pelo app, pelos widgets claros e escuros redimensionáveis (incluindo o cartão compacto 1×2), pelas configurações rápidas ou pela janela flutuante — tudo fica sincronizado, inclusive a contagem de eliminação e a restauração em um toque.",
+      "Toque na barra de contagem para ver quantas vezes cada opção saiu ou restaurar fatias removidas. Abra o Histórico para rever as últimas 20 decisões, conferir estatísticas e sequências, favoritar resultados, sortear novamente em um toque ou compartilhar um cartão claro ou escuro da sua roleta ou dado 3D.",
+      "Em dispositivos compatíveis com picture-in-picture, toque em “{float}” para manter sua ferramenta e o último resultado visíveis sobre outros apps e toque em “{new}” direto na janela flutuante.",
+      "Funciona nos temas claro e escuro, em celulares e tablets de 10 polegadas, e em 18 idiomas. Girar e lançar funcionam offline, sem anúncios e sem conta. Ao trocar o idioma do app, há tradução opcional da pergunta no dispositivo via Google Tradutor (https://translate.google.com/), e o app sempre pede permissão antes de baixar pacotes de idioma pelo Wi-Fi."
+    ]
+  },
+  {
+    "locale": "ru-RU",
+    "appLocale": "ru",
+    "resource": "values-ru",
+    "label": "🇷🇺 Русский",
+    "nativeName": "Русский",
+    "title": "Случайный выбор: Колесо, Кубик",
+    "question": "Пицца сегодня вечером?",
+    "d6Question": "Выберите игрока (1–6)",
+    "short": "Своё колесо решений и 3D-кубик. Выбывание, виджеты, офлайн и без рекламы.",
+    "headlines": [
+      "Крути колесо или 3D-кубик.",
+      "Собери своё колесо.",
+      "Выбывание до одного.",
+      "3D-кубик и свои грани.",
+      "Решай откуда угодно.",
+      "Крути, лови или поверх окон.",
+      "Статистика и карточки.",
+      "На вашем языке."
+    ],
+    "subtitles": [
+      "Тактильное колесо и 3D-кубик. Офлайн и без рекламы.",
+      "До 50 вариантов, настройка весов и живое превью с вращением.",
+      "Убирай выпавшие сектора до финала и возвращай одним нажатием.",
+      "Да/Нет, Может быть, классический 1–6 или кубик с эмодзи.",
+      "Виджеты на главном экране и быстрые настройки всегда в синхроне.",
+      "Крути пальцем в тёмной теме или вынеси ответ поверх других окон.",
+      "История решений, избранное и готовые карточки для отправки.",
+      "18 языков, светлая и тёмная темы, настройка скорости."
+    ],
+    "labels": [
+      "Виджет 1×2",
+      "Быстрые настройки",
+      "Плавающий ответ",
+      "Карточка результата",
+      "Картинка в картинке на совместимых устройствах"
+    ],
+    "paragraphs": [
+      "Что заказать на ужин? Какой фильм включить? Кто ходит первым? Крутите колесо решений или бросайте 3D-кубик — удобно для повседневных выборов, споров в компании и настольных игр.",
+      "Переключайтесь между Колесом и 3D-кубиком прямо в верхней панели (нажмите для выбора или слегка потяните вниз для быстрого обмена). Раскручивайте колесо пальцем или жмите «{decide}»: плавная инерция, чёткие щелчки штифтов и честный учёт весов. Используйте готовые колёса (Что поесть?, Вечер кино, Короткий перерыв) или создавайте свои до 50 вариантов, с весами от 1× до 10×, вставкой списком и живым превью, которое можно покрутить прямо в редакторе.",
+      "Включите режим выбывания, чтобы каждый выпавший сектор убирался раунд за раундом, пока не останется один победитель — со спокойным финалом и ручным возвратом всех секторов в одно касание, когда будете готовы сыграть снова.",
+      "В режиме 3D-кубика введите необязательный вопрос (до трёх строк) и выберите Да/Нет, Да/Нет/Может быть, классический кубик с точками (1–6) или свои кубики с двумя–шестью гранями из текста или эмодзи и весами 1×–5×. Вращайте кубик пальцем в любую сторону, ловите на ходу или включите «Встряхнуть для броска» с низкой, средней или высокой чувствительностью. Скорость (Мгновенно, Быстро, Классика), звук и отклик настраиваются в параметрах.",
+      "Крутите и бросайте в приложении, из светлых и тёмных виджетов (включая компактный 1×2), из плитки быстрых настроек или плавающего окна — везде сохраняется общий счёт, состояние выбывания и сброс в одно касание.",
+      "Нажмите на полосу счётчика, чтобы увидеть статистику по вариантам или вернуть убранные сектора. В Истории хранятся последние 20 решений, статистика и серии, избранное, повтор в одно касание и отправка светлой или тёмной карточки результата для колеса или кубика.",
+      "На устройствах с режимом «Картинка в картинке» нажмите «{float}», чтобы инструмент и последний ответ оставались поверх других приложений, и жмите «{new}» прямо в плавающем окне.",
+      "Поддерживаются светлая и тёмная темы, смартфоны и 10-дюймовые планшеты, а также 18 языков. Вращение и броски работают офлайн, без рекламы и без аккаунта. При смене языка приложения вопрос можно перевести на устройстве через Google Переводчик (https://translate.google.com/); перед загрузкой языковых пакетов по Wi-Fi приложение всегда спрашивает разрешение."
+    ]
+  },
+  {
+    "locale": "th",
+    "appLocale": "th",
+    "resource": "values-th",
+    "label": "🇹🇭 ไทย",
+    "nativeName": "ไทย",
+    "title": "สุ่มเลือก: วงล้อและลูกเต๋า 3D",
+    "question": "คืนนี้กินพิซซ่าไหม?",
+    "d6Question": "เลือกผู้เล่น (1–6)",
+    "short": "หมุนวงล้อปรับเองหรือทอยลูกเต๋า 3 มิติ มีโหมดคัดออก วิดเจ็ต ไม่มีโฆษณา",
+    "headlines": [
+      "หมุนวงล้อหรือทอยลูกเต๋า 3D",
+      "สร้างวงล้อของคุณเอง",
+      "คัดออกจนเหลือหนึ่งเดียว",
+      "ลูกเต๋า 3 มิติและลูกเต๋าเอง",
+      "ตัดสินใจได้จากทุกที่",
+      "ปัด หมุน หรือหน้าต่างลอย",
+      "ดูสถิติและแชร์การ์ดผลลัพธ์",
+      "ออกแบบมาเพื่อภาษาของคุณ"
+    ],
+    "subtitles": [
+      "ปัดวงล้อหรือโยนลูกเต๋า 3 มิติ ใช้ออฟไลน์ ไม่มีโฆษณา",
+      "เพิ่มได้ถึง 50 ตัวเลือก ปรับน้ำหนัก และลองหมุนสดได้ทันที",
+      "นำช่องที่ออกแล้วออกทีละรอบจนเหลือผู้ชนะ แล้วคืนค่าเองได้",
+      "ใช่/ไม่ อาจจะ คลาสสิก 1–6 หรือลูกเต๋าอีโมจิปรับน้ำหนัก",
+      "วิดเจ็ตหน้าจอหลักและการตั้งค่าด่วนซิงก์ข้อมูลตรงกันเสมอ",
+      "หมุนด้วยมือในโหมดมืด หรือเปิดคำตอบลอยเหนือทุกแอป",
+      "ทบทวนประวัติ เก็บรายการโปรด และแชร์การ์ดที่ออกแบบไว้",
+      "รองรับ 18 ภาษา ธีมสว่างและมืด ปรับความเร็วได้ตามใจ"
+    ],
+    "labels": [
+      "วิดเจ็ต 1×2",
+      "การตั้งค่าด่วน",
+      "คำตอบลอย",
+      "การ์ดสำหรับแชร์",
+      "ภาพซ้อนภาพบนอุปกรณ์ที่รองรับ"
+    ],
+    "paragraphs": [
+      "กินอะไรดี? ดูหนังเรื่องไหน? ใครเริ่มก่อน? หมุนวงล้อสุ่มหรือทอยลูกเต๋า 3 มิติเพื่อช่วยตัดสินใจเรื่องเล็ก ๆ ในแต่ละวัน เลือกกับกลุ่มเพื่อน และจัดคิวคืนเล่นเกม",
+      "สลับระหว่างวงล้อสุ่มกับลูกเต๋า 3 มิติได้ง่ายจากแถบด้านบน (แตะเพื่อเลือกหรือปัดลงเพื่อสลับเร็ว) ปัดวงล้อด้วยมือหรือแตะ “{decide}” เพื่อแรงเฉื่อยที่ลื่นไหล เสียงคลิกหมุดชัดเจน และผลลัพธ์ตามน้ำหนัก เลือกวงล้อพร้อมใช้ (กินอะไรดี?, คืนดูหนัง, พักสั้น ๆ) หรือสร้างวงล้อเองได้สูงสุด 50 ตัวเลือก กำหนดน้ำหนัก 1× ถึง 10× วางรายการทีเดียว และลองหมุนดูตัวอย่างสดได้ในหน้าแก้ไข",
+      "เปิดโหมดคัดออกเพื่อนำช่องที่สุ่มได้ออกทีละรอบจนเหลือผู้ชนะเพียงหนึ่งเดียว พร้อมฉากประกาศผู้ชนะที่สบายตาและปุ่มคืนค่าด้วยตัวเองในแตะเดียวเมื่อพร้อมเริ่มรอบใหม่",
+      "ในโหมดลูกเต๋า 3 มิติ พิมพ์คำถามได้สูงสุด 3 บรรทัด แล้วเลือกระหว่าง ใช่/ไม่ ใช่/ไม่/อาจจะ ลูกเต๋าคลาสสิก (1–6) หรือลูกเต๋าปรับเองที่มี 2–6 หน้าด้วยข้อความหรืออีโมจิพร้อมน้ำหนัก 1×–5× ปัดหมุนได้ทุกทิศ แตะหยุดกลางอากาศ หรือเปิด “เขย่าเพื่อทอย” โดยเลือกความไวต่ำ กลาง หรือสูงในการตั้งค่า ปรับความเร็ว (ทันที เร็ว ปกติ) รวมถึงเสียงและการสั่นได้ตามต้องการ",
+      "หมุนหรือทอยได้จากแอป วิดเจ็ตหน้าจอหลักธีมสว่างและมืดที่ปรับขนาดได้ (รวมถึงการ์ดขนาดกะทัดรัด 1×2) ปุ่มการตั้งค่าด่วน หรือหน้าต่างลอย ทุกจุดซิงก์ตรงกันทั้งหมด รวมถึงตัวนับโหมดคัดออกและการคืนค่าในแตะเดียว",
+      "แตะแถบสรุปผลเพื่อดูจำนวนครั้งของแต่ละตัวเลือกหรือคืนค่าช่องที่ถูกนำออก เปิดประวัติเพื่อดู 20 ผลลัพธ์ล่าสุด เช็กสถิติและสตรีค เก็บรายการโปรด สุ่มซ้ำในแตะเดียว หรือแชร์การ์ดผลลัพธ์วงล้อหรือลูกเต๋า 3 มิติทั้งธีมสว่างและมืด",
+      "บนอุปกรณ์ที่รองรับภาพซ้อนภาพ แตะ “{float}” เพื่อให้เครื่องมือและผลลัพธ์ล่าสุดลอยอยู่เหนือแอปอื่น แล้วแตะ “{new}” ในหน้าต่างลอยเพื่อสุ่มต่อได้ทันที",
+      "รองรับธีมสว่างและมืด ทั้งบนมือถือและแท็บเล็ต 10 นิ้ว รวมถึง 18 ภาษา การหมุนและทอยหลักทำงานออฟไลน์ได้โดยไม่มีโฆษณาและไม่ต้องใช้บัญชี เมื่อเปลี่ยนภาษาในแอป สามารถเลือกแปลคำถามบนอุปกรณ์ผ่าน Google แปลภาษา (https://translate.google.com/) โดยแอปจะขออนุญาตก่อนดาวน์โหลดชุดภาษาผ่าน Wi-Fi เสมอ"
+    ]
+  },
+  {
+    "locale": "tr-TR",
+    "appLocale": "tr",
+    "resource": "values-tr",
+    "label": "🇹🇷 Türkçe",
+    "nativeName": "Türkçe",
+    "title": "Rastgele Seçici: Çark ve Zar",
+    "question": "Bu akşam pizza mı?",
+    "d6Question": "Bir oyuncu seç (1–6)",
+    "short": "Özel çark çevir veya 3D zar at. Eleme modu, widget’lar ve reklamsız.",
+    "headlines": [
+      "Çark çevir ya da 3D zar at.",
+      "Kendi çarkını tasarla.",
+      "Tek kazanana kadar ele.",
+      "3D ve özel zarlar at.",
+      "Her yerden karar ver.",
+      "Çevir, durdur veya yüzdür.",
+      "İstatistikler ve kartlar.",
+      "Kendi dilinde."
+    ],
+    "subtitles": [
+      "Hissedilir çark ya da 3D zar. Çevrimdışı ve reklamsız.",
+      "50 seçeneğe kadar ekle, ağırlık ayarla ve canlı dene.",
+      "Seçilen dilimleri kaldırıp tek kazananı bul, sonra geri yükle.",
+      "Evet/Hayır, Belki, klasik 1–6 veya ağırlıklı emoji zarları.",
+      "Ana ekran widget’ları ve Hızlı Ayarlar her zaman senkron.",
+      "Koyu temada elle çevir ya da yanıtını diğer uygulamaların üstünde tut.",
+      "Son kararlara bak, favorileri işaretle ve kart paylaş.",
+      "18 dil, açık ve koyu tema, ayarlanabilir dönüş hızı."
+    ],
+    "labels": [
+      "1×2 widget",
+      "Hızlı Ayarlar",
+      "Yüzen yanıt",
+      "Paylaşım kartı",
+      "Desteklenen cihazlarda resim içinde resim"
+    ],
+    "paragraphs": [
+      "Akşam ne yesek? Hangi filmi izlesek? İlk kim başlasın? Günlük kararsızlıkları, grup tartışmalarını ve oyun sıralarını çözmek için karar çarkını çevirin ya da 3D zar atın.",
+      "Üst çubuktan Çark ve 3D Zar arasında zahmetsizce geçin (seçmek için dokunun veya hızla değiştirmek için aşağı çekin). Çarkı elinizle çevirin ya da “{decide}” düğmesine dokunun: akıcı ivme, net pim tıklamaları ve ağırlıklı sonuçlar sizi bekliyor. Hazır çarkları (Ne yesek?, Film gecesi, Kısa mola) kullanın veya 50 seçeneğe kadar 1×–10× ağırlıklar, toplu liste yapıştırma ve canlı döndürülebilir önizlemeyle kendi çarkınızı kurun.",
+      "Eleme modunu açarak seçilen her dilimi tur tur kaldırın; tek bir kazanan kalınca sade bir finalle sonuçlanır ve yeniden oynamak istediğinizde tek dokunuşla manuel olarak geri yükleyebilirsiniz.",
+      "3D Zar modunda isteğe bağlı bir soru yazın (üç satıra kadar) ve Evet/Hayır, Evet/Hayır/Belki, noktalı klasik zar (1–6) ya da 2–6 metin veya emoji yüzlü ve 1×–5× ağırlıklı özel zarlar arasından seçin. Zarı parmağınızla her yöne çevirin, dönerken yakalayın ya da Ayarlar’da Düşük, Orta veya Yüksek hassasiyetle “Sallayarak zar at” özelliğini açın. Anlık, Hızlı veya Klasik hızı seçin, sesi ve titreşimi ayarlayın.",
+      "Uygulamadan, yeniden boyutlandırılabilir açık ve koyu ana ekran widget’larından (kompakt 1×2 kart dahil), Hızlı Ayarlar kutucuğundan veya yüzen pencereden çevirin ya da zar atın — eleme sayıları ve tek dokunuşla geri yükleme dahil her yüzey senkron kalır.",
+      "Her seçeneğin kaç kez geldiğini görmek veya kaldırılan çark dilimlerini geri yüklemek için sayaç çubuğuna dokunun. Son 20 kararınızı, rastgele istatistikleri ve serileri görmek, favori eklemek, tek dokunuşla tekrarlamak ya da açık veya koyu temalı Çark ve 3D Zar sonuç kartı paylaşmak için Geçmiş’i açın.",
+      "Desteklenen cihazlarda “{float}” düğmesine dokunarak aracınızı ve son yanıtınızı diğer uygulamaların üstünde görünür tutun, ardından doğrudan yüzen pencerede “{new}” düğmesine basın.",
+      "Açık ve koyu temalarda, telefonlarda ve 10 inç tabletlerde, 18 dilde çalışır. Temel çark ve zar özellikleri çevrimdışı, reklamsız ve hesap gerektirmeden çalışır. Uygulama dilini değiştirdiğinizde Google Çeviri (https://translate.google.com/) destekli isteğe bağlı cihaz içi soru çevirisi sunulur ve dil paketleri Wi-Fi üzerinden indirilmeden önce her zaman onayınız istenir."
+    ]
+  },
+  {
+    "locale": "vi",
+    "appLocale": "vi",
+    "resource": "values-vi",
+    "label": "🇻🇳 Tiếng Việt",
+    "nativeName": "Tiếng Việt",
+    "title": "Vòng quay & Xúc xắc ngẫu nhiên",
+    "question": "Tối nay ăn pizza nhé?",
+    "d6Question": "Chọn một người chơi (1–6)",
+    "short": "Quay vòng tùy chỉnh hoặc gieo xúc xắc 3D. Loại trừ, tiện ích, không quảng cáo.",
+    "headlines": [
+      "Quay vòng hay gieo xúc xắc.",
+      "Tạo vòng quay của riêng bạn.",
+      "Loại dần đến người thắng.",
+      "Xúc xắc 3D & xúc xắc riêng.",
+      "Quyết định từ mọi nơi.",
+      "Vuốt, quay hoặc nổi trên app.",
+      "Xem thống kê & chia sẻ thẻ.",
+      "Thiết kế cho ngôn ngữ bạn."
+    ],
+    "subtitles": [
+      "Vòng quay mượt tay và xúc xắc 3D. Dùng ngoại tuyến, không quảng cáo.",
+      "Thêm tới 50 lựa chọn, chỉnh trọng số và xoay thử trực tiếp.",
+      "Bỏ từng mục đã chọn cho đến người thắng cuối, rồi khôi phục.",
+      "Có/Không, Có thể, cổ điển 1–6 hoặc xúc xắc emoji có trọng số.",
+      "Tiện ích màn hình chính và Cài đặt nhanh luôn đồng bộ.",
+      "Xoay tay ở chế độ tối hoặc giữ kết quả nổi trên ứng dụng khác.",
+      "Xem lại lịch sử, lưu yêu thích và chia sẻ thẻ kết quả.",
+      "18 ngôn ngữ, giao diện sáng tối và tùy chỉnh tốc độ."
+    ],
+    "labels": [
+      "Tiện ích 1×2",
+      "Cài đặt nhanh",
+      "Câu trả lời nổi",
+      "Thẻ chia sẻ",
+      "Hình trong hình trên thiết bị hỗ trợ"
+    ],
+    "paragraphs": [
+      "Hôm nay ăn gì? Xem phim nào? Ai đi trước? Gạt vòng quay quyết định hoặc gieo xúc xắc 3D để chốt nhanh các lựa chọn hằng ngày, cuộc tranh luận nhóm hay lượt chơi cùng bạn bè.",
+      "Chuyển gọn gàng giữa Vòng quay và Xúc xắc 3D ngay trên thanh đầu màn hình (chạm để chọn hoặc kéo xuống để đổi nhanh). Gạt vòng quay bằng tay hoặc chạm “{decide}” để cảm nhận quán tính mượt mà, tiếng chốt rõ nét và kết quả đúng trọng số. Dùng vòng quay có sẵn (Hôm nay ăn gì?, Đêm phim, Nghỉ ngắn) hoặc tự tạo tới 50 lựa chọn, trọng số 1× đến 10×, dán danh sách hàng loạt và xoay thử ngay trong bản xem trước.",
+      "Bật chế độ Loại trừ để bỏ dần từng lựa chọn đã quay qua mỗi vòng cho đến khi còn duy nhất một người thắng, kèm màn công bố gọn đẹp và nút khôi phục thủ công một chạm bất cứ lúc nào bạn muốn chơi lại.",
+      "Ở chế độ Xúc xắc 3D, bạn có thể nhập câu hỏi tối đa ba dòng rồi chọn Có/Không, Có/Không/Có thể, xúc xắc cổ điển có chấm (1–6) hoặc xúc xắc tùy chỉnh gồm 2–6 mặt chữ hay emoji với trọng số 1×–5×. Vuốt xoay theo mọi hướng, giữ dừng giữa chừng hoặc bật “Lắc để gieo” với độ nhạy Thấp, Trung bình hay Cao trong Cài đặt. Tự do chọn tốc độ (Tức thì, Nhanh, Cổ điển), âm thanh và rung.",
+      "Quay hoặc gieo từ ứng dụng, tiện ích sáng và tối đổi được kích thước trên màn hình chính (gồm thẻ gọn 1×2), ô Cài đặt nhanh hay cửa sổ nổi — mọi nơi đều đồng bộ, kể cả bộ đếm loại trừ và khôi phục một chạm.",
+      "Chạm thanh tổng hợp để xem số lần xuất hiện của từng lựa chọn hoặc khôi phục các mục đã bị loại. Mở Lịch sử để xem 20 quyết định gần nhất, theo dõi thống kê và chuỗi kết quả, đánh dấu yêu thích, quay lại chỉ với một chạm hoặc chia sẻ thẻ kết quả Vòng quay hay Xúc xắc 3D nền sáng hoặc tối.",
+      "Trên thiết bị hỗ trợ hình trong hình, chạm “{float}” để giữ công cụ cùng kết quả mới nhất nổi trên ứng dụng khác, rồi chạm “{new}” ngay trong cửa sổ nổi.",
+      "Hỗ trợ giao diện sáng và tối, điện thoại lẫn máy tính bảng 10 inch và 18 ngôn ngữ. Quay và gieo hoạt động ngoại tuyến, không quảng cáo và không cần tài khoản. Khi bạn đổi ngôn ngữ ứng dụng, tính năng dịch câu hỏi tùy chọn ngay trên thiết bị do Google Dịch (https://translate.google.com/) hỗ trợ, và ứng dụng luôn xin phép trước khi tải gói ngôn ngữ qua Wi-Fi."
+    ]
+  },
+  {
+    "locale": "zh-CN",
+    "appLocale": "zh-CN",
+    "resource": "values-zh-rCN",
+    "label": "🇨🇳 简体中文",
+    "nativeName": "简体中文",
+    "title": "随机决定：转盘与 3D 骰子",
+    "question": "今晚吃披萨吗？",
+    "d6Question": "选一位玩家 (1–6)",
+    "short": "自定义转盘与 3D 骰子，支持淘汰模式与桌面小组件。离线可用，无广告。",
+    "headlines": [
+      "转动转盘或掷 3D 骰子。",
+      "打造你的专属转盘。",
+      "层层淘汰，决出唯一。",
+      "3D 骰子与自定义面。",
+      "随时随地快速决定。",
+      "滑动、手转或悬浮小窗。",
+      "查看统计并分享卡片。",
+      "贴合你的语言习惯。"
+    ],
+    "subtitles": [
+      "顺滑转盘与 3D 骰子，离线可用、无广告。",
+      "最多添加 50 个选项、调节权重并实时旋转预览。",
+      "每轮移除已抽中项直至决出赢家，随时手动恢复。",
+      "是/否、也许、经典 1–6，或自定义权重表情骰子。",
+      "桌面小组件与快捷设置磁贴始终实时同步。",
+      "深色模式下手势直转，或将答案悬浮在任意应用上。",
+      "回顾最近记录、收藏结果并分享精致结果卡片。",
+      "支持 18 种应用语言、浅色/深色主题与自定义速度。"
+    ],
+    "labels": [
+      "1×2 小组件",
+      "快捷设置",
+      "悬浮答案",
+      "分享卡片",
+      "支持的设备可使用画中画功能"
+    ],
+    "paragraphs": [
+      "今晚吃什么？看哪部电影？游戏谁先手？拨动质感十足的幸运转盘或掷一次 3D 骰子，轻松搞定日常选择、聚会讨论和桌游顺序。",
+      "在顶部栏即可轻松切换“幸运转盘”与“3D 骰子”（轻点选择，或向下轻拉快速互换）。用手指轻拨转盘或点按“{decide}”，体验顺滑惯性、清脆拨钉声与精准的权重分布。可直接使用内置转盘（吃什么？、电影之夜、小憩一下），也可自定义最多 50 个选项、1× 至 10× 权重、批量粘贴列表，并在编辑时直接转动预览。",
+      "开启淘汰模式后，每轮自动移除已抽中的扇区，直到决出最后一位赢家，带来清爽的胜者揭晓界面，并支持随时一键手动恢复重玩。",
+      "在 3D 骰子模式下，可填写最多三行的可选问题，并在“是/否”“是/否/也许”、带点数“经典骰子（1–6）”或 2–6 面文字/表情与 1×–5× 权重的自定义骰子间切换。支持任意方向手势滑动、中途点按停住，或在设置中开启“摇一摇掷骰”（可选低、中、高灵敏度）。速度（即时、快速、经典）、音效与触感反馈均可自由调节。",
+      "无论在应用内、可调大小的浅色/深色桌面小组件（含紧凑 1×2 轻点卡片）、快捷设置磁贴还是悬浮小窗中转动或掷骰，全部入口实时同步，包括淘汰剩余数量与一键恢复。",
+      "轻点计数栏可查看各选项出现次数或恢复已移除的转盘扇区。打开历史记录即可查看最近 20 次决定、随机统计与连击记录、星标收藏、一键再抽，或分享浅色/深色主题的转盘或 3D 骰子结果卡片。",
+      "在支持画中画的设备上，点按“{float}”即可将当前工具与最新结果悬浮显示在其他应用上方，直接点按小窗内的“{new}”就能再次抽取。",
+      "全面适配浅色与深色主题、手机与 10 英寸平板，并提供 18 种应用语言。核心转盘与掷骰功能均可离线使用，无广告且无需账号。切换应用语言时，可选通过 Google 翻译（https://translate.google.com/）在设备本地翻译问题，下载语言包前始终会征得您的同意并通过 Wi-Fi 下载。"
+    ]
+  }
+]

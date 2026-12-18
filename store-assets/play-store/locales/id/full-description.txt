@@ -1,0 +1,15 @@
+Makan apa malam ini? Nonton film apa? Siapa duluan? Putar roda keputusan atau lempar dadu 3D untuk menyelesaikan pilihan harian, diskusi bersama, dan giliran bermain.
+
+Beralih mulus antara Roda Putar dan Dadu 3D dari bilah atas (ketuk untuk memilih atau tarik ke bawah untuk tukar cepat). Putar roda dengan jari atau ketuk “Putuskan!” untuk inersia halus, klik pasak yang jelas, dan hasil sesuai bobot. Pilih roda bawaan (Makan apa?, Malam film, Istirahat sejenak) atau buat roda kustom hingga 50 pilihan, bobot 1× hingga 10×, tempel daftar massal, serta pratinjau interaktif yang bisa langsung diputar.
+
+Aktifkan mode Eliminasi untuk menghapus tiap pilihan yang keluar babak demi babak sampai tinggal satu pemenang akhir, lengkap dengan tampilan pemenang yang rapi dan pemulihan manual satu ketukan kapan pun siap bermain lagi.
+
+Di mode Dadu 3D, ketik pertanyaan opsional (hingga tiga baris) lalu pilih Ya/Tidak, Ya/Tidak/Mungkin, dadu klasik (1–6), atau dadu kustom berisi dua hingga enam sisi teks atau emoji dengan bobot 1× hingga 5×. Usap dadu ke arah mana pun, tahan saat berputar, atau aktifkan “Goyang untuk melempar” dengan sensitivitas Rendah, Sedang, atau Tinggi di Setelan. Pilih kecepatan Instan, Cepat, atau Klasik serta atur bunyi dan getaran.
+
+Putar atau lempar dari aplikasi, widget layar utama terang dan gelap yang bisa diubah ukurannya (termasuk kartu ringkas 1×2), ubin Setelan Cepat, atau jendela mengambang — semuanya tetap sinkron, termasuk hitungan eliminasi dan pemulihan satu ketukan.
+
+Ketuk bilah rekap untuk melihat jumlah tiap pilihan atau memulihkan potongan roda yang dihapus. Buka Riwayat untuk melihat 20 keputusan terakhir, memantau statistik dan rentetan acak, menyimpan favorit, mengulang dalam satu ketukan, atau membagikan kartu hasil Roda maupun Dadu 3D bertema terang atau gelap.
+
+Di perangkat yang mendukung picture-in-picture, ketuk “Tampilkan jawaban mengambang” agar alat dan hasil terbaru tetap tampil di atas aplikasi lain, lalu ketuk “Jawaban baru” langsung dari jendela mengambang.
+
+Mendukung tema terang dan gelap, ponsel serta tablet 10 inci, dan 18 bahasa. Putar dan lempar bekerja secara luring, tanpa iklan dan tanpa akun. Saat mengganti bahasa aplikasi, tersedia terjemahan pertanyaan opsional di perangkat melalui Google Terjemahan (https://translate.google.com/), dan aplikasi selalu meminta izin sebelum mengunduh paket bahasa lewat Wi-Fi.

@@ -1,0 +1,15 @@
+¿Qué cenamos? ¿Qué película vemos? ¿Quién empieza? Gira una ruleta táctil o tira un dado 3D para resolver dudas del día a día, debates en grupo o turnos de juego.
+
+Cambia fácilmente entre Ruleta y Dado 3D desde la barra superior (toca para elegir o desliza hacia abajo para alternar al instante). Impulsa la ruleta con el dedo o pulsa «¡Decidir!» para disfrutar de inercia realista, clics en cada clavija y resultados ponderados. Usa las ruletas listas (¿Qué comemos?, Noche de cine, Pausa rápida) o crea tus propias ruletas con hasta 50 opciones, pesos de 1× a 10×, pegado en bloque y una vista previa que puedes girar en directo.
+
+Activa el modo eliminación para ir quitando cada opción elegida ronda tras ronda hasta que quede un único ganador, con un cierre limpio y restauración manual en un toque cuando quieras volver a empezar.
+
+En modo Dado 3D, escribe una pregunta opcional (hasta tres líneas) y elige entre Sí/No, Sí/No/Quizá, el dado clásico (1–6) o dados propios con dos a seis caras de texto o emojis y pesos de 1× a 5×. Gira el dado con el dedo en cualquier dirección, frénalo en pleno giro o activa «Agitar para tirar» con sensibilidad baja, media o alta en Ajustes. Escoge velocidad instantánea, rápida o clásica y regula sonido y vibración.
+
+Gira o tira desde la app, los widgets claros y oscuros (incluida la tarjeta compacta 1×2), los ajustes rápidos o la ventana flotante: todo permanece sincronizado, incluidos los contadores de eliminación y la restauración en un toque.
+
+Pulsa el recuento para ver cuántas veces salió cada opción o restaurar sectores eliminados. Abre el Historial para revisar tus últimas 20 decisiones, consultar estadísticas y rachas, marcar favoritos, repetir en un toque o compartir una tarjeta clara u oscura de tu ruleta o dado 3D.
+
+En dispositivos compatibles con imagen en imagen, pulsa «Respuesta flotante» para mantener la herramienta y el último resultado visibles sobre otras apps, y toca «Nueva respuesta» sin salir de la ventana flotante.
+
+Funciona en tema claro y oscuro, en teléfonos y tabletas de 10 pulgadas, y en 18 idiomas. Girar y tirar funciona sin conexión, sin anuncios y sin cuenta. Al cambiar el idioma de la app, puedes traducir tu pregunta en el dispositivo con el Traductor de Google (https://translate.google.com/); la app siempre pide permiso antes de descargar paquetes de idioma por Wi-Fi.

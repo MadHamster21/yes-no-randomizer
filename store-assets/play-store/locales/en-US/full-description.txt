@@ -1,0 +1,15 @@
+What to eat? Movie night? Who goes first? Spin a tactile decision wheel or roll a 3D die to settle everyday choices, group debates, and game-night turns.
+
+Switch cleanly between Spin the Wheel and 3D Dice from the top bar (tap to choose or pull down to swap tools fast). Flick the wheel by hand or tap “Decide!” for smooth inertia, brass-peg clicks, and weighted outcomes. Pick from built-in wheels (What to eat?, Movie night, Quick break) or build custom wheels with up to 50 options, 1× to 10× slice weights, bulk-paste lists, and a live interactive preview.
+
+Turn on Elimination mode to remove each picked slice round by round until one final winner stands, complete with a calm winner reveal and one-tap manual restore whenever you are ready to play again.
+
+In 3D Dice mode, type an optional question (up to three lines) and choose between Yes/No, Yes/No/Maybe, a dotted Classic die (1–6), or custom dice with two to six text or emoji faces and 1× to 5× weights. Swipe the 3D die in any direction, catch it mid-spin, or turn on Shake to roll with Low, Medium, or High sensitivity in Settings. Choose Instant, Quick, or Classic speed and toggle sound or haptics.
+
+Roll or spin from the app, resizable Light and Dark home screen widgets (including a compact 1×2 tap-to-roll card), the Quick Settings tile, or a floating window—every surface stays in sync, including elimination counts and one-tap restore.
+
+Tap the tally bar to inspect option counts or restore removed wheel slices. Open History to view your last 20 decisions, check random stats and streaks, star favorites, re-roll in one tap, or share a light- or dark-themed Wheel or 3D Die result card.
+
+On supported devices, tap “Float answer” to keep your tool and latest answer visible over other apps, then tap “New answer” right inside the floating window.
+
+Works in Light and Dark themes, on phones and 10-inch tablets, and in 18 languages. Core spinning and rolling work offline, with no ads and no account required. When you switch app languages, optional on-device question translation is powered by Google Translate (https://translate.google.com/), and the app asks before downloading language packs over Wi-Fi.

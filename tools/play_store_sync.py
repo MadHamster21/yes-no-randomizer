@@ -1,4 +1,4 @@
-"""End-to-end Google Play Console sync CLI for Random Decision Picker: Dice.
+"""End-to-end Google Play Console sync CLI for Random Picker: Dice & Wheel.
 
 Updates localized store listings (title, short/full descriptions, optional YouTube video URLs),
 graphics (feature graphic, 8 phone screenshots, 8 10-inch + 7-inch tablet screenshots, app icon),
@@ -19,10 +19,10 @@ import time
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PACKAGE = "com.sblashkov.yesnorandomizer"
-DEFAULT_ASSETS_DIR = REPO_ROOT / "store-assets" / "2026-09" / "localized"
-DEFAULT_ICON_PATH = REPO_ROOT / "store-assets" / "2026-10" / "app-icon-options" / "play-store-icon-editorial-512.png"
+DEFAULT_ASSETS_DIR = REPO_ROOT / "store-assets" / "play-store"
+DEFAULT_ICON_PATH = DEFAULT_ASSETS_DIR / "icon" / "play-store-icon-editorial-512.png"
 DEFAULT_KEY_PATH = REPO_ROOT / "play-api-key.json"
-DEFAULT_NOTES_PATH = DEFAULT_ASSETS_DIR / "release-notes-3.8.xml"
+DEFAULT_NOTES_PATH = DEFAULT_ASSETS_DIR / "release-notes.xml"
 DEFAULT_VIDEO_URLS_PATH = DEFAULT_ASSETS_DIR / "video-urls.json"
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
 

@@ -1,0 +1,1154 @@
+[
+  {
+    "locale": "en-US",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "en-US",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-ES",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "fr-FR",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ar",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "es-419",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "de-DE",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "hi-IN",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "id",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "id",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "id",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "it-IT",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ja-JP",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ko-KR",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pl-PL",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "pt-BR",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "ru-RU",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "th",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "th",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "th",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "tr-TR",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "vi",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-01",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 1
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-02",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-03",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-04",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-05",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 5
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-06",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-07",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  },
+  {
+    "locale": "zh-CN",
+    "card": "tablet-08",
+    "width": 1920,
+    "height": 1080,
+    "textFits": true,
+    "imagesLoaded": 2
+  }
+]
