@@ -139,6 +139,12 @@ internal fun DecisionLayout(
       val wide = maxWidth >= 600.dp && maxWidth > maxHeight
       val shortLandscape = wide && maxHeight < 300.dp
       val landscapePadding = if (shortLandscape) 4.dp else 16.dp
+      val isLargeWide = wide && maxWidth >= 840.dp
+      val wideContainerMaxWidth = 1160.dp
+      val wideHorizontalPadding = if (isLargeWide) 32.dp else 24.dp
+      val widePaneSpacing = if (isLargeWide) 36.dp else 28.dp
+      val controlWeight = if (isLargeWide) 0.84f else 1f
+      val stageWeight = if (isLargeWide) 1.16f else 1f
       val hasUnifiedUtilityBar = stageUtilityBar != null
       val extraTallyHeight = when {
         hasUnifiedUtilityBar || tallyTotal == 0 || showTallyLabels || tallyEntries.size > 6 -> 0.dp
@@ -148,20 +154,29 @@ internal fun DecisionLayout(
       val stageSize = if (wide) {
         // In wide Wheel mode, the utility bar moves to the left control pane so the Wheel gets full hero scale.
         val rightOverhead = if (hasUnifiedUtilityBar) {
-          (if (shortLandscape) 24.dp else 32.dp) + landscapePadding * 2
+          (if (shortLandscape) 24.dp else 36.dp) + landscapePadding * 2
         } else {
-          64.dp + landscapePadding * 2 + extraTallyHeight + extraStageHeight
+          60.dp + landscapePadding * 2 + extraTallyHeight + extraStageHeight
         }
         val resultHeight = maxHeight - rightOverhead
+        val effectiveWideWidth = minOf(maxWidth, wideContainerMaxWidth)
+        val innerWideWidth =
+          (effectiveWideWidth - wideHorizontalPadding * 2 - widePaneSpacing).coerceAtLeast(240.dp)
+        val rightPaneWidth = innerWideWidth * (stageWeight / (stageWeight + controlWeight))
         val minimumStageSize = if (shortLandscape) 112.dp else 156.dp
-        val maxWideSize = if (stageVisual != null) 316.dp else 300.dp
-        minOf(resultHeight, maxWidth / 2 - 32.dp, maxWideSize).coerceAtLeast(minimumStageSize)
+        val maxWideSize = if (stageVisual != null) 540.dp else 490.dp
+        minOf(resultHeight, rightPaneWidth - 16.dp, maxWideSize).coerceAtLeast(minimumStageSize)
       } else {
-        // In compactNoteMode (Wheel), the top slot is permanently locked to 48dp -> 0px shift & full 336dp Wheel!
+        // In compactNoteMode (Wheel), the top slot is permanently locked to 48dp -> 0px shift & full Wheel scale.
+        val isLargePortrait = maxWidth >= 600.dp
         val questionReserve = if (compactNoteMode) 244.dp else 300.dp
         val reserved = questionReserve + extraTallyHeight + extraStageHeight
         val minimumStageSize = if (stageVisual != null) 216.dp else 136.dp
-        val maxPortraitSize = if (stageVisual != null) 336.dp else 300.dp
+        val maxPortraitSize = if (isLargePortrait) {
+          if (stageVisual != null) 520.dp else 460.dp
+        } else {
+          if (stageVisual != null) 348.dp else 312.dp
+        }
         val horizontalMargin = if (stageVisual != null) 28.dp else 40.dp
         minOf(maxHeight - reserved, maxWidth - horizontalMargin, maxPortraitSize)
           .coerceAtLeast(minimumStageSize)
@@ -327,22 +342,22 @@ internal fun DecisionLayout(
       if (wide) {
         Row(
           Modifier
-            .widthIn(max = 1000.dp)
+            .widthIn(max = wideContainerMaxWidth)
             .fillMaxWidth()
             .verticalScroll(scrollState)
             .heightIn(min = maxHeight)
-            .padding(horizontal = 24.dp, vertical = landscapePadding)
+            .padding(horizontal = wideHorizontalPadding, vertical = landscapePadding)
             .testTag("wide-decision-layout"),
-          horizontalArrangement = Arrangement.spacedBy(28.dp),
+          horizontalArrangement = Arrangement.spacedBy(widePaneSpacing),
           verticalAlignment = Alignment.CenterVertically
         ) {
           Column(
-            Modifier.weight(1f),
+            Modifier.weight(controlWeight),
             horizontalAlignment = Alignment.CenterHorizontally
           ) {
             Column(
               Modifier
-                .widthIn(max = 480.dp)
+                .widthIn(max = 460.dp)
                 .fillMaxWidth()
                 .testTag("decision-form"),
               horizontalAlignment = Alignment.CenterHorizontally
@@ -366,7 +381,7 @@ internal fun DecisionLayout(
             }
           }
           Column(
-            Modifier.weight(1f),
+            Modifier.weight(stageWeight),
             horizontalAlignment = Alignment.CenterHorizontally
           ) {
             dieStage()
@@ -375,7 +390,7 @@ internal fun DecisionLayout(
       } else {
         Column(
           Modifier
-            .widthIn(max = 528.dp)
+            .widthIn(max = if (maxWidth >= 600.dp) 640.dp else 528.dp)
             .fillMaxWidth()
             .verticalScroll(scrollState)
             .heightIn(min = maxHeight)

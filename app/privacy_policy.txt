@@ -1,48 +1,57 @@
-PRIVACY POLICY — RANDOM DECISION PICKER
-Last updated: December 14, 2026
+PRIVACY POLICY — RANDOM DECISION PICKER (RANDOM PICKER: DICE & WHEEL)
+Last updated: December 18, 2026
 
 Developer and contact
 
-Random Decision Picker (previously Yes/No Randomizer; shown on the home screen,
-widgets, and Quick Settings tile as Random Picker) is provided by Marser Labs
-(Sergey Blashkov). For privacy questions or requests about information you have
-sent to the developer, contact privacy@marserlabs.com (for general app feedback,
-you may also write to support@marserlabs.com).
+Random Decision Picker (listed on Google Play as Random Picker: Dice & Wheel,
+previously Yes/No Randomizer; shown on the home screen, widgets, and Quick
+Settings tile as Random Picker) is provided by Marser Labs (Sergey Blashkov).
+For privacy questions or requests about information you have sent to the
+developer, contact privacy@marserlabs.com (for general app feedback, you may
+also write to support@marserlabs.com).
 
 Questions, answers and local settings
 
-The app lets you enter an optional question and obtain a decision (such as Yes/No,
-Yes/No/Maybe, Classic 1–6 die, or a custom die option) in the app, a floating
-Picture-in-Picture window, a home-screen widget, or a Quick Settings tile. The
-active question, up to three custom die presets and their option weights, the
-latest answer, and running roll counts are stored locally in app preferences.
-While a translation is displayed, the same preferences keep the original so you
-can return to it after reopening the app. The app, widgets, and tile read the
-same local data after a restart. Android also saves the current interaction when
-it restores a task. Clearing or replacing the active question removes its
+The app lets you enter an optional question or spin note and obtain a decision
+using either 3D Dice (Yes/No, Yes/No/Maybe, Classic 1–6 die, or a custom die)
+or Spin the Wheel (built-in wheels such as What to eat?, Movie night, and Quick
+break, or custom wheels) in the app, a floating Picture-in-Picture window, a
+home-screen widget, or a Quick Settings tile. The active question and optional
+wheel note, up to three custom die presets and up to three custom wheel presets
+(with up to 50 options and their slice weights), built-in wheel weight edits,
+Wheel Elimination mode status and currently removed slices, the latest answer,
+and running roll or spin counts are stored locally in app preferences. While a
+translation is displayed, the same preferences keep the original so you can
+return to it after reopening the app. The app, widgets, and tile read the same
+local data after a restart. Android also saves the current interaction when it
+restores a task. Clearing or replacing the active question or note removes its
 previous original and translation from the active field. Reset clears the
-current result and counts and keeps the active question. The widget also keeps
-its preceding face locally for the transition animation.
+current result and counts (keeping the active question or note), while Restore
+in Elimination mode restores removed wheel slices. The widget also keeps its
+preceding result locally for the transition animation.
 
-Decision history stores the last 20 completed rolls and up to 20 favorites on
-this device. Entries include the original question if supplied, the die, result,
-date and time, and roll method. The app excludes this history from Android cloud
-backup and device transfer. Roll statistics are calculated on the device. If you
-tap Share, the app prepares a 3D result card image and text containing the
-original question (if supplied), the result, and a link to the app
-(yesno.apps.marserlabs.com). Android lets you choose a destination app or
-recipient, and the receiving service handles the shared content according to its
-own policy. The app keeps a temporary image in private cache and deletes copies
-older than one day when preparing another card. The app does not send questions
-or answers to a developer-operated server.
+Decision history stores the last 20 completed rolls or spins and up to 20
+favorites on this device. Entries include the original question or note if
+supplied, the die or wheel used, result, date and time, and roll or spin
+method. The app excludes this history from Android cloud backup and device
+transfer. Roll and spin statistics are calculated on the device. If you tap
+Share, the app prepares a Light- or Dark-themed 3D Die or Wheel result card
+image and text containing the original question or note (if supplied), the
+result, and a link to the app (yesno.apps.marserlabs.com). Android lets you
+choose a destination app or recipient, and the receiving service handles the
+shared content according to its own policy. The app keeps a temporary image in
+private cache and deletes copies older than one day when preparing another card.
+The app does not send questions, notes, custom lists, or answers to a
+developer-operated server.
 
-Language preferences, roll speed, sound-effects and haptic-feedback preferences,
-translation preferences, model-download choices, active decision mode, and local
-usage counts (distinct active days, completed rolls, last prompted app version,
-and last prompted date used to decide whether to offer Google Play's rating
-prompt) are also stored locally on the device, as are downloaded translation
-models. The app has no account-registration or sign-in feature and no
-email-address entry field. It does not display advertisements.
+Language preferences, roll/spin speed, sound-effects and haptic-feedback
+preferences, translation preferences, model-download choices, active decision
+tool and preset (including the last-used die and wheel and one-time feature
+hint state), and local usage counts (distinct active days, completed decisions,
+last prompted app version, and last prompted date used to decide whether to
+offer Google Play's rating prompt) are also stored locally on the device, as are
+downloaded translation models. The app has no account-registration or sign-in
+feature and no email-address entry field. It does not display advertisements.
 
 On-device language identification and translation
 
@@ -90,15 +99,17 @@ The app does not provide a separate SDK-telemetry opt-out. Agreeing to or
 declining a language-model download is not a general SDK-telemetry control.
 
 Optional Android surfaces (home-screen widgets, the Quick Settings tile, and
-Picture-in-Picture floating answers) read and update the same local question,
-answer, and tally preferences on your device. When haptic feedback is enabled,
-the app uses Android's vibration permission (VIBRATE) solely to play short
-on-device haptic pulses when a decision lands.
+Picture-in-Picture floating answers) read and update the same local question or
+note, active tool, elimination state, answer, and tally preferences on your
+device. When haptic feedback is enabled, the app uses Android's vibration
+permission (VIBRATE) solely to play short on-device haptic pulses when a
+decision lands and light divider ticks while spinning or previewing the wheel.
 
 Shake to roll is off by default. If you enable it, the app uses accelerometer
-readings while the main die screen is active to detect a shake. The app processes
-these readings in memory on the device. It keeps the setting and may label the
-result as a shake in history. It does not store or transmit sensor readings.
+readings while the main decision screen (die or wheel) is active to detect a
+shake. The app processes these readings in memory on the device. It keeps the
+setting and may label the result as a shake in history. It does not store or
+transmit sensor readings.
 
 Android backup is enabled for eligible app data. Depending on your device and
 backup settings, Android may back up and restore eligible data. The developer
@@ -107,11 +118,12 @@ browser are separate services governed by their own settings and policies.
 
 Retention and deletion
 
-You can clear the current question in the app or widget editor, edit or delete
-custom dice in the die editor or die-mode sheet, and reset the roll tally
-separately. Clear history removes recent rolls and favorites. Android can retain
-a snapshot of the active interaction to restore the task after the app process
-stops. Downloaded models and settings are part of the app's local storage.
+You can clear the current question or wheel note in the app or widget editor,
+edit or delete custom dice and custom wheels in the editor or preset sheet,
+restore eliminated wheel slices, and reset the tally separately. Clear history
+removes recent decisions and favorites. Android can retain a snapshot of the
+active interaction to restore the task after the app process stops. Downloaded
+models and settings are part of the app's local storage.
 
 Clearing the app's storage or uninstalling it removes its local data, subject to
 Android's backup/restore behavior. Uninstalling stops future transmissions by

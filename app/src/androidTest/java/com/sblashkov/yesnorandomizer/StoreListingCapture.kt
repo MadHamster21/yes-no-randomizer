@@ -50,7 +50,11 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.sblashkov.yesnorandomizer.history.DecisionHistoryStore
 import com.sblashkov.yesnorandomizer.history.ResultCard
 import com.sblashkov.yesnorandomizer.mode.MODE_CLASSIC_D6
+import com.sblashkov.yesnorandomizer.mode.MODE_WHEEL_FOOD
+import com.sblashkov.yesnorandomizer.mode.WheelSliceDraft
+import com.sblashkov.yesnorandomizer.ui.RollSpeed
 import com.sblashkov.yesnorandomizer.ui.theme.appColorScheme
+import com.sblashkov.yesnorandomizer.ui.writeRollSpeed
 import com.sblashkov.yesnorandomizer.ui.writeShakeEnabled
 import com.sblashkov.yesnorandomizer.widget.DecisionAppWidgetProvider
 import com.sblashkov.yesnorandomizer.widget.DecisionTileService
@@ -275,11 +279,12 @@ class StoreListingCapture {
       compose.runOnIdle {
         val localized = compose.activity
         val entry = DecisionHistoryStore(localized).read().recent.first()
-        val preset = decisions.readActivePreset(localized)
+        val preset = decisions.readAllPresets(localized).firstOrNull { it.id == entry.modeId }
+          ?: decisions.readActivePreset(localized)
         val scheme = appColorScheme(darkTheme = darkTheme)
-        val snapshot = ResultCard.historySnapshot(localized, entry, preset, scheme)
+        val visual = ResultCard.historyVisual(localized, entry, preset, scheme)
         val intent = ResultCard.createShareIntent(
-          localized, entry.question, entry.outcome, entry.accent, snapshot, darkTheme = darkTheme
+          localized, entry.question, entry.outcome, entry.accent, visual, darkTheme = darkTheme
         )
         val uri = checkNotNull(
           IntentCompat.getParcelableExtra(
@@ -306,20 +311,32 @@ class StoreListingCapture {
         val locale = item.getString("locale")
         val folder = File(output, locale).apply { mkdirs() }
         var customPresetId = ""
+        var customWheelId = ""
         compose.runOnIdle {
+          decisions.markWheelHintSeen()
           decisions.setActiveModeId(MODE_YES_NO)
           decisions.saveBuiltInWeights(MODE_YES_NO, listOf(1, 1))
           decisions.resetActiveMode(MODE_YES_NO)
           decisions.resetActiveMode(MODE_CLASSIC_D6)
+          decisions.setEliminationEnabled(MODE_WHEEL_FOOD, false)
+          decisions.resetActiveMode(MODE_WHEEL_FOOD)
           DecisionHistoryStore(context).clear()
+          context.getSharedPreferences(APP_PREFS_NAME, android.content.Context.MODE_PRIVATE)
+            .writeRollSpeed(RollSpeed.CLASSIC)
           val existingCustom = decisions.readAllPresets()
-            .firstOrNull { preset -> preset.options.map { option -> option.label } == sampleOptions.map { it.first } }
+            .firstOrNull { preset -> !preset.isWheel && preset.options.map { option -> option.label } == sampleOptions.map { it.first } }
           val savedCustom = checkNotNull(
             decisions.saveCustomPreset(existingCustom?.id, "", sampleOptions)
           )
           customPresetId = savedCustom.id
         }
         setTheme(false)
+        if (compose.onAllNodesWithTag("wheel-discovery-hint-dismiss").fetchSemanticsNodes()
+            .isNotEmpty()
+        ) {
+          compose.onNodeWithTag("wheel-discovery-hint-dismiss").activate()
+          compose.waitForIdle()
+        }
         compose.onNodeWithTag("settings-button").activate()
         compose.onNodeWithTag("language-picker").performScrollTo().activate()
         val label = hasText(item.getString("label"))
@@ -331,7 +348,88 @@ class StoreListingCapture {
               java.util.Locale.forLanguageTag(item.getString("appLocale")).language
         }
         compose.waitForIdle()
+        compose.onNodeWithTag("roll-speed-instant").performScrollTo().activate()
+        compose.waitForIdle()
         compose.onNodeWithTag("settings-close").activate()
+
+        // Seed a localized custom weighted wheel (with varied 3x/2x/1x weights so rim notches shine in preview!).
+        compose.runOnIdle {
+          val localized = compose.activity
+          val weightedFoodSlices = listOf(
+            WheelSliceDraft(localized.getString(R.string.wheel_food_pizza), weight = 3),
+            WheelSliceDraft(localized.getString(R.string.wheel_food_ramen), weight = 2),
+            WheelSliceDraft(localized.getString(R.string.wheel_food_tacos), weight = 2),
+            WheelSliceDraft(localized.getString(R.string.wheel_food_sushi), weight = 1),
+            WheelSliceDraft(localized.getString(R.string.wheel_food_burger), weight = 1)
+          )
+          val customTitle = "★ ${localized.getString(R.string.wheel_preset_food_title)}"
+          val existingCustomWheel =
+            decisions.readWheelPresets(localized).firstOrNull { !it.isBuiltIn }
+          val savedWheel = checkNotNull(
+            decisions.saveCustomWheel(existingCustomWheel?.id, customTitle, weightedFoodSlices)
+          )
+          customWheelId = savedWheel.id
+        }
+
+        // --- v3.9 Spin the Wheel captures (Hero Wheel, Wheel Picker, Weighted Editor, Elimination, Spin Tally, Wheel Widget & Share Card) ---
+        compose.onNodeWithTag("tool-mode-switcher").activate()
+        compose.onNodeWithTag("tool-switch-wheel").activate()
+        compose.waitUntil(5_000) {
+          compose.onAllNodesWithTag("answer-wheel").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+        // Spin 3 times on built-in "What to eat?" (instant speed), then advance past the 500ms spotlight so all 6 glazes shine at 100%!
+        repeat(3) {
+          compose.onNodeWithTag("decide-button").performScrollTo().activate()
+          compose.waitForIdle()
+        }
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+        SystemClock.sleep(600)
+        save(File(folder, "wheel-light.png"))
+
+        // Wheel picker sheet + Weighted Custom Wheel Editor (with live preview & rim notches!).
+        compose.onNodeWithTag("wheel-mode-button").activate()
+        save(File(folder, "wheel-modes.png"), dialogTag = "wheel-mode-dialog")
+        compose.onNodeWithTag("edit-wheel-$customWheelId").activate()
+        save(File(folder, "wheel-editor.png"), dialogTag = "wheel-editor-screen")
+        compose.onNodeWithTag("wheel-editor-cancel").activate()
+        compose.waitForIdle()
+        if (compose.onAllNodesWithTag("wheel-mode-dialog").fetchSemanticsNodes().isEmpty()) {
+          compose.onNodeWithTag("wheel-mode-button").activate()
+          compose.waitForIdle()
+        }
+        // Enable Elimination mode on "What to eat?", spin twice -> 4 / 6 left + "Out next spin" + Restore dock!
+        compose.onNodeWithTag("wheel-elimination-toggle").activate()
+        compose.waitForIdle()
+        compose.onNodeWithTag("wheel-mode-close").activate()
+        compose.waitForIdle()
+        repeat(2) {
+          compose.onNodeWithTag("decide-button").performScrollTo().activate()
+          compose.waitForIdle()
+        }
+        save(File(folder, "wheel-elim.png"))
+        saveWidget(
+          File(folder, "widget-wheel.png"),
+          tier = DecisionAppWidgetProvider.SizeTier.WIDE,
+          widthDp = 400,
+          heightDp = 220,
+          showTallyChips = true
+        )
+        saveShareCard(File(folder, "sharecard-wheel.png"), darkTheme = false)
+        compose.onNodeWithTag("decision-tally-text").activate()
+        save(File(folder, "wheel-tally.png"), dialogTag = "roll-tally-sheet")
+        compose.onNodeWithTag("roll-tally-close").activate()
+        compose.waitForIdle()
+
+        // Switch back to 3D Dice for Yes/No, Classic 1-6, History, Settings, Dark & PiP!
+        compose.onNodeWithTag("tool-mode-switcher").activate()
+        compose.onNodeWithTag("tool-switch-dice").activate()
+        compose.waitUntil(5_000) {
+          compose.onAllNodesWithTag("answer-dice").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+
         compose.onNode(hasSetTextAction()).performTextReplacement(item.getString("question"))
         compose.onNode(hasSetTextAction()).performImeAction()
         compose.runOnIdle {
@@ -343,7 +441,7 @@ class StoreListingCapture {
           ViewCompat.getRootWindowInsets(compose.activity.window.decorView)
             ?.isVisible(WindowInsetsCompat.Type.ime()) != true
         }
-        // Build a lively Yes/No tally (Yes 2, No 1 -> landing on YES) for the hero & widget cards.
+        // Build a lively Yes/No tally (Yes 2, No 1 -> landing on YES) for the 3D Die & widget cards.
         showResult(false)
         showResult(true)
         showResult(true)
@@ -426,8 +524,10 @@ class StoreListingCapture {
           compose.onNodeWithTag("die-mode-close").activate()
         }
 
-        // Capture grouped Settings screen + 18-language picker dialog.
+        // Capture grouped Settings screen (back on Classic speed!) + 18-language picker dialog.
         compose.onNodeWithTag("settings-button").activate()
+        compose.onNodeWithTag("roll-speed-classic").performScrollTo().activate()
+        compose.waitForIdle()
         save(File(folder, "settings.png"), dialogTag = "settings-screen")
         compose.onNodeWithTag("language-picker").performScrollTo().activate()
         save(File(folder, "languages.png"), dialogTag = "language-list")
@@ -493,8 +593,10 @@ class StoreListingCapture {
       // Close before restoring locale/theme so cleanup cannot recreate the
       // Activity while Compose's test rule is disposing its owner.
       compose.activityRule.scenario.close()
-      context.getSharedPreferences(APP_PREFS_NAME, android.content.Context.MODE_PRIVATE)
-        .writeShakeEnabled(false)
+      context.getSharedPreferences(APP_PREFS_NAME, android.content.Context.MODE_PRIVATE).apply {
+        writeShakeEnabled(false)
+        writeRollSpeed(RollSpeed.CLASSIC)
+      }
       shell("cmd uimode night $originalNight")
       instrumentation.runOnMainSync { localeManager.applicationLocales = originalLocales }
       automation.serviceInfo = originalServiceInfo
