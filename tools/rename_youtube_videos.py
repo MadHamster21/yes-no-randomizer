@@ -120,7 +120,8 @@ def main() -> int:
         suffix = PREVIEW_SUFFIX[loc]
         title = f"{row['title']} — {suffix}"
         assert len(title) <= 100, f"YouTube title > 100 chars for {loc}: {title}"
-        desc = f"{row['short']}\n\nGoogle Play: {PLAY_STORE_URL}\n{WEBSITE_URL}"
+        desc = f"{row['short']}\n\n{row['paragraphs'][0]}\n\nGoogle Play: {PLAY_STORE_URL}\n{WEBSITE_URL}"
+        assert len(desc) <= 5000, f"YouTube description > 5000 chars for {loc}"
         plans.append((loc, vid_id, title, desc, YT_LANG[loc]))
 
     if args.dry_run:
