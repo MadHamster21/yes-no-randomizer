@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import socket
 import sys
 import time
 
@@ -107,7 +108,9 @@ def collect_locale_plan(assets_dir: Path, locale: str, video_urls: dict[str, str
 def build_service(key_path: Path):
     try:
         from google.oauth2 import service_account
+        import google_auth_httplib2
         from googleapiclient.discovery import build
+        import httplib2
     except ImportError as exc:
         raise SystemExit(
             "Missing Google API dependencies. Create tools/.venv-play and run:\n"
@@ -119,28 +122,39 @@ def build_service(key_path: Path):
             f"Service account JSON key not found: {key_path}\n"
             "See tools/PLAY_CONSOLE_API_GUIDE.md for setup steps, or pass --key <path>."
         )
+    socket.setdefaulttimeout(90)
     creds = service_account.Credentials.from_service_account_file(str(key_path), scopes=SCOPES)
-    return build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
+    authed_http = google_auth_httplib2.AuthorizedHttp(creds, http=httplib2.Http(timeout=90))
+    return build("androidpublisher", "v3", http=authed_http, cache_discovery=False)
 
 
 def exec_with_retry(request_factory, label: str = "API call", max_attempts: int = 6):
     from googleapiclient.errors import HttpError
+    import httplib2
 
     for attempt in range(1, max_attempts + 1):
         try:
-            return request_factory().execute(num_retries=3)
+            return request_factory().execute(num_retries=2)
         except HttpError as exc:
             status = getattr(exc.resp, "status", None)
-            if status in (429, 500, 502, 503, 504) and attempt < max_attempts:
+            detail = (exc.content or b"").decode("utf-8", "replace")
+            transient_400 = status == 400 and "not supported for translation" in detail
+            if (status in (429, 500, 502, 503, 504) or transient_400) and attempt < max_attempts:
                 wait = min(2 ** attempt, 32)
-                print(f"  [retry {attempt}/{max_attempts - 1}] {label} got HTTP {status}; waiting {wait}s...")
+                print(
+                    f"  [retry {attempt}/{max_attempts - 1}] {label} got HTTP {status}; waiting {wait}s...",
+                    flush=True,
+                )
                 time.sleep(wait)
                 continue
             raise
-        except (OSError, TimeoutError) as exc:
+        except (OSError, TimeoutError, httplib2.HttpLib2Error) as exc:
             if attempt < max_attempts:
                 wait = min(2 ** attempt, 32)
-                print(f"  [retry {attempt}/{max_attempts - 1}] {label} got {type(exc).__name__}; waiting {wait}s...")
+                print(
+                    f"  [retry {attempt}/{max_attempts - 1}] {label} got {type(exc).__name__}; waiting {wait}s...",
+                    flush=True,
+                )
                 time.sleep(wait)
                 continue
             raise
@@ -262,16 +276,15 @@ def main() -> int:
 
     try:
         if args.aab:
-            print(f"Uploading bundle {args.aab.name} ({args.aab.stat().st_size / 1_048_576:.2f} MB)...")
-            media = MediaFileUpload(str(args.aab), mimetype="application/octet-stream", resumable=True)
-            bundle = (
-                service.edits()
-                .bundles()
-                .upload(packageName=args.package, editId=edit_id, media_body=media)
-                .execute()
-            )
+            print(f"Uploading bundle {args.aab.name} ({args.aab.stat().st_size / 1_048_576:.2f} MB)...", flush=True)
+            def _upload_bundle():
+                media = MediaFileUpload(str(args.aab), mimetype="application/octet-stream", resumable=True)
+                return service.edits().bundles().upload(
+                    packageName=args.package, editId=edit_id, media_body=media
+                )
+            bundle = exec_with_retry(_upload_bundle, label=f"upload bundle {args.aab.name}")
             vcode = bundle["versionCode"]
-            print(f"Uploaded AAB versionCode={vcode}")
+            print(f"Uploaded AAB versionCode={vcode}", flush=True)
             release_body: dict = {
                 "versionCodes": [str(vcode)],
                 "status": args.release_status,
